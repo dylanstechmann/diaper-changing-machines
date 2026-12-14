@@ -1,0 +1,80 @@
+"""Shared decoupled Snapshot & Event message contract between ``sim_plugin.py``
+and ``viewer_plugin.py`` for the MuJoCo Studio sidecar workspace.
+
+Status boundary: strictly simulation-only (``simulation_only: true``,
+``physical_operation_authorized: false``).
+"""
+
+from __future__ import annotations
+
+import dataclasses
+
+from mujoco.studio import messages
+
+STUDIO_PRESET_MACHINES: tuple[tuple[str, str], ...] = (
+    ("m11", "M11 Under-Bed Shuttle"),
+    ("m01", "M01 3-DOF Gantry"),
+    ("m08", "M08 Mechanical Table"),
+    ("m05", "M05 WallMount FoldAway"),
+    ("m12", "M12 Pneumatic Parallel"),
+    ("m13", "M13 2-DOF Orbital C-Arm"),
+)
+
+
+@dataclasses.dataclass(frozen=True)
+class MachinePresetSnapshot(messages.Snapshot):
+    """UI -> sim: latest-wins machine preset and scene configuration."""
+
+    machine_id: str = "m11"
+    diaper_mode: str = "standard_tabbed"
+    phantom_size: str = "nominal_12m"
+    intrusion_obstacle: bool = False
+    leg_wiggle: bool = False
+    cycle_running: bool = True
+
+
+@dataclasses.dataclass(frozen=True)
+class InjectFaultEvent(messages.Event):
+    """UI -> sim: lossless discrete fault-injection or lifecycle control command.
+
+    Valid ``action`` values:
+    - ``"power_loss"``: zero all active actuator gains & biases immediately.
+    - ``"toggle_intrusion"``: spawn/remove physical intrusion obstacle & reload.
+    - ``"toggle_leg_wiggle"``: enable/disable synthetic phantom hip/knee disturbances.
+    - ``"toggle_cycle"``: pause/resume automated cycle motion controller.
+    - ``"clear_faults_reset"``: restore actuator power, remove obstacle, and reset pose.
+    """
+
+    action: str = "clear_faults_reset"
+
+
+@dataclasses.dataclass(frozen=True)
+class SafetyTelemetrySnapshot(messages.Snapshot):
+    """sim -> UI: latest-wins live safety telemetry and rolling ImPlot traces."""
+
+    machine_id: str = "m11"
+    diaper_mode: str = "standard_tabbed"
+    phantom_size: str = "nominal_12m"
+    sim_time_s: float = 0.0
+    cycle_running: bool = True
+    power_loss_active: bool = False
+    intrusion_obstacle_active: bool = False
+    leg_wiggle_active: bool = False
+    nan_free: bool = True
+    breakaway_tripped: bool = False
+    breakaway_trip_force_n: float = 0.0
+    effector_normal_n: float = 0.0
+    peak_effector_normal_n: float = 0.0
+    obstacle_normal_n: float = 0.0
+    peak_obstacle_normal_n: float = 0.0
+    bed_support_normal_n: float = 0.0
+    pinch_force_n: float = 0.0
+    head_clearance_mm: float = 500.0
+    torso_clearance_mm: float = 500.0
+    min_head_clearance_mm: float = 500.0
+    min_torso_clearance_mm: float = 500.0
+    trace_time: tuple[float, ...] = ()
+    trace_effector_force_n: tuple[float, ...] = ()
+    trace_obstacle_force_n: tuple[float, ...] = ()
+    trace_head_clearance_mm: tuple[float, ...] = ()
+    trace_torso_clearance_mm: tuple[float, ...] = ()

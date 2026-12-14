@@ -1,0 +1,297 @@
+"""Subsystem 1: Normalized ergonomic changing bed, tapered side containment bolsters,
+sealed cleanout perimeter, optional seamless contoured perineal service window,
+and soft cam-elevated under-thigh pelvic tilt bolster."""
+
+from __future__ import annotations
+
+
+import cadquery as cq
+
+from diaper_machines.core.params import ContactRule, PartNode, compose_locations, make_location
+
+from ._geom import bored_block, cylinder_along, extruded_polygon, rounded_plate, stadium_2d
+
+
+def build_changing_bed(
+    *,
+    prefix: str = "bed",
+    origin: cq.Location | None = None,
+    pad_length_mm: float = 820.0,
+    pad_width_mm: float = 460.0,
+    deck_thickness_mm: float = 16.0,
+    mattress_thickness_mm: float = 24.0,
+    bolster_height_mm: float = 92.0,
+    bolster_base_width_mm: float = 54.0,
+    bolster_top_width_mm: float = 28.0,
+    include_perineal_aperture: bool = False,
+    aperture_center_x_mm: float = 95.0,
+    aperture_length_mm: float = 160.0,
+    aperture_width_mm: float = 170.0,
+    include_thigh_tilt_bolster: bool = False,
+    thigh_bolster_x_mm: float = 215.0,
+    thigh_tilt_deg: float = 0.0,
+    moving_bed: bool = False,
+) -> tuple[list[PartNode], list[ContactRule]]:
+    """Build normalized changing bed in local coords with deck bottom at z=0,
+    mattress top at z = deck_thickness_mm + mattress_thickness_mm.
+
+    When ``include_perineal_aperture=True``, cuts a smooth rounded-stadium
+    already-open service window with a seamless elastomer perimeter collar
+    (zero closing rigid shear edges near skin).
+    """
+    base_loc = origin or make_location()
+    parts: list[PartNode] = []
+    contacts: list[ContactRule] = []
+
+    def loc(xyz: tuple[float, float, float], rot_axis=None, rot_deg: float = 0.0) -> cq.Location:
+        return compose_locations(base_loc, make_location(xyz, rot_axis, rot_deg))
+
+    # 1. Structural aluminum/composite deck plate with optional aperture cutout
+    deck_shape = rounded_plate(pad_length_mm + 24.0, pad_width_mm + 24.0, deck_thickness_mm, corner_r_mm=14.0)
+    if include_perineal_aperture:
+        ap_poly = stadium_2d(aperture_length_mm + 16.0, aperture_width_mm + 16.0, segments=10)
+        cut_ap = (
+            cq.Workplane("XY")
+            .polyline([(x + aperture_center_x_mm, y) for x, y in ap_poly])
+            .close()
+            .extrude(deck_thickness_mm + 6.0, both=True)
+        )
+        deck_shape = cq.Workplane("XY").add(deck_shape).cut(cut_ap).val()
+
+    deck_name = f"{prefix}_structural_deck"
+    parts.append(
+        PartNode(
+            name=deck_name,
+            shape=deck_shape,
+            location=loc((0.0, 0.0, deck_thickness_mm / 2.0)),
+            category="fabricated-study",
+            material="aluminum_6061",
+            description=f"Ergonomic changing deck plate ({pad_length_mm:.0f}x{pad_width_mm:.0f} mm nominal pad envelope)",
+            moving=moving_bed,
+            color=(0.82, 0.85, 0.88),
+            subsystem="bed_and_bolsters",
+        )
+    )
+
+    # 2. Sealed cleanout/drain perimeter rail (4 chamfered curb strips on outer deck edge)
+    rim_h = 14.0
+    rim_t = 10.0
+    rim_z = deck_thickness_mm + rim_h / 2.0
+    rim_x_span = pad_length_mm + 20.0
+    rim_y_span = pad_width_mm + 20.0
+    for side, sy in (("front", -1.0), ("rear", 1.0)):
+        rname = f"{prefix}_drain_rim_{side}"
+        parts.append(
+            PartNode(
+                name=rname,
+                shape=cq.Workplane("XY").box(rim_x_span, rim_t, rim_h).val(),
+                location=loc((0.0, sy * (rim_y_span / 2.0 - rim_t / 2.0), rim_z)),
+                category="elastomer-study",
+                material="pom_acetal",
+                description=f"Sealed wipe-clean perimeter curb ({side})",
+                moving=moving_bed,
+                color=(0.68, 0.74, 0.80),
+                subsystem="bed_and_bolsters",
+            )
+        )
+        contacts.append(ContactRule(deck_name, rname, "mating", note="Curb seated on deck"))
+
+    for side, sx in (("head", -1.0), ("foot", 1.0)):
+        rname = f"{prefix}_drain_rim_{side}"
+        inner_y = rim_y_span - 2.0 * rim_t - 0.4
+        parts.append(
+            PartNode(
+                name=rname,
+                shape=cq.Workplane("XY").box(rim_t, inner_y, rim_h).val(),
+                location=loc((sx * (rim_x_span / 2.0 - rim_t / 2.0), 0.0, rim_z)),
+                category="elastomer-study",
+                material="pom_acetal",
+                description=f"Sealed wipe-clean end curb ({side})",
+                moving=moving_bed,
+                color=(0.68, 0.74, 0.80),
+                subsystem="bed_and_bolsters",
+            )
+        )
+        contacts.append(ContactRule(deck_name, rname, "mating", note="End curb seated on deck"))
+
+    # 3. Seamless contoured elastomer mattress pad (sits cleanly inside bolsters)
+    inner_pad_w = pad_width_mm - 2.0 * bolster_base_width_mm - 2.0
+    pad_len = pad_length_mm - 6.0
+    mattress_shape = rounded_plate(pad_len, inner_pad_w, mattress_thickness_mm, corner_r_mm=10.0)
+    if include_perineal_aperture:
+        ap_inner = stadium_2d(aperture_length_mm, aperture_width_mm, segments=10)
+        cut_m = (
+            cq.Workplane("XY")
+            .polyline([(x + aperture_center_x_mm, y) for x, y in ap_inner])
+            .close()
+            .extrude(mattress_thickness_mm + 6.0, both=True)
+        )
+        mattress_shape = cq.Workplane("XY").add(mattress_shape).cut(cut_m).val()
+
+    mattress_name = f"{prefix}_elastomer_mattress"
+    parts.append(
+        PartNode(
+            name=mattress_name,
+            shape=mattress_shape,
+            location=loc((0.0, 0.0, deck_thickness_mm + mattress_thickness_mm / 2.0)),
+            category="elastomer-study",
+            material="pu_foam",
+            description="Unclippable seamless washdown closed-cell PU foam changing mattress",
+            moving=moving_bed,
+            color=(0.82, 0.90, 0.95),
+            subsystem="bed_and_bolsters",
+        )
+    )
+    contacts.append(ContactRule(deck_name, mattress_name, "mating", note="Mattress rests on structural deck"))
+
+    # Optional seamless molded elastomer aperture collar (zero rigid sliding pinch slats!)
+    if include_perineal_aperture:
+        outer_c = stadium_2d(aperture_length_mm + 15.0, aperture_width_mm + 15.0, segments=10)
+        inner_c = stadium_2d(aperture_length_mm - 1.0, aperture_width_mm - 1.0, segments=10)
+        outer_w = (
+            cq.Workplane("XY")
+            .polyline([(x, y) for x, y in outer_c])
+            .close()
+            .extrude(deck_thickness_mm + 2.0)
+        )
+        inner_w = (
+            cq.Workplane("XY")
+            .polyline([(x, y) for x, y in inner_c])
+            .close()
+            .extrude(deck_thickness_mm + 6.0, both=True)
+        )
+        collar_shape = outer_w.cut(inner_w).val()
+        collar_name = f"{prefix}_aperture_soft_collar"
+        parts.append(
+            PartNode(
+                name=collar_name,
+                shape=collar_shape,
+                location=loc((aperture_center_x_mm, 0.0, -2.0)),
+                category="elastomer-study",
+                material="pu_foam",
+                description="One-piece soft elastomer perineal window collar (zero rigid sliding edges near skin)",
+                moving=moving_bed,
+                color=(0.68, 0.84, 0.90),
+                subsystem="bed_and_bolsters",
+            )
+        )
+        contacts.append(ContactRule(deck_name, collar_name, "mating", note="Collar seats in deck cutout"))
+        contacts.append(ContactRule(mattress_name, collar_name, "mating", note="Collar mates with mattress edge"))
+
+    # 4. Left/Right (Front/Rear in Y) tapered soft containment bolsters (85-100 mm height)
+    bolster_len = pad_length_mm - 8.0
+    for side, sy in (("front", -1.0), ("rear", 1.0)):
+        # Tapered trapezoid profile in YZ plane extruded along X
+        # Outer edge vertical against drain rim, inner edge gently sloped inward
+        y_outer = sy * (pad_width_mm / 2.0 - 0.5)
+        y_inner_bot = sy * (pad_width_mm / 2.0 - bolster_base_width_mm)
+        y_inner_top = sy * (pad_width_mm / 2.0 - bolster_top_width_mm)
+        pts_yz = [
+            (y_outer, 0.0),
+            (y_inner_bot, 0.0),
+            (y_inner_top, bolster_height_mm),
+            (y_outer, bolster_height_mm - 6.0),
+        ]
+        if sy < 0:
+            pts_yz = list(reversed(pts_yz))
+        b_shape = extruded_polygon(pts_yz, bolster_len, plane="YZ", centered=True)
+        b_name = f"{prefix}_containment_bolster_{side}"
+        parts.append(
+            PartNode(
+                name=b_name,
+                shape=b_shape,
+                location=loc((0.0, 0.0, deck_thickness_mm)),
+                category="elastomer-study",
+                material="pu_foam",
+                description=f"Tapered soft side containment bolster ({bolster_height_mm:.0f} mm height, {side})",
+                moving=moving_bed,
+                color=(0.76, 0.86, 0.92),
+                subsystem="bed_and_bolsters",
+            )
+        )
+        contacts.append(ContactRule(deck_name, b_name, "mating", note="Bolster seated on deck"))
+        contacts.append(ContactRule(mattress_name, b_name, "mating", note="Bolster adjacent to mattress"))
+        contacts.append(ContactRule(f"{prefix}_drain_rim_{side}", b_name, "mating", note="Bolster nested inside rim"))
+
+    # 5. Optional cam-elevated soft under-thigh pelvic tilt bolster (rotates around hinge Y-axis)
+    if include_thigh_tilt_bolster:
+        tb_width = inner_pad_w - 34.0
+        tb_len = 135.0
+        tb_thick = 28.0
+        hinge_z = deck_thickness_mm + mattress_thickness_mm + 2.5
+        # Build bolster extending +X from hinge pivot at (10, 10), with circular heel relief so tilting up clears mattress
+        profile_xz = [
+            (10.0, 0.5),
+            (tb_len, 0.5),
+            (tb_len - 8.0, tb_thick),
+            (14.0, tb_thick + 8.0),
+            (2.0, 14.0),
+            (4.0, 4.5),
+        ]
+        tb_shape = extruded_polygon(
+            profile_xz,
+            tb_width,
+            plane="XZ",
+            centered=True,
+            holes_2d=[(10.0, 10.0, 10.6)],
+        )
+        tb_name = f"{prefix}_thigh_tilt_bolster"
+        # Pivot bolster cleanly about its bore center (10, 10)
+        tb_shape_piv = tb_shape.translate((-10.0, 0.0, -10.0))
+        parts.append(
+            PartNode(
+                name=tb_name,
+                shape=tb_shape_piv,
+                location=loc((thigh_bolster_x_mm + 10.0, 0.0, hinge_z + 10.0), rot_axis=(0.0, 1.0, 0.0), rot_deg=-abs(thigh_tilt_deg)),
+                category="elastomer-study",
+                material="pu_foam",
+                description=f"Soft contoured under-thigh pelvic tilt bolster (active angle {thigh_tilt_deg:.1f} deg)",
+                moving=True,
+                color=(0.56, 0.78, 0.86),
+                subsystem="bed_and_bolsters",
+            )
+        )
+        # Pivot shaft and twin bored hinge clevis brackets seated cleanly atop mattress/deck
+        shaft_name = f"{prefix}_thigh_tilt_pivot_shaft"
+        parts.append(
+            PartNode(
+                name=shaft_name,
+                shape=cylinder_along(tb_width + 30.0, 5.0, axis="y"),
+                location=loc((thigh_bolster_x_mm + 10.0, 0.0, hinge_z + 10.0)),
+                category="stock",
+                material="steel",
+                description="10 mm stainless pivot shaft for under-thigh tilt bolster",
+                moving=moving_bed,
+                color=(0.70, 0.74, 0.78),
+                subsystem="bed_and_bolsters",
+            )
+        )
+        contacts.append(ContactRule(tb_name, shaft_name, "sliding", min_clearance_mm=0.2))
+        contacts.append(ContactRule(tb_name, mattress_name, "mating", note="Thigh bolster rests atop mattress"))
+        contacts.append(ContactRule(shaft_name, mattress_name, "mating", note="Pivot shaft clears mattress top"))
+
+        brk_bot = deck_thickness_mm + mattress_thickness_mm + 0.2
+        brk_top = hinge_z + 19.0
+        brk_h = brk_top - brk_bot
+        brk_zc = 0.5 * (brk_bot + brk_top)
+        for side, sy in (("front", -1.0), ("rear", 1.0)):
+            bkn = f"{prefix}_thigh_pivot_bracket_{side}"
+            parts.append(
+                PartNode(
+                    name=bkn,
+                    shape=bored_block(24.0, 10.0, brk_h, 10.5, bore_axis="y", bore_offset=(0.0, (hinge_z + 10.0) - brk_zc)),
+                    location=loc((thigh_bolster_x_mm + 10.0, sy * (tb_width / 2.0 + 7.2), brk_zc)),
+                    category="printable-study",
+                    material="pom_acetal",
+                    description=f"Bored under-thigh bolster pivot clevis bracket ({side})",
+                    moving=moving_bed,
+                    color=(0.40, 0.46, 0.52),
+                    subsystem="bed_and_bolsters",
+                    printable=True,
+                )
+            )
+            contacts.append(ContactRule(bkn, mattress_name, "mating"))
+            contacts.append(ContactRule(bkn, shaft_name, "sliding", min_clearance_mm=0.2))
+            contacts.append(ContactRule(bkn, tb_name, "mating"))
+
+    return parts, contacts

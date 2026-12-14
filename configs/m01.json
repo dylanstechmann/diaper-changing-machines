@@ -1,0 +1,23 @@
+{
+  "diaper_mode": "standard_tabbed",
+  "phantom_size": "nominal_12m",
+  "minimum_clearance_mm": 2.0,
+  "max_trajectory_samples": 36,
+  "cabinet_width_mm": 1040.0,
+  "cabinet_depth_mm": 620.0,
+  "deck_height_mm": 860.0,
+  "gantry_height_mm": 1540.0,
+  "frame_tube_mm": 35.0,
+  "frame_wall_mm": 3.0,
+  "pad_length_mm": 820.0,
+  "pad_width_mm": 460.0,
+  "bridge_rail_dia_mm": 16.0,
+  "bridge_rail_spacing_y_mm": 110.0,
+  "y_rail_spacing_x_mm": 960.0,
+  "rail_radial_clearance_mm": 0.25,
+  "x_work_min_mm": 110.0,
+  "x_work_max_mm": 270.0,
+  "y_travel_mm": 90.0,
+  "z_plunge_max_mm": 110.0,
+  "breakaway_force_ceiling_n": 12.0
+}

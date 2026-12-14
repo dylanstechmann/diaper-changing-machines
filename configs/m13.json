@@ -1,0 +1,21 @@
+{
+  "diaper_mode": "standard_tabbed",
+  "phantom_size": "nominal_12m",
+  "minimum_clearance_mm": 2.0,
+  "max_trajectory_samples": 32,
+  "cabinet_width_mm": 1020.0,
+  "cabinet_depth_mm": 620.0,
+  "deck_height_mm": 860.0,
+  "frame_tube_mm": 35.0,
+  "frame_wall_mm": 3.0,
+  "pad_length_mm": 820.0,
+  "pad_width_mm": 460.0,
+  "carm_plane_x_mm": 175.0,
+  "arc_radius_mm": 445.0,
+  "arc_span_deg": 140.0,
+  "orbital_park_deg": -52.0,
+  "orbital_work_max_deg": 20.0,
+  "radial_stroke_max_mm": 72.0,
+  "counterweight_thickness_mm": 62.0,
+  "max_motor_torque_nm": 28.0
+}

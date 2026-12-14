@@ -1,0 +1,17 @@
+{
+  "diaper_mode": "standard_tabbed",
+  "phantom_size": "nominal_12m",
+  "minimum_clearance_mm": 2.0,
+  "max_trajectory_samples": 24,
+  "num_bays": 4,
+  "bay_pitch_mm": 600.0,
+  "cabinet_depth_mm": 920.0,
+  "deck_height_mm": 860.0,
+  "rail_height_mm": 1580.0,
+  "frame_tube_mm": 40.0,
+  "frame_wall_mm": 3.0,
+  "rail_dia_mm": 22.0,
+  "z_plunge_max_mm": 115.0,
+  "active_bay_index": 1,
+  "active_bay_gate_latched": true
+}

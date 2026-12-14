@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "description": "Nominal nonliving articulated test mannequin dimensions for digital clearance, keep-out, and simulation studies. Explicitly nominal simulation inputs, NOT clinical or anthropometric safety specifications.",
+  "status_boundary": {
+    "simulation_only": true,
+    "not_clinical_specification": true,
+    "physical_operation_authorized": false,
+    "human_review_required": true
+  },
+  "profiles": {
+    "newborn_p05": {
+      "label": "Nominal 5th-percentile newborn test mannequin",
+      "total_length_mm": 500.0,
+      "total_mass_kg": 3.5,
+      "head_diameter_mm": 105.0,
+      "head_length_mm": 115.0,
+      "neck_length_mm": 22.0,
+      "torso_length_mm": 165.0,
+      "torso_width_mm": 125.0,
+      "torso_depth_mm": 95.0,
+      "pelvis_length_mm": 75.0,
+      "pelvis_width_mm": 118.0,
+      "pelvis_depth_mm": 85.0,
+      "thigh_length_mm": 95.0,
+      "thigh_diameter_mm": 54.0,
+      "shin_length_mm": 92.0,
+      "shin_diameter_mm": 42.0,
+      "arm_length_mm": 155.0,
+      "arm_diameter_mm": 38.0
+    },
+    "nominal_12m": {
+      "label": "Nominal 12-month test mannequin",
+      "total_length_mm": 750.0,
+      "total_mass_kg": 10.0,
+      "head_diameter_mm": 140.0,
+      "head_length_mm": 155.0,
+      "neck_length_mm": 32.0,
+      "torso_length_mm": 235.0,
+      "torso_width_mm": 175.0,
+      "torso_depth_mm": 130.0,
+      "pelvis_length_mm": 105.0,
+      "pelvis_width_mm": 168.0,
+      "pelvis_depth_mm": 120.0,
+      "thigh_length_mm": 155.0,
+      "thigh_diameter_mm": 76.0,
+      "shin_length_mm": 148.0,
+      "shin_diameter_mm": 58.0,
+      "arm_length_mm": 235.0,
+      "arm_diameter_mm": 52.0
+    },
+    "toddler_p95": {
+      "label": "Nominal 95th-percentile 24-month test mannequin",
+      "total_length_mm": 880.0,
+      "total_mass_kg": 13.0,
+      "head_diameter_mm": 154.0,
+      "head_length_mm": 170.0,
+      "neck_length_mm": 38.0,
+      "torso_length_mm": 275.0,
+      "torso_width_mm": 200.0,
+      "torso_depth_mm": 148.0,
+      "pelvis_length_mm": 122.0,
+      "pelvis_width_mm": 192.0,
+      "pelvis_depth_mm": 136.0,
+      "thigh_length_mm": 185.0,
+      "thigh_diameter_mm": 88.0,
+      "shin_length_mm": 175.0,
+      "shin_diameter_mm": 66.0,
+      "arm_length_mm": 275.0,
+      "arm_diameter_mm": 60.0
+    }
+  },
+  "keepout_margins_mm": {
+    "head_radial_margin_mm": 30.0,
+    "head_min_clearance_mm": 15.0,
+    "torso_radial_margin_mm": 22.0,
+    "torso_min_clearance_mm": 12.0,
+    "limb_radial_margin_mm": 12.0,
+    "limb_min_clearance_mm": 8.0
+  },
+  "diaper_proxy": {
+    "standard_tabbed": {
+      "core_length_mm": 250.0,
+      "core_width_mm": 135.0,
+      "core_thickness_mm": 12.0,
+      "wing_span_mm": 310.0,
+      "wing_width_mm": 65.0,
+      "tab_length_mm": 38.0,
+      "tab_width_mm": 24.0,
+      "alignment_notches": false
+    },
+    "indexed_cassette": {
+      "core_length_mm": 250.0,
+      "core_width_mm": 135.0,
+      "core_thickness_mm": 12.0,
+      "wing_span_mm": 340.0,
+      "wing_width_mm": 72.0,
+      "tab_length_mm": 38.0,
+      "tab_width_mm": 24.0,
+      "alignment_notches": true,
+      "registration_pin_pitch_mm": 110.0,
+      "registration_notch_diameter_mm": 8.0,
+      "carrier_wing_thickness_mm": 2.0
+    }
+  }
+}

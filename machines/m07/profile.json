@@ -1,0 +1,166 @@
+{
+  "schema": "diaper-changing-machines/machine-profile/1",
+  "schema_version": 1,
+  "machine_id": "m07",
+  "code": "M07",
+  "display_name": "M07 Modular 2-to-4 Bay MultiBay Station (Mechanical Door Interlocks)",
+  "short_name": "MultiBay Station",
+  "origin_class": "normalized_blender_concept",
+  "archetype": "multibay_facility",
+  "archetype_label": "Multi-Bay Facility",
+  "summary": "Modular 2-to-4 bay commercial facility rack served by one shared overhead rail carriage with fail-closed physical mechanical bay-door rail interlock blockers.",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "provenance": {
+    "project_framing": "personal_hobby_and_learning_ai_assisted_concept_study",
+    "analysis_origin": "agent_run_cad_and_mujoco_simulation_pending_owner_review",
+    "source_config": "configs/m07.json",
+    "source_builder": "src/diaper_machines/machines/m07_multibay.py",
+    "source_readme": "machines/m07/README.md",
+    "evidence_ledger": "machines/m07/subsystem-evidence.json",
+    "open_source_toolchain": [
+      "CadQuery",
+      "Open CASCADE (OCP)",
+      "Shapely",
+      "SciPy",
+      "Trimesh",
+      "Manifold3D",
+      "ezdxf",
+      "CairoSVG",
+      "PrusaSlicer",
+      "MuJoCo 4.1.0"
+    ]
+  },
+  "supported_diaper_modes": [
+    "standard_tabbed",
+    "indexed_cassette"
+  ],
+  "diaper_mode_metrics": {
+    "standard_tabbed": {
+      "cad_validation_status": "pass",
+      "active_dof": 4,
+      "manual_dof": 4,
+      "joint_count": 6,
+      "actuator_count": 2,
+      "bom_part_count": 114,
+      "printable_part_count": 27,
+      "connectivity_components": 1,
+      "floor_clip_count": 0,
+      "stowed_footprint_mm": [
+        3080.4,
+        940.0,
+        1691.0
+      ],
+      "deployed_footprint_mm": [
+        3080.4,
+        940.0,
+        1691.0
+      ],
+      "total_estimated_mass_kg": 328.674,
+      "moving_mass_kg": 6.859,
+      "moving_mass_in_occupant_zone_kg": 6.859,
+      "min_moving_clearance_mm": 3.81,
+      "min_head_keepout_clearance_mm": 19.8,
+      "min_torso_keepout_clearance_mm": 19.8
+    },
+    "indexed_cassette": {
+      "cad_validation_status": "pass",
+      "active_dof": 3,
+      "manual_dof": 4,
+      "joint_count": 6,
+      "actuator_count": 2,
+      "bom_part_count": 113,
+      "printable_part_count": 26,
+      "connectivity_components": 1,
+      "floor_clip_count": 0,
+      "stowed_footprint_mm": [
+        3080.4,
+        940.0,
+        1691.0
+      ],
+      "deployed_footprint_mm": [
+        3080.4,
+        940.0,
+        1691.0
+      ],
+      "total_estimated_mass_kg": 328.745,
+      "moving_mass_kg": 6.921,
+      "moving_mass_in_occupant_zone_kg": 6.921,
+      "min_moving_clearance_mm": 3.81,
+      "min_head_keepout_clearance_mm": 19.8,
+      "min_torso_keepout_clearance_mm": 19.8
+    }
+  },
+  "safety_architecture": {
+    "power_loss_retraction_direction": "upward_spring_retract_away_from_occupant",
+    "power_loss_retract_joints": [
+      [
+        "shared_mast_z",
+        -1
+      ]
+    ],
+    "has_magnetic_breakaway": false,
+    "magnetic_breakaway_threshold_n": null,
+    "bladder_pressure_cap_kpa": null,
+    "has_spatial_tendons": false,
+    "passive_safety_features": [
+      "physical_mechanical_bay_door_to_overhead_rail_interlock_blockers",
+      "isolated_sanitization_partition_walls_between_bays",
+      "magnetic_breakaway_shared_toolhead_collar",
+      "spring_upward_z_retract_on_power_loss"
+    ],
+    "washdown_and_cassette_modularity": {
+      "tier": "high",
+      "removable_wipe_web_cassette": true,
+      "seamless_washdown_bed": true,
+      "removable_sealed_waste_unit": true,
+      "notes": "Full-height bay privacy/splash dividers, washdown bay pads, quick-release wipe-web cartridge, and dedicated right-end sealed waste pail."
+    }
+  },
+  "open_hardware_assumptions": {
+    "electronics_required": true,
+    "fabrication_complexity": "high",
+    "key_open_hardware_components": [
+      "Modular 2-to-4 bay aluminum rack & full-height splash dividers",
+      "Shared overhead linear rail + spring-retracted plunge carriage",
+      "Mechanical bay-gate pushrod rail interlock blockers"
+    ],
+    "unmeasured_hardware_dependencies": [
+      "Bay-gate interlock impact wear and carriage jam-detection hardware",
+      "Cross-bay sanitation workflow when one shared toolhead services multiple bays",
+      "Dynamic multi-axis phantom contact gauntlet (not yet executed)"
+    ]
+  },
+  "simulation_summary": {
+    "mjcf_compiled": true,
+    "mjcf_bom_mass_kg": 328.6745,
+    "mjcf_compiled_mass_kg": 328.6744,
+    "mjcf_visual_geom_count": 52,
+    "mjcf_collision_geom_count": 143,
+    "mjcf_max_collision_hull_verts": 63,
+    "mjcf_motors_off_settle_status": "pass",
+    "mjcf_audit_status": "pass",
+    "osmesa_keyframe_rendered": false,
+    "gauntlet_scope": "compile_and_settle_only",
+    "gauntlet_phantom_sizes_tested": [],
+    "gauntlet_passed_runs": null,
+    "gauntlet_total_runs": null,
+    "gauntlet_passed_scenarios": null,
+    "gauntlet_total_scenarios": null,
+    "peak_simulated_phantom_contact_force_n": null,
+    "peak_simulated_phantom_shear_force_n": null,
+    "peak_simulated_bolster_force_n": null,
+    "peak_simulated_pinch_opposing_force_n": null,
+    "peak_simulated_intrusion_obstacle_force_n": null,
+    "peak_simulated_post_trip_obstacle_force_n": null,
+    "min_simulated_head_clearance_mm": null,
+    "min_simulated_torso_clearance_mm": null,
+    "power_loss_retraction_sim_verified": null,
+    "intrusion_fault_sim_verified": null
+  }
+}

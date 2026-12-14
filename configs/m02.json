@@ -1,0 +1,21 @@
+{
+  "diaper_mode": "standard_tabbed",
+  "phantom_size": "nominal_12m",
+  "minimum_clearance_mm": 2.0,
+  "max_trajectory_samples": 28,
+  "pod_length_mm": 680.0,
+  "pod_width_mm": 440.0,
+  "lower_height_mm": 124.0,
+  "lid_height_mm": 88.0,
+  "max_stowed_length_mm": 720.0,
+  "max_stowed_width_mm": 490.0,
+  "max_stowed_height_mm": 250.0,
+  "lid_open_angle_deg": 95.0,
+  "head_leaf_ext_mm": 165.0,
+  "track_x_min_mm": 125.0,
+  "track_x_max_mm": 245.0,
+  "arm_link1_mm": 155.0,
+  "arm_link2_mm": 145.0,
+  "arm_telescope_ext_mm": 95.0,
+  "arm_deploy_rise_mm": 260.0
+}

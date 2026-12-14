@@ -1,0 +1,285 @@
+{
+  "schema": "diaper-changing-machines/subsystem-evidence/1",
+  "schema_version": 1,
+  "ledger_id": "m12-stage2-evidence-v1",
+  "machine_id": "m12",
+  "stage": "stage1_simulation_and_stage2_unmeasured_hardware",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "reviewer_gate": {
+    "owner_review_status": "pending_owner_review",
+    "reviewed_by": "unassigned_owner_review_pending",
+    "reviewed_at": null,
+    "agent_run_analyses_only": true
+  },
+  "subsystems": {
+    "structure_and_bed": [
+      {
+        "candidate_id": "m12-struct-bed-01",
+        "name": "M12 structural frame, bed deck, and containment bolsters",
+        "hardware_status": "unmeasured",
+        "simulation_verification": {
+          "status": "verified_in_cad_and_mujoco",
+          "scope_note": "Exact CadQuery B-Rep solid validity, connectivity, keep-out clearances, and MuJoCo static/drop audit.",
+          "metrics": {
+            "bom_part_count_std": 81,
+            "connectivity_components": 1,
+            "floor_clip_count": 0,
+            "total_mass_kg": 79.884,
+            "mjcf_audit_status": "pass",
+            "mjcf_max_hull_verts": 63
+          }
+        },
+        "bench_measurements": [],
+        "open_risks": [
+          "Structural static/fatigue load testing and fastener torque retention unmeasured",
+          "Tipping stability and elastomer pad cleanability unmeasured on hardware"
+        ],
+        "notes": "Volumetric B-Rep mass and MuJoCo collision hulls verified in simulation only."
+      }
+    ],
+    "actuation_and_kinematics": [
+      {
+        "candidate_id": "m12-act-kin-01",
+        "name": "M12 kinematic mechanism and drive architecture (Soft-Pneumatic + 5-Bar)",
+        "hardware_status": "unmeasured",
+        "simulation_verification": {
+          "status": "verified_in_cad_and_mujoco",
+          "scope_note": "Dual-mode CAD motion sweep + full 3-phantom MuJoCo gauntlets.",
+          "metrics": {
+            "active_dof_standard_tabbed": 4,
+            "active_dof_indexed_cassette": 3,
+            "manual_dof": 0,
+            "moving_mass_in_occupant_zone_kg": 1.689,
+            "gauntlet_scope": "full_gauntlet_3_phantom_sizes"
+          }
+        },
+        "bench_measurements": [],
+        "open_risks": [
+          "Mechanical pressure-relief valve cracking/reseat hysteresis and vent rate",
+          "Silicone bladder burst margin, fatigue cycles, and thermal compatibility",
+          "5-bar parallel linkage joint backlash & breakaway wrist repeatability"
+        ],
+        "notes": "Simulation kinematics and MuJoCo joint actuation do not certify physical drive torque, wear, or safety."
+      }
+    ],
+    "wipe_wash_dry": [
+      {
+        "candidate_id": "m12-wipe-wash-01",
+        "name": "M12 continuous wipe-web cassette and cleaning path",
+        "hardware_status": "unmeasured",
+        "simulation_verification": {
+          "status": "verified_in_cad_only",
+          "scope_note": "B-Rep cassette envelope, ratchet geometry, and perineal corridor clearances verified in CadQuery.",
+          "metrics": {
+            "removable_wipe_web_cassette": true,
+            "has_wash_dry_manifold": false
+          }
+        },
+        "bench_measurements": [],
+        "open_risks": [
+          "Wet non-woven wipe web tension, tearing, and skin friction unmeasured",
+          "Actual cleaning efficacy and drying airflow unmeasured"
+        ],
+        "notes": "No hygiene or clinical skin-contact performance is claimed."
+      }
+    ],
+    "diaper_and_waste": [
+      {
+        "candidate_id": "m12-diaper-waste-01",
+        "name": "M12 dual-mode diaper handling and waste containment",
+        "hardware_status": "unmeasured",
+        "simulation_verification": {
+          "status": "verified_in_cad_and_mujoco",
+          "scope_note": "Both standard_tabbed and indexed_cassette CAD builds pass; hinged-flap diaper proxy simulated in MuJoCo across all 3 phantom sizes.",
+          "metrics": {
+            "standard_tabbed_cad": "pass",
+            "indexed_cassette_cad": "pass",
+            "removable_sealed_waste_unit": true
+          }
+        },
+        "bench_measurements": [],
+        "open_risks": [
+          "Real deformable diaper tab peel/adhesion variability unmeasured",
+          "Waste-bag odor containment and bio-seal durability unmeasured"
+        ],
+        "notes": "Hinged-flap rigid/flexcomp proxies are simplified simulation abstractions."
+      }
+    ],
+    "sensing_and_interlocks": [
+      {
+        "candidate_id": "m12-sense-interlock-01",
+        "name": "M12 mechanical interlocks, keep-out boundaries, and breakaway protection",
+        "hardware_status": "unmeasured",
+        "simulation_verification": {
+          "status": "verified_in_cad_and_mujoco",
+          "scope_note": "Geometric keep-out exclusions, physical interlock B-Rep geometry, and non-masked MuJoCo SafetyMonitorRig collision monitoring.",
+          "metrics": {
+            "has_magnetic_breakaway": true,
+            "has_uv_shutter_interlock": false,
+            "cad_head_keepout_mm": 20.0,
+            "cad_torso_keepout_mm": 20.0
+          }
+        },
+        "bench_measurements": [],
+        "open_risks": [
+          "No perception/vision localization accuracy is measured or claimed in this repo",
+          "All physical switch, interlock, and breakaway repeatability values remain unmeasured"
+        ],
+        "notes": "Hardware sensing and interlock reliability require physical bench qualification."
+      }
+    ]
+  },
+  "protective_functions_and_stopping": {
+    "separate_from_task_benchmarks": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false,
+    "functions": {
+      "pinch_force_limit": {
+        "applicable_to_architecture": true,
+        "hardware_status": "unmeasured",
+        "hardware_evidence_source_type": "none",
+        "hardware_bench_measurements": [],
+        "hardware_notes": "Unmeasured: requires calibrated load-cell pinch and breakaway pull-off bench testing across worst-case stroke poses and manufacturing tolerances.",
+        "simulation_check": {
+          "status": "simulated_pass",
+          "metrics": {
+            "peak_pinch_opposing_force_n": 0.0,
+            "peak_effector_phantom_normal_n": 0.0,
+            "intrusion_peak_obstacle_n": 4.689,
+            "intrusion_post_trip_obstacle_n": 1.202,
+            "magnetic_breakaway_tripped_all_sizes": true
+          },
+          "summary": "Passed MuJoCo 4.1.0 opposing-pinch and workspace-intrusion force-cap/breakaway checks across all 3 nonliving phantom sizes (simulation only)."
+        },
+        "reviewer": {
+          "identity": "unassigned_owner_review_pending",
+          "role": "pending_owner",
+          "status": "pending_owner_review",
+          "reviewed_at": null
+        }
+      },
+      "power_loss_retraction": {
+        "applicable_to_architecture": true,
+        "hardware_status": "unmeasured",
+        "hardware_evidence_source_type": "none",
+        "hardware_bench_measurements": [],
+        "hardware_notes": "Unmeasured: requires physical power-cut / spring-return / counterweight retraction tests across friction, wear, and inclined-floor conditions.",
+        "simulation_check": {
+          "status": "simulated_pass",
+          "metrics": {
+            "retraction_direction": "upward_spring_and_gravity_deflate_away_from_occupant",
+            "retract_joints": [
+              [
+                "head_compliance_z",
+                -1
+              ],
+              [
+                "pneumatic_bladder_lift",
+                -1
+              ]
+            ],
+            "post_cut_peak_moving_contact_n": 0.0,
+            "post_cut_impulse_ns": 0.0,
+            "phantom_sizes_passed": "3/3"
+          },
+          "summary": "Verified passive retraction away from nonliving phantom under true zeroed actuator gains/biases in fault_mid_cycle_power_loss across all 3 phantom sizes (simulation only)."
+        },
+        "reviewer": {
+          "identity": "unassigned_owner_review_pending",
+          "role": "pending_owner",
+          "status": "pending_owner_review",
+          "reviewed_at": null
+        }
+      },
+      "e_stop_latency": {
+        "applicable_to_architecture": true,
+        "hardware_status": "unmeasured",
+        "hardware_evidence_source_type": "none",
+        "hardware_bench_measurements": [],
+        "hardware_notes": "Unmeasured: requires dedicated hardware E-stop relay, motor-drive safe-torque-off, and stopping-time bench test.",
+        "simulation_check": {
+          "status": "not_simulated",
+          "metrics": {
+            "active_actuator_count": 3
+          },
+          "summary": "Electrical E-stop relay latency is not modeled in CAD/MuJoCo (power cut is modeled as instantaneous gain zeroing)."
+        },
+        "reviewer": {
+          "identity": "unassigned_owner_review_pending",
+          "role": "pending_owner",
+          "status": "pending_owner_review",
+          "reviewed_at": null
+        }
+      },
+      "scald_pressure_cutoff": {
+        "applicable_to_architecture": true,
+        "hardware_status": "unmeasured",
+        "hardware_evidence_source_type": "none",
+        "hardware_bench_measurements": [],
+        "hardware_notes": "Unmeasured: requires physical pressure-relief valve cracking/reseat hysteresis, burst margin, and thermal bench tests.",
+        "simulation_check": {
+          "status": "simulated_pass",
+          "metrics": {
+            "bladder_relief_pressure_cap_kpa": 4.5
+          },
+          "summary": "Low-pressure silicone bladder actuator force-limited in MuJoCo to <= 4.5 kPa over CAD 3-chamber area (simulation assumption; no physical valve bench curve)."
+        },
+        "reviewer": {
+          "identity": "unassigned_owner_review_pending",
+          "role": "pending_owner",
+          "status": "pending_owner_review",
+          "reviewed_at": null
+        }
+      },
+      "uv_shutter_interlock": {
+        "applicable_to_architecture": false,
+        "hardware_status": "unmeasured",
+        "hardware_evidence_source_type": "none",
+        "hardware_bench_measurements": [],
+        "hardware_notes": "Unmeasured: no UV sanitization hardware is included in this machine concept.",
+        "simulation_check": {
+          "status": "not_applicable",
+          "metrics": {
+            "has_uv_sanitization_lamp": false
+          },
+          "summary": "Architecture does not include a UV sanitization lamp or shutter subsystem."
+        },
+        "reviewer": {
+          "identity": "unassigned_owner_review_pending",
+          "role": "pending_owner",
+          "status": "pending_owner_review",
+          "reviewed_at": null
+        }
+      },
+      "sanitization_barrier": {
+        "applicable_to_architecture": true,
+        "hardware_status": "unmeasured",
+        "hardware_evidence_source_type": "none",
+        "hardware_bench_measurements": [],
+        "hardware_notes": "Unmeasured: requires physical bio-soil cleanability, seal ingress, and microbiological swab/log-reduction bench verification.",
+        "simulation_check": {
+          "status": "cad_kinematic_only",
+          "metrics": {
+            "washdown_tier": "high",
+            "removable_wipe_web_cassette": true,
+            "seamless_washdown_bed": true,
+            "removable_sealed_waste_unit": true
+          },
+          "summary": "Seamless silicone bladder pad and removable ultra-light wipe-web head keep motors anchored behind the rear structural tower away from bio-soil. (Geometric CAD study only; microbiology/cleanability NOT simulated.)"
+        },
+        "reviewer": {
+          "identity": "unassigned_owner_review_pending",
+          "role": "pending_owner",
+          "status": "pending_owner_review",
+          "reviewed_at": null
+        }
+      }
+    }
+  },
+  "notes": "Honest Stage 1 simulation + Stage 2 unmeasured-hardware subsystem evidence ledger for M12 (Pneumatic Parallel Frame). Simulation verification in CadQuery/MuJoCo never substitutes for physical safety bench evidence, regulatory review, or owner sign-off."
+}

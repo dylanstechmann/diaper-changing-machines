@@ -1,0 +1,175 @@
+{
+  "schema": "diaper-changing-machines/machine-profile/1",
+  "schema_version": 1,
+  "machine_id": "m12",
+  "code": "M12",
+  "display_name": "M12 Soft-Pneumatic Bladder Lifter + Base-Driven 5-Bar Parallel Frame",
+  "short_name": "Pneumatic Parallel Frame",
+  "origin_class": "clean_sheet_non_humanoid",
+  "archetype": "pneumatic_parallel_frame",
+  "archetype_label": "Soft-Pneumatic + 5-Bar",
+  "summary": "Clean-sheet architecture combining 3-chamber soft silicone pneumatic hip-lift bladders (physically capped at 4.5 kPa <= 5.0 kPa relief valve) with a rear base-mounted planar 5-bar parallel linkage driving an ultra-light (< 150 g B-Rep) foam-shrouded breakaway head.",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "provenance": {
+    "project_framing": "personal_hobby_and_learning_ai_assisted_concept_study",
+    "analysis_origin": "agent_run_cad_and_mujoco_simulation_pending_owner_review",
+    "source_config": "configs/m12.json",
+    "source_builder": "src/diaper_machines/machines/m12_pneumatic_parallel.py",
+    "source_readme": "machines/m12/README.md",
+    "evidence_ledger": "machines/m12/subsystem-evidence.json",
+    "open_source_toolchain": [
+      "CadQuery",
+      "Open CASCADE (OCP)",
+      "Shapely",
+      "SciPy",
+      "Trimesh",
+      "Manifold3D",
+      "ezdxf",
+      "CairoSVG",
+      "PrusaSlicer",
+      "MuJoCo 4.1.0"
+    ]
+  },
+  "supported_diaper_modes": [
+    "standard_tabbed",
+    "indexed_cassette"
+  ],
+  "diaper_mode_metrics": {
+    "standard_tabbed": {
+      "cad_validation_status": "pass",
+      "active_dof": 4,
+      "manual_dof": 0,
+      "joint_count": 4,
+      "actuator_count": 3,
+      "bom_part_count": 81,
+      "printable_part_count": 19,
+      "connectivity_components": 1,
+      "floor_clip_count": 0,
+      "stowed_footprint_mm": [
+        1081.1,
+        681.1,
+        1256.5
+      ],
+      "deployed_footprint_mm": [
+        1081.1,
+        681.1,
+        1256.5
+      ],
+      "total_estimated_mass_kg": 79.884,
+      "moving_mass_kg": 1.689,
+      "moving_mass_in_occupant_zone_kg": 1.689,
+      "min_moving_clearance_mm": 2.2,
+      "min_head_keepout_clearance_mm": 20.0,
+      "min_torso_keepout_clearance_mm": 20.0
+    },
+    "indexed_cassette": {
+      "cad_validation_status": "pass",
+      "active_dof": 3,
+      "manual_dof": 0,
+      "joint_count": 4,
+      "actuator_count": 3,
+      "bom_part_count": 80,
+      "printable_part_count": 18,
+      "connectivity_components": 1,
+      "floor_clip_count": 0,
+      "stowed_footprint_mm": [
+        1081.1,
+        681.1,
+        1256.5
+      ],
+      "deployed_footprint_mm": [
+        1081.1,
+        681.1,
+        1256.5
+      ],
+      "total_estimated_mass_kg": 79.886,
+      "moving_mass_kg": 1.691,
+      "moving_mass_in_occupant_zone_kg": 1.691,
+      "min_moving_clearance_mm": 2.2,
+      "min_head_keepout_clearance_mm": 20.0,
+      "min_torso_keepout_clearance_mm": 20.0
+    }
+  },
+  "safety_architecture": {
+    "power_loss_retraction_direction": "upward_spring_and_gravity_deflate_away_from_occupant",
+    "power_loss_retract_joints": [
+      [
+        "head_compliance_z",
+        -1
+      ],
+      [
+        "pneumatic_bladder_lift",
+        -1
+      ]
+    ],
+    "has_magnetic_breakaway": true,
+    "magnetic_breakaway_threshold_n": 8.0,
+    "bladder_pressure_cap_kpa": 4.5,
+    "has_spatial_tendons": true,
+    "passive_safety_features": [
+      "mechanical_pneumatic_relief_valve_le_4.5kpa",
+      "zero_rigid_joint_silicone_hip_lift_bladders",
+      "ultra_light_foam_shrouded_head_73.0g_lt_150g",
+      "base_mounted_motors_zero_motor_mass_overhead",
+      "magnetic_breakaway_micro_wrist_and_upward_return_spring"
+    ],
+    "washdown_and_cassette_modularity": {
+      "tier": "high",
+      "removable_wipe_web_cassette": true,
+      "seamless_washdown_bed": true,
+      "removable_sealed_waste_unit": true,
+      "notes": "Closed-cell silicone pneumatic lobes recessed into seamless washdown pad, unclippable ultra-light foam-shrouded wipe head, and under-bed sealed waste bin."
+    }
+  },
+  "open_hardware_assumptions": {
+    "electronics_required": true,
+    "fabrication_complexity": "medium",
+    "key_open_hardware_components": [
+      "Low-pressure blower + physical <= 5 kPa mechanical relief valve",
+      "Molded Shore-30A 3-chamber silicone hip-lift bladders",
+      "Rear base-mounted 5-bar parallel linkage (DXF links) + < 150 g breakaway head"
+    ],
+    "unmeasured_hardware_dependencies": [
+      "Mechanical pressure-relief valve cracking/reseat hysteresis and vent rate",
+      "Silicone bladder burst margin, fatigue cycles, and thermal compatibility",
+      "5-bar parallel linkage joint backlash & breakaway wrist repeatability"
+    ]
+  },
+  "simulation_summary": {
+    "mjcf_compiled": true,
+    "mjcf_bom_mass_kg": 79.884,
+    "mjcf_compiled_mass_kg": 79.884,
+    "mjcf_visual_geom_count": 44,
+    "mjcf_collision_geom_count": 107,
+    "mjcf_max_collision_hull_verts": 63,
+    "mjcf_motors_off_settle_status": "pass",
+    "mjcf_audit_status": "pass",
+    "osmesa_keyframe_rendered": true,
+    "gauntlet_scope": "full_gauntlet_3_phantom_sizes",
+    "gauntlet_phantom_sizes_tested": [
+      "newborn_p05",
+      "nominal_12m",
+      "toddler_p95"
+    ],
+    "gauntlet_passed_runs": 3,
+    "gauntlet_total_runs": 3,
+    "gauntlet_passed_scenarios": 18,
+    "gauntlet_total_scenarios": 18,
+    "peak_simulated_phantom_contact_force_n": 0.0,
+    "peak_simulated_phantom_shear_force_n": 0.0,
+    "peak_simulated_bolster_force_n": 14.298,
+    "peak_simulated_pinch_opposing_force_n": 0.0,
+    "peak_simulated_intrusion_obstacle_force_n": 4.689,
+    "peak_simulated_post_trip_obstacle_force_n": 1.202,
+    "min_simulated_head_clearance_mm": 179.1,
+    "min_simulated_torso_clearance_mm": 100.77,
+    "power_loss_retraction_sim_verified": true,
+    "intrusion_fault_sim_verified": true
+  }
+}

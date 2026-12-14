@@ -1,0 +1,17 @@
+{
+  "diaper_mode": "standard_tabbed",
+  "phantom_size": "nominal_12m",
+  "minimum_clearance_mm": 2.0,
+  "max_trajectory_samples": 24,
+  "tunnel_length_mm": 3120.0,
+  "tunnel_width_mm": 950.0,
+  "roller_bed_height_mm": 840.0,
+  "arch_height_mm": 1540.0,
+  "arch_pitch_mm": 740.0,
+  "frame_tube_mm": 44.0,
+  "frame_wall_mm": 3.5,
+  "roller_diameter_mm": 34.0,
+  "head_plunge_max_mm": 105.0,
+  "entry_gate_latched": true,
+  "estop_engaged": false
+}

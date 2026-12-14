@@ -1,0 +1,169 @@
+{
+  "schema": "diaper-changing-machines/machine-profile/1",
+  "schema_version": 1,
+  "machine_id": "m03",
+  "code": "M03",
+  "display_name": "M03 RoboNanny Dual 5-DOF Bench Changer + Magnetic Tool Dock",
+  "short_name": "RoboNanny Bench",
+  "origin_class": "normalized_blender_concept",
+  "archetype": "dual_bench_arms",
+  "archetype_label": "Dual Bench Arms",
+  "summary": "Stationary nursery bench with twin 5-DOF planar-plus-wrist arms, closed-form analytic IK, arm-to-arm separation enforcement, and 3-station magnetic tool dock.",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "provenance": {
+    "project_framing": "personal_hobby_and_learning_ai_assisted_concept_study",
+    "analysis_origin": "agent_run_cad_and_mujoco_simulation_pending_owner_review",
+    "source_config": "configs/m03.json",
+    "source_builder": "src/diaper_machines/machines/m03_robonanny_bench.py",
+    "source_readme": "machines/m03/README.md",
+    "evidence_ledger": "machines/m03/subsystem-evidence.json",
+    "open_source_toolchain": [
+      "CadQuery",
+      "Open CASCADE (OCP)",
+      "Shapely",
+      "SciPy",
+      "Trimesh",
+      "Manifold3D",
+      "ezdxf",
+      "CairoSVG",
+      "PrusaSlicer",
+      "MuJoCo 4.1.0"
+    ]
+  },
+  "supported_diaper_modes": [
+    "standard_tabbed",
+    "indexed_cassette"
+  ],
+  "diaper_mode_metrics": {
+    "standard_tabbed": {
+      "cad_validation_status": "pass",
+      "active_dof": 10,
+      "manual_dof": 0,
+      "joint_count": 10,
+      "actuator_count": 2,
+      "bom_part_count": 81,
+      "printable_part_count": 22,
+      "connectivity_components": 1,
+      "floor_clip_count": 0,
+      "stowed_footprint_mm": [
+        1224.0,
+        681.1,
+        1540.3
+      ],
+      "deployed_footprint_mm": [
+        1224.0,
+        688.0,
+        1540.3
+      ],
+      "total_estimated_mass_kg": 78.978,
+      "moving_mass_kg": 1.331,
+      "moving_mass_in_occupant_zone_kg": 1.331,
+      "min_moving_clearance_mm": 4.0,
+      "min_head_keepout_clearance_mm": 20.0,
+      "min_torso_keepout_clearance_mm": 20.0
+    },
+    "indexed_cassette": {
+      "cad_validation_status": "pass",
+      "active_dof": 8,
+      "manual_dof": 0,
+      "joint_count": 10,
+      "actuator_count": 2,
+      "bom_part_count": 79,
+      "printable_part_count": 20,
+      "connectivity_components": 1,
+      "floor_clip_count": 0,
+      "stowed_footprint_mm": [
+        1224.0,
+        681.1,
+        1540.3
+      ],
+      "deployed_footprint_mm": [
+        1224.0,
+        688.0,
+        1540.3
+      ],
+      "total_estimated_mass_kg": 79.016,
+      "moving_mass_kg": 1.363,
+      "moving_mass_in_occupant_zone_kg": 1.363,
+      "min_moving_clearance_mm": 4.0,
+      "min_head_keepout_clearance_mm": 20.0,
+      "min_torso_keepout_clearance_mm": 20.0
+    }
+  },
+  "safety_architecture": {
+    "power_loss_retraction_direction": "upward_spring_retract_away_from_occupant",
+    "power_loss_retract_joints": [
+      [
+        "front_arm_z",
+        1
+      ],
+      [
+        "rear_arm_z",
+        1
+      ]
+    ],
+    "has_magnetic_breakaway": false,
+    "magnetic_breakaway_threshold_n": null,
+    "bladder_pressure_cap_kpa": null,
+    "has_spatial_tendons": false,
+    "passive_safety_features": [
+      "dual_magnetic_breakaway_quick_change_wrists",
+      "foot_corner_arm_mounting_clears_head_torso_keepout",
+      "analytic_5dof_ik_and_arm_to_arm_anticollision_envelopes"
+    ],
+    "washdown_and_cassette_modularity": {
+      "tier": "low",
+      "removable_wipe_web_cassette": true,
+      "seamless_washdown_bed": true,
+      "removable_sealed_waste_unit": true,
+      "notes": "Swappable magnetic tool heads and under-bench sealed waste pail, but dual 5-DOF articulated joints introduce multiple cleaning seams near the bed."
+    }
+  },
+  "open_hardware_assumptions": {
+    "electronics_required": true,
+    "fabrication_complexity": "high",
+    "key_open_hardware_components": [
+      "Aluminum-tube nursery bench cabinet & washdown bed",
+      "Twin vertical column lifts + DXF-cut SCARA link arms",
+      "3-station magnetic quick-change tool dock"
+    ],
+    "unmeasured_hardware_dependencies": [
+      "Dual-arm joint torque/compliance sensing and collision stop latency",
+      "Magnetic tool-dock repeat positioning and accidental detach guard",
+      "Dynamic multi-axis phantom contact gauntlet (not yet executed)"
+    ]
+  },
+  "simulation_summary": {
+    "mjcf_compiled": true,
+    "mjcf_bom_mass_kg": 78.978,
+    "mjcf_compiled_mass_kg": 78.9781,
+    "mjcf_visual_geom_count": 48,
+    "mjcf_collision_geom_count": 113,
+    "mjcf_max_collision_hull_verts": 63,
+    "mjcf_motors_off_settle_status": "pass",
+    "mjcf_audit_status": "pass",
+    "osmesa_keyframe_rendered": false,
+    "gauntlet_scope": "compile_and_settle_only",
+    "gauntlet_phantom_sizes_tested": [],
+    "gauntlet_passed_runs": null,
+    "gauntlet_total_runs": null,
+    "gauntlet_passed_scenarios": null,
+    "gauntlet_total_scenarios": null,
+    "peak_simulated_phantom_contact_force_n": null,
+    "peak_simulated_phantom_shear_force_n": null,
+    "peak_simulated_bolster_force_n": null,
+    "peak_simulated_pinch_opposing_force_n": null,
+    "peak_simulated_intrusion_obstacle_force_n": null,
+    "peak_simulated_post_trip_obstacle_force_n": null,
+    "min_simulated_head_clearance_mm": null,
+    "min_simulated_torso_clearance_mm": null,
+    "power_loss_retraction_sim_verified": null,
+    "intrusion_fault_sim_verified": null
+  }
+}

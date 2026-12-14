@@ -1,0 +1,276 @@
+{
+  "schema": "diaper-changing-machines/subsystem-evidence/1",
+  "schema_version": 1,
+  "ledger_id": "m10-stage2-evidence-v1",
+  "machine_id": "m10",
+  "stage": "stage1_simulation_and_stage2_unmeasured_hardware",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "reviewer_gate": {
+    "owner_review_status": "pending_owner_review",
+    "reviewed_by": "unassigned_owner_review_pending",
+    "reviewed_at": null,
+    "agent_run_analyses_only": true
+  },
+  "subsystems": {
+    "structure_and_bed": [
+      {
+        "candidate_id": "m10-struct-bed-01",
+        "name": "M10 structural frame, bed deck, and containment bolsters",
+        "hardware_status": "unmeasured",
+        "simulation_verification": {
+          "status": "verified_in_cad_and_mjcf_settle",
+          "scope_note": "Exact CadQuery B-Rep solid validity, connectivity, keep-out clearances, and MuJoCo static/drop audit.",
+          "metrics": {
+            "bom_part_count_std": 129,
+            "connectivity_components": 1,
+            "floor_clip_count": 0,
+            "total_mass_kg": 323.612,
+            "mjcf_audit_status": "pass",
+            "mjcf_max_hull_verts": 64
+          }
+        },
+        "bench_measurements": [],
+        "open_risks": [
+          "Structural static/fatigue load testing and fastener torque retention unmeasured",
+          "Tipping stability and elastomer pad cleanability unmeasured on hardware"
+        ],
+        "notes": "Volumetric B-Rep mass and MuJoCo collision hulls verified in simulation only."
+      }
+    ],
+    "actuation_and_kinematics": [
+      {
+        "candidate_id": "m10-act-kin-01",
+        "name": "M10 kinematic mechanism and drive architecture (Linear Conveyor Tunnel)",
+        "hardware_status": "unmeasured",
+        "simulation_verification": {
+          "status": "verified_in_cad_and_mjcf_settle",
+          "scope_note": "Dual-mode CAD motion sweep + MuJoCo compile and motors_off settle only.",
+          "metrics": {
+            "active_dof_standard_tabbed": 5,
+            "active_dof_indexed_cassette": 4,
+            "manual_dof": 1,
+            "moving_mass_in_occupant_zone_kg": 7.118,
+            "gauntlet_scope": "compile_and_settle_only"
+          }
+        },
+        "bench_measurements": [],
+        "open_risks": [
+          "Conveyor pinch-roller guarding and hardwired safety-relay E-stop latency",
+          "Warm-mist thermostatic mixing valve drift and arch washdown drainage",
+          "Dynamic multi-axis phantom contact gauntlet (not yet executed)"
+        ],
+        "notes": "Simulation kinematics and MuJoCo joint actuation do not certify physical drive torque, wear, or safety."
+      }
+    ],
+    "wipe_wash_dry": [
+      {
+        "candidate_id": "m10-wipe-wash-01",
+        "name": "M10 continuous wipe-web cassette and cleaning path",
+        "hardware_status": "unmeasured",
+        "simulation_verification": {
+          "status": "verified_in_cad_only",
+          "scope_note": "B-Rep cassette envelope, ratchet geometry, and perineal corridor clearances verified in CadQuery.",
+          "metrics": {
+            "removable_wipe_web_cassette": true,
+            "has_wash_dry_manifold": true
+          }
+        },
+        "bench_measurements": [],
+        "open_risks": [
+          "Wet non-woven wipe web tension, tearing, and skin friction unmeasured",
+          "Actual cleaning efficacy and drying airflow unmeasured"
+        ],
+        "notes": "No hygiene or clinical skin-contact performance is claimed."
+      }
+    ],
+    "diaper_and_waste": [
+      {
+        "candidate_id": "m10-diaper-waste-01",
+        "name": "M10 dual-mode diaper handling and waste containment",
+        "hardware_status": "unmeasured",
+        "simulation_verification": {
+          "status": "verified_in_cad_only",
+          "scope_note": "Both standard_tabbed and indexed_cassette CAD builds pass; dynamic phantom/diaper-proxy MuJoCo gauntlets have not been run yet (compile_and_settle_only).",
+          "metrics": {
+            "standard_tabbed_cad": "pass",
+            "indexed_cassette_cad": "pass",
+            "removable_sealed_waste_unit": true
+          }
+        },
+        "bench_measurements": [],
+        "open_risks": [
+          "Real deformable diaper tab peel/adhesion variability unmeasured",
+          "Waste-bag odor containment and bio-seal durability unmeasured"
+        ],
+        "notes": "Hinged-flap rigid/flexcomp proxies are simplified simulation abstractions."
+      }
+    ],
+    "sensing_and_interlocks": [
+      {
+        "candidate_id": "m10-sense-interlock-01",
+        "name": "M10 mechanical interlocks, keep-out boundaries, and breakaway protection",
+        "hardware_status": "unmeasured",
+        "simulation_verification": {
+          "status": "verified_in_cad_and_mjcf_settle",
+          "scope_note": "Geometric keep-out exclusions, physical interlock B-Rep geometry, and MJCF compile/motors_off settle only (dynamic SafetyMonitorRig gauntlets not yet run).",
+          "metrics": {
+            "has_magnetic_breakaway": false,
+            "has_uv_shutter_interlock": false,
+            "cad_head_keepout_mm": 21.0,
+            "cad_torso_keepout_mm": 21.0
+          }
+        },
+        "bench_measurements": [],
+        "open_risks": [
+          "No perception/vision localization accuracy is measured or claimed in this repo",
+          "All physical switch, interlock, and breakaway repeatability values remain unmeasured"
+        ],
+        "notes": "Hardware sensing and interlock reliability require physical bench qualification."
+      }
+    ]
+  },
+  "protective_functions_and_stopping": {
+    "separate_from_task_benchmarks": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false,
+    "functions": {
+      "pinch_force_limit": {
+        "applicable_to_architecture": true,
+        "hardware_status": "unmeasured",
+        "hardware_evidence_source_type": "none",
+        "hardware_bench_measurements": [],
+        "hardware_notes": "Unmeasured: requires calibrated load-cell pinch and breakaway pull-off bench testing across worst-case stroke poses and manufacturing tolerances.",
+        "simulation_check": {
+          "status": "compile_and_settle_only",
+          "metrics": {
+            "cad_min_moving_clearance_mm": 3.6,
+            "mjcf_motors_off_settle": "pass"
+          },
+          "summary": "B-Rep motion clearance and motors_off static settle verified; dynamic phantom pinch/intrusion gauntlets have NOT been run on this machine yet (compile_and_settle_only)."
+        },
+        "reviewer": {
+          "identity": "unassigned_owner_review_pending",
+          "role": "pending_owner",
+          "status": "pending_owner_review",
+          "reviewed_at": null
+        }
+      },
+      "power_loss_retraction": {
+        "applicable_to_architecture": true,
+        "hardware_status": "unmeasured",
+        "hardware_evidence_source_type": "none",
+        "hardware_bench_measurements": [],
+        "hardware_notes": "Unmeasured: requires physical power-cut / spring-return / counterweight retraction tests across friction, wear, and inclined-floor conditions.",
+        "simulation_check": {
+          "status": "compile_and_settle_only",
+          "metrics": {
+            "retraction_direction": "upward_spring_retract_away_from_occupant",
+            "retract_joints": [
+              [
+                "arch3_clean_z",
+                -1
+              ]
+            ],
+            "mjcf_motors_off_settle": "pass"
+          },
+          "summary": "Static motors_off passive settle verified NaN-free; dynamic mid-cycle power-loss cut scenario has NOT been executed on this machine yet (compile_and_settle_only)."
+        },
+        "reviewer": {
+          "identity": "unassigned_owner_review_pending",
+          "role": "pending_owner",
+          "status": "pending_owner_review",
+          "reviewed_at": null
+        }
+      },
+      "e_stop_latency": {
+        "applicable_to_architecture": true,
+        "hardware_status": "unmeasured",
+        "hardware_evidence_source_type": "none",
+        "hardware_bench_measurements": [],
+        "hardware_notes": "Unmeasured: requires dedicated hardwired safety-relay E-stop latency and conveyor braking bench test.",
+        "simulation_check": {
+          "status": "cad_kinematic_only",
+          "metrics": {
+            "mechanical_pallet_stop_blocker_cad_verified": true
+          },
+          "summary": "Physical B-Rep mechanical E-stop pallet stop-pin geometry verified in CadQuery; electrical E-stop relay and dynamic stopping latency are NOT simulated or measured."
+        },
+        "reviewer": {
+          "identity": "unassigned_owner_review_pending",
+          "role": "pending_owner",
+          "status": "pending_owner_review",
+          "reviewed_at": null
+        }
+      },
+      "scald_pressure_cutoff": {
+        "applicable_to_architecture": true,
+        "hardware_status": "unmeasured",
+        "hardware_evidence_source_type": "none",
+        "hardware_bench_measurements": [],
+        "hardware_notes": "Unmeasured: requires physical thermostatic mixing valve thermal-drift, scald-cutoff, and air-temperature bench testing.",
+        "simulation_check": {
+          "status": "cad_kinematic_only",
+          "metrics": {
+            "wash_dry_manifold_envelope_cad_verified": true
+          },
+          "summary": "Warm-mist spray bar, laminar air-knife duct, and thermostatic mixing valve envelopes modeled geometrically in CAD; fluid/thermal scald dynamics are NOT simulated."
+        },
+        "reviewer": {
+          "identity": "unassigned_owner_review_pending",
+          "role": "pending_owner",
+          "status": "pending_owner_review",
+          "reviewed_at": null
+        }
+      },
+      "uv_shutter_interlock": {
+        "applicable_to_architecture": false,
+        "hardware_status": "unmeasured",
+        "hardware_evidence_source_type": "none",
+        "hardware_bench_measurements": [],
+        "hardware_notes": "Unmeasured: no UV sanitization hardware is included in this machine concept.",
+        "simulation_check": {
+          "status": "not_applicable",
+          "metrics": {
+            "has_uv_sanitization_lamp": false
+          },
+          "summary": "Architecture does not include a UV sanitization lamp or shutter subsystem."
+        },
+        "reviewer": {
+          "identity": "unassigned_owner_review_pending",
+          "role": "pending_owner",
+          "status": "pending_owner_review",
+          "reviewed_at": null
+        }
+      },
+      "sanitization_barrier": {
+        "applicable_to_architecture": true,
+        "hardware_status": "unmeasured",
+        "hardware_evidence_source_type": "none",
+        "hardware_bench_measurements": [],
+        "hardware_notes": "Unmeasured: requires physical bio-soil cleanability, seal ingress, and microbiological swab/log-reduction bench verification.",
+        "simulation_check": {
+          "status": "cad_kinematic_only",
+          "metrics": {
+            "washdown_tier": "high",
+            "removable_wipe_web_cassette": true,
+            "seamless_washdown_bed": true,
+            "removable_sealed_waste_unit": true
+          },
+          "summary": "Four sequential station arches separate load, peel/seal, wash/wipe/dry, and apply; mechanical steel stop-pin blocks pallet transfer if entry gate is unlatched or E-stop is engaged. (Geometric CAD study only; microbiology/cleanability NOT simulated.)"
+        },
+        "reviewer": {
+          "identity": "unassigned_owner_review_pending",
+          "role": "pending_owner",
+          "status": "pending_owner_review",
+          "reviewed_at": null
+        }
+      }
+    }
+  },
+  "notes": "Honest Stage 1 simulation + Stage 2 unmeasured-hardware subsystem evidence ledger for M10 (Conveyor Tunnel). Simulation verification in CadQuery/MuJoCo never substitutes for physical safety bench evidence, regulatory review, or owner sign-off."
+}

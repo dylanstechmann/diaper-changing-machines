@@ -1,0 +1,17 @@
+{
+  "diaper_mode": "standard_tabbed",
+  "phantom_size": "nominal_12m",
+  "minimum_clearance_mm": 2.0,
+  "max_trajectory_samples": 32,
+  "cradle_length_mm": 880.0,
+  "cradle_width_mm": 500.0,
+  "deck_height_mm": 228.0,
+  "pad_length_mm": 820.0,
+  "pad_width_mm": 460.0,
+  "aperture_center_x_mm": 95.0,
+  "wrap_wing_max_fold_deg": 26.0,
+  "wrap_spring_force_n": 8.5,
+  "treadle_max_angle_deg": 16.0,
+  "wipe_advance_per_press_mm": 38.0,
+  "max_tabletop_height_mm": 360.0
+}

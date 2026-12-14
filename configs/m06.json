@@ -1,0 +1,19 @@
+{
+  "diaper_mode": "standard_tabbed",
+  "phantom_size": "nominal_12m",
+  "minimum_clearance_mm": 2.0,
+  "max_trajectory_samples": 28,
+  "shell_length_mm": 538.0,
+  "shell_width_mm": 342.0,
+  "lower_shell_height_mm": 112.0,
+  "lid_shell_height_mm": 74.0,
+  "max_stowed_length_mm": 560.0,
+  "max_stowed_width_mm": 360.0,
+  "max_stowed_height_mm": 230.0,
+  "deployed_leg_height_mm": 680.0,
+  "bed_wing_extension_mm": 155.0,
+  "lid_open_angle_deg": 95.0,
+  "arm_link1_mm": 155.0,
+  "arm_link2_mm": 145.0,
+  "arm_deploy_rise_mm": 265.0
+}

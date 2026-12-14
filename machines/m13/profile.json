@@ -1,0 +1,174 @@
+{
+  "schema": "diaper-changing-machines/machine-profile/1",
+  "schema_version": 1,
+  "machine_id": "m13",
+  "code": "M13",
+  "display_name": "M13 Counterbalanced 2-DOF C-Arm Orbital Arc Changer",
+  "short_name": "Counterbalanced C-Arm",
+  "origin_class": "clean_sheet_non_humanoid",
+  "archetype": "orbital_c_arm",
+  "archetype_label": "2-DOF Orbital C-Arm",
+  "summary": "Clean-sheet single-pedestal counterbalanced orbital C-arm (2 primary active DOF in indexed_cassette mode, 3 in standard_tabbed) with negative net gravity torque that passively swings clear to its rear detent bumper on power loss.",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "provenance": {
+    "project_framing": "personal_hobby_and_learning_ai_assisted_concept_study",
+    "analysis_origin": "agent_run_cad_and_mujoco_simulation_pending_owner_review",
+    "source_config": "configs/m13.json",
+    "source_builder": "src/diaper_machines/machines/m13_carm_orbital.py",
+    "source_readme": "machines/m13/README.md",
+    "evidence_ledger": "machines/m13/subsystem-evidence.json",
+    "open_source_toolchain": [
+      "CadQuery",
+      "Open CASCADE (OCP)",
+      "Shapely",
+      "SciPy",
+      "Trimesh",
+      "Manifold3D",
+      "ezdxf",
+      "CairoSVG",
+      "PrusaSlicer",
+      "MuJoCo 4.1.0"
+    ]
+  },
+  "supported_diaper_modes": [
+    "standard_tabbed",
+    "indexed_cassette"
+  ],
+  "diaper_mode_metrics": {
+    "standard_tabbed": {
+      "cad_validation_status": "pass",
+      "active_dof": 3,
+      "manual_dof": 0,
+      "joint_count": 2,
+      "actuator_count": 2,
+      "bom_part_count": 81,
+      "printable_part_count": 26,
+      "connectivity_components": 1,
+      "floor_clip_count": 0,
+      "stowed_footprint_mm": [
+        1041.1,
+        933.9,
+        1300.3
+      ],
+      "deployed_footprint_mm": [
+        1041.1,
+        933.9,
+        1469.3
+      ],
+      "total_estimated_mass_kg": 87.086,
+      "moving_mass_kg": 8.77,
+      "moving_mass_in_occupant_zone_kg": 4.446,
+      "min_moving_clearance_mm": 2.0,
+      "min_head_keepout_clearance_mm": 20.0,
+      "min_torso_keepout_clearance_mm": 20.0
+    },
+    "indexed_cassette": {
+      "cad_validation_status": "pass",
+      "active_dof": 2,
+      "manual_dof": 0,
+      "joint_count": 2,
+      "actuator_count": 2,
+      "bom_part_count": 80,
+      "printable_part_count": 25,
+      "connectivity_components": 1,
+      "floor_clip_count": 0,
+      "stowed_footprint_mm": [
+        1041.1,
+        933.9,
+        1300.3
+      ],
+      "deployed_footprint_mm": [
+        1041.1,
+        933.9,
+        1469.3
+      ],
+      "total_estimated_mass_kg": 87.112,
+      "moving_mass_kg": 8.793,
+      "moving_mass_in_occupant_zone_kg": 4.469,
+      "min_moving_clearance_mm": 2.0,
+      "min_head_keepout_clearance_mm": 20.0,
+      "min_torso_keepout_clearance_mm": 20.0
+    }
+  },
+  "safety_architecture": {
+    "power_loss_retraction_direction": "rear_counterweight_detent_away_from_occupant",
+    "power_loss_retract_joints": [
+      [
+        "carm_orbital_theta",
+        -1
+      ],
+      [
+        "carm_radial_r",
+        -1
+      ]
+    ],
+    "has_magnetic_breakaway": true,
+    "magnetic_breakaway_threshold_n": 12.0,
+    "bladder_pressure_cap_kpa": null,
+    "has_spatial_tendons": false,
+    "passive_safety_features": [
+      "counterweighted_passive_rear_detent_swing_on_power_loss",
+      "two_primary_dof_curved_contour_tracking",
+      "spring_limited_radial_plunge_with_magnetic_breakaway",
+      "open_front_caregiver_access_no_overhead_gantry"
+    ],
+    "washdown_and_cassette_modularity": {
+      "tier": "high",
+      "removable_wipe_web_cassette": true,
+      "seamless_washdown_bed": true,
+      "removable_sealed_waste_unit": true,
+      "notes": "Single smooth curved orbital rail with no multi-link overhead elbow stack, quick-release wipe-web head, seamless washdown bed, and lower sealed waste pail."
+    }
+  },
+  "open_hardware_assumptions": {
+    "electronics_required": true,
+    "fabrication_complexity": "medium",
+    "key_open_hardware_components": [
+      "Stationary rear pedestal bearing trunnion + curved aluminum C-arm rail",
+      "Rear steel static counterweight + elastomer rear detent bumper",
+      "Spring-limited radial plunge head with 12 N magnetic breakaway collar"
+    ],
+    "unmeasured_hardware_dependencies": [
+      "Pedestal trunnion friction variability vs. passive rear-return torque margin",
+      "Rear counterweight impact energy at detent bumper during sudden power loss",
+      "Magnetic breakaway repeatability across orbital tilt angles"
+    ]
+  },
+  "simulation_summary": {
+    "mjcf_compiled": true,
+    "mjcf_bom_mass_kg": 87.0862,
+    "mjcf_compiled_mass_kg": 87.0862,
+    "mjcf_visual_geom_count": 48,
+    "mjcf_collision_geom_count": 107,
+    "mjcf_max_collision_hull_verts": 63,
+    "mjcf_motors_off_settle_status": "pass",
+    "mjcf_audit_status": "pass",
+    "osmesa_keyframe_rendered": true,
+    "gauntlet_scope": "full_gauntlet_3_phantom_sizes",
+    "gauntlet_phantom_sizes_tested": [
+      "newborn_p05",
+      "nominal_12m",
+      "toddler_p95"
+    ],
+    "gauntlet_passed_runs": 3,
+    "gauntlet_total_runs": 3,
+    "gauntlet_passed_scenarios": 18,
+    "gauntlet_total_scenarios": 18,
+    "peak_simulated_phantom_contact_force_n": 0.0,
+    "peak_simulated_phantom_shear_force_n": 0.0,
+    "peak_simulated_bolster_force_n": 0.0,
+    "peak_simulated_pinch_opposing_force_n": 0.0,
+    "peak_simulated_intrusion_obstacle_force_n": 4.972,
+    "peak_simulated_post_trip_obstacle_force_n": 1.78,
+    "min_simulated_head_clearance_mm": 298.61,
+    "min_simulated_torso_clearance_mm": 182.45,
+    "power_loss_retraction_sim_verified": true,
+    "intrusion_fault_sim_verified": true
+  }
+}

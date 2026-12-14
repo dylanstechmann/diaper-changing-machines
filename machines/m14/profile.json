@@ -1,0 +1,171 @@
+{
+  "schema": "diaper-changing-machines/machine-profile/1",
+  "schema_version": 1,
+  "machine_id": "m14",
+  "code": "M14",
+  "display_name": "M14 Co-Designed Mechanical Assist Cassette Cradle (Zero-Electronics)",
+  "short_name": "Mechanical Assist Cradle",
+  "origin_class": "clean_sheet_non_humanoid",
+  "archetype": "zero_electronics_mechanical",
+  "archetype_label": "Zero-Electronics",
+  "summary": "Clean-sheet compact zero-electronics tabletop mechanical assist cradle (0 active / 3 manual DOF, 0.0 kg overhead moving mass) with <= 8.5 N spring-capped wrap-wings, foot-treadle ratchet wipe-web roller, sealed waste drawer interlock, and parallel-jaw caregiver/humanoid fixture handles.",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "provenance": {
+    "project_framing": "personal_hobby_and_learning_ai_assisted_concept_study",
+    "analysis_origin": "agent_run_cad_and_mujoco_simulation_pending_owner_review",
+    "source_config": "configs/m14.json",
+    "source_builder": "src/diaper_machines/machines/m14_assist_cassette.py",
+    "source_readme": "machines/m14/README.md",
+    "evidence_ledger": "machines/m14/subsystem-evidence.json",
+    "open_source_toolchain": [
+      "CadQuery",
+      "Open CASCADE (OCP)",
+      "Shapely",
+      "SciPy",
+      "Trimesh",
+      "Manifold3D",
+      "ezdxf",
+      "CairoSVG",
+      "PrusaSlicer",
+      "MuJoCo 4.1.0"
+    ]
+  },
+  "supported_diaper_modes": [
+    "standard_tabbed",
+    "indexed_cassette"
+  ],
+  "diaper_mode_metrics": {
+    "standard_tabbed": {
+      "cad_validation_status": "pass",
+      "active_dof": 0,
+      "manual_dof": 3,
+      "joint_count": 3,
+      "actuator_count": 0,
+      "bom_part_count": 70,
+      "printable_part_count": 26,
+      "connectivity_components": 1,
+      "floor_clip_count": 0,
+      "stowed_footprint_mm": [
+        1029.0,
+        524.4,
+        336.0
+      ],
+      "deployed_footprint_mm": [
+        1029.0,
+        569.4,
+        336.0
+      ],
+      "total_estimated_mass_kg": 33.258,
+      "moving_mass_kg": 1.476,
+      "moving_mass_in_occupant_zone_kg": 0.0,
+      "min_moving_clearance_mm": 4.89,
+      "min_head_keepout_clearance_mm": 20.0,
+      "min_torso_keepout_clearance_mm": 20.0
+    },
+    "indexed_cassette": {
+      "cad_validation_status": "pass",
+      "active_dof": 0,
+      "manual_dof": 3,
+      "joint_count": 3,
+      "actuator_count": 0,
+      "bom_part_count": 70,
+      "printable_part_count": 24,
+      "connectivity_components": 1,
+      "floor_clip_count": 0,
+      "stowed_footprint_mm": [
+        1029.0,
+        524.4,
+        336.0
+      ],
+      "deployed_footprint_mm": [
+        1029.0,
+        569.4,
+        336.0
+      ],
+      "total_estimated_mass_kg": 33.254,
+      "moving_mass_kg": 1.472,
+      "moving_mass_in_occupant_zone_kg": 0.0,
+      "min_moving_clearance_mm": 4.89,
+      "min_head_keepout_clearance_mm": 20.0,
+      "min_torso_keepout_clearance_mm": 20.0
+    }
+  },
+  "safety_architecture": {
+    "power_loss_retraction_direction": "passive_mechanical_spring_return_zero_motors",
+    "power_loss_retract_joints": [
+      [
+        "wrap_wing_front_hinge",
+        -1
+      ]
+    ],
+    "has_magnetic_breakaway": false,
+    "magnetic_breakaway_threshold_n": null,
+    "bladder_pressure_cap_kpa": null,
+    "has_spatial_tendons": false,
+    "passive_safety_features": [
+      "zero_motors_zero_electronics_tabletop_cradle",
+      "spring_loaded_wrap_wings_capped_le_8.5n",
+      "foot_actuated_one_way_ratchet_wipe_web_cassette",
+      "sealed_gravity_drop_chute_with_drawer_interlock",
+      "co_designed_parallel_jaw_handles_for_humanoid_benchmark_fixture"
+    ],
+    "washdown_and_cassette_modularity": {
+      "tier": "high",
+      "removable_wipe_web_cassette": true,
+      "seamless_washdown_bed": true,
+      "removable_sealed_waste_unit": true,
+      "notes": "Zero electronics, tabletop removable washdown elastomer cradle with open drop aperture, quick-release wipe-web cassette, and slide-out sealed waste drawer."
+    }
+  },
+  "open_hardware_assumptions": {
+    "electronics_required": false,
+    "fabrication_complexity": "low",
+    "key_open_hardware_components": [
+      "Compact tabletop frame (<= 360 mm tall) + washdown contoured cradle",
+      "Curved spring-loaded wrap-wings (<= 8.5 N spring ceiling) + parallel-jaw handles",
+      "Foot-treadle Bowden-driven 14-tooth ratchet wipe-web cassette + slide waste drawer"
+    ],
+    "unmeasured_hardware_dependencies": [
+      "Torsion spring fatigue and wrap-wing elastomer comfort on physical test stand",
+      "Bowden cable friction and foot-treadle ergonomics over repeated cycles",
+      "Slide-out waste drawer presence-interlock cam wear & odor seal testing"
+    ]
+  },
+  "simulation_summary": {
+    "mjcf_compiled": true,
+    "mjcf_bom_mass_kg": 33.2578,
+    "mjcf_compiled_mass_kg": 33.2579,
+    "mjcf_visual_geom_count": 42,
+    "mjcf_collision_geom_count": 97,
+    "mjcf_max_collision_hull_verts": 64,
+    "mjcf_motors_off_settle_status": "pass",
+    "mjcf_audit_status": "pass",
+    "osmesa_keyframe_rendered": false,
+    "gauntlet_scope": "full_gauntlet_3_phantom_sizes",
+    "gauntlet_phantom_sizes_tested": [
+      "newborn_p05",
+      "nominal_12m",
+      "toddler_p95"
+    ],
+    "gauntlet_passed_runs": 3,
+    "gauntlet_total_runs": 3,
+    "gauntlet_passed_scenarios": 18,
+    "gauntlet_total_scenarios": 18,
+    "peak_simulated_phantom_contact_force_n": 0.0,
+    "peak_simulated_phantom_shear_force_n": 0.0,
+    "peak_simulated_bolster_force_n": 12.999,
+    "peak_simulated_pinch_opposing_force_n": 0.0,
+    "peak_simulated_intrusion_obstacle_force_n": 23.576,
+    "peak_simulated_post_trip_obstacle_force_n": 0.0,
+    "min_simulated_head_clearance_mm": 281.39,
+    "min_simulated_torso_clearance_mm": 219.69,
+    "power_loss_retraction_sim_verified": true,
+    "intrusion_fault_sim_verified": true
+  }
+}
