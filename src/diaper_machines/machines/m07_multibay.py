@@ -45,7 +45,9 @@ from diaper_machines.subsystems._geom import (
     bored_block,
     box_solid,
     cylinder_along,
+    hollow_cabinet_box,
     hollow_tube,
+    pocketed_plate,
     rounded_plate,
 )
 
@@ -277,11 +279,11 @@ class M07MultiBayBuilder:
         parts.append(
             PartNode(
                 name=deck_n,
-                shape=rounded_plate(w, d, subdeck_t, corner_r_mm=12.0),
+                shape=pocketed_plate(w, d, subdeck_t, corner_r_mm=12.0, rim_mm=46.0, skin_t_mm=4.5, n_x=p.num_bays, n_y=2, rib_mm=22.0),
                 location=make_location((0.0, 0.0, h - subdeck_t / 2.0)),
                 category="fabricated-study",
                 material="aluminum_6061",
-                description=f"MultiBay full-span washdown deck ({p.num_bays} bays, {w:.0f}x{d:.0f} mm)",
+                description=f"Ribbed lightweight MultiBay washdown deck ({p.num_bays} bays, {w:.0f}x{d:.0f} mm)",
                 color=(0.88, 0.90, 0.93),
                 subsystem="multibay_rack",
             )
@@ -703,11 +705,11 @@ class M07MultiBayBuilder:
         parts.append(
             PartNode(
                 name=sup_cab_n,
-                shape=rounded_plate(210.0, 250.0, 740.0, corner_r_mm=12.0),
+                shape=hollow_cabinet_box(210.0, 250.0, 740.0, wall_mm=4.0, corner_r_mm=12.0, open_face="bottom", flange_mm=24.0),
                 location=make_location((-(w / 2.0 + 142.0), 0.0, foot_h + 370.2)),
                 category="fabricated-study",
                 material="aluminum_6061",
-                description="MultiBay left commercial diaper supply tower cabinet",
+                description="Hollow sheet-aluminum MultiBay left commercial diaper supply tower cabinet",
                 color=(0.90, 0.92, 0.95),
                 subsystem="supply_and_waste",
             )

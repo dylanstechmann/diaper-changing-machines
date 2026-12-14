@@ -732,6 +732,7 @@ class MachineKinematicPlan:
     has_magnetic_breakaway: bool = False
     breakaway_threshold_n: float = 12.0
     bladder_pressure_cap_kpa: float | None = None
+    phantom_yaw_deg: float = 0.0
 
 
 @dataclass
@@ -761,6 +762,7 @@ class CompiledMachineAsset:
     power_loss_retract_joints: list[tuple[str, int]]
     has_spatial_tendons: bool
     bladder_pressure_cap_kpa: float | None
+    phantom_yaw_deg: float = 0.0
     metadata: dict[str, Any] = field(default_factory=dict)
 
 
@@ -1167,7 +1169,12 @@ def _build_kinematic_plan(machine_id: str, params: BaseMachineParams, builder: A
         ]
 
         def assign(pt: PartNode) -> str:
-            if pt.name in ("mechanical_thigh_tilt_bolster", "bolster_pivot_shaft", "bolster_actuation_bell_crank"):
+            if pt.name in (
+                "mechanical_thigh_tilt_bolster",
+                "bolster_pivot_shaft",
+                "bolster_actuation_bell_crank",
+                "bolster_bell_crank_clevis_pin",
+            ):
                 return "mechanical_thigh_bolster"
             if pt.subsystem in ("conveyor_ratchet",) or pt.name == "conveyor_roller_right_drive":
                 return "hand_crank_roller_assembly"
@@ -2260,73 +2267,235 @@ def _build_kinematic_plan(machine_id: str, params: BaseMachineParams, builder: A
             has_magnetic_breakaway=False,
         )
 
-    # --- Remaining 5 Catalog Machines (M02, M03, M06, M07, M10) ---
+    # --- Remaining 5 Catalog Machines (M02, M03, M06, M07, M10) — Full Articulated Gauntlet Plans ---
     if mid == "m02":
-        pose = MachinePose(phase="compile_open", t=0.0, dof_values=dict(phases[1].start_pose))
+        pose = MachinePose(phase="compile_ready", t=0.0, dof_values=dict(phases[1].end_pose))
+        foot_h = 20.0
+        wall = 10.0
+        y_track = float(p.pod_width_mm) / 2.0 - 48.0
+        track_z = foot_h + wall + 32.0
+        tx_work = float(phases[1].end_pose["track_x_mm"])
+        mast_bot = track_z + 19.2
+        mast_len = 56.0 + float(p.arm_deploy_rise_mm)
+        mast_z_top = mast_bot + mast_len
+        pad_top_z = foot_h + float(p.lower_height_mm) - 12.0 + 11.0
+        tip_x = tx_work - float(p.arm_link1_mm) - float(p.arm_link2_mm)
         bodies = [
             BodySpecDef(name=root_name, parent=None, pivot_cad_mm=(0.0, 0.0, 0.0), role="base"),
             BodySpecDef(
                 name="pod_clamshell_lid",
                 parent=root_name,
-                pivot_cad_mm=(0.0, float(p.pod_width_mm) / 2.0 - 14.0, 120.0),
+                pivot_cad_mm=(0.0, float(p.pod_width_mm) / 2.0 + 5.2, foot_h + float(p.lower_height_mm) + 0.4),
                 role="articulated",
-                joints=[{"name": "pod_lid_hinge", "type": "hinge", "axis_cad": (-1.0, 0.0, 0.0), "range": [-math.radians(float(p.lid_open_angle_deg)), 0.05], "stiffness": 22.0, "springref": 0.02, "damping": 8.0, "armature": 0.05}],
+                joints=[
+                    {
+                        "name": "pod_lid_hinge",
+                        "type": "hinge",
+                        "axis_cad": (-1.0, 0.0, 0.0),
+                        "range": [-math.radians(float(p.lid_open_angle_deg)), 0.05],
+                        "stiffness": 28.0,
+                        "springref": 0.02,
+                        "damping": 10.0,
+                        "armature": 0.05,
+                    }
+                ],
             ),
             BodySpecDef(
-                name="pod_telescoping_arm",
+                name="pod_arm_mast",
                 parent=root_name,
-                pivot_cad_mm=(float(p.track_x_max_mm), float(p.pod_width_mm) / 2.0 - 44.0, 140.0),
+                pivot_cad_mm=(tx_work, y_track, mast_bot),
+                role="articulated",
+                joints=[
+                    {
+                        "name": "arm_mast_z",
+                        "type": "slide",
+                        "axis_cad": (0.0, 0.0, 1.0),
+                        "range": [-0.085, 0.02],
+                        # Upward return spring (>2x arm gravity) retracts arm cleanly away from occupant on power loss
+                        "stiffness": 110.0,
+                        "springref": 0.09,
+                        "damping": 12.0,
+                        "armature": 0.03,
+                    }
+                ],
+                actuator={
+                    "name": "arm_mast_drive",
+                    "joint": "arm_mast_z",
+                    "kind": "position",
+                    "kp": 450.0,
+                    "kv": 22.0,
+                    "forcerange": [-42.0, 42.0],
+                    "ctrlrange": [-0.085, 0.02],
+                },
+            ),
+            BodySpecDef(
+                name="pod_arm_swing_head",
+                parent="pod_arm_mast",
+                pivot_cad_mm=(tx_work, y_track, mast_z_top),
                 role="effector",
-                joints=[{"name": "arm_mast_z", "type": "slide", "axis_cad": (0.0, 0.0, 1.0), "range": [0.0, float(p.arm_deploy_rise_mm) * 0.001], "stiffness": 180.0, "springref": 0.05, "damping": 12.0, "armature": 0.03}],
-                actuator={"name": "arm_mast_drive", "joint": "arm_mast_z", "kind": "position", "kp": 300.0, "kv": 22.0, "forcerange": [-45.0, 45.0], "ctrlrange": [0.0, float(p.arm_deploy_rise_mm) * 0.001]},
+                joints=[
+                    {
+                        "name": "arm_yaw_hinge",
+                        "type": "hinge",
+                        "axis_cad": (0.0, 0.0, 1.0),
+                        "range": [0.0, 1.25],
+                        # Torsion return spring swings arm passively back toward rear stow track on power loss
+                        "stiffness": 6.0,
+                        "springref": -0.14,
+                        "damping": 2.8,
+                        "armature": 0.02,
+                    }
+                ],
+                actuator={
+                    "name": "arm_yaw_drive",
+                    "joint": "arm_yaw_hinge",
+                    "kind": "position",
+                    "kp": 36.0,
+                    "kv": 6.0,
+                    "forcerange": [-5.5, 5.5],
+                    "ctrlrange": [0.0, 1.25],
+                },
+                force_sensor_site_cad_mm=(tip_x, y_track, mast_z_top + 12.0),
+                touch_sensor_size_m=(0.04, 0.05, 0.02),
             ),
         ]
 
         def assign(pt: PartNode) -> str:
             if pt.subsystem == "pod_lid" and pt.moving:
                 return "pod_clamshell_lid"
-            if pt.subsystem == "telescoping_arm" and pt.moving:
-                return "pod_telescoping_arm"
+            if pt.name == "pod_arm_elevation_mast":
+                return "pod_arm_mast"
+            if pt.subsystem == "telescoping_arm" and pt.moving and pt.name != "pod_track_arm_carriage":
+                return "pod_arm_swing_head"
             return root_name
 
         return MachineKinematicPlan(
             machine_id=mid,
             compile_pose=pose,
-            bed_top_z_cad_mm=143.0,
-            pelvis_xy_cad_mm=(80.0, 0.0),
+            bed_top_z_cad_mm=pad_top_z,
+            pelvis_xy_cad_mm=(55.0, -36.0),
             bed_pad_size_cad_mm=(620.0, 340.0),
             bodies=bodies,
             part_assign_fn=assign,
-            exclude_pairs=[("pod_clamshell_lid", "pod_telescoping_arm")],
-            power_loss_retract_joints=[("arm_mast_z", +1)],
-            intrusion_target_cad_mm=(80.0, 0.0, 210.0),
+            exclude_pairs=[
+                ("pod_clamshell_lid", "pod_arm_mast"),
+                ("pod_clamshell_lid", "pod_arm_swing_head"),
+                ("pod_arm_mast", root_name),
+            ],
+            power_loss_retract_joints=[("arm_mast_z", +1), ("arm_yaw_hinge", -1)],
+            intrusion_target_cad_mm=(80.0, -20.0, pad_top_z + 180.0),
+            has_magnetic_breakaway=False,
         )
 
     if mid == "m03":
         h = float(p.deck_height_mm)
-        pose = MachinePose(phase="compile_ready", t=0.0, dof_values=dict(phases[0].start_pose))
+        pose = MachinePose(phase="compile_ready", t=0.0, dof_values=dict(phases[0].end_pose))
         bx, by = float(p.arm_base_x_mm), float(p.arm_base_y_half_mm)
+        ik_f, ik_r = builder._solve_pose_arms(p, pose.dof_values)
+        wx_f, wy_f = float(ik_f["wrist_xy_mm"][0]), float(ik_f["wrist_xy_mm"][1])
+        bc_z_f = float(ik_f["z_slide_mm"]) + 26.0 - 15.0 - 47.4
         bodies = [
             BodySpecDef(name=root_name, parent=None, pivot_cad_mm=(0.0, 0.0, 0.0), role="base"),
             BodySpecDef(
                 name="bench_arm_front",
                 parent=root_name,
-                pivot_cad_mm=(bx, -by, h + 260.0),
+                pivot_cad_mm=(bx, -by, float(ik_f["z_slide_mm"])),
                 role="effector",
-                joints=[{"name": "front_arm_z", "type": "slide", "axis_cad": (0.0, 0.0, 1.0), "range": [-0.14, 0.08], "stiffness": 220.0, "springref": 0.08, "damping": 16.0, "armature": 0.04}],
-                actuator={"name": "front_arm_z_drive", "joint": "front_arm_z", "kind": "position", "kp": 420.0, "kv": 28.0, "forcerange": [-65.0, 65.0], "ctrlrange": [-0.14, 0.08]},
+                joints=[
+                    {
+                        "name": "front_arm_z",
+                        "type": "slide",
+                        "axis_cad": (0.0, 0.0, 1.0),
+                        "range": [-0.12, 0.02],
+                        # Upward spring return force (>2x arm gravity) retracts front 5-DOF arm UPWARD on power loss
+                        "stiffness": 180.0,
+                        "springref": 0.10,
+                        "damping": 18.0,
+                        "armature": 0.05,
+                    }
+                ],
+                actuator={
+                    "name": "front_arm_z_drive",
+                    "joint": "front_arm_z",
+                    "kind": "position",
+                    "kp": 880.0,
+                    "kv": 36.0,
+                    "forcerange": [-130.0, 130.0],
+                    "ctrlrange": [-0.12, 0.02],
+                },
+            ),
+            BodySpecDef(
+                name="bench_arm_front_breakaway",
+                parent="bench_arm_front",
+                pivot_cad_mm=(wx_f, wy_f, bc_z_f),
+                role="breakaway",
+                joints=[
+                    {
+                        "name": "front_breakaway_z",
+                        "type": "slide",
+                        "axis_cad": (0.0, 0.0, 1.0),
+                        "range": [0.0, 0.14],
+                        "stiffness": 24.0,
+                        "springref": 0.0,
+                        "damping": 7.0,
+                        "armature": 0.01,
+                    },
+                    {
+                        "name": "front_breakaway_tilt",
+                        "type": "hinge",
+                        "axis_cad": (1.0, 0.0, 0.0),
+                        "range": [-0.85, 0.85],
+                        "stiffness": 2.0,
+                        "springref": 0.0,
+                        "damping": 0.8,
+                        "armature": 0.005,
+                    },
+                ],
+                breakaway_weld={
+                    "name": "m03_front_magnetic_breakaway_weld",
+                    "threshold_n": 12.0,
+                    "body1": "bench_arm_front",
+                    "body2": "bench_arm_front_breakaway",
+                },
+                force_sensor_site_cad_mm=(wx_f, wy_f, bc_z_f - 31.4),
+                touch_sensor_size_m=(0.04, 0.05, 0.02),
             ),
             BodySpecDef(
                 name="bench_arm_rear",
                 parent=root_name,
-                pivot_cad_mm=(bx, +by, h + 260.0),
+                pivot_cad_mm=(bx, +by, float(ik_r["z_slide_mm"])),
                 role="effector",
-                joints=[{"name": "rear_arm_z", "type": "slide", "axis_cad": (0.0, 0.0, 1.0), "range": [-0.14, 0.08], "stiffness": 220.0, "springref": 0.08, "damping": 16.0, "armature": 0.04}],
-                actuator={"name": "rear_arm_z_drive", "joint": "rear_arm_z", "kind": "position", "kp": 420.0, "kv": 28.0, "forcerange": [-65.0, 65.0], "ctrlrange": [-0.14, 0.08]},
+                joints=[
+                    {
+                        "name": "rear_arm_z",
+                        "type": "slide",
+                        "axis_cad": (0.0, 0.0, 1.0),
+                        "range": [-0.12, 0.02],
+                        "stiffness": 180.0,
+                        "springref": 0.10,
+                        "damping": 18.0,
+                        "armature": 0.05,
+                    }
+                ],
+                actuator={
+                    "name": "rear_arm_z_drive",
+                    "joint": "rear_arm_z",
+                    "kind": "position",
+                    "kp": 880.0,
+                    "kv": 36.0,
+                    "forcerange": [-130.0, 130.0],
+                    "ctrlrange": [-0.12, 0.02],
+                },
             ),
         ]
 
         def assign(pt: PartNode) -> str:
+            if pt.name in (
+                "arm_front_quickchange_magnetic_detent_ring",
+                "arm_front_quickchange_lower_seat_collar",
+                "arm_front_wipe_web_tool",
+            ):
+                return "bench_arm_front_breakaway"
             if pt.name.startswith("arm_front_") and pt.moving:
                 return "bench_arm_front"
             if pt.name.startswith("arm_rear_") and pt.moving:
@@ -2337,108 +2506,279 @@ def _build_kinematic_plan(machine_id: str, params: BaseMachineParams, builder: A
             machine_id=mid,
             compile_pose=pose,
             bed_top_z_cad_mm=h + 40.0,
-            pelvis_xy_cad_mm=(95.0, 0.0),
+            pelvis_xy_cad_mm=(75.0, 0.0),
             bed_pad_size_cad_mm=(float(p.pad_length_mm), float(p.pad_width_mm)),
             bodies=bodies,
             part_assign_fn=assign,
-            exclude_pairs=[("bench_arm_front", "bench_arm_rear")],
+            exclude_pairs=[
+                ("bench_arm_front", "bench_arm_rear"),
+                ("bench_arm_front", root_name),
+                ("bench_arm_rear", root_name),
+                ("bench_arm_front_breakaway", "bench_arm_rear"),
+            ],
             power_loss_retract_joints=[("front_arm_z", +1), ("rear_arm_z", +1)],
-            intrusion_target_cad_mm=(160.0, 0.0, h + 200.0),
-            has_magnetic_breakaway=False,
+            intrusion_target_cad_mm=(wx_f, wy_f, bc_z_f - 95.0),
+            has_magnetic_breakaway=True,
+            breakaway_threshold_n=12.0,
         )
 
     if mid == "m06":
-        pose = MachinePose(phase="compile_deployed", t=0.0, dof_values=dict(phases[2].start_pose))
+        pose = MachinePose(phase="compile_deployed", t=0.0, dof_values=dict(phases[2].end_pose))
+        z_tray = float(builder._tray_base_z(p, 0.0, 1.0))
+        wall = 8.0
+        turret_x = float(p.shell_length_mm) / 2.0 - 44.0
+        turret_y = float(p.shell_width_mm) / 2.0 - 38.0
+        post_base_z = z_tray + wall + 0.4
+        mast_z_top = post_base_z + 80.0 + 12.0 + float(p.arm_deploy_rise_mm)
+        pad_top_z = z_tray + float(p.lower_shell_height_mm) - 12.0 + 11.0
+        tip_x = turret_x - float(p.arm_link1_mm) - float(p.arm_link2_mm)
         bodies = [
             BodySpecDef(name=root_name, parent=None, pivot_cad_mm=(0.0, 0.0, 0.0), role="base"),
             BodySpecDef(
                 name="suitcase_lid",
                 parent=root_name,
-                pivot_cad_mm=(0.0, float(p.shell_width_mm) / 2.0 - 14.0, 770.0),
+                pivot_cad_mm=(0.0, float(p.shell_width_mm) / 2.0 + 4.8, z_tray + float(p.lower_shell_height_mm) + 0.4),
                 role="articulated",
-                joints=[{"name": "clamshell_lid_hinge", "type": "hinge", "axis_cad": (-1.0, 0.0, 0.0), "range": [-math.radians(float(p.lid_open_angle_deg)), 0.05], "stiffness": 20.0, "springref": 0.02, "damping": 8.0, "armature": 0.04}],
+                joints=[
+                    {
+                        "name": "clamshell_lid_hinge",
+                        "type": "hinge",
+                        "axis_cad": (-1.0, 0.0, 0.0),
+                        "range": [-math.radians(float(p.lid_open_angle_deg)), 0.05],
+                        "stiffness": 24.0,
+                        "springref": 0.02,
+                        "damping": 9.0,
+                        "armature": 0.04,
+                    }
+                ],
             ),
             BodySpecDef(
-                name="suitcase_assist_arm",
+                name="suitcase_arm_mast",
                 parent=root_name,
-                pivot_cad_mm=(float(p.shell_length_mm) / 2.0 - 44.0, float(p.shell_width_mm) / 2.0 - 38.0, 820.0),
+                pivot_cad_mm=(turret_x, turret_y, post_base_z + 80.0),
+                role="articulated",
+                joints=[
+                    {
+                        "name": "arm_mast_z",
+                        "type": "slide",
+                        "axis_cad": (0.0, 0.0, 1.0),
+                        "range": [-0.08, 0.02],
+                        "stiffness": 100.0,
+                        "springref": 0.09,
+                        "damping": 12.0,
+                        "armature": 0.02,
+                    }
+                ],
+                actuator={
+                    "name": "arm_mast_drive",
+                    "joint": "arm_mast_z",
+                    "kind": "position",
+                    "kp": 440.0,
+                    "kv": 20.0,
+                    "forcerange": [-38.0, 38.0],
+                    "ctrlrange": [-0.08, 0.02],
+                },
+            ),
+            BodySpecDef(
+                name="suitcase_arm_swing_head",
+                parent="suitcase_arm_mast",
+                pivot_cad_mm=(turret_x, turret_y, mast_z_top),
                 role="effector",
-                joints=[{"name": "arm_mast_z", "type": "slide", "axis_cad": (0.0, 0.0, 1.0), "range": [0.0, float(p.arm_deploy_rise_mm) * 0.001], "stiffness": 180.0, "springref": 0.04, "damping": 12.0, "armature": 0.02}],
-                actuator={"name": "arm_mast_drive", "joint": "arm_mast_z", "kind": "position", "kp": 280.0, "kv": 22.0, "forcerange": [-40.0, 40.0], "ctrlrange": [0.0, float(p.arm_deploy_rise_mm) * 0.001]},
+                joints=[
+                    {
+                        "name": "arm_yaw_hinge",
+                        "type": "hinge",
+                        "axis_cad": (0.0, 0.0, 1.0),
+                        "range": [0.0, 1.15],
+                        "stiffness": 5.5,
+                        "springref": -0.14,
+                        "damping": 2.6,
+                        "armature": 0.015,
+                    }
+                ],
+                actuator={
+                    "name": "arm_yaw_drive",
+                    "joint": "arm_yaw_hinge",
+                    "kind": "position",
+                    "kp": 34.0,
+                    "kv": 5.5,
+                    "forcerange": [-5.0, 5.0],
+                    "ctrlrange": [0.0, 1.15],
+                },
+                force_sensor_site_cad_mm=(tip_x, turret_y, mast_z_top + 10.0),
+                touch_sensor_size_m=(0.04, 0.05, 0.02),
             ),
         ]
 
         def assign(pt: PartNode) -> str:
             if pt.subsystem == "suitcase_lid" and pt.moving:
                 return "suitcase_lid"
-            if pt.subsystem == "assist_arm" and pt.moving:
-                return "suitcase_assist_arm"
+            if pt.name == "assist_arm_telescoping_mast":
+                return "suitcase_arm_mast"
+            if pt.subsystem == "assist_arm" and pt.moving and pt.name != "assist_arm_corner_turret":
+                return "suitcase_arm_swing_head"
             return root_name
 
         return MachineKinematicPlan(
             machine_id=mid,
             compile_pose=pose,
-            bed_top_z_cad_mm=790.0,
-            pelvis_xy_cad_mm=(60.0, 0.0),
+            bed_top_z_cad_mm=pad_top_z,
+            pelvis_xy_cad_mm=(45.0, -34.0),
             bed_pad_size_cad_mm=(720.0, 320.0),
             bodies=bodies,
             part_assign_fn=assign,
-            exclude_pairs=[("suitcase_lid", "suitcase_assist_arm")],
-            power_loss_retract_joints=[("arm_mast_z", +1)],
-            intrusion_target_cad_mm=(60.0, 0.0, 880.0),
+            exclude_pairs=[
+                ("suitcase_lid", "suitcase_arm_mast"),
+                ("suitcase_lid", "suitcase_arm_swing_head"),
+                ("suitcase_arm_mast", root_name),
+            ],
+            power_loss_retract_joints=[("arm_mast_z", +1), ("arm_yaw_hinge", -1)],
+            intrusion_target_cad_mm=(60.0, -20.0, pad_top_z + 185.0),
+            has_magnetic_breakaway=False,
         )
 
     if mid == "m07":
         h = float(p.deck_height_mm)
-        pose = MachinePose(phase="compile_ready", t=0.0, dof_values=dict(phases[0].start_pose))
-        cx = float(phases[0].start_pose.get("carriage_x_mm", 0.0))
+        pose = MachinePose(phase="compile_ready", t=0.0, dof_values=dict(phases[0].end_pose))
+        cx = float(phases[0].end_pose.get("carriage_x_mm", 0.0))
+        work_y = -155.0
+        rail_shaft_z = float(p.rail_height_mm) - 22.0
+        mast_bot = (rail_shaft_z - 32.4) - 160.0
+        bc_z = mast_bot - 18.2
         z_max_m = float(p.z_plunge_max_mm) * 0.001
         bodies = [
             BodySpecDef(name=root_name, parent=None, pivot_cad_mm=(0.0, 0.0, 0.0), role="base"),
             BodySpecDef(
                 name="shared_overhead_carriage",
                 parent=root_name,
-                pivot_cad_mm=(cx, 0.0, float(p.rail_height_mm)),
+                pivot_cad_mm=(cx, work_y, rail_shaft_z - 25.2),
                 role="articulated",
-                joints=[{"name": "shared_carriage_x", "type": "slide", "axis_cad": (1.0, 0.0, 0.0), "range": [-0.8, 0.8], "stiffness": 2.0, "springref": 0.0, "damping": 26.0, "armature": 0.1}],
-                actuator={"name": "carriage_x_drive", "joint": "shared_carriage_x", "kind": "position", "kp": 300.0, "kv": 42.0, "forcerange": [-65.0, 65.0], "ctrlrange": [-0.8, 0.8]},
+                joints=[
+                    {
+                        "name": "shared_carriage_x",
+                        "type": "slide",
+                        "axis_cad": (1.0, 0.0, 0.0),
+                        "range": [-0.14, 0.14],
+                        "stiffness": 4.0,
+                        "springref": 0.0,
+                        "damping": 26.0,
+                        "armature": 0.08,
+                    }
+                ],
+                actuator={
+                    "name": "carriage_x_drive",
+                    "joint": "shared_carriage_x",
+                    "kind": "position",
+                    "kp": 300.0,
+                    "kv": 42.0,
+                    "forcerange": [-65.0, 65.0],
+                    "ctrlrange": [-0.14, 0.14],
+                },
             ),
             BodySpecDef(
-                name="shared_z_toolhead",
+                name="shared_z_mast",
                 parent="shared_overhead_carriage",
-                pivot_cad_mm=(cx, 0.0, float(p.rail_height_mm) - 180.0),
+                pivot_cad_mm=(cx, work_y, bc_z + 18.2),
                 role="effector",
-                joints=[{"name": "shared_mast_z", "type": "slide", "axis_cad": (0.0, 0.0, -1.0), "range": [0.0, z_max_m], "stiffness": 460.0, "springref": -0.16, "damping": 20.0, "armature": 0.05}],
-                actuator={"name": "mast_z_drive", "joint": "shared_mast_z", "kind": "position", "kp": 840.0, "kv": 42.0, "forcerange": [-135.0, 135.0], "ctrlrange": [0.0, z_max_m]},
+                joints=[
+                    {
+                        "name": "shared_mast_z",
+                        "type": "slide",
+                        "axis_cad": (0.0, 0.0, -1.0),
+                        "range": [0.0, z_max_m],
+                        # Upward spring return force (>2x gravity) retracts Z-mast UPWARD on power loss
+                        "stiffness": 280.0,
+                        "springref": -0.12,
+                        "damping": 20.0,
+                        "armature": 0.06,
+                    }
+                ],
+                actuator={
+                    "name": "mast_z_drive",
+                    "joint": "shared_mast_z",
+                    "kind": "position",
+                    "kp": 1050.0,
+                    "kv": 44.0,
+                    "forcerange": [-150.0, 150.0],
+                    "ctrlrange": [0.0, z_max_m],
+                },
+            ),
+            BodySpecDef(
+                name="shared_breakaway_toolhead",
+                parent="shared_z_mast",
+                pivot_cad_mm=(cx, work_y, bc_z),
+                role="breakaway",
+                joints=[
+                    {
+                        "name": "shared_breakaway_z",
+                        "type": "slide",
+                        "axis_cad": (0.0, 0.0, 1.0),
+                        "range": [0.0, 0.14],
+                        "stiffness": 25.0,
+                        "springref": 0.0,
+                        "damping": 8.0,
+                        "armature": 0.01,
+                    },
+                    {
+                        "name": "shared_breakaway_tilt",
+                        "type": "hinge",
+                        "axis_cad": (0.0, 1.0, 0.0),
+                        "range": [-0.85, 0.85],
+                        "stiffness": 2.0,
+                        "springref": 0.0,
+                        "damping": 0.8,
+                        "armature": 0.005,
+                    },
+                ],
+                breakaway_weld={
+                    "name": "m07_magnetic_breakaway_weld",
+                    "threshold_n": 12.0,
+                    "body1": "shared_z_mast",
+                    "body2": "shared_breakaway_toolhead",
+                },
+                force_sensor_site_cad_mm=(cx, work_y, bc_z - 55.0),
+                touch_sensor_size_m=(0.06, 0.08, 0.02),
             ),
         ]
 
         def assign(pt: PartNode) -> str:
             if pt.name.startswith(("shared_carriage_", "shared_overhead_carriage", "shared_z_retract_")):
                 return "shared_overhead_carriage"
-            if pt.subsystem in ("shared_toolhead", "wipe_web_cassette") or pt.name.startswith(("shared_z_plunge_", "shared_breakaway_")):
-                return "shared_z_toolhead"
+            if pt.name in ("shared_z_plunge_mast", "shared_breakaway_upper_flange"):
+                return "shared_z_mast"
+            if pt.subsystem in ("shared_toolhead", "wipe_web_cassette") or pt.name.startswith("shared_breakaway_"):
+                return "shared_breakaway_toolhead"
             return root_name
 
         return MachineKinematicPlan(
             machine_id=mid,
             compile_pose=pose,
             bed_top_z_cad_mm=h + 38.2,
-            pelvis_xy_cad_mm=(cx, 0.0),
+            pelvis_xy_cad_mm=(cx, -155.0),
             bed_pad_size_cad_mm=(float(p.bay_pitch_mm) - 120.0, 420.0),
             bodies=bodies,
             part_assign_fn=assign,
-            exclude_pairs=[("shared_z_toolhead", root_name)],
+            exclude_pairs=[
+                ("shared_overhead_carriage", root_name),
+                ("shared_z_mast", root_name),
+                ("shared_z_mast", "shared_overhead_carriage"),
+            ],
             power_loss_retract_joints=[("shared_mast_z", -1)],
-            intrusion_target_cad_mm=(cx, 0.0, h + 210.0),
-            has_magnetic_breakaway=False,
+            intrusion_target_cad_mm=(cx, work_y, bc_z - 125.0),
+            has_magnetic_breakaway=True,
+            breakaway_threshold_n=12.0,
+            phantom_yaw_deg=-90.0,
         )
 
     if mid == "m10":
         h = float(p.roller_bed_height_mm)
-        pose = MachinePose(phase="compile_ready", t=0.0, dof_values=dict(phases[0].start_pose))
-        px = float(phases[0].start_pose.get("pallet_x_mm", 0.0))
+        pose = MachinePose(phase="compile_ready", t=0.0, dof_values=dict(phases[3].start_pose))
+        px = float(phases[3].start_pose.get("pallet_x_mm", 370.0))
+        work_y = -155.0
+        rod_bot = float(p.arch_height_mm) - 134.0
+        bc_z = rod_bot - 18.2
         z_max_m = float(p.head_plunge_max_mm) * 0.001
+        pad_top_z = h - 1.0 + float(p.roller_diameter_mm) / 2.0 + 44.6
         bodies = [
             BodySpecDef(name=root_name, parent=None, pivot_cad_mm=(0.0, 0.0, 0.0), role="base"),
             BodySpecDef(
@@ -2446,38 +2786,120 @@ def _build_kinematic_plan(machine_id: str, params: BaseMachineParams, builder: A
                 parent=root_name,
                 pivot_cad_mm=(px, 0.0, h + 30.0),
                 role="bed",
-                joints=[{"name": "pallet_transfer_x", "type": "slide", "axis_cad": (1.0, 0.0, 0.0), "range": [-0.2, 2.2], "stiffness": 2.0, "springref": 0.0, "damping": 30.0, "armature": 0.12}],
-                actuator={"name": "roller_bed_drive", "joint": "pallet_transfer_x", "kind": "position", "kp": 340.0, "kv": 48.0, "forcerange": [-75.0, 75.0], "ctrlrange": [-0.2, 2.2]},
+                joints=[
+                    {
+                        "name": "pallet_transfer_x",
+                        "type": "slide",
+                        "axis_cad": (1.0, 0.0, 0.0),
+                        "range": [-0.18, 0.18],
+                        "stiffness": 18.0,
+                        "springref": 0.0,
+                        "damping": 36.0,
+                        "armature": 0.12,
+                    }
+                ],
+                actuator={
+                    "name": "roller_bed_drive",
+                    "joint": "pallet_transfer_x",
+                    "kind": "position",
+                    "kp": 340.0,
+                    "kv": 48.0,
+                    "forcerange": [-75.0, 75.0],
+                    "ctrlrange": [-0.18, 0.18],
+                },
             ),
             BodySpecDef(
-                name="arch3_clean_head",
+                name="arch3_clean_mast",
                 parent=root_name,
-                pivot_cad_mm=(400.0, 0.0, float(p.arch_height_mm) - 180.0),
+                pivot_cad_mm=(px, work_y, bc_z + 18.2),
                 role="effector",
-                joints=[{"name": "arch3_clean_z", "type": "slide", "axis_cad": (0.0, 0.0, -1.0), "range": [0.0, z_max_m], "stiffness": 420.0, "springref": -0.15, "damping": 20.0, "armature": 0.05}],
-                actuator={"name": "arch3_clean_drive", "joint": "arch3_clean_z", "kind": "position", "kp": 780.0, "kv": 40.0, "forcerange": [-120.0, 120.0], "ctrlrange": [0.0, z_max_m]},
+                joints=[
+                    {
+                        "name": "arch3_clean_z",
+                        "type": "slide",
+                        "axis_cad": (0.0, 0.0, -1.0),
+                        "range": [0.0, z_max_m],
+                        # Upward spring return force (>2x gravity) retracts Arch 3 head UPWARD on power loss
+                        "stiffness": 280.0,
+                        "springref": -0.12,
+                        "damping": 20.0,
+                        "armature": 0.05,
+                    }
+                ],
+                actuator={
+                    "name": "arch3_clean_drive",
+                    "joint": "arch3_clean_z",
+                    "kind": "position",
+                    "kp": 1020.0,
+                    "kv": 44.0,
+                    "forcerange": [-145.0, 145.0],
+                    "ctrlrange": [0.0, z_max_m],
+                },
+            ),
+            BodySpecDef(
+                name="arch3_breakaway_head",
+                parent="arch3_clean_mast",
+                pivot_cad_mm=(px, work_y, bc_z),
+                role="breakaway",
+                joints=[
+                    {
+                        "name": "arch3_breakaway_z",
+                        "type": "slide",
+                        "axis_cad": (0.0, 0.0, 1.0),
+                        "range": [0.0, 0.14],
+                        "stiffness": 25.0,
+                        "springref": 0.0,
+                        "damping": 8.0,
+                        "armature": 0.01,
+                    },
+                    {
+                        "name": "arch3_breakaway_tilt",
+                        "type": "hinge",
+                        "axis_cad": (0.0, 1.0, 0.0),
+                        "range": [-0.85, 0.85],
+                        "stiffness": 2.0,
+                        "springref": 0.0,
+                        "damping": 0.8,
+                        "armature": 0.005,
+                    },
+                ],
+                breakaway_weld={
+                    "name": "m10_arch3_magnetic_breakaway_weld",
+                    "threshold_n": 12.0,
+                    "body1": "arch3_clean_mast",
+                    "body2": "arch3_breakaway_head",
+                },
+                force_sensor_site_cad_mm=(px, work_y, bc_z - 55.0),
+                touch_sensor_size_m=(0.06, 0.08, 0.02),
             ),
         ]
 
         def assign(pt: PartNode) -> str:
             if pt.subsystem == "cradle_pallet":
                 return "indexed_cradle_pallet"
-            if pt.name.startswith("arch3_") and pt.moving:
-                return "arch3_clean_head"
+            if pt.name in ("arch3_clean_plunge_rod", "arch3_clean_breakaway_upper_flange"):
+                return "arch3_clean_mast"
+            if pt.name.startswith(("arch3_clean_", "arch3_wipe_", "arch3_washdry_")) and pt.moving:
+                return "arch3_breakaway_head"
             return root_name
 
         return MachineKinematicPlan(
             machine_id=mid,
             compile_pose=pose,
-            bed_top_z_cad_mm=h + 40.6,
-            pelvis_xy_cad_mm=(px, 0.0),
+            bed_top_z_cad_mm=pad_top_z,
+            pelvis_xy_cad_mm=(px, -155.0),
             bed_pad_size_cad_mm=(760.0, 440.0),
             bodies=bodies,
             part_assign_fn=assign,
-            exclude_pairs=[("arch3_clean_head", "indexed_cradle_pallet")],
+            exclude_pairs=[
+                ("arch3_clean_mast", root_name),
+                ("indexed_cradle_pallet", root_name),
+            ],
             power_loss_retract_joints=[("arch3_clean_z", -1)],
-            intrusion_target_cad_mm=(400.0, 0.0, h + 210.0),
-            has_magnetic_breakaway=False,
+            intrusion_target_cad_mm=(px, work_y, bc_z - 120.0),
+            has_magnetic_breakaway=True,
+            breakaway_threshold_n=12.0,
+            phantom_yaw_deg=-90.0,
         )
 
     raise KeyError(f"No MuJoCo kinematic plan registered for machine {machine_id!r}")
@@ -2939,6 +3361,7 @@ def _compile_machine_mjcf_staged(
         "breakaway_welds": breakaway_welds,
         "power_loss_retract_joints": [[jn, sgn] for jn, sgn in plan.power_loss_retract_joints],
         "bladder_pressure_cap_kpa": plan.bladder_pressure_cap_kpa,
+        "phantom_yaw_deg": float(plan.phantom_yaw_deg),
     }
     spec.add_text(name="diaper_machine_meta", data=json.dumps(meta_payload, separators=(",", ":")))
 
@@ -2985,6 +3408,7 @@ def _compile_machine_mjcf_staged(
         power_loss_retract_joints=list(plan.power_loss_retract_joints),
         has_spatial_tendons=bool(plan.tendons),
         bladder_pressure_cap_kpa=plan.bladder_pressure_cap_kpa,
+        phantom_yaw_deg=float(plan.phantom_yaw_deg),
         metadata=meta_payload,
     )
 

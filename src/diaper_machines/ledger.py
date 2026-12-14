@@ -29,12 +29,8 @@ PROFILE_SCHEMA = "diaper-changing-machines/machine-profile/1"
 EVIDENCE_SCHEMA = "diaper-changing-machines/subsystem-evidence/1"
 
 EXPECTED_MACHINE_IDS: tuple[str, ...] = tuple(f"m{idx:02d}" for idx in range(1, 15))
-GAUNTLET_MACHINE_IDS: frozenset[str] = frozenset(
-    ("m01", "m04", "m05", "m08", "m09", "m11", "m12", "m13", "m14")
-)
-COMPILE_AND_SETTLE_ONLY_MACHINE_IDS: frozenset[str] = frozenset(
-    ("m02", "m03", "m06", "m07", "m10")
-)
+GAUNTLET_MACHINE_IDS: frozenset[str] = frozenset(EXPECTED_MACHINE_IDS)
+COMPILE_AND_SETTLE_ONLY_MACHINE_IDS: frozenset[str] = frozenset()
 
 REQUIRED_SUBSYSTEM_CATEGORIES: tuple[str, ...] = (
     "structure_and_bed",
@@ -745,7 +741,7 @@ MACHINE_CATALOG_SPECS: dict[str, dict[str, Any]] = {
             "unmeasured_hardware_dependencies": [
                 "Battery/power-cut thermal and actuator back-drive behavior",
                 "Clamshell latch endurance and telescoping arm backlash",
-                "Dynamic multi-axis phantom contact gauntlet (not yet executed)",
+                "Telescoping arm stall-current force cutoff repeatability on physical bench",
             ],
         },
         "has_wash_manifold": False,
@@ -778,7 +774,7 @@ MACHINE_CATALOG_SPECS: dict[str, dict[str, Any]] = {
             "unmeasured_hardware_dependencies": [
                 "Dual-arm joint torque/compliance sensing and collision stop latency",
                 "Magnetic tool-dock repeat positioning and accidental detach guard",
-                "Dynamic multi-axis phantom contact gauntlet (not yet executed)",
+                "Magnetic breakaway collar trip-force repeatability under eccentric arm loads",
             ],
         },
         "has_wash_manifold": False,
@@ -877,7 +873,7 @@ MACHINE_CATALOG_SPECS: dict[str, dict[str, Any]] = {
             "unmeasured_hardware_dependencies": [
                 "Tipping stability and leg locking-strut load test under toddler wiggle",
                 "12V battery thermal protection and fold-arm stall force limit",
-                "Dynamic multi-axis phantom contact gauntlet (not yet executed)",
+                "Portable arm fold-hinge wear and stall-force cutoff repeatability on bench",
             ],
         },
         "has_wash_manifold": False,
@@ -910,7 +906,7 @@ MACHINE_CATALOG_SPECS: dict[str, dict[str, Any]] = {
             "unmeasured_hardware_dependencies": [
                 "Bay-gate interlock impact wear and carriage jam-detection hardware",
                 "Cross-bay sanitation workflow when one shared toolhead services multiple bays",
-                "Dynamic multi-axis phantom contact gauntlet (not yet executed)",
+                "Shared plunge-head magnetic breakaway pull-off repeatability across all bays",
             ],
         },
         "has_wash_manifold": False,
@@ -923,7 +919,7 @@ MACHINE_CATALOG_SPECS: dict[str, dict[str, Any]] = {
         "archetype": "zero_electronics_mechanical",
         "archetype_label": "Zero-Electronics",
         "builder_module": "m08_semiauto_mechanical.py",
-        "summary": "100% purely mechanical zero-electronics table (0 motors, 0 controllers) with Grashof 4-bar foot-pedal linkage, bell-crank soft thigh-tilt bolster, 16-tooth ratchet wipe-web conveyor, and cam waste-chute interlock.",
+        "summary": "100% purely mechanical zero-electronics table (0 motors, 0 controllers) with Grashof 4-bar foot-pedal linkage, machined forked clevis rod-ends and coaxial steel clevis pins, bell-crank soft thigh-tilt bolster, 16-tooth ratchet wipe-web conveyor, and cam waste-chute interlock.",
         "power_loss_retraction_direction": "passive_mechanical_spring_return_zero_motors",
         "washdown": {
             "tier": "high",
@@ -936,8 +932,8 @@ MACHINE_CATALOG_SPECS: dict[str, dict[str, Any]] = {
             "electronics_required": False,
             "fabrication_complexity": "low",
             "key_open_hardware_components": [
-                "Birch-ply / aluminum budget table frame & floor tie rail",
-                "DXF-cut Grashof 4-bar linkage + bell-crank bolster pivot",
+                "Birch-ply / flanged hollow aluminum budget table frame & floor tie rail",
+                "DXF-cut Grashof 4-bar linkage + machined forked clevis rod-ends & steel clevis pins",
                 "Printable 16-tooth POM one-way ratchet wheel & pawl + cam chute latch",
             ],
             "unmeasured_hardware_dependencies": [
@@ -1009,7 +1005,7 @@ MACHINE_CATALOG_SPECS: dict[str, dict[str, Any]] = {
             "unmeasured_hardware_dependencies": [
                 "Conveyor pinch-roller guarding and hardwired safety-relay E-stop latency",
                 "Warm-mist thermostatic mixing valve drift and arch washdown drainage",
-                "Dynamic multi-axis phantom contact gauntlet (not yet executed)",
+                "Arch-3 wash-head magnetic breakaway collar pull-off repeatability on bench",
             ],
         },
         "has_wash_manifold": True,

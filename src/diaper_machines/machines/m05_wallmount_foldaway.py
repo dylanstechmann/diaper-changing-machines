@@ -53,6 +53,7 @@ from diaper_machines.subsystems._geom import (
     cylinder_along,
     dogbone_link_profile,
     extruded_polygon,
+    hollow_cabinet_box,
     hollow_cylinder_along,
     rounded_plate,
 )
@@ -401,7 +402,7 @@ class M05WallMountBuilder:
             )
         )
 
-        # Perimeter slim cabinet surround trim (clean butt joints: sides stop 0.5 mm short of caps!)
+        # Perimeter slim hollow aluminum cabinet surround channels (clean butt joints: sides stop 0.5 mm short of caps!)
         side_d = 132.0
         side_y = -(bp_t + side_d / 2.0 + 0.2)
         for side, sx in (("left", -1.0), ("right", 1.0)):
@@ -409,11 +410,11 @@ class M05WallMountBuilder:
             parts.append(
                 PartNode(
                     name=sw,
-                    shape=cq.Workplane("XY").box(22.0, side_d, ch - 45.0).val(),
+                    shape=hollow_cabinet_box(22.0, side_d, ch - 45.0, wall_mm=3.5, corner_r_mm=3.0, open_face="rear", flange_mm=14.0),
                     location=make_location((sx * (cw / 2.0 - 11.0), side_y, cz_mid)),
                     category="fabricated-study",
                     material="aluminum_6061",
-                    description=f"Slim cabinet side flange ({side})",
+                    description=f"Slim hollow aluminum cabinet side channel ({side})",
                     color=(0.82, 0.85, 0.88),
                     subsystem="wall_cabinet",
                 )
@@ -425,11 +426,11 @@ class M05WallMountBuilder:
             parts.append(
                 PartNode(
                     name=cap,
-                    shape=cq.Workplane("XY").box(cw, side_d, 22.0).val(),
+                    shape=hollow_cabinet_box(cw, side_d, 22.0, wall_mm=3.5, corner_r_mm=3.0, open_face="rear", flange_mm=14.0),
                     location=make_location((0.0, side_y, zc)),
                     category="fabricated-study",
                     material="aluminum_6061",
-                    description=f"Slim cabinet {end_n} cap",
+                    description=f"Slim hollow aluminum cabinet {end_n} cap",
                     color=(0.82, 0.85, 0.88),
                     subsystem="wall_cabinet",
                 )

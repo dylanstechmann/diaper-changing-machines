@@ -50,6 +50,7 @@ from diaper_machines.subsystems._geom import (
     box_solid,
     cylinder_along,
     hollow_tube,
+    pocketed_plate,
     rounded_plate,
 )
 
@@ -298,11 +299,11 @@ class M13CArmOrbitalBuilder:
         parts.append(
             PartNode(
                 name=subdeck_n,
-                shape=rounded_plate(w, d, subdeck_t, corner_r_mm=10.0),
+                shape=pocketed_plate(w, d, subdeck_t, corner_r_mm=10.0, rim_mm=42.0, skin_t_mm=4.0, n_x=3, n_y=2, rib_mm=18.0),
                 location=make_location((0.0, 0.0, h - subdeck_t / 2.0)),
                 category="fabricated-study",
                 material="aluminum_6061",
-                description="Structural pedestal top sub-deck supporting normalized changing bed",
+                description="Pocketed lightweight pedestal top sub-deck supporting normalized changing bed",
                 color=(0.76, 0.80, 0.84),
                 subsystem="chassis",
             )
@@ -318,11 +319,11 @@ class M13CArmOrbitalBuilder:
         parts.append(
             PartNode(
                 name=shelf_n,
-                shape=rounded_plate(500.0, d - 2.0 * f + 24.0, 6.0, corner_r_mm=8.0),
+                shape=pocketed_plate(500.0, d - 2.0 * f + 24.0, 6.0, corner_r_mm=8.0, rim_mm=34.0, skin_t_mm=2.5, n_x=2, n_y=2, rib_mm=16.0),
                 location=make_location((-220.0, 0.0, shelf_z)),
                 category="fabricated-study",
                 material="aluminum_6061",
-                description="Left lower cabinet shelf keeping right-rear C-arm counterweight arc clear",
+                description="Ribbed left lower cabinet shelf keeping right-rear C-arm counterweight arc clear",
                 color=(0.70, 0.74, 0.78),
                 subsystem="chassis",
             )

@@ -48,7 +48,7 @@
       "joint_count": 4,
       "actuator_count": 3,
       "bom_part_count": 81,
-      "printable_part_count": 19,
+      "printable_part_count": 17,
       "connectivity_components": 1,
       "floor_clip_count": 0,
       "stowed_footprint_mm": [
@@ -61,7 +61,7 @@
         681.1,
         1256.5
       ],
-      "total_estimated_mass_kg": 79.884,
+      "total_estimated_mass_kg": 51.565,
       "moving_mass_kg": 1.689,
       "moving_mass_in_occupant_zone_kg": 1.689,
       "min_moving_clearance_mm": 2.2,
@@ -88,7 +88,7 @@
         681.1,
         1256.5
       ],
-      "total_estimated_mass_kg": 79.886,
+      "total_estimated_mass_kg": 51.567,
       "moving_mass_kg": 1.691,
       "moving_mass_in_occupant_zone_kg": 1.691,
       "min_moving_clearance_mm": 2.2,
@@ -143,8 +143,8 @@
   },
   "simulation_summary": {
     "mjcf_compiled": true,
-    "mjcf_bom_mass_kg": 79.884,
-    "mjcf_compiled_mass_kg": 79.884,
+    "mjcf_bom_mass_kg": 51.5651,
+    "mjcf_compiled_mass_kg": 51.5651,
     "mjcf_visual_geom_count": 44,
     "mjcf_collision_geom_count": 107,
     "mjcf_max_collision_hull_verts": 63,
@@ -163,7 +163,7 @@
     "gauntlet_total_scenarios": 18,
     "peak_simulated_phantom_contact_force_n": 0.0,
     "peak_simulated_phantom_shear_force_n": 0.0,
-    "peak_simulated_bolster_force_n": 14.298,
+    "peak_simulated_bolster_force_n": 64.231,
     "peak_simulated_pinch_opposing_force_n": 0.0,
     "peak_simulated_intrusion_obstacle_force_n": 4.689,
     "peak_simulated_post_trip_obstacle_force_n": 1.202,

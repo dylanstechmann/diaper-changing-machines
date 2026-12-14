@@ -58,10 +58,10 @@
       ],
       "deployed_footprint_mm": [
         1029.0,
-        569.4,
+        524.4,
         336.0
       ],
-      "total_estimated_mass_kg": 33.258,
+      "total_estimated_mass_kg": 26.215,
       "moving_mass_kg": 1.476,
       "moving_mass_in_occupant_zone_kg": 0.0,
       "min_moving_clearance_mm": 4.89,
@@ -85,10 +85,10 @@
       ],
       "deployed_footprint_mm": [
         1029.0,
-        569.4,
+        524.4,
         336.0
       ],
-      "total_estimated_mass_kg": 33.254,
+      "total_estimated_mass_kg": 26.211,
       "moving_mass_kg": 1.472,
       "moving_mass_in_occupant_zone_kg": 0.0,
       "min_moving_clearance_mm": 4.89,
@@ -139,14 +139,14 @@
   },
   "simulation_summary": {
     "mjcf_compiled": true,
-    "mjcf_bom_mass_kg": 33.2578,
-    "mjcf_compiled_mass_kg": 33.2579,
+    "mjcf_bom_mass_kg": 26.2154,
+    "mjcf_compiled_mass_kg": 26.2154,
     "mjcf_visual_geom_count": 42,
     "mjcf_collision_geom_count": 97,
     "mjcf_max_collision_hull_verts": 64,
     "mjcf_motors_off_settle_status": "pass",
     "mjcf_audit_status": "pass",
-    "osmesa_keyframe_rendered": false,
+    "osmesa_keyframe_rendered": true,
     "gauntlet_scope": "full_gauntlet_3_phantom_sizes",
     "gauntlet_phantom_sizes_tested": [
       "newborn_p05",

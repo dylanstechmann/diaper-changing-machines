@@ -100,14 +100,37 @@ class StdlibLedgerAndBenchmarkTests(unittest.TestCase):
             with self.assertRaises(SchemaValidationError):
                 validate_machine_profile(bad)
 
-        # 2. Inventing dynamic gauntlet numbers on a compile_and_settle_only machine
+        # 2. Inventing dynamic gauntlet numbers on a synthetic compile_and_settle_only machine
         prof_m02 = load_machine_profile(ROOT, "m02")
-        bad_force = copy.deepcopy(prof_m02)
+        synth_compile_only = copy.deepcopy(prof_m02)
+        synth_sim = synth_compile_only["simulation_summary"]
+        synth_sim["gauntlet_scope"] = "compile_and_settle_only"
+        synth_sim["gauntlet_phantom_sizes_tested"] = []
+        for field_name in (
+            "gauntlet_passed_runs",
+            "gauntlet_total_runs",
+            "gauntlet_passed_scenarios",
+            "gauntlet_total_scenarios",
+            "peak_simulated_phantom_contact_force_n",
+            "peak_simulated_phantom_shear_force_n",
+            "peak_simulated_bolster_force_n",
+            "peak_simulated_pinch_opposing_force_n",
+            "peak_simulated_intrusion_obstacle_force_n",
+            "peak_simulated_post_trip_obstacle_force_n",
+            "min_simulated_head_clearance_mm",
+            "min_simulated_torso_clearance_mm",
+            "power_loss_retraction_sim_verified",
+            "intrusion_fault_sim_verified",
+        ):
+            synth_sim[field_name] = None
+        validate_machine_profile(synth_compile_only)
+
+        bad_force = copy.deepcopy(synth_compile_only)
         bad_force["simulation_summary"]["peak_simulated_phantom_contact_force_n"] = 4.2
         with self.assertRaises(SchemaValidationError):
             validate_machine_profile(bad_force)
 
-        bad_runs = copy.deepcopy(prof_m02)
+        bad_runs = copy.deepcopy(synth_compile_only)
         bad_runs["simulation_summary"]["gauntlet_passed_runs"] = 3
         with self.assertRaises(SchemaValidationError):
             validate_machine_profile(bad_runs)
@@ -168,31 +191,47 @@ class StdlibLedgerAndBenchmarkTests(unittest.TestCase):
         with self.assertRaises(SchemaValidationError):
             validate_subsystem_evidence(bad_gate_agent)
 
-        # 7. Compile-and-settle-only ledgers must not overclaim SafetyMonitorRig or diaper MuJoCo simulation
-        for mid in COMPILE_AND_SETTLE_ONLY_MACHINE_IDS:
-            ev = load_subsystem_evidence(ROOT, mid)
-            self.assertEqual(
-                ev["subsystems"]["diaper_and_waste"][0]["simulation_verification"]["status"],
-                "verified_in_cad_only",
-            )
-            self.assertNotIn(
-                "non-masked MuJoCo collision monitoring",
-                ev["subsystems"]["sensing_and_interlocks"][0]["simulation_verification"]["scope_note"],
-            )
-
-        # 8. Cross-file ledger validation rejects pinch_force_limit simulated_pass on compile_and_settle_only machine
+        # 7. Cross-file ledger validation rejects pinch_force_limit simulated_pass on a synthetic compile_and_settle_only profile
         from unittest import mock
+
+        synth_m02_prof = load_machine_profile(ROOT, "m02")
+        synth_m02_prof["simulation_summary"]["gauntlet_scope"] = "compile_and_settle_only"
+        synth_m02_prof["simulation_summary"]["gauntlet_phantom_sizes_tested"] = []
+        for field_name in (
+            "gauntlet_passed_runs",
+            "gauntlet_total_runs",
+            "gauntlet_passed_scenarios",
+            "gauntlet_total_scenarios",
+            "peak_simulated_phantom_contact_force_n",
+            "peak_simulated_phantom_shear_force_n",
+            "peak_simulated_bolster_force_n",
+            "peak_simulated_pinch_opposing_force_n",
+            "peak_simulated_intrusion_obstacle_force_n",
+            "peak_simulated_post_trip_obstacle_force_n",
+            "min_simulated_head_clearance_mm",
+            "min_simulated_torso_clearance_mm",
+            "power_loss_retraction_sim_verified",
+            "intrusion_fault_sim_verified",
+        ):
+            synth_m02_prof["simulation_summary"][field_name] = None
 
         bad_m02_evid = load_subsystem_evidence(ROOT, "m02")
         bad_m02_evid["protective_functions_and_stopping"]["functions"]["pinch_force_limit"]["simulation_check"][
             "status"
         ] = "simulated_pass"
-        orig_load = load_subsystem_evidence
+        orig_load_prof = load_machine_profile
+        orig_load_evid = load_subsystem_evidence
 
-        def _patched_load(root_path: Path, mid: str):
-            return bad_m02_evid if mid == "m02" else orig_load(root_path, mid)
+        def _patched_load_prof(root_path: Path, mid: str):
+            return synth_m02_prof if mid == "m02" else orig_load_prof(root_path, mid)
 
-        with mock.patch("diaper_machines.ledger.load_subsystem_evidence", side_effect=_patched_load):
+        def _patched_load_evid(root_path: Path, mid: str):
+            return bad_m02_evid if mid == "m02" else orig_load_evid(root_path, mid)
+
+        with (
+            mock.patch("diaper_machines.ledger.load_machine_profile", side_effect=_patched_load_prof),
+            mock.patch("diaper_machines.ledger.load_subsystem_evidence", side_effect=_patched_load_evid),
+        ):
             with self.assertRaises(SchemaValidationError):
                 validate_all_machine_ledgers(ROOT)
 
@@ -207,10 +246,10 @@ class StdlibLedgerAndBenchmarkTests(unittest.TestCase):
 
         self.assertEqual(existing["schema"], BENCHMARK_SCHEMA)
         self.assertEqual(existing["catalog_counts"]["total_machines"], 14)
-        self.assertEqual(existing["catalog_counts"]["full_gauntlet_machines"], 9)
-        self.assertEqual(existing["catalog_counts"]["compile_and_settle_only_machines"], 5)
-        self.assertEqual(existing["catalog_counts"]["gauntlet_runs_passed"], 27)
-        self.assertEqual(existing["catalog_counts"]["gauntlet_runs_total"], 27)
+        self.assertEqual(existing["catalog_counts"]["full_gauntlet_machines"], 14)
+        self.assertEqual(existing["catalog_counts"]["compile_and_settle_only_machines"], 0)
+        self.assertEqual(existing["catalog_counts"]["gauntlet_runs_passed"], 42)
+        self.assertEqual(existing["catalog_counts"]["gauntlet_runs_total"], 42)
         self.assertEqual(existing["catalog_counts"]["descriptive_humanoid_references"], 2)
 
         refs = {r["reference_id"]: r for r in existing["humanoid_reference_rows"]}
@@ -266,7 +305,7 @@ class StdlibLedgerAndBenchmarkTests(unittest.TestCase):
             "machines/m11/profile.json",
             "docs/NON_HUMANOID_BENCHMARK.md",
             "https://github.com/CadQuery/cadquery",
-            "27/27 phantom runs (162/162 scenarios)",
+            "42/42 phantom runs (252/252 scenarios)",
             "Wash/Wipe/Dry cassette",
             "0.45 N/m, 9.81 m/s^2",
             json.dumps({"note": "check failed:\nsee details\nOption A:\nfirst item"}),

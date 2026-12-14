@@ -13,11 +13,26 @@ from dataclasses import dataclass, field
 from typing import Any
 
 import cadquery as cq
+from OCP.Bnd import Bnd_Box
+from OCP.BRepBndLib import BRepBndLib
 
 from .params import AssemblyGraph, ContactRule, KeepOutZone, PartNode, location_key
 
 
 def aabb_of_shape(shape: cq.Shape) -> tuple[float, float, float, float, float, float]:
+    """Compute exact analytical B-Rep AABB ignoring any cached OCCT triangulation padding."""
+    box = Bnd_Box()
+    BRepBndLib.Add_s(shape.wrapped, box, False)
+    if not box.IsVoid():
+        xmin, ymin, zmin, xmax, ymax, zmax = box.Get()
+        return (
+            float(xmin),
+            float(ymin),
+            float(zmin),
+            float(xmax),
+            float(ymax),
+            float(zmax),
+        )
     bb = shape.BoundingBox()
     return (
         float(bb.xmin),

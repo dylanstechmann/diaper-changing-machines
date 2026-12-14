@@ -61,8 +61,8 @@
         459.3,
         1134.5
       ],
-      "total_estimated_mass_kg": 16.356,
-      "moving_mass_kg": 16.356,
+      "total_estimated_mass_kg": 12.141,
+      "moving_mass_kg": 12.141,
       "moving_mass_in_occupant_zone_kg": 0.425,
       "min_moving_clearance_mm": 2.21,
       "min_head_keepout_clearance_mm": 19.0,
@@ -88,8 +88,8 @@
         459.3,
         1134.5
       ],
-      "total_estimated_mass_kg": 16.374,
-      "moving_mass_kg": 16.374,
+      "total_estimated_mass_kg": 12.159,
+      "moving_mass_kg": 12.159,
       "moving_mass_in_occupant_zone_kg": 0.425,
       "min_moving_clearance_mm": 2.21,
       "min_head_keepout_clearance_mm": 19.0,
@@ -102,6 +102,10 @@
       [
         "arm_mast_z",
         1
+      ],
+      [
+        "arm_yaw_hinge",
+        -1
       ]
     ],
     "has_magnetic_breakaway": false,
@@ -133,34 +137,38 @@
     "unmeasured_hardware_dependencies": [
       "Tipping stability and leg locking-strut load test under toddler wiggle",
       "12V battery thermal protection and fold-arm stall force limit",
-      "Dynamic multi-axis phantom contact gauntlet (not yet executed)"
+      "Portable arm fold-hinge wear and stall-force cutoff repeatability on bench"
     ]
   },
   "simulation_summary": {
     "mjcf_compiled": true,
-    "mjcf_bom_mass_kg": 17.4143,
-    "mjcf_compiled_mass_kg": 17.4143,
+    "mjcf_bom_mass_kg": 13.6385,
+    "mjcf_compiled_mass_kg": 13.6385,
     "mjcf_visual_geom_count": 22,
     "mjcf_collision_geom_count": 46,
     "mjcf_max_collision_hull_verts": 64,
     "mjcf_motors_off_settle_status": "pass",
     "mjcf_audit_status": "pass",
-    "osmesa_keyframe_rendered": false,
-    "gauntlet_scope": "compile_and_settle_only",
-    "gauntlet_phantom_sizes_tested": [],
-    "gauntlet_passed_runs": null,
-    "gauntlet_total_runs": null,
-    "gauntlet_passed_scenarios": null,
-    "gauntlet_total_scenarios": null,
-    "peak_simulated_phantom_contact_force_n": null,
-    "peak_simulated_phantom_shear_force_n": null,
-    "peak_simulated_bolster_force_n": null,
-    "peak_simulated_pinch_opposing_force_n": null,
-    "peak_simulated_intrusion_obstacle_force_n": null,
-    "peak_simulated_post_trip_obstacle_force_n": null,
-    "min_simulated_head_clearance_mm": null,
-    "min_simulated_torso_clearance_mm": null,
-    "power_loss_retraction_sim_verified": null,
-    "intrusion_fault_sim_verified": null
+    "osmesa_keyframe_rendered": true,
+    "gauntlet_scope": "full_gauntlet_3_phantom_sizes",
+    "gauntlet_phantom_sizes_tested": [
+      "newborn_p05",
+      "nominal_12m",
+      "toddler_p95"
+    ],
+    "gauntlet_passed_runs": 3,
+    "gauntlet_total_runs": 3,
+    "gauntlet_passed_scenarios": 18,
+    "gauntlet_total_scenarios": 18,
+    "peak_simulated_phantom_contact_force_n": 0.0,
+    "peak_simulated_phantom_shear_force_n": 0.0,
+    "peak_simulated_bolster_force_n": 0.0,
+    "peak_simulated_pinch_opposing_force_n": 0.0,
+    "peak_simulated_intrusion_obstacle_force_n": 23.217,
+    "peak_simulated_post_trip_obstacle_force_n": 0.0,
+    "min_simulated_head_clearance_mm": 16.75,
+    "min_simulated_torso_clearance_mm": 34.55,
+    "power_loss_retraction_sim_verified": true,
+    "intrusion_fault_sim_verified": true
   }
 }

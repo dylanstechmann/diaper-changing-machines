@@ -45,7 +45,9 @@ from diaper_machines.subsystems._geom import (
     cylinder_along,
     dogbone_link_profile,
     extruded_polygon,
+    hollow_cabinet_box,
     hollow_cylinder_along,
+    pocketed_plate,
     rounded_plate,
 )
 
@@ -478,17 +480,17 @@ class M06TravelSuitcaseBuilder:
         )
         contacts.append(ContactRule(center_pad_n, lower_n, "mating"))
 
-        # Internal center riser sitting cleanly in the 60 mm gap between the two retracted wings (x in [-30, +30])
+        # Hollow structural floor riser sitting cleanly in the 60 mm gap between the two retracted wings (x in [-30, +30])
         pad_riser_n = "suitcase_center_pad_riser"
         riser_h = (pad_z - 11.2) - (z_tray + wall + 0.2)
         parts.append(
             PartNode(
                 name=pad_riser_n,
-                shape=box_solid(52.0, pad_w - 20.0, riser_h),
+                shape=hollow_cabinet_box(52.0, pad_w - 20.0, riser_h, wall_mm=3.0, corner_r_mm=4.0, open_face="bottom", flange_mm=10.0),
                 location=make_location((0.0, pad_cy, z_tray + wall + 0.2 + riser_h / 2.0)),
                 category="fabricated-study",
                 material="aluminum_6061",
-                description="Central structural floor riser anchoring center changing pad cleanly between retracted wings",
+                description="Hollow lightweight floor riser anchoring center changing pad cleanly between retracted wings",
                 moving=True,
                 color=(0.74, 0.78, 0.82),
                 subsystem="bed_and_bolsters",
@@ -497,7 +499,7 @@ class M06TravelSuitcaseBuilder:
         contacts.append(ContactRule(pad_riser_n, lower_n, "mating"))
         contacts.append(ContactRule(pad_riser_n, center_pad_n, "mating"))
 
-        # Twin telescoping head/foot wings slide cleanly OUT through side slots in lower_shell!
+        # Twin lightweight pocketed telescoping head/foot wings slide cleanly OUT through side slots in lower_shell!
         for side, sx in (("head", -1.0), ("foot", 1.0)):
             wn = f"telescoping_bed_wing_{side}"
             wing_len = 210.0
@@ -505,11 +507,11 @@ class M06TravelSuitcaseBuilder:
             parts.append(
                 PartNode(
                     name=wn,
-                    shape=rounded_plate(wing_len, pad_w - 14.0, 18.0, corner_r_mm=8.0),
+                    shape=pocketed_plate(wing_len, pad_w - 14.0, 18.0, corner_r_mm=8.0, rim_mm=20.0, skin_t_mm=3.5, n_x=2, n_y=2, rib_mm=10.0),
                     location=make_location((wx, pad_cy, pad_z - 22.0)),
                     category="fabricated-study",
                     material="aluminum_6061",
-                    description=f"Telescoping fold-out bed extension wing ({side}, ext={wing_ext:.0f} mm)",
+                    description=f"Pocketed lightweight telescoping fold-out bed wing ({side}, ext={wing_ext:.0f} mm)",
                     moving=True,
                     color=(0.78, 0.86, 0.92),
                     subsystem="bed_and_bolsters",

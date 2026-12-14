@@ -34,6 +34,7 @@ from diaper_machines.core.params import (
     MjSpecBundle,
     MotionPhase,
     PartNode,
+    compose_locations,
     estimate_assembly_masses,
     make_location,
 )
@@ -47,9 +48,11 @@ from diaper_machines.subsystems import (
 )
 from diaper_machines.subsystems._geom import (
     bored_block,
+    clevis_yoke,
     cylinder_along,
     dogbone_link_profile,
     extruded_polygon,
+    hollow_cabinet_box,
     hollow_cylinder_along,
     ratchet_wheel_profile,
     rounded_plate,
@@ -390,17 +393,25 @@ class M08SemiAutoMechanicalBuilder:
             )
             contacts.append(ContactRule(gr, top_n, "mating"))
 
-        # Conveyor bed support platen nestled between rollers + top belt run tangent over rollers
+        # Hollow flanged conveyor bed support pan nestled between rollers + top belt run tangent over rollers
         platen_n = "conveyor_bed_platen"
         platen_h = 2.0 * roller_r - 0.5
         parts.append(
             PartNode(
                 name=platen_n,
-                shape=cq.Workplane("XY").box(p.belt_length_mm - 2.0 * roller_r - 8.0, p.belt_width_mm, platen_h).val(),
+                shape=hollow_cabinet_box(
+                    p.belt_length_mm - 2.0 * roller_r - 8.0,
+                    p.belt_width_mm,
+                    platen_h,
+                    wall_mm=4.0,
+                    corner_r_mm=4.0,
+                    open_face="bottom",
+                    flange_mm=22.0,
+                ),
                 location=make_location((0.0, 0.0, H + platen_h / 2.0 + 0.2)),
                 category="fabricated-study",
                 material="aluminum_6061",
-                description="Low-friction conveyor belt support platen",
+                description="Hollow flanged low-friction conveyor belt support pan",
                 color=(0.70, 0.74, 0.78),
                 subsystem="conveyor_bed",
             )
@@ -753,22 +764,60 @@ class M08SemiAutoMechanicalBuilder:
         contacts.append(ContactRule(pedal_n, "foot_pedal_base_clevis_front", "mating"))
         contacts.append(ContactRule(pedal_n, "foot_pedal_base_clevis_rear", "mating"))
 
-        # Mechanical pull-rod physically connecting foot_pedal_pad toe to moving 4-bar crank pin A!
-        # Placed cleanly in front of pin_o2 (-322.5) at Y = -328.5 (R=3.5 -> [-332.0, -325.0], >= 2.5 mm clear!)
+        # Mechanical pull-rod with machined clevis yoke rod-ends coupling hinged foot pedal toe to crank pin A!
+        # Placed cleanly at Y = -333.5 (depth 12.6 -> [-339.8, -327.2], >= 2.7 mm clear of pushrod plane!)
         prad = math.radians(pedal_tilt_deg)
-        toe_x = pedal_hinge_x + 96.0 * math.cos(prad)
-        toe_z = pedal_hinge_z + 96.0 * math.sin(prad) + 7.5
+        y_pull = -333.5
+        pedal_loc = make_location(
+            (pedal_hinge_x, pedal_hinge_y, pedal_hinge_z),
+            rot_axis=(0.0, 1.0, 0.0),
+            rot_deg=-pedal_tilt_deg,
+        )
+        toe_lug_n = "foot_pedal_toe_clevis_lug"
+        parts.append(
+            PartNode(
+                name=toe_lug_n,
+                shape=bored_block(18.0, 5.2, 16.0, 6.4, bore_axis="y", bore_offset=(0.0, 2.0)),
+                location=compose_locations(pedal_loc, make_location((96.0, y_pull - pedal_hinge_y, 15.2))),
+                category="fabricated-study",
+                material="steel",
+                description="Pedal toe clevis lug welded to hinged foot pedal pad",
+                moving=True,
+                color=(0.34, 0.38, 0.44),
+                subsystem="mechanisms",
+            )
+        )
+        contacts.append(ContactRule(toe_lug_n, pedal_n, "mating"))
+
+        lug_pin_x = pedal_hinge_x + 96.0 * math.cos(prad) - 17.2 * math.sin(prad)
+        lug_pin_z = pedal_hinge_z + 96.0 * math.sin(prad) + 17.2 * math.cos(prad)
+        toe_pin_n = "foot_pedal_toe_clevis_pin"
+        parts.append(
+            PartNode(
+                name=toe_pin_n,
+                shape=cylinder_along(15.0, 3.0, axis="y"),
+                location=make_location((lug_pin_x, y_pull, lug_pin_z)),
+                category="stock",
+                material="steel",
+                description="6 mm steel clevis pivot pin coupling foot pedal toe lug to pull-rod clevis",
+                moving=True,
+                color=(0.74, 0.78, 0.82),
+                subsystem="mechanisms",
+            )
+        )
+        contacts.append(ContactRule(toe_pin_n, toe_lug_n, "sliding", min_clearance_mm=0.2))
+
         ax_w = fb_ox + fb_pose.a_xy[0]
         az_w = link_rail_z + fb_pose.a_xy[1]
         pin_a_ext_n = "pedal_4bar_pin_a_clevis_boss"
         parts.append(
             PartNode(
                 name=pin_a_ext_n,
-                shape=cylinder_along(11.6, 4.0, axis="y"),
-                location=make_location((ax_w, fb_oy - 10.5 - 12.0, az_w)),
+                shape=cylinder_along(16.8, 4.0, axis="y"),
+                location=make_location((ax_w, -331.1, az_w)),
                 category="stock",
                 material="steel",
-                description="Crank pin A front clevis extension engaging foot-pedal pull-rod",
+                description="Crank pin A front clevis extension engaging foot-pedal pull-rod clevis",
                 moving=True,
                 color=(0.70, 0.74, 0.78),
                 subsystem="mechanisms",
@@ -777,32 +826,71 @@ class M08SemiAutoMechanicalBuilder:
         contacts.append(ContactRule(pin_a_ext_n, "pedal_4bar_pin_a", "mating"))
         contacts.append(ContactRule(pin_a_ext_n, "pedal_4bar_crank_link", "mating"))
 
-        dx_p = ax_w - toe_x
-        dz_p = (az_w - 4.4) - toe_z
-        rod_len = math.hypot(dx_p, dz_p)
+        dx_p = ax_w - lug_pin_x
+        dz_p = az_w - lug_pin_z
+        dist_p = max(40.0, math.hypot(dx_p, dz_p))
+        ux_p, uz_p = dx_p / dist_p, dz_p / dist_p
         rod_ang_y = math.degrees(math.atan2(dx_p, dz_p))
+
+        pull_clev_lo = "foot_pedal_pull_rod_clevis_lower"
+        parts.append(
+            PartNode(
+                name=pull_clev_lo,
+                shape=clevis_yoke(14.0, 12.6, 22.0, slot_y_mm=6.0, pin_dia_mm=6.4, slot_depth_z_mm=12.5, pin_z_offset_mm=5.5),
+                location=make_location(
+                    (lug_pin_x + 5.5 * ux_p, y_pull, lug_pin_z + 5.5 * uz_p),
+                    rot_axis=(0.0, 1.0, 0.0),
+                    rot_deg=rod_ang_y + 180.0,
+                ),
+                category="fabricated-study",
+                material="steel",
+                description="Machined forked clevis rod-end on lower end of foot-pedal pull-rod",
+                moving=True,
+                color=(0.46, 0.52, 0.58),
+                subsystem="mechanisms",
+            )
+        )
+        pull_clev_hi = "foot_pedal_pull_rod_clevis_upper"
+        parts.append(
+            PartNode(
+                name=pull_clev_hi,
+                shape=clevis_yoke(15.0, 12.6, 22.0, slot_y_mm=5.2, pin_dia_mm=8.5, slot_depth_z_mm=12.5, pin_z_offset_mm=5.5),
+                location=make_location(
+                    (ax_w - 5.5 * ux_p, y_pull, az_w - 5.5 * uz_p),
+                    rot_axis=(0.0, 1.0, 0.0),
+                    rot_deg=rod_ang_y,
+                ),
+                category="fabricated-study",
+                material="steel",
+                description="Machined forked clevis rod-end on upper end of foot-pedal pull-rod at crank pin A",
+                moving=True,
+                color=(0.46, 0.52, 0.58),
+                subsystem="mechanisms",
+            )
+        )
         pull_rod_n = "foot_pedal_pull_rod"
         parts.append(
             PartNode(
                 name=pull_rod_n,
-                shape=cylinder_along(max(60.0, rod_len - 1.0), 3.5, axis="z"),
+                shape=cylinder_along(max(40.0, dist_p - 33.4), 3.5, axis="z"),
                 location=make_location(
-                    (0.5 * (toe_x + ax_w), fb_oy - 10.5 - 14.0, 0.5 * (toe_z + (az_w - 4.4))),
+                    (0.5 * (lug_pin_x + ax_w), y_pull, 0.5 * (lug_pin_z + az_w)),
                     rot_axis=(0.0, 1.0, 0.0),
                     rot_deg=rod_ang_y,
                 ),
                 category="stock",
                 material="steel",
-                description="7 mm steel pull-rod coupling hinged foot pedal toe directly to moving crank pin A",
+                description="7 mm steel pull-rod threaded between machined clevis rod-ends",
                 moving=True,
                 color=(0.68, 0.72, 0.76),
                 subsystem="mechanisms",
             )
         )
-        contacts.append(ContactRule(pull_rod_n, pedal_n, "mating"))
-        contacts.append(ContactRule(pull_rod_n, pin_a_ext_n, "mating"))
-        contacts.append(ContactRule(pull_rod_n, "pedal_4bar_crank_link", "mating"))
-        contacts.append(ContactRule(pull_rod_n, "pedal_4bar_pin_a", "mating"))
+        contacts.append(ContactRule(pull_clev_lo, toe_pin_n, "sliding", min_clearance_mm=0.2))
+        contacts.append(ContactRule(pull_clev_lo, toe_lug_n, "sliding", min_clearance_mm=0.2))
+        contacts.append(ContactRule(pull_clev_hi, pin_a_ext_n, "sliding", min_clearance_mm=0.2))
+        contacts.append(ContactRule(pull_rod_n, pull_clev_lo, "mating"))
+        contacts.append(ContactRule(pull_rod_n, pull_clev_hi, "mating"))
 
         # Soft contoured under-thigh pelvic tilt bolster with circular heel relief clearing conveyor belt across full tilt
         thigh_tilt = p.thigh_tilt_max_deg * max(0.0, min(1.0, pedal_frac))
@@ -824,7 +912,7 @@ class M08SemiAutoMechanicalBuilder:
         contacts.append(ContactRule(tb_n, belt_n, "mating"))
 
         # Steel bolster pivot shaft spanning rear containment rail -> bolster -> front rail -> external bell-crank lever!
-        lever_y = -314.0  # Strictly clear in front of coupler_link (-308.0) and tabletop (-290.0)!
+        lever_y = -318.5  # Strictly >= 2.3 mm clear of pin_b (-310.2), coupler (-308.0), and pull-rod clevis (-327.2)!
         bsh_y0 = lever_y - 6.0
         bsh_y1 = rail_y + rail_t / 2.0 + 4.0
         bsh_n = "bolster_pivot_shaft"
@@ -869,15 +957,15 @@ class M08SemiAutoMechanicalBuilder:
         )
         contacts.append(ContactRule(lever_n, bsh_n, "sliding", min_clearance_mm=0.2))
 
-        # Joint B front extension boss carrying pushrod cleanly in front of coupler (-308.0) at Y = -314.0!
+        # Joint B front extension boss carrying pushrod cleanly in front of pin_b (-310.2) to lever_y = -318.5!
         bx_w = fb_ox + fb_pose.b_xy[0]
         bz_w = link_rail_z + fb_pose.b_xy[1]
         pin_b_ext_n = "pedal_4bar_pin_b_clevis_boss"
         parts.append(
             PartNode(
                 name=pin_b_ext_n,
-                shape=cylinder_along(9.6, 4.0, axis="y"),
-                location=make_location((bx_w, -315.0, bz_w)),
+                shape=cylinder_along(14.1, 4.0, axis="y"),
+                location=make_location((bx_w, -317.45, bz_w)),
                 category="stock",
                 material="steel",
                 description="Rocker joint B front clevis extension carrying vertical bolster pushrod",
@@ -889,38 +977,95 @@ class M08SemiAutoMechanicalBuilder:
         contacts.append(ContactRule(pin_b_ext_n, "pedal_4bar_pin_b", "mating"))
         contacts.append(ContactRule(pin_b_ext_n, "pedal_4bar_coupler_link", "mating"))
 
-        # Physical vertical pushrod coupling joint B clevis boss up to bolster_actuation_bell_crank tip!
+        # Physical vertical pushrod with machined forked clevis rod-ends & bell-crank clevis pin!
         lrad = math.radians(180.0 + thigh_tilt)
         ltip_x = bolster_piv_x + lever_len * math.cos(lrad)
         ltip_z = bolster_piv_z + lever_len * math.sin(lrad)
-        z_p0 = bz_w + 4.4
-        z_p1 = ltip_z - 10.4
+
+        bc_pin_n = "bolster_bell_crank_clevis_pin"
+        parts.append(
+            PartNode(
+                name=bc_pin_n,
+                shape=cylinder_along(14.0, 3.0, axis="y"),
+                location=make_location((ltip_x, lever_y, ltip_z)),
+                category="stock",
+                material="steel",
+                description="6 mm steel clevis pivot pin joining bolster bell-crank tip to pushrod upper clevis",
+                moving=True,
+                color=(0.74, 0.78, 0.82),
+                subsystem="mechanisms",
+            )
+        )
+        contacts.append(ContactRule(bc_pin_n, lever_n, "sliding", min_clearance_mm=0.2))
+
         dx_r = ltip_x - bx_w
-        dz_r = z_p1 - z_p0
-        push_len = math.hypot(dx_r, dz_r)
+        dz_r = ltip_z - bz_w
+        dist_r = max(60.0, math.hypot(dx_r, dz_r))
+        ux_r, uz_r = dx_r / dist_r, dz_r / dist_r
         push_ang_y = math.degrees(math.atan2(dx_r, dz_r))
+
+        push_clev_lo = "rocker_pushrod_clevis_lower"
+        parts.append(
+            PartNode(
+                name=push_clev_lo,
+                shape=clevis_yoke(15.0, 12.0, 22.0, slot_y_mm=5.0, pin_dia_mm=8.5, slot_depth_z_mm=12.5, pin_z_offset_mm=5.5),
+                location=make_location(
+                    (bx_w + 5.5 * ux_r, lever_y, bz_w + 5.5 * uz_r),
+                    rot_axis=(0.0, 1.0, 0.0),
+                    rot_deg=push_ang_y + 180.0,
+                ),
+                category="fabricated-study",
+                material="steel",
+                description="Machined forked clevis rod-end on lower end of bolster pushrod at rocker pin B",
+                moving=True,
+                color=(0.46, 0.52, 0.58),
+                subsystem="mechanisms",
+            )
+        )
+        # Upper clevis slot bottom sits 12.5 mm below pin center, cleanly clearing R=10 mm bell-crank tip across full tilt!
+        push_clev_hi = "rocker_pushrod_clevis_upper"
+        parts.append(
+            PartNode(
+                name=push_clev_hi,
+                shape=clevis_yoke(14.5, 12.0, 28.0, slot_y_mm=6.8, pin_dia_mm=6.4, slot_depth_z_mm=19.0, pin_z_offset_mm=7.5),
+                location=make_location(
+                    (ltip_x - 7.5 * ux_r, lever_y, ltip_z - 7.5 * uz_r),
+                    rot_axis=(0.0, 1.0, 0.0),
+                    rot_deg=push_ang_y,
+                ),
+                category="fabricated-study",
+                material="steel",
+                description="Machined forked clevis rod-end straddling bolster bell-crank tip",
+                moving=True,
+                color=(0.46, 0.52, 0.58),
+                subsystem="mechanisms",
+            )
+        )
+        rod_p0_x, rod_p0_z = bx_w + 16.7 * ux_r, bz_w + 16.7 * uz_r
+        rod_p1_x, rod_p1_z = ltip_x - 21.7 * ux_r, ltip_z - 21.7 * uz_r
         pushrod_n = "rocker_to_bolster_pushrod"
         parts.append(
             PartNode(
                 name=pushrod_n,
-                shape=cylinder_along(max(80.0, push_len - 0.6), 3.5, axis="z"),
+                shape=cylinder_along(max(60.0, dist_r - 38.4), 3.5, axis="z"),
                 location=make_location(
-                    (0.5 * (bx_w + ltip_x), lever_y, 0.5 * (z_p0 + z_p1)),
+                    (0.5 * (rod_p0_x + rod_p1_x), lever_y, 0.5 * (rod_p0_z + rod_p1_z)),
                     rot_axis=(0.0, 1.0, 0.0),
                     rot_deg=push_ang_y,
                 ),
                 category="stock",
                 material="steel",
-                description="7 mm steel pushrod coupling 4-bar rocker joint B physically to bolster bell-crank",
+                description="7 mm steel pushrod threaded between rocker pin B and bell-crank clevis rod-ends",
                 moving=True,
                 color=(0.68, 0.72, 0.76),
                 subsystem="mechanisms",
             )
         )
-        contacts.append(ContactRule(pushrod_n, lever_n, "mating"))
-        contacts.append(ContactRule(pushrod_n, pin_b_ext_n, "mating"))
-        contacts.append(ContactRule(pushrod_n, "pedal_4bar_pin_b", "mating"))
-        contacts.append(ContactRule(pushrod_n, "pedal_4bar_coupler_link", "mating"))
+        contacts.append(ContactRule(push_clev_lo, pin_b_ext_n, "sliding", min_clearance_mm=0.2))
+        contacts.append(ContactRule(push_clev_hi, bc_pin_n, "sliding", min_clearance_mm=0.2))
+        contacts.append(ContactRule(push_clev_hi, lever_n, "sliding", min_clearance_mm=0.2))
+        contacts.append(ContactRule(pushrod_n, push_clev_lo, "mating"))
+        contacts.append(ContactRule(pushrod_n, push_clev_hi, "mating"))
 
         # --- 6. Floor-Grounded Under-Table Sealed Waste Bin + Mechanical Cam Chute Interlock ---
         shelf_n = "waste_bin_lower_shelf"

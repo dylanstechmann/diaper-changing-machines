@@ -50,7 +50,9 @@ from diaper_machines.subsystems._geom import (
     cylinder_along,
     dogbone_link_profile,
     extruded_polygon,
+    hollow_cabinet_box,
     hollow_tube,
+    pocketed_plate,
     rounded_plate,
 )
 
@@ -394,11 +396,11 @@ class M03RoboNannyBenchBuilder:
         parts.append(
             PartNode(
                 name=lower_shelf_n,
-                shape=rounded_plate(w - 2.0 * f - 2.0, d - 2.0 * f + 24.0, 6.0, corner_r_mm=8.0),
+                shape=pocketed_plate(w - 2.0 * f - 2.0, d - 2.0 * f + 24.0, 6.0, corner_r_mm=8.0, rim_mm=36.0, skin_t_mm=2.5, n_x=3, n_y=2, rib_mm=16.0),
                 location=make_location((0.0, 0.0, shelf_z)),
                 category="fabricated-study",
                 material="aluminum_6061",
-                description="Lower bench structural base shelf",
+                description="Ribbed lower bench structural base shelf",
                 color=(0.74, 0.78, 0.82),
                 subsystem="bench_cabinet",
             )
@@ -506,11 +508,11 @@ class M03RoboNannyBenchBuilder:
         parts.append(
             PartNode(
                 name=dock_wall_n,
-                shape=rounded_plate(20.0, 460.0, 440.0, corner_r_mm=10.0),
+                shape=hollow_cabinet_box(20.0, 460.0, 440.0, wall_mm=4.0, corner_r_mm=10.0, open_face="right", flange_mm=24.0),
                 location=make_location((dock_x, 0.0, h + 220.2)),
                 category="fabricated-study",
                 material="aluminum_6061",
-                description="Right-side magnetic quick-change tool dock wall (3 magnetic bay sockets)",
+                description="Flanged lightweight right-side magnetic quick-change tool dock wall (3 magnetic bay sockets)",
                 color=(0.90, 0.92, 0.95),
                 subsystem="tool_dock",
             )

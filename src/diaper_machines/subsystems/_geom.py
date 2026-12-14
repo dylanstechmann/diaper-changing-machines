@@ -202,3 +202,219 @@ def rounded_plate(
         (-hx, -hy + r),
     )
     return _extruded_polygon_cached(pts, round(float(z_mm), 6), "XY", True, ())
+
+
+@lru_cache(maxsize=512)
+def pocketed_plate(
+    x_mm: float,
+    y_mm: float,
+    z_mm: float,
+    *,
+    corner_r_mm: float = 8.0,
+    rim_mm: float = 28.0,
+    skin_t_mm: float = 4.0,
+    n_x: int = 3,
+    n_y: int = 2,
+    rib_mm: float = 14.0,
+    pocket_from: str = "bottom",
+) -> cq.Shape:
+    """Lightweight ribbed/pocketed structural plate preserving exact outer bounding box and solid mating rim."""
+    x_f = round(float(x_mm), 6)
+    y_f = round(float(y_mm), 6)
+    z_f = round(float(z_mm), 6)
+    skin_f = round(float(skin_t_mm), 6)
+    rim_f = round(float(rim_mm), 6)
+    rib_f = round(float(rib_mm), 6)
+
+    base = rounded_plate(x_f, y_f, z_f, corner_r_mm=round(float(corner_r_mm), 6))
+    p_depth = z_f - skin_f
+    inner_x = x_f - 2.0 * rim_f
+    inner_y = y_f - 2.0 * rim_f
+    nx = max(1, int(n_x))
+    ny = max(1, int(n_y))
+    cell_x = (inner_x - (nx - 1) * rib_f) / nx
+    cell_y = (inner_y - (ny - 1) * rib_f) / ny
+    if p_depth < 1.8 or cell_x < 14.0 or cell_y < 14.0:
+        return base
+
+    cut_h = p_depth + 2.0
+    if pocket_from == "top":
+        z_ctr = (z_f / 2.0) + 1.0 - cut_h / 2.0
+    else:
+        z_ctr = (-z_f / 2.0) - 1.0 + cut_h / 2.0
+
+    wp = cq.Workplane("XY").add(base)
+    x0 = -inner_x / 2.0
+    y0 = -inner_y / 2.0
+    for ix in range(nx):
+        cx = x0 + ix * (cell_x + rib_f) + cell_x / 2.0
+        for iy in range(ny):
+            cy = y0 + iy * (cell_y + rib_f) + cell_y / 2.0
+            pocket = cq.Workplane("XY").transformed(offset=(cx, cy, z_ctr)).box(cell_x, cell_y, cut_h)
+            wp = wp.cut(pocket)
+    return wp.val()
+
+
+@lru_cache(maxsize=512)
+def hollow_cabinet_box(
+    x_mm: float,
+    y_mm: float,
+    z_mm: float,
+    *,
+    wall_mm: float = 4.0,
+    corner_r_mm: float = 8.0,
+    open_face: str = "bottom",
+    flange_mm: float = 20.0,
+) -> cq.Shape:
+    """Single-shell watertight hollow sheet-metal enclosure with an integral mounting flange."""
+    x_f = round(float(x_mm), 6)
+    y_f = round(float(y_mm), 6)
+    z_f = round(float(z_mm), 6)
+    w_f = round(float(wall_mm), 6)
+    fl_f = max(w_f, round(float(flange_mm), 6))
+
+    base = rounded_plate(x_f, y_f, z_f, corner_r_mm=round(float(corner_r_mm), 6))
+    cav_x = x_f - 2.0 * w_f
+    cav_y = y_f - 2.0 * w_f
+    cav_z = z_f - 2.0 * w_f
+    if cav_x < 10.0 or cav_y < 10.0 or cav_z < 8.0:
+        return base
+
+    wp = cq.Workplane("XY").add(base)
+    if open_face == "bottom":
+        op_x = x_f - 2.0 * fl_f
+        op_y = y_f - 2.0 * fl_f
+        if op_x >= 10.0 and op_y >= 10.0:
+            main_cav = cq.Workplane("XY").box(cav_x, cav_y, cav_z)
+            throat_h = w_f + 4.0
+            throat = cq.Workplane("XY").transformed(offset=(0.0, 0.0, -z_f / 2.0 - 2.0 + throat_h / 2.0)).box(
+                op_x, op_y, throat_h
+            )
+            wp = wp.cut(main_cav).cut(throat)
+        else:
+            cut_h = z_f - w_f + 2.0
+            cav = cq.Workplane("XY").transformed(offset=(0.0, 0.0, -z_f / 2.0 - 2.0 + cut_h / 2.0)).box(
+                cav_x, cav_y, cut_h
+            )
+            wp = wp.cut(cav)
+    elif open_face == "rear":
+        op_x = x_f - 2.0 * fl_f
+        op_z = z_f - 2.0 * fl_f
+        if op_x >= 10.0 and op_z >= 10.0:
+            main_cav = cq.Workplane("XY").box(cav_x, cav_y, cav_z)
+            throat_d = w_f + 4.0
+            throat = cq.Workplane("XY").transformed(offset=(0.0, y_f / 2.0 + 2.0 - throat_d / 2.0, 0.0)).box(
+                op_x, throat_d, op_z
+            )
+            wp = wp.cut(main_cav).cut(throat)
+        else:
+            cut_d = y_f - w_f + 2.0
+            cav = cq.Workplane("XY").transformed(offset=(0.0, y_f / 2.0 + 2.0 - cut_d / 2.0, 0.0)).box(
+                cav_x, cut_d, cav_z
+            )
+            wp = wp.cut(cav)
+    elif open_face == "right":
+        op_y = y_f - 2.0 * fl_f
+        op_z = z_f - 2.0 * fl_f
+        if op_y >= 10.0 and op_z >= 10.0:
+            main_cav = cq.Workplane("XY").box(cav_x, cav_y, cav_z)
+            throat_w = w_f + 4.0
+            throat = cq.Workplane("XY").transformed(offset=(x_f / 2.0 + 2.0 - throat_w / 2.0, 0.0, 0.0)).box(
+                throat_w, op_y, op_z
+            )
+            wp = wp.cut(main_cav).cut(throat)
+        else:
+            cut_w = x_f - w_f + 2.0
+            cav = cq.Workplane("XY").transformed(offset=(x_f / 2.0 + 2.0 - cut_w / 2.0, 0.0, 0.0)).box(
+                cut_w, cav_y, cav_z
+            )
+            wp = wp.cut(cav)
+    else:
+        raise ValueError(f"Unsupported open_face: {open_face!r}")
+    return wp.val()
+
+
+@lru_cache(maxsize=256)
+def pocketed_disc(
+    radius_mm: float,
+    thickness_mm: float,
+    *,
+    skin_t_mm: float = 4.5,
+    rim_mm: float = 100.0,
+    hub_r_mm: float = 180.0,
+    n_sectors: int = 6,
+    spoke_w_mm: float = 44.0,
+) -> cq.Shape:
+    """Underside-pocketed circular deck plate preserving solid top skin, center hub, outer rim, and radial spokes."""
+    r_f = round(float(radius_mm), 6)
+    t_f = round(float(thickness_mm), 6)
+    skin_f = round(float(skin_t_mm), 6)
+    r_in = round(float(hub_r_mm), 6)
+    r_out = round(float(r_f - rim_mm), 6)
+    p_depth = t_f - skin_f
+
+    base = cylinder_along(t_f, r_f, axis="z")
+    if p_depth < 2.0 or r_out - r_in < 40.0 or n_sectors < 3:
+        return base
+
+    cut_h = p_depth + 2.0
+    z_bot = -t_f / 2.0 - 2.0
+    step = 2.0 * math.pi / float(n_sectors)
+    wp = cq.Workplane("XY").add(base)
+    half_spoke = float(spoke_w_mm) * 0.5
+
+    for idx in range(n_sectors):
+        a0 = idx * step
+        a1 = (idx + 1) * step
+        da_in = math.asin(min(0.42, half_spoke / max(r_in, 1.0)))
+        da_out = math.asin(min(0.42, half_spoke / max(r_out, 1.0)))
+        b0_in, b1_in = a0 + da_in, a1 - da_in
+        b0_out, b1_out = a0 + da_out, a1 - da_out
+        if b1_in <= b0_in + 0.04 or b1_out <= b0_out + 0.04:
+            continue
+        pts: list[tuple[float, float]] = []
+        n_arc = 5
+        for k in range(n_arc + 1):
+            a = b0_out + (b1_out - b0_out) * (k / float(n_arc))
+            pts.append((r_out * math.cos(a), r_out * math.sin(a)))
+        for k in range(n_arc, -1, -1):
+            a = b0_in + (b1_in - b0_in) * (k / float(n_arc))
+            pts.append((r_in * math.cos(a), r_in * math.sin(a)))
+        sector = (
+            cq.Workplane("XY")
+            .workplane(offset=z_bot)
+            .polyline(_dedup_polyline(pts))
+            .close()
+            .extrude(cut_h)
+        )
+        wp = wp.cut(sector)
+    return wp.val()
+
+
+@lru_cache(maxsize=256)
+def clevis_yoke(
+    width_x_mm: float,
+    depth_y_mm: float,
+    height_z_mm: float,
+    slot_y_mm: float,
+    pin_dia_mm: float,
+    *,
+    slot_depth_z_mm: float = 14.0,
+    pin_z_offset_mm: float = 4.0,
+) -> cq.Shape:
+    """Machined forked clevis rod-end centered at origin: fork opens toward +Z, pin bore runs along Y."""
+    wx = round(float(width_x_mm), 6)
+    dy = round(float(depth_y_mm), 6)
+    hz = round(float(height_z_mm), 6)
+    sy = round(float(slot_y_mm), 6)
+    pd = round(float(pin_dia_mm), 6)
+    sd = round(float(slot_depth_z_mm), 6)
+    pz = round(float(pin_z_offset_mm), 6)
+
+    body = cq.Workplane("XY").box(wx, dy, hz)
+    slot_h = sd + 2.0
+    slot = cq.Workplane("XY").transformed(offset=(0.0, 0.0, hz / 2.0 + 1.0 - slot_h / 2.0)).box(
+        wx + 4.0, sy, slot_h
+    )
+    bore = cq.Workplane("XZ").center(0.0, pz).circle(pd / 2.0).extrude(dy + 4.0, both=True)
+    return body.cut(slot).cut(bore).val()

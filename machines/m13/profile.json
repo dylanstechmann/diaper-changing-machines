@@ -48,7 +48,7 @@
       "joint_count": 2,
       "actuator_count": 2,
       "bom_part_count": 81,
-      "printable_part_count": 26,
+      "printable_part_count": 24,
       "connectivity_components": 1,
       "floor_clip_count": 0,
       "stowed_footprint_mm": [
@@ -59,9 +59,9 @@
       "deployed_footprint_mm": [
         1041.1,
         933.9,
-        1469.3
+        1300.3
       ],
-      "total_estimated_mass_kg": 87.086,
+      "total_estimated_mass_kg": 63.624,
       "moving_mass_kg": 8.77,
       "moving_mass_in_occupant_zone_kg": 4.446,
       "min_moving_clearance_mm": 2.0,
@@ -86,9 +86,9 @@
       "deployed_footprint_mm": [
         1041.1,
         933.9,
-        1469.3
+        1300.3
       ],
-      "total_estimated_mass_kg": 87.112,
+      "total_estimated_mass_kg": 63.65,
       "moving_mass_kg": 8.793,
       "moving_mass_in_occupant_zone_kg": 4.469,
       "min_moving_clearance_mm": 2.0,
@@ -142,8 +142,8 @@
   },
   "simulation_summary": {
     "mjcf_compiled": true,
-    "mjcf_bom_mass_kg": 87.0862,
-    "mjcf_compiled_mass_kg": 87.0862,
+    "mjcf_bom_mass_kg": 63.6242,
+    "mjcf_compiled_mass_kg": 63.6242,
     "mjcf_visual_geom_count": 48,
     "mjcf_collision_geom_count": 107,
     "mjcf_max_collision_hull_verts": 63,

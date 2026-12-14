@@ -444,8 +444,12 @@ def render_benchmark_markdown(summary: dict[str, Any]) -> str:
         f"- **Zero-electronics purely mechanical designs (`0` motors / `0` controllers):** `{', '.join(findings['zero_electronics_machines'])}`.",
         f"- **Lowest active DOF among motorized architectures:** `{findings['min_motorized_active_dof_indexed_cassette']}` active DOF (`{findings['min_motorized_active_dof_machine']}` in `indexed_cassette` mode; `{findings['min_motorized_active_dof_standard_tabbed']}` active DOF in `standard_tabbed` mode).",
         f"- **Co-designed `indexed_cassette` DOF reduction:** saves an average of `{findings['mean_motorized_active_dof_saved_by_indexed_cassette']:.2f}` active DOF across the 12 motorized machines by replacing articulated tab-gripping fingers with deterministic registration guides and single-axis cam folding.",
-        f"- **MuJoCo 4.1.0 dynamic fail-closed gauntlets:** `{counts['full_gauntlet_machines']}` machines (`{', '.join(findings['full_gauntlet_machines'])}`) tested across all `3` nonliving phantom sizes (`newborn_p05`, `nominal_12m`, `toddler_p95`) × `6` scenarios = **`{counts['gauntlet_runs_passed']}/{counts['gauntlet_runs_total']}` gauntlet runs (`{counts['gauntlet_scenarios_passed']}/{counts['gauntlet_scenarios_total']}` scenarios PASS)**.",
-        f"- **Compile + motors-off settle only (not yet run through dynamic gauntlets):** `{counts['compile_and_settle_only_machines']}` machines (`{', '.join(findings['compile_and_settle_only_machines'])}`) are verified for CadQuery B-Rep CAD, MuJoCo compilation (`<= 64`-vertex convex hulls), static/physical audit, and `motors_off` passive settling; their dynamic contact force and gauntlet columns are honestly recorded as `compile_and_settle_only` (`null` in JSON).",
+        f"- **MuJoCo 4.1.0 dynamic fail-closed gauntlets:** `{counts['full_gauntlet_machines']}/{counts['total_machines']}` machines (`{', '.join(findings['full_gauntlet_machines'])}`) tested across all `3` nonliving phantom sizes (`newborn_p05`, `nominal_12m`, `toddler_p95`) × `6` scenarios = **`{counts['gauntlet_runs_passed']}/{counts['gauntlet_runs_total']}` gauntlet runs (`{counts['gauntlet_scenarios_passed']}/{counts['gauntlet_scenarios_total']}` scenarios PASS)**.",
+        (
+            "- **Catalog-wide MuJoCo gauntlet coverage:** `0` machines remain `compile_and_settle_only`; every single architecture `M01`–`M14` has passed multi-baseline, multi-axis perturbation, mid-cycle power-loss retraction, and workspace-intrusion fault verification in simulation (while all physical hardware protective functions remain explicitly `unmeasured`)."
+            if counts["compile_and_settle_only_machines"] == 0
+            else f"- **Compile + motors-off settle only (not yet run through dynamic gauntlets):** `{counts['compile_and_settle_only_machines']}` machines (`{', '.join(findings['compile_and_settle_only_machines'])}`) are verified for CadQuery B-Rep CAD, MuJoCo compilation (`<= 64`-vertex convex hulls), static/physical audit, and `motors_off` passive settling; their dynamic contact force and gauntlet columns are honestly recorded as `compile_and_settle_only` (`null` in JSON)."
+        ),
         "",
         "## 2. Master Cross-Morphology Comparison (M01–M14 + Descriptive Humanoid References)",
         "",
@@ -531,7 +535,11 @@ def render_benchmark_markdown(summary: dict[str, Any]) -> str:
             "## 4. MuJoCo 4.1.0 Fail-Closed Gauntlet & Audit Breakdown",
             "",
             "All 14 machines compile into `<= 64`-vertex convex collision hulls (`group=\"3\"`) separated from zero-mass visual meshes (`group=\"2\"`), pass static/physical MJCF audits, and settle NaN-free under true zero-gain `motors_off`. "
-            "The 9 flagship/distinct-mechanism machines additionally run 6 mandatory scenarios (`motors_off`, `powered_hold`, `nominal_cycle`, multi-axis `perturbed_cycle` with `±15 mm` / `±10°` / leg-wiggle / `±25%` diaper variation, `fault_mid_cycle_power_loss`, and `fault_workspace_intrusion`) across all 3 nonliving phantom sizes (`newborn_p05`, `nominal_12m`, `toddler_p95`).",
+            + (
+                f"All {counts['full_gauntlet_machines']}/{counts['total_machines']} machines additionally run 6 mandatory scenarios (`motors_off`, `powered_hold`, `nominal_cycle`, multi-axis `perturbed_cycle` with `±15 mm` / `±10°` / leg-wiggle / `±25%` diaper variation, `fault_mid_cycle_power_loss`, and `fault_workspace_intrusion`) across all 3 nonliving phantom sizes (`newborn_p05`, `nominal_12m`, `toddler_p95`)."
+                if counts["full_gauntlet_machines"] == counts["total_machines"]
+                else f"The {counts['full_gauntlet_machines']} gauntleted machines additionally run 6 mandatory scenarios (`motors_off`, `powered_hold`, `nominal_cycle`, multi-axis `perturbed_cycle` with `±15 mm` / `±10°` / leg-wiggle / `±25%` diaper variation, `fault_mid_cycle_power_loss`, and `fault_workspace_intrusion`) across all 3 nonliving phantom sizes (`newborn_p05`, `nominal_12m`, `toddler_p95`)."
+            ),
             "",
             "| ID | Sim Scope | Max Hull Verts | MJCF Audit / Settle | Peak Effector / Bolster (N) | Peak Intrusion / Post-Trip (N) | Peak Pinch Opposing (N) | Min Head / Torso Clearance (mm) | Power-Loss Retract | Intrusion Breakaway / Force Cap |",
             "|---|---|---:|---|---|---|---|---|---|---|",

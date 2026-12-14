@@ -48,7 +48,9 @@ from diaper_machines.subsystems._geom import (
     bored_block,
     box_solid,
     cylinder_along,
+    hollow_cabinet_box,
     hollow_tube,
+    pocketed_plate,
     rounded_plate,
 )
 
@@ -314,11 +316,11 @@ class M10ConveyorTunnelBuilder:
         parts.append(
             PartNode(
                 name=pal_n,
-                shape=rounded_plate(500.0, W - 2.0 * f - 18.0, pal_t, corner_r_mm=12.0),
+                shape=pocketed_plate(500.0, W - 2.0 * f - 18.0, pal_t, corner_r_mm=12.0, rim_mm=38.0, skin_t_mm=4.5, n_x=2, n_y=3, rib_mm=18.0),
                 location=make_location((pallet_x, 0.0, roller_top_z + pal_t / 2.0 + 0.4)),
                 category="fabricated-study",
                 material="aluminum_6061",
-                description="Indexed linear-transfer cradle pallet riding along conveyor roller bed",
+                description="Pocketed lightweight linear-transfer cradle pallet riding along conveyor roller bed",
                 moving=True,
                 color=(0.76, 0.82, 0.88),
                 subsystem="cradle_pallet",
@@ -698,11 +700,11 @@ class M10ConveyorTunnelBuilder:
         parts.append(
             PartNode(
                 name=ped_cab_n,
-                shape=rounded_plate(240.0, 260.0, 1020.0, corner_r_mm=14.0),
+                shape=hollow_cabinet_box(240.0, 260.0, 1020.0, wall_mm=4.0, corner_r_mm=14.0, open_face="bottom", flange_mm=24.0),
                 location=make_location((ped_x, -rail_y, foot_h + 510.2)),
                 category="fabricated-study",
                 material="aluminum_6061",
-                description="Tunnel exit operator control pedestal cabinet",
+                description="Hollow sheet-aluminum tunnel exit operator control pedestal cabinet",
                 color=(0.90, 0.92, 0.95),
                 subsystem="operator_console",
             )

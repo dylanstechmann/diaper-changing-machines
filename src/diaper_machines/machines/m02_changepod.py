@@ -46,7 +46,9 @@ from diaper_machines.subsystems._geom import (
     cylinder_along,
     dogbone_link_profile,
     extruded_polygon,
+    hollow_cabinet_box,
     hollow_cylinder_along,
+    pocketed_plate,
     rounded_plate,
 )
 
@@ -327,17 +329,17 @@ class M02ChangePodBuilder:
                 subsystem="bed_and_bolsters",
             )
         )
-        # Support cradle rail tying changing pad solidly down to lower pod base floor!
+        # Hollow flanged support cradle riser tying changing pad solidly down to lower pod base floor
         pad_sup_n = "pod_pad_support_pedestal"
         sup_h = (pad_z - 11.2) - (foot_h + wall + 0.2)
         parts.append(
             PartNode(
                 name=pad_sup_n,
-                shape=box_solid(180.0, pad_w - 20.0, sup_h),
+                shape=hollow_cabinet_box(180.0, pad_w - 20.0, sup_h, wall_mm=3.5, corner_r_mm=6.0, open_face="bottom", flange_mm=18.0),
                 location=make_location((180.0, pad_cy, foot_h + wall + 0.2 + sup_h / 2.0)),
                 category="fabricated-study",
                 material="aluminum_6061",
-                description="Internal pod structural floor riser supporting changing pad",
+                description="Hollow flanged pod structural floor riser supporting changing pad",
                 color=(0.76, 0.80, 0.84),
                 subsystem="bed_and_bolsters",
             )
@@ -349,7 +351,7 @@ class M02ChangePodBuilder:
         parts.append(
             PartNode(
                 name=leaf_n,
-                shape=rounded_plate(260.0, pad_w - 14.0, 18.0, corner_r_mm=10.0),
+                shape=pocketed_plate(260.0, pad_w - 14.0, 18.0, corner_r_mm=10.0, rim_mm=24.0, skin_t_mm=4.0, n_x=2, n_y=2, rib_mm=12.0),
                 location=make_location((-180.0 - head_ext, pad_cy, pad_z - 22.0)),
                 category="fabricated-study",
                 material="aluminum_6061",

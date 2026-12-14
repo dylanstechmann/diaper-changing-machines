@@ -4,12 +4,89 @@ and soft cam-elevated under-thigh pelvic tilt bolster."""
 
 from __future__ import annotations
 
+from functools import lru_cache
 
 import cadquery as cq
 
 from diaper_machines.core.params import ContactRule, PartNode, compose_locations, make_location
 
-from ._geom import bored_block, cylinder_along, extruded_polygon, rounded_plate, stadium_2d
+from ._geom import (
+    bored_block,
+    cylinder_along,
+    extruded_polygon,
+    pocketed_plate,
+    rounded_plate,
+    stadium_2d,
+)
+
+
+@lru_cache(maxsize=64)
+def _build_deck_plate_shape(
+    deck_x: float,
+    deck_y: float,
+    deck_t: float,
+    include_perineal_aperture: bool,
+    aperture_center_x_mm: float,
+    aperture_length_mm: float,
+    aperture_width_mm: float,
+) -> cq.Shape:
+    """Cached lightweight ribbed/pocketed aluminum bed deck preserving solid top skin & aperture collar."""
+    if not include_perineal_aperture:
+        return pocketed_plate(
+            deck_x,
+            deck_y,
+            deck_t,
+            corner_r_mm=14.0,
+            rim_mm=44.0,
+            skin_t_mm=4.0,
+            n_x=3,
+            n_y=2,
+            rib_mm=16.0,
+            pocket_from="bottom",
+        )
+
+    base = rounded_plate(deck_x, deck_y, deck_t, corner_r_mm=14.0)
+    wp = cq.Workplane("XY").add(base)
+
+    # Cut clean underside weight-relief pockets strictly outside the perimeter rim and aperture collar ring
+    skin_t = 4.0
+    p_depth = deck_t - skin_t
+    if p_depth >= 2.0:
+        rim = 44.0
+        rib = 16.0
+        inner_y = deck_y - 2.0 * rim
+        cell_y = (inner_y - rib) / 2.0
+        cut_h = p_depth + 2.0
+        z_ctr = (-deck_t / 2.0) - 1.0 + cut_h / 2.0
+        ap_x0 = aperture_center_x_mm - aperture_length_mm / 2.0 - 26.0
+        ap_x1 = aperture_center_x_mm + aperture_length_mm / 2.0 + 26.0
+        x_left = -deck_x / 2.0 + rim
+        x_right = deck_x / 2.0 - rim
+
+        if cell_y >= 20.0:
+            ys = (-inner_y / 2.0 + cell_y / 2.0, inner_y / 2.0 - cell_y / 2.0)
+            for span_x0, span_x1 in ((x_left, ap_x0), (ap_x1, x_right)):
+                span_w = span_x1 - span_x0
+                if span_w < 24.0:
+                    continue
+                nx = 2 if span_w >= 240.0 else 1
+                cx_w = (span_w - (nx - 1) * rib) / nx
+                if cx_w < 20.0:
+                    continue
+                for ix in range(nx):
+                    px = span_x0 + ix * (cx_w + rib) + cx_w / 2.0
+                    for py in ys:
+                        pocket = cq.Workplane("XY").transformed(offset=(px, py, z_ctr)).box(cx_w, cell_y, cut_h)
+                        wp = wp.cut(pocket)
+
+    ap_poly = stadium_2d(aperture_length_mm + 16.0, aperture_width_mm + 16.0, segments=10)
+    cut_ap = (
+        cq.Workplane("XY")
+        .polyline([(x + aperture_center_x_mm, y) for x, y in ap_poly])
+        .close()
+        .extrude(deck_t + 6.0, both=True)
+    )
+    return wp.cut(cut_ap).val()
 
 
 def build_changing_bed(
@@ -46,17 +123,16 @@ def build_changing_bed(
     def loc(xyz: tuple[float, float, float], rot_axis=None, rot_deg: float = 0.0) -> cq.Location:
         return compose_locations(base_loc, make_location(xyz, rot_axis, rot_deg))
 
-    # 1. Structural aluminum/composite deck plate with optional aperture cutout
-    deck_shape = rounded_plate(pad_length_mm + 24.0, pad_width_mm + 24.0, deck_thickness_mm, corner_r_mm=14.0)
-    if include_perineal_aperture:
-        ap_poly = stadium_2d(aperture_length_mm + 16.0, aperture_width_mm + 16.0, segments=10)
-        cut_ap = (
-            cq.Workplane("XY")
-            .polyline([(x + aperture_center_x_mm, y) for x, y in ap_poly])
-            .close()
-            .extrude(deck_thickness_mm + 6.0, both=True)
-        )
-        deck_shape = cq.Workplane("XY").add(deck_shape).cut(cut_ap).val()
+    # 1. Ribbed lightweight structural aluminum deck plate with optional aperture cutout
+    deck_shape = _build_deck_plate_shape(
+        round(float(pad_length_mm + 24.0), 4),
+        round(float(pad_width_mm + 24.0), 4),
+        round(float(deck_thickness_mm), 4),
+        bool(include_perineal_aperture),
+        round(float(aperture_center_x_mm), 4),
+        round(float(aperture_length_mm), 4),
+        round(float(aperture_width_mm), 4),
+    )
 
     deck_name = f"{prefix}_structural_deck"
     parts.append(
@@ -66,7 +142,7 @@ def build_changing_bed(
             location=loc((0.0, 0.0, deck_thickness_mm / 2.0)),
             category="fabricated-study",
             material="aluminum_6061",
-            description=f"Ergonomic changing deck plate ({pad_length_mm:.0f}x{pad_width_mm:.0f} mm nominal pad envelope)",
+            description=f"Ribbed lightweight changing deck pan ({pad_length_mm:.0f}x{pad_width_mm:.0f} mm nominal pad envelope)",
             moving=moving_bed,
             color=(0.82, 0.85, 0.88),
             subsystem="bed_and_bolsters",

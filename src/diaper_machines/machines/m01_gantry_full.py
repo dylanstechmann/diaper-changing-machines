@@ -47,7 +47,7 @@ from diaper_machines.subsystems import (
     build_wash_dry_manifold,
     build_wipe_web_cassette,
 )
-from diaper_machines.subsystems._geom import bored_block, cylinder_along, hollow_tube, rounded_plate
+from diaper_machines.subsystems._geom import bored_block, cylinder_along, hollow_tube, pocketed_plate, rounded_plate
 
 
 class M01Params(BaseMachineParams):
@@ -283,11 +283,11 @@ class M01GantryFullBuilder:
         parts.append(
             PartNode(
                 name=subdeck_n,
-                shape=rounded_plate(w, d, subdeck_t, corner_r_mm=10.0),
+                shape=pocketed_plate(w, d, subdeck_t, corner_r_mm=10.0, rim_mm=42.0, skin_t_mm=4.0, n_x=3, n_y=2, rib_mm=18.0),
                 location=make_location((0.0, 0.0, h - subdeck_t / 2.0)),
                 category="fabricated-study",
                 material="aluminum_6061",
-                description="Full-span cabinet structural top sub-deck anchoring bed and overhead gantry uprights",
+                description="Pocketed lightweight cabinet structural top sub-deck anchoring bed and overhead gantry uprights",
                 color=(0.74, 0.78, 0.82),
                 subsystem="cabinet_base",
             )
@@ -302,11 +302,11 @@ class M01GantryFullBuilder:
         parts.append(
             PartNode(
                 name=lower_shelf_n,
-                shape=rounded_plate(w - 2.0 * f - 2.0, d - 2.0 * f + 24.0, 6.0, corner_r_mm=8.0),
+                shape=pocketed_plate(w - 2.0 * f - 2.0, d - 2.0 * f + 24.0, 6.0, corner_r_mm=8.0, rim_mm=36.0, skin_t_mm=2.5, n_x=3, n_y=2, rib_mm=16.0),
                 location=make_location((0.0, 0.0, foot_h + f + 3.2)),
                 category="fabricated-study",
                 material="aluminum_6061",
-                description="Lower cabinet structural motor mounting deck seated on bottom frame beams",
+                description="Ribbed lower cabinet motor mounting deck seated on bottom frame beams",
                 color=(0.70, 0.74, 0.78),
                 subsystem="cabinet_base",
             )

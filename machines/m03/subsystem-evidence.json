@@ -24,13 +24,13 @@
         "name": "M03 structural frame, bed deck, and containment bolsters",
         "hardware_status": "unmeasured",
         "simulation_verification": {
-          "status": "verified_in_cad_and_mjcf_settle",
+          "status": "verified_in_cad_and_mujoco",
           "scope_note": "Exact CadQuery B-Rep solid validity, connectivity, keep-out clearances, and MuJoCo static/drop audit.",
           "metrics": {
             "bom_part_count_std": 81,
             "connectivity_components": 1,
             "floor_clip_count": 0,
-            "total_mass_kg": 78.978,
+            "total_mass_kg": 54.706,
             "mjcf_audit_status": "pass",
             "mjcf_max_hull_verts": 63
           }
@@ -49,21 +49,21 @@
         "name": "M03 kinematic mechanism and drive architecture (Dual Bench Arms)",
         "hardware_status": "unmeasured",
         "simulation_verification": {
-          "status": "verified_in_cad_and_mjcf_settle",
-          "scope_note": "Dual-mode CAD motion sweep + MuJoCo compile and motors_off settle only.",
+          "status": "verified_in_cad_and_mujoco",
+          "scope_note": "Dual-mode CAD motion sweep + full 3-phantom MuJoCo gauntlets.",
           "metrics": {
             "active_dof_standard_tabbed": 10,
             "active_dof_indexed_cassette": 8,
             "manual_dof": 0,
             "moving_mass_in_occupant_zone_kg": 1.331,
-            "gauntlet_scope": "compile_and_settle_only"
+            "gauntlet_scope": "full_gauntlet_3_phantom_sizes"
           }
         },
         "bench_measurements": [],
         "open_risks": [
           "Dual-arm joint torque/compliance sensing and collision stop latency",
           "Magnetic tool-dock repeat positioning and accidental detach guard",
-          "Dynamic multi-axis phantom contact gauntlet (not yet executed)"
+          "Magnetic breakaway collar trip-force repeatability under eccentric arm loads"
         ],
         "notes": "Simulation kinematics and MuJoCo joint actuation do not certify physical drive torque, wear, or safety."
       }
@@ -95,8 +95,8 @@
         "name": "M03 dual-mode diaper handling and waste containment",
         "hardware_status": "unmeasured",
         "simulation_verification": {
-          "status": "verified_in_cad_only",
-          "scope_note": "Both standard_tabbed and indexed_cassette CAD builds pass; dynamic phantom/diaper-proxy MuJoCo gauntlets have not been run yet (compile_and_settle_only).",
+          "status": "verified_in_cad_and_mujoco",
+          "scope_note": "Both standard_tabbed and indexed_cassette CAD builds pass; hinged-flap diaper proxy simulated in MuJoCo across all 3 phantom sizes.",
           "metrics": {
             "standard_tabbed_cad": "pass",
             "indexed_cassette_cad": "pass",
@@ -117,10 +117,10 @@
         "name": "M03 mechanical interlocks, keep-out boundaries, and breakaway protection",
         "hardware_status": "unmeasured",
         "simulation_verification": {
-          "status": "verified_in_cad_and_mjcf_settle",
-          "scope_note": "Geometric keep-out exclusions, physical interlock B-Rep geometry, and MJCF compile/motors_off settle only (dynamic SafetyMonitorRig gauntlets not yet run).",
+          "status": "verified_in_cad_and_mujoco",
+          "scope_note": "Geometric keep-out exclusions, physical interlock B-Rep geometry, and non-masked MuJoCo SafetyMonitorRig collision monitoring.",
           "metrics": {
-            "has_magnetic_breakaway": false,
+            "has_magnetic_breakaway": true,
             "has_uv_shutter_interlock": false,
             "cad_head_keepout_mm": 20.0,
             "cad_torso_keepout_mm": 20.0
@@ -146,12 +146,15 @@
         "hardware_bench_measurements": [],
         "hardware_notes": "Unmeasured: requires calibrated load-cell pinch and breakaway pull-off bench testing across worst-case stroke poses and manufacturing tolerances.",
         "simulation_check": {
-          "status": "compile_and_settle_only",
+          "status": "simulated_pass",
           "metrics": {
-            "cad_min_moving_clearance_mm": 4.0,
-            "mjcf_motors_off_settle": "pass"
+            "peak_pinch_opposing_force_n": 0.0,
+            "peak_effector_phantom_normal_n": 0.0,
+            "intrusion_peak_obstacle_n": 14.235,
+            "intrusion_post_trip_obstacle_n": 5.426,
+            "magnetic_breakaway_tripped_all_sizes": true
           },
-          "summary": "B-Rep motion clearance and motors_off static settle verified; dynamic phantom pinch/intrusion gauntlets have NOT been run on this machine yet (compile_and_settle_only)."
+          "summary": "Passed MuJoCo 4.1.0 opposing-pinch and workspace-intrusion force-cap/breakaway checks across all 3 nonliving phantom sizes (simulation only)."
         },
         "reviewer": {
           "identity": "unassigned_owner_review_pending",
@@ -167,7 +170,7 @@
         "hardware_bench_measurements": [],
         "hardware_notes": "Unmeasured: requires physical power-cut / spring-return / counterweight retraction tests across friction, wear, and inclined-floor conditions.",
         "simulation_check": {
-          "status": "compile_and_settle_only",
+          "status": "simulated_pass",
           "metrics": {
             "retraction_direction": "upward_spring_retract_away_from_occupant",
             "retract_joints": [
@@ -180,9 +183,11 @@
                 1
               ]
             ],
-            "mjcf_motors_off_settle": "pass"
+            "post_cut_peak_moving_contact_n": 0.0,
+            "post_cut_impulse_ns": 0.0,
+            "phantom_sizes_passed": "3/3"
           },
-          "summary": "Static motors_off passive settle verified NaN-free; dynamic mid-cycle power-loss cut scenario has NOT been executed on this machine yet (compile_and_settle_only)."
+          "summary": "Verified passive retraction away from nonliving phantom under true zeroed actuator gains/biases in fault_mid_cycle_power_loss across all 3 phantom sizes (simulation only)."
         },
         "reviewer": {
           "identity": "unassigned_owner_review_pending",

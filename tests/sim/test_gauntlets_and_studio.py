@@ -1,6 +1,6 @@
 """Tests for canonical nonliving phantom + compliant diaper (+ optional flexcomp),
 non-masked collision bitmasks, multi-baseline/perturbation/fail-closed gauntlets
-across all 9 target machines, and live mujoco.studio sidecar plugins."""
+across all 14 target machines, and live mujoco.studio sidecar plugins."""
 
 from __future__ import annotations
 
@@ -94,7 +94,7 @@ def test_optional_flexcomp_deformable_diaper_cloth_study_compiles_and_steps(tmp_
 
 
 @pytest.mark.parametrize("machine_id", GAUNTLET_MACHINES)
-def test_full_six_scenario_gauntlet_passes_across_all_9_machines(machine_id: str, tmp_path):
+def test_full_six_scenario_gauntlet_passes_across_all_14_machines(machine_id: str, tmp_path):
     """Run motors_off, powered_hold, nominal_cycle, perturbed_cycle (+-15mm, +-10deg,
     leg-wiggle, +-25% diaper), fault_mid_cycle_power_loss, and fault_workspace_intrusion."""
     root = project_root()
@@ -124,7 +124,11 @@ def test_full_six_scenario_gauntlet_passes_across_all_9_machines(machine_id: str
 
     intr = report["scenarios"]["fault_workspace_intrusion"]
     assert intr["summary"]["obstacle_contact_steps"] > 0
-    if machine_id in ("m11", "m01", "m12", "m13", "m04"):
+    expected_breakaway = machine_id in ("m01", "m03", "m04", "m07", "m10", "m11", "m12", "m13")
+    assert bool(asset.breakaway_welds) is expected_breakaway, (
+        f"{machine_id} breakaway_welds mismatch: expected={expected_breakaway}, got={asset.breakaway_welds}"
+    )
+    if expected_breakaway:
         assert intr["summary"]["breakaway_tripped"] is True, (
             f"{machine_id} magnetic breakaway failed to trip: {intr['summary']}"
         )

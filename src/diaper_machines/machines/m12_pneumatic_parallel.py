@@ -50,6 +50,7 @@ from diaper_machines.subsystems._geom import (
     extruded_polygon,
     hollow_cylinder_along,
     hollow_tube,
+    pocketed_plate,
     rounded_plate,
 )
 
@@ -311,11 +312,11 @@ class M12PneumaticParallelBuilder:
         parts.append(
             PartNode(
                 name=subdeck_n,
-                shape=rounded_plate(w, d, subdeck_t, corner_r_mm=10.0),
+                shape=pocketed_plate(w, d, subdeck_t, corner_r_mm=10.0, rim_mm=42.0, skin_t_mm=4.0, n_x=3, n_y=2, rib_mm=18.0),
                 location=make_location((0.0, 0.0, h - subdeck_t / 2.0)),
                 category="fabricated-study",
                 material="aluminum_6061",
-                description="Structural pedestal top deck carrying bed, bladders, and rear 5-bar tower",
+                description="Pocketed lightweight pedestal top deck carrying bed, bladders, and rear 5-bar tower",
                 color=(0.76, 0.80, 0.84),
                 subsystem="chassis",
             )
@@ -330,11 +331,11 @@ class M12PneumaticParallelBuilder:
         parts.append(
             PartNode(
                 name=lower_shelf_n,
-                shape=rounded_plate(w - 2.0 * f - 2.0, d - 2.0 * f + 24.0, 6.0, corner_r_mm=8.0),
+                shape=pocketed_plate(w - 2.0 * f - 2.0, d - 2.0 * f + 24.0, 6.0, corner_r_mm=8.0, rim_mm=36.0, skin_t_mm=2.5, n_x=3, n_y=2, rib_mm=16.0),
                 location=make_location((0.0, 0.0, shelf_z)),
                 category="fabricated-study",
                 material="aluminum_6061",
-                description="Lower cabinet base plate anchoring motors, blower, and <5 kPa relief manifold",
+                description="Ribbed lower cabinet base plate anchoring motors, blower, and <5 kPa relief manifold",
                 color=(0.70, 0.74, 0.78),
                 subsystem="chassis",
             )

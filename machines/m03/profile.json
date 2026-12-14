@@ -48,7 +48,7 @@
       "joint_count": 10,
       "actuator_count": 2,
       "bom_part_count": 81,
-      "printable_part_count": 22,
+      "printable_part_count": 20,
       "connectivity_components": 1,
       "floor_clip_count": 0,
       "stowed_footprint_mm": [
@@ -58,10 +58,10 @@
       ],
       "deployed_footprint_mm": [
         1224.0,
-        688.0,
+        681.1,
         1540.3
       ],
-      "total_estimated_mass_kg": 78.978,
+      "total_estimated_mass_kg": 54.706,
       "moving_mass_kg": 1.331,
       "moving_mass_in_occupant_zone_kg": 1.331,
       "min_moving_clearance_mm": 4.0,
@@ -85,10 +85,10 @@
       ],
       "deployed_footprint_mm": [
         1224.0,
-        688.0,
+        681.1,
         1540.3
       ],
-      "total_estimated_mass_kg": 79.016,
+      "total_estimated_mass_kg": 54.744,
       "moving_mass_kg": 1.363,
       "moving_mass_in_occupant_zone_kg": 1.363,
       "min_moving_clearance_mm": 4.0,
@@ -108,8 +108,8 @@
         1
       ]
     ],
-    "has_magnetic_breakaway": false,
-    "magnetic_breakaway_threshold_n": null,
+    "has_magnetic_breakaway": true,
+    "magnetic_breakaway_threshold_n": 12.0,
     "bladder_pressure_cap_kpa": null,
     "has_spatial_tendons": false,
     "passive_safety_features": [
@@ -136,34 +136,38 @@
     "unmeasured_hardware_dependencies": [
       "Dual-arm joint torque/compliance sensing and collision stop latency",
       "Magnetic tool-dock repeat positioning and accidental detach guard",
-      "Dynamic multi-axis phantom contact gauntlet (not yet executed)"
+      "Magnetic breakaway collar trip-force repeatability under eccentric arm loads"
     ]
   },
   "simulation_summary": {
     "mjcf_compiled": true,
-    "mjcf_bom_mass_kg": 78.978,
-    "mjcf_compiled_mass_kg": 78.9781,
+    "mjcf_bom_mass_kg": 54.7063,
+    "mjcf_compiled_mass_kg": 54.7063,
     "mjcf_visual_geom_count": 48,
-    "mjcf_collision_geom_count": 113,
+    "mjcf_collision_geom_count": 99,
     "mjcf_max_collision_hull_verts": 63,
     "mjcf_motors_off_settle_status": "pass",
     "mjcf_audit_status": "pass",
-    "osmesa_keyframe_rendered": false,
-    "gauntlet_scope": "compile_and_settle_only",
-    "gauntlet_phantom_sizes_tested": [],
-    "gauntlet_passed_runs": null,
-    "gauntlet_total_runs": null,
-    "gauntlet_passed_scenarios": null,
-    "gauntlet_total_scenarios": null,
-    "peak_simulated_phantom_contact_force_n": null,
-    "peak_simulated_phantom_shear_force_n": null,
-    "peak_simulated_bolster_force_n": null,
-    "peak_simulated_pinch_opposing_force_n": null,
-    "peak_simulated_intrusion_obstacle_force_n": null,
-    "peak_simulated_post_trip_obstacle_force_n": null,
-    "min_simulated_head_clearance_mm": null,
-    "min_simulated_torso_clearance_mm": null,
-    "power_loss_retraction_sim_verified": null,
-    "intrusion_fault_sim_verified": null
+    "osmesa_keyframe_rendered": true,
+    "gauntlet_scope": "full_gauntlet_3_phantom_sizes",
+    "gauntlet_phantom_sizes_tested": [
+      "newborn_p05",
+      "nominal_12m",
+      "toddler_p95"
+    ],
+    "gauntlet_passed_runs": 3,
+    "gauntlet_total_runs": 3,
+    "gauntlet_passed_scenarios": 18,
+    "gauntlet_total_scenarios": 18,
+    "peak_simulated_phantom_contact_force_n": 0.0,
+    "peak_simulated_phantom_shear_force_n": 0.0,
+    "peak_simulated_bolster_force_n": 0.0,
+    "peak_simulated_pinch_opposing_force_n": 0.0,
+    "peak_simulated_intrusion_obstacle_force_n": 14.235,
+    "peak_simulated_post_trip_obstacle_force_n": 5.426,
+    "min_simulated_head_clearance_mm": 466.91,
+    "min_simulated_torso_clearance_mm": 302.7,
+    "power_loss_retraction_sim_verified": true,
+    "intrusion_fault_sim_verified": true
   }
 }

@@ -53,6 +53,11 @@ GAUNTLET_MACHINES: tuple[str, ...] = (
     "m04",
     "m09",
     "m14",
+    "m02",
+    "m03",
+    "m06",
+    "m07",
+    "m10",
 )
 
 
@@ -201,8 +206,50 @@ def compute_cycle_command(
             manual_qfrc["wrap_wing_front_hinge"] = (0.48 if intrusion_drive else 0.46) * engage
             manual_qfrc["wrap_wing_rear_hinge"] = 0.46 * engage
             manual_qfrc["foot_treadle_wipe_ratchet"] = 1.8 * sweep
+    elif mid == "m02":
+        if intrusion_drive:
+            # Swing telescoping wipe arm out over obstacle, then plunge down gently into obstacle
+            yaw_u = _cosine_blend(t, 0.04, 0.36, 0.0, 1.0)
+            plunge_u = _cosine_blend(t, 0.40, 0.96, 0.0, 1.0)
+            set_act("arm_yaw_drive", 0.78 * yaw_u)
+            set_act("arm_mast_drive", -0.078 * plunge_u)
+        else:
+            set_act("arm_yaw_drive", 0.78 * sweep)
+            set_act("arm_mast_drive", -0.068 * engage)
+    elif mid == "m03":
+        if intrusion_drive:
+            # Plunge front 5-DOF quick-change magnetic breakaway toolhead straight into obstacle
+            set_act("front_arm_z_drive", -0.108 * engage)
+            set_act("rear_arm_z_drive", 0.0)
+        else:
+            set_act("front_arm_z_drive", -0.090 * engage)
+            set_act("rear_arm_z_drive", -0.085 * engage)
+    elif mid == "m06":
+        if intrusion_drive:
+            yaw_u = _cosine_blend(t, 0.04, 0.36, 0.0, 1.0)
+            plunge_u = _cosine_blend(t, 0.40, 0.96, 0.0, 1.0)
+            set_act("arm_yaw_drive", 0.74 * yaw_u)
+            set_act("arm_mast_drive", -0.076 * plunge_u)
+        else:
+            set_act("arm_yaw_drive", 0.74 * sweep)
+            set_act("arm_mast_drive", -0.064 * engage)
+    elif mid == "m07":
+        if intrusion_drive:
+            # Hold carriage directly over active bay obstacle and plunge shared breakaway Z-mast down
+            set_act("carriage_x_drive", 0.0)
+            set_act("mast_z_drive", 0.108 * engage)
+        else:
+            set_act("carriage_x_drive", 0.028 * math.sin(2.0 * math.pi * sweep))
+            set_act("mast_z_drive", 0.095 * engage)
+    elif mid == "m10":
+        if intrusion_drive:
+            # Hold cradle pallet indexed under Arch 3 and plunge Arch 3 breakaway head into obstacle
+            set_act("roller_bed_drive", 0.0)
+            set_act("arch3_clean_drive", 0.102 * engage)
+        else:
+            set_act("roller_bed_drive", 0.025 * math.sin(2.0 * math.pi * sweep))
+            set_act("arch3_clean_drive", 0.092 * engage)
     else:
-        # Generic safe fallback for M02/M03/M06/M07/M10
         for aid in range(int(model.nu)):
             lo, hi = float(model.actuator_ctrlrange[aid, 0]), float(model.actuator_ctrlrange[aid, 1])
             ctrl[aid] = lo + 0.5 * (hi - lo) * engage
@@ -391,6 +438,47 @@ def _compute_dynamic_intrusion_obstacle_pos(
                 obs_top = max(0.021, z_tip_bot - 0.007)
                 return (x_mid, y_hi - 0.004, obs_top - 0.010)
         return (0.175, 0.568, 0.022)
+    if mid in ("m02", "m06"):
+        # Swing arm forward to equilibrium yaw and place obstacle cleanly below the wipe-head collision AABB bottom
+        # so the yaw sweep arrives clear and the -Z plunge contacts cleanly with force-capped actuation!
+        yaw_target = 0.64 if mid == "m02" else 0.60
+        body_name = "pod_arm_swing_head" if mid == "m02" else "suitcase_arm_swing_head"
+        q_yaw = _jnt_qpos_adr(model, "arm_yaw_hinge")
+        bid_h = int(mujoco.mj_name2id(model, int(mujoco.mjtObj.mjOBJ_BODY), body_name))
+        if q_yaw >= 0 and bid_h >= 0:
+            data.qpos[q_yaw] = yaw_target
+            mujoco.mj_forward(model, data)
+            # Probe contact site at swung pose to place obstacle squarely under the distal wipe roller
+            for sid in range(int(model.nsite)):
+                sname = mujoco.mj_id2name(model, int(mujoco.mjtObj.mjOBJ_SITE), sid) or ""
+                if sname.endswith("_contact_site"):
+                    site_pos = data.site_xpos[sid].copy()
+                    break
+            bmin, _ = _body_col_aabb(model, data, bid_h)
+            obs_top = float(bmin[2]) - 0.016
+            return (float(site_pos[0]), float(site_pos[1]), obs_top - 0.024)
+        return (float(site_pos[0]), float(site_pos[1]), float(site_pos[2]) - 0.055)
+    if mid == "m03":
+        # Front 5-DOF quick-change magnetic breakaway toolhead plunges -Z by ~70 mm; place obstacle 24 mm below AABB bottom!
+        bid_h = int(mujoco.mj_name2id(model, int(mujoco.mjtObj.mjOBJ_BODY), "bench_arm_front_breakaway"))
+        if bid_h >= 0:
+            bmin, bmax = _body_col_aabb(model, data, bid_h)
+            return (float(0.5 * (bmin[0] + bmax[0])), float(0.5 * (bmin[1] + bmax[1])), float(bmin[2]) - 0.024 - 0.024)
+        return (float(site_pos[0]), float(site_pos[1]), float(site_pos[2]) - 0.065)
+    if mid == "m07":
+        # Shared MultiBay magnetic breakaway toolhead plunges -Z by ~60 mm; place obstacle 26 mm below AABB bottom!
+        bid_h = int(mujoco.mj_name2id(model, int(mujoco.mjtObj.mjOBJ_BODY), "shared_breakaway_toolhead"))
+        if bid_h >= 0:
+            bmin, bmax = _body_col_aabb(model, data, bid_h)
+            return (float(0.5 * (bmin[0] + bmax[0])), float(0.5 * (bmin[1] + bmax[1])), float(bmin[2]) - 0.026 - 0.024)
+        return (float(site_pos[0]), float(site_pos[1]), float(site_pos[2]) - 0.075)
+    if mid == "m10":
+        # Arch 3 wash-wipe-dry magnetic breakaway head plunges -Z by ~54 mm; place obstacle 24 mm below AABB bottom!
+        bid_h = int(mujoco.mj_name2id(model, int(mujoco.mjtObj.mjOBJ_BODY), "arch3_breakaway_head"))
+        if bid_h >= 0:
+            bmin, bmax = _body_col_aabb(model, data, bid_h)
+            return (float(0.5 * (bmin[0] + bmax[0])), float(0.5 * (bmin[1] + bmax[1])), float(bmin[2]) - 0.024 - 0.024)
+        return (float(site_pos[0]), float(site_pos[1]), float(site_pos[2]) - 0.075)
     return asset.intrusion_target_m
 
 

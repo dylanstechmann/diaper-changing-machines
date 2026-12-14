@@ -54,6 +54,7 @@ from diaper_machines.subsystems._geom import (
     cylinder_along,
     extruded_polygon,
     hollow_cylinder_along,
+    pocketed_disc,
     rounded_plate,
 )
 
@@ -518,28 +519,28 @@ class M09NeoPodContinuumBuilder:
         parts.append(
             PartNode(
                 name=base_pan_n,
-                shape=cylinder_along(6.0, r_ped - 85.2, axis="z"),
-                location=make_location((0.0, 0.0, foot_h - 3.0)),
+                shape=cylinder_along(3.5, r_ped - 85.2, axis="z"),
+                location=make_location((0.0, 0.0, foot_h - 1.75)),
                 category="fabricated-study",
                 material="aluminum_6061",
-                description="Thin 6 mm lower pedestal internal equipment floor pan",
+                description="3.5 mm sheet-aluminum lower pedestal internal equipment floor pan",
                 color=(0.60, 0.64, 0.68),
                 subsystem="pod_pedestal",
             )
         )
         contacts.append(ContactRule(base_pan_n, base_pad_n, "mating"))
 
-        # Lower pedestal cylinder housing internal magazine & sealed waste bin (realistic 8 mm rolled aluminum wall!)
+        # Lower pedestal cylinder housing internal magazine & sealed waste bin (realistic 3.5 mm rolled aluminum wall)
         cyl_h = h - foot_h - 28.0
         ped_cyl_n = "neopod_pedestal_drum"
         parts.append(
             PartNode(
                 name=ped_cyl_n,
-                shape=hollow_cylinder_along(cyl_h, r_ped - 14.0, r_ped - 22.0, axis="z"),
+                shape=hollow_cylinder_along(cyl_h, r_ped - 14.0, r_ped - 17.5, axis="z"),
                 location=make_location((0.0, 0.0, foot_h + cyl_h / 2.0)),
                 category="fabricated-study",
                 material="aluminum_6061",
-                description=f"Rolled 8 mm aluminum NeoPod pedestal shell (D={p.pedestal_diameter_mm:.0f} mm)",
+                description=f"Rolled 3.5 mm aluminum NeoPod pedestal shell (D={p.pedestal_diameter_mm:.0f} mm)",
                 color=(0.70, 0.74, 0.78),
                 subsystem="pod_pedestal",
             )
@@ -565,11 +566,11 @@ class M09NeoPodContinuumBuilder:
         parts.append(
             PartNode(
                 name=deck_n,
-                shape=cylinder_along(10.0, r_ped - 10.0, axis="z"),
+                shape=pocketed_disc(r_ped - 10.0, 10.0, skin_t_mm=4.0, rim_mm=65.0, hub_r_mm=130.0, n_sectors=6, spoke_w_mm=34.0),
                 location=make_location((0.0, 0.0, h - 5.0)),
                 category="fabricated-study",
                 material="aluminum_6061",
-                description="NeoPod 10 mm aluminum structural upper changing deck plate",
+                description="Ribbed underside-pocketed aluminum NeoPod structural upper changing deck plate",
                 color=(0.90, 0.92, 0.95),
                 subsystem="pod_pedestal",
             )

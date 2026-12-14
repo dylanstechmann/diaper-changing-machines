@@ -363,18 +363,19 @@ class M11UnderbedShuttleBuilder:
             contacts.append(ContactRule(bsn, "beam_top_cross_left", "mating"))
             contacts.append(ContactRule(bsn, "beam_top_cross_right", "mating"))
 
-        # Exterior rear & side cladding panels seated flush (0.2 mm) onto outer frame faces
+        # Exterior 2 mm washdown sheet-aluminum rear & side cladding panels seated flush (0.2 mm) onto outer frame faces
+        panel_t = 2.0
         panel_h = h - foot_h - 2.0 * f - 8.0
         panel_z = foot_h + f + panel_h / 2.0 + 4.0
         rear_panel_n = "panel_rear_cladding"
         parts.append(
             PartNode(
                 name=rear_panel_n,
-                shape=cq.Workplane("XY").box(w - 2.0 * f - 4.0, 6.0, panel_h).val(),
-                location=make_location((0.0, py + f / 2.0 + 3.2, panel_z)),
+                shape=cq.Workplane("XY").box(w - 2.0 * f - 4.0, panel_t, panel_h).val(),
+                location=make_location((0.0, py + f / 2.0 + panel_t / 2.0 + 0.2, panel_z)),
                 category="fabricated-study",
                 material="aluminum_6061",
-                description="Rear washdown enclosure panel",
+                description="2 mm sheet-aluminum rear washdown enclosure panel",
                 color=(0.86, 0.89, 0.92),
                 subsystem="chassis",
             )
@@ -388,11 +389,11 @@ class M11UnderbedShuttleBuilder:
             parts.append(
                 PartNode(
                     name=sname,
-                    shape=cq.Workplane("XY").box(6.0, d - 2.0 * f - 4.0, panel_h).val(),
-                    location=make_location((sx * (px + f / 2.0 + 3.2), 0.0, panel_z)),
+                    shape=cq.Workplane("XY").box(panel_t, d - 2.0 * f - 4.0, panel_h).val(),
+                    location=make_location((sx * (px + f / 2.0 + panel_t / 2.0 + 0.2), 0.0, panel_z)),
                     category="fabricated-study",
                     material="aluminum_6061",
-                    description=f"Side enclosure panel ({side})",
+                    description=f"2 mm sheet-aluminum side enclosure panel ({side})",
                     color=(0.86, 0.89, 0.92),
                     subsystem="chassis",
                 )
@@ -402,16 +403,16 @@ class M11UnderbedShuttleBuilder:
             contacts.append(ContactRule(sname, f"post_{side}_front", "mating"))
             contacts.append(ContactRule(sname, f"post_{side}_rear", "mating"))
 
-        # Lower service drip pan seated directly atop bottom longitudinal frame beams (Z = 51.2..55.2)
+        # Lower service drip pan seated directly atop bottom longitudinal frame beams (Z = 51.2..53.2)
         base_tray_n = "lower_bay_drip_tray"
         parts.append(
             PartNode(
                 name=base_tray_n,
-                shape=rounded_plate(w - 2.0 * f - 2.0, d - 2.0 * f + 24.0, 4.0, corner_r_mm=8.0),
-                location=make_location((0.0, 0.0, foot_h + f + 2.2)),
+                shape=rounded_plate(w - 2.0 * f - 2.0, d - 2.0 * f + 24.0, 2.0, corner_r_mm=8.0),
+                location=make_location((0.0, 0.0, foot_h + f + 1.2)),
                 category="fabricated-study",
                 material="aluminum_6061",
-                description="Removable 4 mm sheet aluminum lower service drip pan seated on bottom beams",
+                description="Removable 2 mm sheet-aluminum lower service drip pan seated on bottom beams",
                 color=(0.74, 0.78, 0.82),
                 subsystem="chassis",
             )

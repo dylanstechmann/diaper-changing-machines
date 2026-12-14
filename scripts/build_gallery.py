@@ -89,7 +89,7 @@ MACHINE_METADATA: dict[str, dict[str, str]] = {
         "archetype": "zero-electronics-mechanical",
         "archetype_label": "Zero-Electronics",
         "short_name": "Semi-Auto Mechanical",
-        "tagline": "Zero-motor, zero-electronics foot-pedal changer with Grashof 4-bar linkage, 14-tooth ratchet wipe web, bell-crank bolster, and drop chute.",
+        "tagline": "Zero-motor, zero-electronics foot-pedal changer with Grashof 4-bar linkage, machined clevis rod-ends, 16-tooth ratchet wipe web, bell-crank bolster, and drop chute.",
     },
     "m09": {
         "archetype": "normalized-catalog",

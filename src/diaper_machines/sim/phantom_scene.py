@@ -720,10 +720,15 @@ def build_phantom_scene(
     thigh_r = float(prof["thigh_diameter_mm"]) * 0.0005
     shin_l = float(prof["shin_length_mm"]) * 0.001
 
-    px = float(asset.pelvis_pos_m[0]) + float(pose_p.dx_mm) * 0.001
-    py = float(asset.pelvis_pos_m[1]) + float(pose_p.dy_mm) * 0.001
+    base_yaw_deg = float(asset.phantom_yaw_deg)
+    base_yaw_rad = math.radians(base_yaw_deg)
+    cb, sb = math.cos(base_yaw_rad), math.sin(base_yaw_rad)
+    dx_m = float(pose_p.dx_mm) * 0.001
+    dy_m = float(pose_p.dy_mm) * 0.001
+    px = float(asset.pelvis_pos_m[0]) + (cb * dx_m - sb * dy_m)
+    py = float(asset.pelvis_pos_m[1]) + (sb * dx_m + cb * dy_m)
     bed_z = float(asset.bed_top_z_m)
-    yaw_rad = math.radians(float(pose_p.yaw_deg))
+    yaw_rad = math.radians(base_yaw_deg + float(pose_p.yaw_deg))
     yaw_quat = [math.cos(0.5 * yaw_rad), 0.0, 0.0, math.sin(0.5 * yaw_rad)]
 
     diaper_surface_z, leg_surface_z = _probe_bed_and_leg_surfaces(

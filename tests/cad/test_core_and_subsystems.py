@@ -275,3 +275,19 @@ def test_connectivity_checker_handles_single_and_disconnected_assemblies_json_sa
     assert c_disc["component_count"] == 2
     assert c_disc["isolated_parts"] == [{"part": "c", "nearest_gap_mm": 29.0, "nearest_part": "b"}]
     json.dumps(c_disc, allow_nan=False)
+
+
+def test_aabb_of_shape_ignores_occt_triangulation_deflection_padding():
+    """Regression test: tessellating a cached cylindrical B-Rep solid must never inflate aabb_of_shape."""
+    from diaper_machines.core.collisions import aabb_of_shape
+    from diaper_machines.subsystems._geom import pocketed_disc
+
+    disc = pocketed_disc(1120.0, 90.0, skin_t_mm=10.0, rim_mm=110.0, hub_r_mm=190.0, n_sectors=8, spoke_w_mm=56.0)
+    bb_before = aabb_of_shape(disc)
+    disc.tessellate(0.8)
+    bb_after = aabb_of_shape(disc)
+    assert abs(bb_before[2] - (-45.0)) < 1e-3
+    assert abs(bb_after[2] - (-45.0)) < 1e-3
+    assert abs(bb_after[5] - 45.0) < 1e-3
+    assert abs(bb_after[0] - (-1120.0)) < 1e-3
+    assert abs(bb_after[3] - 1120.0) < 1e-3

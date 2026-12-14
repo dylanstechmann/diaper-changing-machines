@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-14T05:32:15.526627+00:00",
+  "generated_at_utc": "2026-12-14T09:15:50.597748+00:00",
   "status_boundary": {
     "simulation_only": true,
     "physical_operation_authorized": false,
@@ -29,44 +29,44 @@
       "bounds_mm": {
         "min_mm": [
           -729.5,
-          -320.5,
-          0.0
+          -320.5511,
+          -0.0682
         ],
         "max_mm": [
           739.0,
-          320.5,
-          1686.5
+          320.5511,
+          1686.5268
         ],
         "size_mm": [
           1468.5,
-          641.0,
-          1686.5
+          641.1023,
+          1686.595
         ]
       },
       "nominal_bounds_mm": {
         "min_mm": [
           -729.5,
-          -320.5,
-          0.0
+          -320.5511,
+          -0.0682
         ],
         "max_mm": [
           739.0,
-          320.5,
-          1686.5
+          320.5511,
+          1686.5268
         ],
         "size_mm": [
           1468.5,
-          641.0,
-          1686.5
+          641.1023,
+          1686.595
         ]
       },
       "mass_summary": {
         "part_count": 114,
         "printable_part_count": 33,
-        "total_estimated_mass_kg": 95.443,
+        "total_estimated_mass_kg": 69.104,
         "moving_estimated_mass_kg": 7.643,
         "overhead_moving_mass_kg": 7.643,
-        "mjcf_total_estimated_mass_kg": 95.443
+        "mjcf_total_estimated_mass_kg": 69.104
       },
       "dof": {
         "active_dof": 5,
@@ -280,9 +280,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 6529664.0,
-          "est_mass_kg": 17.6301,
-          "description": "Ergonomic changing deck plate (820x460 mm nominal pad envelope)"
+          "volume_mm3": 2953104.0,
+          "est_mass_kg": 7.9734,
+          "description": "Ribbed lightweight changing deck pan (820x460 mm nominal pad envelope)"
         },
         {
           "name": "base_beam_bottom_cross_left",
@@ -445,9 +445,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 3333024.0,
-          "est_mass_kg": 8.9992,
-          "description": "Lower cabinet structural motor mounting deck seated on bottom frame beams"
+          "volume_mm3": 1443456.0,
+          "est_mass_kg": 3.8973,
+          "description": "Ribbed lower cabinet motor mounting deck seated on bottom frame beams"
         },
         {
           "name": "cabinet_top_subdeck",
@@ -456,9 +456,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 7735200.0,
-          "est_mass_kg": 20.885,
-          "description": "Full-span cabinet structural top sub-deck anchoring bed and overhead gantry uprights"
+          "volume_mm3": 3446160.0,
+          "est_mass_kg": 9.3046,
+          "description": "Pocketed lightweight cabinet structural top sub-deck anchoring bed and overhead gantry uprights"
         },
         {
           "name": "corexy_motor_a",
@@ -1471,8 +1471,8 @@
       "bounds_mm": {
         "min_mm": [
           -475.0,
-          -232.2,
-          0.0
+          -232.2974,
+          -0.0536
         ],
         "max_mm": [
           340.0,
@@ -1481,34 +1481,34 @@
         ],
         "size_mm": [
           815.0,
-          584.2653,
-          587.871
+          584.3628,
+          587.9246
         ]
       },
       "nominal_bounds_mm": {
         "min_mm": [
           -340.0,
-          -232.2,
-          0.0
+          -232.2974,
+          -0.0536
         ],
         "max_mm": [
           340.0,
-          230.0,
+          230.0117,
           232.8
         ],
         "size_mm": [
           680.0,
-          462.2,
-          232.8
+          462.3091,
+          232.8536
         ]
       },
       "mass_summary": {
         "part_count": 31,
         "printable_part_count": 11,
-        "total_estimated_mass_kg": 33.486,
-        "moving_estimated_mass_kg": 12.309,
+        "total_estimated_mass_kg": 19.869,
+        "moving_estimated_mass_kg": 10.349,
         "overhead_moving_mass_kg": 0.452,
-        "mjcf_total_estimated_mass_kg": 33.486
+        "mjcf_total_estimated_mass_kg": 19.869
       },
       "dof": {
         "active_dof": 5,
@@ -1679,8 +1679,8 @@
           "material": "aluminum_6061",
           "moving": true,
           "printable": false,
-          "volume_mm3": 1409760.0,
-          "est_mass_kg": 3.8064,
+          "volume_mm3": 683760.0,
+          "est_mass_kg": 1.8462,
           "description": "Slide-out telescoping head extension leaf (ext=0 mm)"
         },
         {
@@ -1690,9 +1690,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 4827168.0,
-          "est_mass_kg": 13.0334,
-          "description": "Internal pod structural floor riser supporting changing pad"
+          "volume_mm3": 509855.6,
+          "est_mass_kg": 1.3766,
+          "description": "Hollow flanged pod structural floor riser supporting changing pad"
         },
         {
           "name": "changepod_clamshell_lid",
@@ -2023,44 +2023,44 @@
       "bounds_mm": {
         "min_mm": [
           -612.0,
-          -340.5261,
-          -0.0348
+          -340.5511,
+          -0.0682
         ],
         "max_mm": [
           612.0,
-          340.5261,
+          340.5511,
           1540.2
         ],
         "size_mm": [
           1224.0,
-          681.0522,
-          1540.2348
+          681.1023,
+          1540.2682
         ]
       },
       "nominal_bounds_mm": {
         "min_mm": [
           -612.0,
-          -340.5261,
-          -0.0348
+          -340.5511,
+          -0.0682
         ],
         "max_mm": [
           612.0,
-          340.5261,
+          340.5511,
           1540.2
         ],
         "size_mm": [
           1224.0,
-          681.0522,
-          1540.2348
+          681.1023,
+          1540.2682
         ]
       },
       "mass_summary": {
         "part_count": 81,
         "printable_part_count": 22,
-        "total_estimated_mass_kg": 78.978,
+        "total_estimated_mass_kg": 54.706,
         "moving_estimated_mass_kg": 1.331,
         "overhead_moving_mass_kg": 1.331,
-        "mjcf_total_estimated_mass_kg": 78.978
+        "mjcf_total_estimated_mass_kg": 54.706
       },
       "dof": {
         "active_dof": 10,
@@ -2306,9 +2306,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 6529664.0,
-          "est_mass_kg": 17.6301,
-          "description": "Ergonomic changing deck plate (820x460 mm nominal pad envelope)"
+          "volume_mm3": 2953104.0,
+          "est_mass_kg": 7.9734,
+          "description": "Ribbed lightweight changing deck pan (820x460 mm nominal pad envelope)"
         },
         {
           "name": "arm_front_column_mast",
@@ -2669,9 +2669,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 4154784.0,
-          "est_mass_kg": 11.2179,
-          "description": "Lower bench structural base shelf"
+          "volume_mm3": 1730976.0,
+          "est_mass_kg": 4.6736,
+          "description": "Ribbed lower bench structural base shelf"
         },
         {
           "name": "bench_post_left_front",
@@ -3109,9 +3109,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 4026000.0,
-          "est_mass_kg": 10.8702,
-          "description": "Right-side magnetic quick-change tool dock wall (3 magnetic bay sockets)"
+          "volume_mm3": 1036816.0,
+          "est_mass_kg": 2.7994,
+          "description": "Flanged lightweight right-side magnetic quick-change tool dock wall (3 magnetic bay sockets)"
         }
       ]
     },
@@ -3135,7 +3135,7 @@
         "min_mm": [
           -1120.0,
           -1120.0,
-          0.0
+          -0.0
         ],
         "max_mm": [
           1359.431,
@@ -3152,7 +3152,7 @@
         "min_mm": [
           -1120.0,
           -1120.0,
-          0.0
+          -0.0
         ],
         "max_mm": [
           1359.431,
@@ -3168,10 +3168,10 @@
       "mass_summary": {
         "part_count": 114,
         "printable_part_count": 35,
-        "total_estimated_mass_kg": 584.644,
+        "total_estimated_mass_kg": 393.87,
         "moving_estimated_mass_kg": 110.626,
         "overhead_moving_mass_kg": 50.804,
-        "mjcf_total_estimated_mass_kg": 584.644
+        "mjcf_total_estimated_mass_kg": 393.87
       },
       "dof": {
         "active_dof": 5,
@@ -3305,9 +3305,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 61709123.26,
-          "est_mass_kg": 166.6146,
-          "description": "Carousel structural top mounting deck plate (D=2240 mm, hollow plinth)"
+          "volume_mm3": 34012619.38,
+          "est_mass_kg": 91.8341,
+          "description": "Ribbed underside-pocketed carousel top mounting deck plate (D=2240 mm)"
         },
         {
           "name": "carousel_base_plinth_skirt",
@@ -3316,9 +3316,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 19469148.36,
-          "est_mass_kg": 52.5667,
-          "description": "Hollow rolled aluminum carousel plinth outer skirt (D=2240 mm)"
+          "volume_mm3": 6537086.31,
+          "est_mass_kg": 17.6501,
+          "description": "Rolled 8 mm aluminum carousel plinth outer skirt (D=2240 mm)"
         },
         {
           "name": "central_shaft_pedestal",
@@ -4284,9 +4284,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 32371440.0,
-          "est_mass_kg": 87.4029,
-          "description": "Commercial carousel diaper supply tower cabinet"
+          "volume_mm3": 2343120.0,
+          "est_mass_kg": 6.3264,
+          "description": "Hollow sheet-aluminum commercial carousel diaper supply tower cabinet"
         },
         {
           "name": "supply_tower_plinth_tie",
@@ -4607,10 +4607,10 @@
       "mass_summary": {
         "part_count": 63,
         "printable_part_count": 16,
-        "total_estimated_mass_kg": 63.867,
+        "total_estimated_mass_kg": 41.896,
         "moving_estimated_mass_kg": 9.565,
         "overhead_moving_mass_kg": 0.713,
-        "mjcf_total_estimated_mass_kg": 63.867
+        "mjcf_total_estimated_mass_kg": 41.896
       },
       "dof": {
         "active_dof": 4,
@@ -5230,9 +5230,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 3136320.0,
-          "est_mass_kg": 8.4681,
-          "description": "Slim cabinet bottom cap"
+          "volume_mm3": 1067716.5,
+          "est_mass_kg": 2.8828,
+          "description": "Slim hollow aluminum cabinet bottom cap"
         },
         {
           "name": "wall_cabinet_side_left",
@@ -5241,9 +5241,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 3005640.0,
-          "est_mass_kg": 8.1152,
-          "description": "Slim cabinet side flange (left)"
+          "volume_mm3": 1005540.0,
+          "est_mass_kg": 2.715,
+          "description": "Slim hollow aluminum cabinet side channel (left)"
         },
         {
           "name": "wall_cabinet_side_right",
@@ -5252,9 +5252,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 3005640.0,
-          "est_mass_kg": 8.1152,
-          "description": "Slim cabinet side flange (right)"
+          "volume_mm3": 1005540.0,
+          "est_mass_kg": 2.715,
+          "description": "Slim hollow aluminum cabinet side channel (right)"
         },
         {
           "name": "wall_cabinet_top_cap",
@@ -5263,9 +5263,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 3136320.0,
-          "est_mass_kg": 8.4681,
-          "description": "Slim cabinet top cap"
+          "volume_mm3": 1067716.5,
+          "est_mass_kg": 2.8828,
+          "description": "Slim hollow aluminum cabinet top cap"
         },
         {
           "name": "wall_vertical_rail_left",
@@ -5465,7 +5465,7 @@
         "min_mm": [
           -395.0,
           -179.2,
-          2.3
+          2.2708
         ],
         "max_mm": [
           395.0,
@@ -5475,33 +5475,33 @@
         "size_mm": [
           790.0,
           459.3425,
-          1134.5455
+          1134.5747
         ]
       },
       "nominal_bounds_mm": {
         "min_mm": [
           -269.0,
           -179.2,
-          2.5
+          2.4708
         ],
         "max_mm": [
           269.0,
-          180.2,
+          180.2107,
           215.8
         ],
         "size_mm": [
           538.0,
-          359.4,
-          213.3
+          359.4107,
+          213.3292
         ]
       },
       "mass_summary": {
         "part_count": 46,
         "printable_part_count": 6,
-        "total_estimated_mass_kg": 16.356,
-        "moving_estimated_mass_kg": 16.356,
+        "total_estimated_mass_kg": 12.141,
+        "moving_estimated_mass_kg": 12.141,
         "overhead_moving_mass_kg": 0.425,
-        "mjcf_total_estimated_mass_kg": 16.356
+        "mjcf_total_estimated_mass_kg": 12.141
       },
       "dof": {
         "active_dof": 4,
@@ -5753,9 +5753,9 @@
           "material": "aluminum_6061",
           "moving": true,
           "printable": false,
-          "volume_mm3": 888534.4,
-          "est_mass_kg": 2.399,
-          "description": "Central structural floor riser anchoring center changing pad cleanly between retracted wings"
+          "volume_mm3": 160613.6,
+          "est_mass_kg": 0.4337,
+          "description": "Hollow lightweight floor riser anchoring center changing pad cleanly between retracted wings"
         },
         {
           "name": "telescoping_bed_wing_foot",
@@ -5764,9 +5764,9 @@
           "material": "aluminum_6061",
           "moving": true,
           "printable": false,
-          "volume_mm3": 821736.0,
-          "est_mass_kg": 2.2187,
-          "description": "Telescoping fold-out bed extension wing (foot, ext=0 mm)"
+          "volume_mm3": 405096.0,
+          "est_mass_kg": 1.0938,
+          "description": "Pocketed lightweight telescoping fold-out bed wing (foot, ext=0 mm)"
         },
         {
           "name": "telescoping_bed_wing_head",
@@ -5775,9 +5775,9 @@
           "material": "aluminum_6061",
           "moving": true,
           "printable": false,
-          "volume_mm3": 821736.0,
-          "est_mass_kg": 2.2187,
-          "description": "Telescoping fold-out bed extension wing (head, ext=0 mm)"
+          "volume_mm3": 405096.0,
+          "est_mass_kg": 1.0938,
+          "description": "Pocketed lightweight telescoping fold-out bed wing (head, ext=0 mm)"
         },
         {
           "name": "clamshell_rear_hinge_pin",
@@ -6185,44 +6185,44 @@
       "bounds_mm": {
         "min_mm": [
           -1540.2,
-          -470.0,
-          0.0
+          -470.0548,
+          -0.0731
         ],
         "max_mm": [
           1540.2,
-          470.0,
+          470.0548,
           1691.0
         ],
         "size_mm": [
           3080.4,
-          940.0,
-          1691.0
+          940.1096,
+          1691.0731
         ]
       },
       "nominal_bounds_mm": {
         "min_mm": [
           -1540.2,
-          -470.0,
-          0.0
+          -470.0548,
+          -0.0731
         ],
         "max_mm": [
           1540.2,
-          470.0,
+          470.0548,
           1691.0
         ],
         "size_mm": [
           3080.4,
-          940.0,
-          1691.0
+          940.1096,
+          1691.0731
         ]
       },
       "mass_summary": {
         "part_count": 114,
         "printable_part_count": 27,
-        "total_estimated_mass_kg": 328.674,
+        "total_estimated_mass_kg": 166.43,
         "moving_estimated_mass_kg": 6.859,
         "overhead_moving_mass_kg": 6.859,
-        "mjcf_total_estimated_mass_kg": 328.674
+        "mjcf_total_estimated_mass_kg": 166.43
       },
       "dof": {
         "active_dof": 4,
@@ -6862,9 +6862,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 37678592.0,
-          "est_mass_kg": 101.7322,
-          "description": "MultiBay full-span washdown deck (4 bays, 2560x920 mm)"
+          "volume_mm3": 13478442.0,
+          "est_mass_kg": 36.3918,
+          "description": "Ribbed lightweight MultiBay washdown deck (4 bays, 2560x920 mm)"
         },
         {
           "name": "rack_beam_bottom_cross_left",
@@ -7412,9 +7412,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 38636880.0,
-          "est_mass_kg": 104.3196,
-          "description": "MultiBay left commercial diaper supply tower cabinet"
+          "volume_mm3": 2746320.0,
+          "est_mass_kg": 7.4151,
+          "description": "Hollow sheet-aluminum MultiBay left commercial diaper supply tower cabinet"
         },
         {
           "name": "multibay_waste_plinth",
@@ -7601,7 +7601,7 @@
       "short_name": "Semi-Auto Mechanical",
       "archetype": "zero-electronics-mechanical",
       "archetype_label": "Zero-Electronics",
-      "tagline": "Zero-motor, zero-electronics foot-pedal changer with Grashof 4-bar linkage, 14-tooth ratchet wipe web, bell-crank bolster, and drop chute.",
+      "tagline": "Zero-motor, zero-electronics foot-pedal changer with Grashof 4-bar linkage, machined clevis rod-ends, 16-tooth ratchet wipe web, bell-crank bolster, and drop chute.",
       "status": "pass",
       "diaper_mode": "standard_tabbed",
       "supported_diaper_modes": [
@@ -7613,8 +7613,8 @@
       "bounds_mm": {
         "min_mm": [
           -510.0,
-          -379.2,
-          0.0
+          -379.2268,
+          -0.0585
         ],
         "max_mm": [
           510.0,
@@ -7623,15 +7623,15 @@
         ],
         "size_mm": [
           1020.0,
-          846.6,
-          1066.0
+          846.6268,
+          1066.0585
         ]
       },
       "nominal_bounds_mm": {
         "min_mm": [
           -510.0,
-          -379.2,
-          0.0
+          -379.2268,
+          -0.0585
         ],
         "max_mm": [
           510.0,
@@ -7640,17 +7640,17 @@
         ],
         "size_mm": [
           1020.0,
-          846.6,
-          1066.0
+          846.6268,
+          1066.0585
         ]
       },
       "mass_summary": {
-        "part_count": 92,
+        "part_count": 99,
         "printable_part_count": 28,
-        "total_estimated_mass_kg": 57.398,
-        "moving_estimated_mass_kg": 2.358,
+        "total_estimated_mass_kg": 41.495,
+        "moving_estimated_mass_kg": 2.446,
         "overhead_moving_mass_kg": 0.0,
-        "mjcf_total_estimated_mass_kg": 57.398
+        "mjcf_total_estimated_mass_kg": 41.495
       },
       "dof": {
         "active_dof": 0,
@@ -7813,9 +7813,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 7335900.0,
-          "est_mass_kg": 19.8069,
-          "description": "Low-friction conveyor belt support platen"
+          "volume_mm3": 1413736.0,
+          "est_mass_kg": 3.8171,
+          "description": "Hollow flanged low-friction conveyor belt support pan"
         },
         {
           "name": "conveyor_roller_left_idler",
@@ -8016,14 +8016,25 @@
           "description": "External bell-crank lever converting 4-bar pushrod lift into bolster pelvic tilt"
         },
         {
+          "name": "bolster_bell_crank_clevis_pin",
+          "subsystem": "mechanisms",
+          "category": "stock",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "volume_mm3": 395.84,
+          "est_mass_kg": 0.0031,
+          "description": "6 mm steel clevis pivot pin joining bolster bell-crank tip to pushrod upper clevis"
+        },
+        {
           "name": "bolster_pivot_shaft",
           "subsystem": "mechanisms",
           "category": "stock",
           "material": "steel",
           "moving": true,
           "printable": false,
-          "volume_mm3": 44060.84,
-          "est_mass_kg": 0.3459,
+          "volume_mm3": 44414.27,
+          "est_mass_kg": 0.3487,
           "description": "10 mm steel bolster actuation shaft journaled through both containment rails"
         },
         {
@@ -8110,9 +8121,53 @@
           "material": "steel",
           "moving": true,
           "printable": false,
-          "volume_mm3": 15849.73,
-          "est_mass_kg": 0.1244,
-          "description": "7 mm steel pull-rod coupling hinged foot pedal toe directly to moving crank pin A"
+          "volume_mm3": 14407.81,
+          "est_mass_kg": 0.1131,
+          "description": "7 mm steel pull-rod threaded between machined clevis rod-ends"
+        },
+        {
+          "name": "foot_pedal_pull_rod_clevis_lower",
+          "subsystem": "mechanisms",
+          "category": "fabricated-study",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "volume_mm3": 2534.48,
+          "est_mass_kg": 0.0199,
+          "description": "Machined forked clevis rod-end on lower end of foot-pedal pull-rod"
+        },
+        {
+          "name": "foot_pedal_pull_rod_clevis_upper",
+          "subsystem": "mechanisms",
+          "category": "fabricated-study",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "volume_mm3": 2685.09,
+          "est_mass_kg": 0.0211,
+          "description": "Machined forked clevis rod-end on upper end of foot-pedal pull-rod at crank pin A"
+        },
+        {
+          "name": "foot_pedal_toe_clevis_lug",
+          "subsystem": "mechanisms",
+          "category": "fabricated-study",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "volume_mm3": 1330.32,
+          "est_mass_kg": 0.0104,
+          "description": "Pedal toe clevis lug welded to hinged foot pedal pad"
+        },
+        {
+          "name": "foot_pedal_toe_clevis_pin",
+          "subsystem": "mechanisms",
+          "category": "stock",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "volume_mm3": 424.12,
+          "est_mass_kg": 0.0033,
+          "description": "6 mm steel clevis pivot pin coupling foot pedal toe lug to pull-rod clevis"
         },
         {
           "name": "linkage_ground_beam_front",
@@ -8198,9 +8253,9 @@
           "material": "steel",
           "moving": true,
           "printable": false,
-          "volume_mm3": 583.08,
-          "est_mass_kg": 0.0046,
-          "description": "Crank pin A front clevis extension engaging foot-pedal pull-rod"
+          "volume_mm3": 844.46,
+          "est_mass_kg": 0.0066,
+          "description": "Crank pin A front clevis extension engaging foot-pedal pull-rod clevis"
         },
         {
           "name": "pedal_4bar_pin_b",
@@ -8220,8 +8275,8 @@
           "material": "steel",
           "moving": true,
           "printable": false,
-          "volume_mm3": 482.55,
-          "est_mass_kg": 0.0038,
+          "volume_mm3": 708.74,
+          "est_mass_kg": 0.0056,
           "description": "Rocker joint B front clevis extension carrying vertical bolster pushrod"
         },
         {
@@ -8258,15 +8313,37 @@
           "description": "4-bar rocker link (L=155.0 mm, bores=8.5 mm)"
         },
         {
+          "name": "rocker_pushrod_clevis_lower",
+          "subsystem": "mechanisms",
+          "category": "fabricated-study",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "volume_mm3": 2550.28,
+          "est_mass_kg": 0.02,
+          "description": "Machined forked clevis rod-end on lower end of bolster pushrod at rocker pin B"
+        },
+        {
+          "name": "rocker_pushrod_clevis_upper",
+          "subsystem": "mechanisms",
+          "category": "fabricated-study",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "volume_mm3": 2732.72,
+          "est_mass_kg": 0.0215,
+          "description": "Machined forked clevis rod-end straddling bolster bell-crank tip"
+        },
+        {
           "name": "rocker_to_bolster_pushrod",
           "subsystem": "mechanisms",
           "category": "stock",
           "material": "steel",
           "moving": true,
           "printable": false,
-          "volume_mm3": 12659.73,
-          "est_mass_kg": 0.0994,
-          "description": "7 mm steel pushrod coupling 4-bar rocker joint B physically to bolster bell-crank"
+          "volume_mm3": 11772.14,
+          "est_mass_kg": 0.0924,
+          "description": "7 mm steel pushrod threaded between rocker pin B and bell-crank clevis rod-ends"
         },
         {
           "name": "chute_cam_interlock_cam_latch_bolt",
@@ -8818,7 +8895,7 @@
         "min_mm": [
           -534.0,
           -534.0,
-          0.0
+          -0.0
         ],
         "max_mm": [
           534.0,
@@ -8835,7 +8912,7 @@
         "min_mm": [
           -534.0,
           -534.0,
-          0.0
+          -0.0
         ],
         "max_mm": [
           534.0,
@@ -8851,10 +8928,10 @@
       "mass_summary": {
         "part_count": 107,
         "printable_part_count": 22,
-        "total_estimated_mass_kg": 117.593,
+        "total_estimated_mass_kg": 76.342,
         "moving_estimated_mass_kg": 18.986,
         "overhead_moving_mass_kg": 11.975,
-        "mjcf_total_estimated_mass_kg": 117.593
+        "mjcf_total_estimated_mass_kg": 76.342
       },
       "dof": {
         "active_dof": 6,
@@ -10034,9 +10111,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 3729328.84,
-          "est_mass_kg": 10.0692,
-          "description": "Thin 6 mm lower pedestal internal equipment floor pan"
+          "volume_mm3": 2175441.83,
+          "est_mass_kg": 5.8737,
+          "description": "3.5 mm sheet-aluminum lower pedestal internal equipment floor pan"
         },
         {
           "name": "neopod_pedestal_drum",
@@ -10045,9 +10122,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 18838698.58,
-          "est_mass_kg": 50.8645,
-          "description": "Rolled 8 mm aluminum NeoPod pedestal shell (D=1060 mm)"
+          "volume_mm3": 8278150.05,
+          "est_mass_kg": 22.351,
+          "description": "Rolled 3.5 mm aluminum NeoPod pedestal shell (D=1060 mm)"
         },
         {
           "name": "neopod_upper_deck",
@@ -10056,9 +10133,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 8494866.54,
-          "est_mass_kg": 22.9361,
-          "description": "NeoPod 10 mm aluminum structural upper changing deck plate"
+          "volume_mm3": 5331043.28,
+          "est_mass_kg": 14.3938,
+          "description": "Ribbed underside-pocketed aluminum NeoPod structural upper changing deck plate"
         },
         {
           "name": "occupancy_scale_spring_post_1",
@@ -10191,8 +10268,8 @@
       "bounds_mm": {
         "min_mm": [
           -1560.0,
-          -621.2,
-          -0.0348
+          -621.2585,
+          -0.0682
         ],
         "max_mm": [
           1870.0,
@@ -10201,15 +10278,15 @@
         ],
         "size_mm": [
           3430.0,
-          1346.4,
-          1586.2348
+          1346.4585,
+          1586.2682
         ]
       },
       "nominal_bounds_mm": {
         "min_mm": [
           -1560.0,
-          -621.2,
-          -0.0348
+          -621.2585,
+          -0.0682
         ],
         "max_mm": [
           1870.0,
@@ -10218,17 +10295,17 @@
         ],
         "size_mm": [
           3430.0,
-          1346.4,
-          1586.2348
+          1346.4585,
+          1586.2682
         ]
       },
       "mass_summary": {
         "part_count": 129,
         "printable_part_count": 33,
-        "total_estimated_mass_kg": 323.612,
-        "moving_estimated_mass_kg": 26.285,
+        "total_estimated_mass_kg": 153.592,
+        "moving_estimated_mass_kg": 16.254,
         "overhead_moving_mass_kg": 7.118,
-        "mjcf_total_estimated_mass_kg": 323.612
+        "mjcf_total_estimated_mass_kg": 153.592
       },
       "dof": {
         "active_dof": 5,
@@ -11066,9 +11143,9 @@
           "material": "aluminum_6061",
           "moving": true,
           "printable": false,
-          "volume_mm3": 6747392.0,
-          "est_mass_kg": 18.218,
-          "description": "Indexed linear-transfer cradle pallet riding along conveyor roller bed"
+          "volume_mm3": 3032492.0,
+          "est_mass_kg": 8.1877,
+          "description": "Pocketed lightweight linear-transfer cradle pallet riding along conveyor roller bed"
         },
         {
           "name": "indexed_pallet_changing_pad",
@@ -11154,9 +11231,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 63248160.0,
-          "est_mass_kg": 170.77,
-          "description": "Tunnel exit operator control pedestal cabinet"
+          "volume_mm3": 3992640.0,
+          "est_mass_kg": 10.7801,
+          "description": "Hollow sheet-aluminum tunnel exit operator control pedestal cabinet"
         },
         {
           "name": "operator_pedestal_tie_plinth",
@@ -11806,44 +11883,44 @@
       "bounds_mm": {
         "min_mm": [
           -650.5,
-          -320.5,
-          0.0
+          -320.5511,
+          -0.0682
         ],
         "max_mm": [
-          650.5,
-          320.5,
+          650.5682,
+          320.5511,
           968.0
         ],
         "size_mm": [
-          1301.0,
-          641.0,
-          968.0
+          1301.0682,
+          641.1023,
+          968.0682
         ]
       },
       "nominal_bounds_mm": {
         "min_mm": [
           -650.5,
-          -320.5,
-          0.0
+          -320.5511,
+          -0.0682
         ],
         "max_mm": [
-          650.5,
-          320.5,
+          650.5682,
+          320.5511,
           968.0
         ],
         "size_mm": [
-          1301.0,
-          641.0,
-          968.0
+          1301.0682,
+          641.1023,
+          968.0682
         ]
       },
       "mass_summary": {
         "part_count": 131,
         "printable_part_count": 43,
-        "total_estimated_mass_kg": 99.986,
+        "total_estimated_mass_kg": 69.722,
         "moving_estimated_mass_kg": 12.42,
         "overhead_moving_mass_kg": 0.0,
-        "mjcf_total_estimated_mass_kg": 99.986
+        "mjcf_total_estimated_mass_kg": 69.722
       },
       "dof": {
         "active_dof": 5,
@@ -12088,9 +12165,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 6405515.77,
-          "est_mass_kg": 17.2949,
-          "description": "Ergonomic changing deck plate (860x460 mm nominal pad envelope)"
+          "volume_mm3": 3624295.77,
+          "est_mass_kg": 9.7856,
+          "description": "Ribbed lightweight changing deck pan (860x460 mm nominal pad envelope)"
         },
         {
           "name": "bed_thigh_pivot_bracket_front",
@@ -12363,9 +12440,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 2773056.0,
-          "est_mass_kg": 7.4873,
-          "description": "Removable 4 mm sheet aluminum lower service drip pan seated on bottom beams"
+          "volume_mm3": 1386528.0,
+          "est_mass_kg": 3.7436,
+          "description": "Removable 2 mm sheet-aluminum lower service drip pan seated on bottom beams"
         },
         {
           "name": "panel_rear_cladding",
@@ -12374,9 +12451,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 5542776.0,
-          "est_mass_kg": 14.9655,
-          "description": "Rear washdown enclosure panel"
+          "volume_mm3": 1847592.0,
+          "est_mass_kg": 4.9885,
+          "description": "2 mm sheet-aluminum rear washdown enclosure panel"
         },
         {
           "name": "panel_side_left",
@@ -12385,9 +12462,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 2509416.0,
-          "est_mass_kg": 6.7754,
-          "description": "Side enclosure panel (left)"
+          "volume_mm3": 836472.0,
+          "est_mass_kg": 2.2585,
+          "description": "2 mm sheet-aluminum side enclosure panel (left)"
         },
         {
           "name": "panel_side_right",
@@ -12396,9 +12473,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 2509416.0,
-          "est_mass_kg": 6.7754,
-          "description": "Side enclosure panel (right)"
+          "volume_mm3": 836472.0,
+          "est_mass_kg": 2.2585,
+          "description": "2 mm sheet-aluminum side enclosure panel (right)"
         },
         {
           "name": "post_left_front",
@@ -13455,44 +13532,44 @@
       "bounds_mm": {
         "min_mm": [
           -540.5,
-          -340.5261,
-          -0.0348
+          -340.5511,
+          -0.0682
         ],
         "max_mm": [
-          540.5348,
-          340.5261,
-          1256.4
+          540.5682,
+          340.5511,
+          1256.4292
         ],
         "size_mm": [
-          1081.0348,
-          681.0522,
-          1256.4348
+          1081.0682,
+          681.1023,
+          1256.4974
         ]
       },
       "nominal_bounds_mm": {
         "min_mm": [
           -540.5,
-          -340.5261,
-          -0.0348
+          -340.5511,
+          -0.0682
         ],
         "max_mm": [
-          540.5348,
-          340.5261,
-          1256.4
+          540.5682,
+          340.5511,
+          1256.4292
         ],
         "size_mm": [
-          1081.0348,
-          681.0522,
-          1256.4348
+          1081.0682,
+          681.1023,
+          1256.4974
         ]
       },
       "mass_summary": {
         "part_count": 81,
         "printable_part_count": 19,
-        "total_estimated_mass_kg": 79.884,
+        "total_estimated_mass_kg": 51.565,
         "moving_estimated_mass_kg": 1.689,
         "overhead_moving_mass_kg": 1.689,
-        "mjcf_total_estimated_mass_kg": 79.884
+        "mjcf_total_estimated_mass_kg": 51.565
       },
       "dof": {
         "active_dof": 4,
@@ -13716,9 +13793,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 6684544.0,
-          "est_mass_kg": 18.0483,
-          "description": "Ergonomic changing deck plate (840x460 mm nominal pad envelope)"
+          "volume_mm3": 3009184.0,
+          "est_mass_kg": 8.1248,
+          "description": "Ribbed lightweight changing deck pan (840x460 mm nominal pad envelope)"
         },
         {
           "name": "beam_bottom_cross_left",
@@ -13815,9 +13892,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 8392800.0,
-          "est_mass_kg": 22.6606,
-          "description": "Structural pedestal top deck carrying bed, bladders, and rear 5-bar tower"
+          "volume_mm3": 3672120.0,
+          "est_mass_kg": 9.9147,
+          "description": "Pocketed lightweight pedestal top deck carrying bed, bladders, and rear 5-bar tower"
         },
         {
           "name": "foot_left_front",
@@ -13870,9 +13947,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 3639024.0,
-          "est_mass_kg": 9.8254,
-          "description": "Lower cabinet base plate anchoring motors, blower, and <5 kPa relief manifold"
+          "volume_mm3": 1546596.0,
+          "est_mass_kg": 4.1758,
+          "description": "Ribbed lower cabinet base plate anchoring motors, blower, and <5 kPa relief manifold"
         },
         {
           "name": "post_left_front",
@@ -14544,44 +14621,44 @@
       "bounds_mm": {
         "min_mm": [
           -520.5,
-          -320.5261,
-          -0.0348
+          -320.5511,
+          -0.0682
         ],
         "max_mm": [
-          520.5348,
+          520.5682,
           613.3066,
-          1300.197
+          1300.2123
         ],
         "size_mm": [
-          1041.0348,
-          933.8327,
-          1300.2318
+          1041.0682,
+          933.8578,
+          1300.2805
         ]
       },
       "nominal_bounds_mm": {
         "min_mm": [
           -520.5,
-          -320.5261,
-          -0.0348
+          -320.5511,
+          -0.0682
         ],
         "max_mm": [
-          520.5348,
+          520.5682,
           613.3066,
-          1300.197
+          1300.2123
         ],
         "size_mm": [
-          1041.0348,
-          933.8327,
-          1300.2318
+          1041.0682,
+          933.8578,
+          1300.2805
         ]
       },
       "mass_summary": {
         "part_count": 81,
         "printable_part_count": 26,
-        "total_estimated_mass_kg": 87.086,
+        "total_estimated_mass_kg": 63.624,
         "moving_estimated_mass_kg": 8.77,
         "overhead_moving_mass_kg": 4.446,
-        "mjcf_total_estimated_mass_kg": 87.086
+        "mjcf_total_estimated_mass_kg": 63.624
       },
       "dof": {
         "active_dof": 3,
@@ -14792,9 +14869,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 6529664.0,
-          "est_mass_kg": 17.6301,
-          "description": "Ergonomic changing deck plate (820x460 mm nominal pad envelope)"
+          "volume_mm3": 2953104.0,
+          "est_mass_kg": 7.9734,
+          "description": "Ribbed lightweight changing deck pan (820x460 mm nominal pad envelope)"
         },
         {
           "name": "carm_curved_orbital_rail",
@@ -15067,9 +15144,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 7586400.0,
-          "est_mass_kg": 20.4833,
-          "description": "Structural pedestal top sub-deck supporting normalized changing bed"
+          "volume_mm3": 3390600.0,
+          "est_mass_kg": 9.1546,
+          "description": "Pocketed lightweight pedestal top sub-deck supporting normalized changing bed"
         },
         {
           "name": "foot_left_front",
@@ -15122,9 +15199,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 1721232.0,
-          "est_mass_kg": 4.6473,
-          "description": "Left lower cabinet shelf keeping right-rear C-arm counterweight arc clear"
+          "volume_mm3": 803952.0,
+          "est_mass_kg": 2.1707,
+          "description": "Ribbed left lower cabinet shelf keeping right-rear C-arm counterweight arc clear"
         },
         {
           "name": "post_left_front",
@@ -15621,7 +15698,7 @@
         "min_mm": [
           -440.0,
           -262.2,
-          0.0
+          -0.0585
         ],
         "max_mm": [
           589.0,
@@ -15631,14 +15708,14 @@
         "size_mm": [
           1029.0,
           524.4,
-          336.0
+          336.0585
         ]
       },
       "nominal_bounds_mm": {
         "min_mm": [
           -440.0,
           -262.2,
-          0.0
+          -0.0585
         ],
         "max_mm": [
           589.0,
@@ -15648,16 +15725,16 @@
         "size_mm": [
           1029.0,
           524.4,
-          336.0
+          336.0585
         ]
       },
       "mass_summary": {
         "part_count": 70,
         "printable_part_count": 26,
-        "total_estimated_mass_kg": 33.258,
+        "total_estimated_mass_kg": 26.215,
         "moving_estimated_mass_kg": 1.476,
         "overhead_moving_mass_kg": 0.0,
-        "mjcf_total_estimated_mass_kg": 33.258
+        "mjcf_total_estimated_mass_kg": 26.215
       },
       "dof": {
         "active_dof": 0,
@@ -15892,9 +15969,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 6124251.58,
-          "est_mass_kg": 16.5355,
-          "description": "Ergonomic changing deck plate (820x460 mm nominal pad envelope)"
+          "volume_mm3": 3515931.58,
+          "est_mass_kg": 9.493,
+          "description": "Ribbed lightweight changing deck pan (820x460 mm nominal pad envelope)"
         },
         {
           "name": "assist_cradle_contoured_saddle",

@@ -50,8 +50,10 @@ from diaper_machines.subsystems._geom import (
     box_solid,
     cylinder_along,
     extruded_polygon,
+    hollow_cabinet_box,
     hollow_cylinder_along,
     hollow_tube,
+    pocketed_disc,
     rounded_plate,
 )
 
@@ -243,11 +245,11 @@ class M04CarouselGenevaBuilder:
         parts.append(
             PartNode(
                 name=plinth_skirt_n,
-                shape=hollow_cylinder_along(skirt_h, plinth_r - 12.0, plinth_r - 36.0, axis="z"),
+                shape=hollow_cylinder_along(skirt_h, plinth_r - 12.0, plinth_r - 20.0, axis="z"),
                 location=make_location((0.0, 0.0, 16.0 + skirt_h / 2.0)),
                 category="fabricated-study",
                 material="aluminum_6061",
-                description=f"Hollow rolled aluminum carousel plinth outer skirt (D={p.plinth_diameter_mm:.0f} mm)",
+                description=f"Rolled 8 mm aluminum carousel plinth outer skirt (D={p.plinth_diameter_mm:.0f} mm)",
                 color=(0.48, 0.52, 0.56),
                 subsystem="carousel_base",
             )
@@ -257,11 +259,11 @@ class M04CarouselGenevaBuilder:
         parts.append(
             PartNode(
                 name=plinth_n,
-                shape=cylinder_along(16.0, plinth_r - 12.0, axis="z"),
+                shape=pocketed_disc(plinth_r - 12.0, 16.0, skin_t_mm=5.0, rim_mm=140.0, hub_r_mm=240.0, n_sectors=6, spoke_w_mm=52.0),
                 location=make_location((0.0, 0.0, plinth_h - 8.0)),
                 category="fabricated-study",
                 material="aluminum_6061",
-                description=f"Carousel structural top mounting deck plate (D={p.plinth_diameter_mm:.0f} mm, hollow plinth)",
+                description=f"Ribbed underside-pocketed carousel top mounting deck plate (D={p.plinth_diameter_mm:.0f} mm)",
                 color=(0.52, 0.56, 0.60),
                 subsystem="carousel_base",
             )
@@ -865,11 +867,11 @@ class M04CarouselGenevaBuilder:
         parts.append(
             PartNode(
                 name=sup_stand_n,
-                shape=rounded_plate(210.0, 250.0, 620.0, corner_r_mm=12.0),
+                shape=hollow_cabinet_box(210.0, 250.0, 620.0, wall_mm=4.0, corner_r_mm=12.0, open_face="bottom", flange_mm=24.0),
                 location=make_location((sup_x, sup_y, 16.2 + 310.0)),
                 category="fabricated-study",
                 material="aluminum_6061",
-                description="Commercial carousel diaper supply tower cabinet",
+                description="Hollow sheet-aluminum commercial carousel diaper supply tower cabinet",
                 color=(0.90, 0.92, 0.95),
                 subsystem="supply_and_waste",
             )

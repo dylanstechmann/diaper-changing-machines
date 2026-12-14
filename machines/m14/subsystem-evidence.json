@@ -30,7 +30,7 @@
             "bom_part_count_std": 70,
             "connectivity_components": 1,
             "floor_clip_count": 0,
-            "total_mass_kg": 33.258,
+            "total_mass_kg": 26.215,
             "mjcf_audit_status": "pass",
             "mjcf_max_hull_verts": 64
           }

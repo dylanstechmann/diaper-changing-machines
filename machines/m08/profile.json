@@ -8,7 +8,7 @@
   "origin_class": "normalized_blender_concept",
   "archetype": "zero_electronics_mechanical",
   "archetype_label": "Zero-Electronics",
-  "summary": "100% purely mechanical zero-electronics table (0 motors, 0 controllers) with Grashof 4-bar foot-pedal linkage, bell-crank soft thigh-tilt bolster, 16-tooth ratchet wipe-web conveyor, and cam waste-chute interlock.",
+  "summary": "100% purely mechanical zero-electronics table (0 motors, 0 controllers) with Grashof 4-bar foot-pedal linkage, machined forked clevis rod-ends and coaxial steel clevis pins, bell-crank soft thigh-tilt bolster, 16-tooth ratchet wipe-web conveyor, and cam waste-chute interlock.",
   "status_boundary": {
     "simulation_only": true,
     "physical_operation_authorized": false,
@@ -47,8 +47,8 @@
       "manual_dof": 3,
       "joint_count": 3,
       "actuator_count": 0,
-      "bom_part_count": 92,
-      "printable_part_count": 28,
+      "bom_part_count": 99,
+      "printable_part_count": 26,
       "connectivity_components": 1,
       "floor_clip_count": 0,
       "stowed_footprint_mm": [
@@ -61,8 +61,8 @@
         846.6,
         1066.0
       ],
-      "total_estimated_mass_kg": 57.398,
-      "moving_mass_kg": 2.358,
+      "total_estimated_mass_kg": 41.495,
+      "moving_mass_kg": 2.446,
       "moving_mass_in_occupant_zone_kg": 0.0,
       "min_moving_clearance_mm": 2.3,
       "min_head_keepout_clearance_mm": 20.0,
@@ -74,7 +74,7 @@
       "manual_dof": 3,
       "joint_count": 3,
       "actuator_count": 0,
-      "bom_part_count": 92,
+      "bom_part_count": 99,
       "printable_part_count": 28,
       "connectivity_components": 1,
       "floor_clip_count": 0,
@@ -88,8 +88,8 @@
         846.6,
         1066.0
       ],
-      "total_estimated_mass_kg": 57.412,
-      "moving_mass_kg": 2.358,
+      "total_estimated_mass_kg": 41.51,
+      "moving_mass_kg": 2.446,
       "moving_mass_in_occupant_zone_kg": 0.0,
       "min_moving_clearance_mm": 2.3,
       "min_head_keepout_clearance_mm": 20.0,
@@ -127,8 +127,8 @@
     "electronics_required": false,
     "fabrication_complexity": "low",
     "key_open_hardware_components": [
-      "Birch-ply / aluminum budget table frame & floor tie rail",
-      "DXF-cut Grashof 4-bar linkage + bell-crank bolster pivot",
+      "Birch-ply / flanged hollow aluminum budget table frame & floor tie rail",
+      "DXF-cut Grashof 4-bar linkage + machined forked clevis rod-ends & steel clevis pins",
       "Printable 16-tooth POM one-way ratchet wheel & pawl + cam chute latch"
     ],
     "unmeasured_hardware_dependencies": [
@@ -139,10 +139,10 @@
   },
   "simulation_summary": {
     "mjcf_compiled": true,
-    "mjcf_bom_mass_kg": 57.3975,
-    "mjcf_compiled_mass_kg": 57.3975,
-    "mjcf_visual_geom_count": 53,
-    "mjcf_collision_geom_count": 114,
+    "mjcf_bom_mass_kg": 41.4953,
+    "mjcf_compiled_mass_kg": 41.4954,
+    "mjcf_visual_geom_count": 57,
+    "mjcf_collision_geom_count": 121,
     "mjcf_max_collision_hull_verts": 64,
     "mjcf_motors_off_settle_status": "pass",
     "mjcf_audit_status": "pass",
@@ -159,12 +159,12 @@
     "gauntlet_total_scenarios": 18,
     "peak_simulated_phantom_contact_force_n": 0.0,
     "peak_simulated_phantom_shear_force_n": 0.0,
-    "peak_simulated_bolster_force_n": 37.132,
+    "peak_simulated_bolster_force_n": 169.628,
     "peak_simulated_pinch_opposing_force_n": 0.0,
-    "peak_simulated_intrusion_obstacle_force_n": 44.628,
+    "peak_simulated_intrusion_obstacle_force_n": 53.258,
     "peak_simulated_post_trip_obstacle_force_n": 0.0,
-    "min_simulated_head_clearance_mm": 416.27,
-    "min_simulated_torso_clearance_mm": 300.34,
+    "min_simulated_head_clearance_mm": 410.65,
+    "min_simulated_torso_clearance_mm": 295.28,
     "power_loss_retraction_sim_verified": true,
     "intrusion_fault_sim_verified": true
   }
