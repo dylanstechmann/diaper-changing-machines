@@ -84,20 +84,28 @@ class DiaperMachineViewerPlugin(plugin.ViewerPlugin):
         self.viewer.send_to_sim(sim_history.SimHistorySnapshot(index=clamped))
 
     def build_presets_gui(self) -> None:
-        imgui.TextUnformatted("Machine Presets (One-Click Load)")
+        t = self.telemetry
+        imgui.TextUnformatted("All 14 Non-Humanoid Machine Presets (One-Click Load)")
+        bw_str = "Breakaway" if t.has_breakaway else "Force-Cap/Passive"
+        imgui.TextUnformatted(
+            f"Active: {t.machine_id.upper()} | {t.compiled_mass_kg:.1f} kg | "
+            f"Actuators: {t.actuator_count} | {bw_str} | Yaw: {t.phantom_yaw_deg:.0f} deg"
+        )
         table_flags = int(imgui.TableFlags.SizingStretchSame) | int(imgui.TableFlags.NoPadOuterX)
-        if imgui.BeginTable("##preset_grid", 2, table_flags):
-            try:
-                for idx, (mid, label) in enumerate(studio_messages.STUDIO_PRESET_MACHINES):
-                    if idx % 2 == 0:
-                        imgui.TableNextRow()
-                    imgui.TableNextColumn()
-                    prefix = "* " if mid == self.selected_machine_id else ""
-                    if imgui.Button(f"{prefix}{label}###Preset_{mid}", imgui.Vec2(-1.0, 0.0)):
-                        self.selected_machine_id = mid
-                        self._send_preset()
-            finally:
-                imgui.EndTable()
+        for g_idx, (group_label, group_items) in enumerate(studio_messages.STUDIO_PRESET_GROUPS):
+            imgui.TextUnformatted(group_label)
+            if imgui.BeginTable(f"##preset_grid_{g_idx}", 2, table_flags):
+                try:
+                    for idx, (mid, label) in enumerate(group_items):
+                        if idx % 2 == 0:
+                            imgui.TableNextRow()
+                        imgui.TableNextColumn()
+                        prefix = "* " if mid == self.selected_machine_id else ""
+                        if imgui.Button(f"{prefix}{label}###Preset_{mid}", imgui.Vec2(-1.0, 0.0)):
+                            self.selected_machine_id = mid
+                            self._send_preset()
+                finally:
+                    imgui.EndTable()
 
         form_flags = int(imgui.TableFlags.SizingStretchProp) | int(imgui.TableFlags.NoPadOuterX)
         if imgui.BeginTable("##config_form", 2, form_flags):

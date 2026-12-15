@@ -53,6 +53,7 @@ from diaper_machines.subsystems._geom import (
     box_solid,
     cylinder_along,
     extruded_polygon,
+    flanged_motor_mount,
     hollow_cylinder_along,
     pocketed_disc,
     rounded_plate,
@@ -680,6 +681,38 @@ class M09NeoPodContinuumBuilder:
             contacts.extend(c_contacts)
             contacts.append(ContactRule(f"{prefix}_tendon_winch_base", deck_n, "mating"))
 
+            # Under-deck continuum tendon winch drive motor + pilot-bored mounting plate inside hollow pedestal
+            wy_m = sy * (p.pad_width_mm / 2.0 + 48.0)
+            wplt_n = f"{prefix}_winch_motor_plate"
+            parts.append(
+                PartNode(
+                    name=wplt_n,
+                    shape=bored_block(56.0, 56.0, 12.0, 28.0, bore_axis="z"),
+                    location=make_location((arm_x, wy_m, h - 10.2 - 6.0)),
+                    category="fabricated-study",
+                    material="aluminum_6061",
+                    description=f"Under-deck pilot-bored continuum tendon winch motor flange ({prefix})",
+                    color=(0.48, 0.54, 0.60),
+                    subsystem="pod_pedestal",
+                )
+            )
+            contacts.append(ContactRule(wplt_n, deck_n, "mating"))
+
+            wmot_n = f"{prefix}_winch_nema17_motor"
+            parts.append(
+                PartNode(
+                    name=wmot_n,
+                    shape=flanged_motor_mount(42.0, 44.0, 6.0, 10.0, axis="z"),
+                    location=make_location((arm_x, wy_m, h - 22.4)),
+                    category="cots-hardware",
+                    material="steel",
+                    description=f"Under-deck NEMA-17 antagonistic tendon winch drive motor ({prefix})",
+                    color=(0.22, 0.26, 0.32),
+                    subsystem="pod_pedestal",
+                )
+            )
+            contacts.append(ContactRule(wmot_n, wplt_n, "mating"))
+
         # --- 4. Counterbalanced Hinged Clamshell Canopy + Dual Mechanical UV Sanitization Shutter Interlock ---
         # Hinge sits cleanly atop rear perimeter deck; anchor coordinates shared verbatim with GasStrutBalancer!
         geom = self._canopy_anchor_geometry(p)
@@ -719,6 +752,23 @@ class M09NeoPodContinuumBuilder:
         )
         contacts.append(ContactRule(hpin_n, "canopy_hinge_bracket_left", "sliding", min_clearance_mm=0.2))
         contacts.append(ContactRule(hpin_n, "canopy_hinge_bracket_right", "sliding", min_clearance_mm=0.2))
+
+        for side, sx in (("left", -1.0), ("right", 1.0)):
+            hbush_n = f"canopy_hinge_bushing_{side}"
+            parts.append(
+                PartNode(
+                    name=hbush_n,
+                    shape=hollow_cylinder_along(8.0, 11.5, 6.25, axis="x"),
+                    location=make_location((sx * 256.2, hinge_y, hinge_z)),
+                    category="cots-hardware",
+                    material="steel",
+                    description=f"Outboard flanged bronze canopy hinge sleeve bushing ({side})",
+                    color=(0.76, 0.62, 0.28),
+                    subsystem="canopy",
+                )
+            )
+            contacts.append(ContactRule(hbush_n, hpin_n, "sliding", min_clearance_mm=0.2))
+            contacts.append(ContactRule(hbush_n, f"canopy_hinge_bracket_{side}", "mating"))
 
         # Canopy opens UPWARD and REARWARD by rotating -canopy_deg around +X!
         canopy_frame = compose_locations(hinge_origin, make_location((0.0, 0.0, 0.0), rot_axis=(1.0, 0.0, 0.0), rot_deg=-canopy_deg))

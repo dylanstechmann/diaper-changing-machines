@@ -1,0 +1,490 @@
+{
+  "schema": "diaper-changing-machines/machine-sub-bom/1",
+  "schema_version": 1,
+  "machine_id": "m02",
+  "code": "M02",
+  "display_name": "M02 Portable Clamshell ChangePod (3-Link Telescoping Track Arm)",
+  "short_name": "ChangePod",
+  "archetype_label": "Portable Clamshell",
+  "diaper_mode_reference": "standard_tabbed",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "cad_bom_totals": {
+    "part_count": 45,
+    "printable_part_count": 15,
+    "cots_modeled_part_count": 16,
+    "fabricated_part_count": 6,
+    "soft_consumable_part_count": 8,
+    "total_estimated_mass_kg": 21.655
+  },
+  "groups": {
+    "fabricated_structural": {
+      "part_count": 6,
+      "est_mass_kg": 14.812,
+      "parts": [
+        {
+          "name": "pod_head_extension_leaf",
+          "subsystem": "bed_and_bolsters",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 1.8462,
+          "description": "Slide-out telescoping head extension leaf (ext=0 mm)"
+        },
+        {
+          "name": "changepod_clamshell_lid",
+          "subsystem": "pod_lid",
+          "material": "petg",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 5.8718,
+          "description": "Mint-teal hinged clamshell canopy lid (open=0.0 deg)"
+        },
+        {
+          "name": "changepod_lower_base",
+          "subsystem": "pod_shell",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 6.7392,
+          "description": "Portable clamshell ChangePod white lower shell (680x440 mm)"
+        },
+        {
+          "name": "pod_battery_pack_housing",
+          "subsystem": "pod_shell",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.2536,
+          "description": "Rear-bay shielded 12V battery & BMS controller enclosure"
+        },
+        {
+          "name": "pod_arm_link1",
+          "subsystem": "telescoping_arm",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0701,
+          "description": "ChangePod 3-link arm Link 1 (L=155 mm)"
+        },
+        {
+          "name": "pod_arm_link2_barrel",
+          "subsystem": "telescoping_arm",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0312,
+          "description": "ChangePod 3-link arm Link 2 hollow telescoping barrel (L=113 mm)"
+        }
+      ]
+    },
+    "printable_petg_pom": {
+      "part_count": 15,
+      "est_mass_kg": 0.37,
+      "parts": [
+        {
+          "name": "pod_front_latch_keeper_left",
+          "subsystem": "pod_lid",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0064,
+          "description": "Clamshell lid front toggle-latch keeper hook (left)"
+        },
+        {
+          "name": "pod_front_latch_keeper_right",
+          "subsystem": "pod_lid",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0064,
+          "description": "Clamshell lid front toggle-latch keeper hook (right)"
+        },
+        {
+          "name": "pod_lid_standard_tab_clip_1",
+          "subsystem": "pod_lid",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0158,
+          "description": "Lid-mounted compliant standard diaper retention clip #1"
+        },
+        {
+          "name": "pod_lid_standard_tab_clip_2",
+          "subsystem": "pod_lid",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0158,
+          "description": "Lid-mounted compliant standard diaper retention clip #2"
+        },
+        {
+          "name": "pod_front_carry_ring",
+          "subsystem": "pod_shell",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0434,
+          "description": "Front circular ergonomic carry ring handle"
+        },
+        {
+          "name": "pod_front_latch_left",
+          "subsystem": "pod_shell",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.011,
+          "description": "Clamshell front locking latch (left)"
+        },
+        {
+          "name": "pod_front_latch_right",
+          "subsystem": "pod_shell",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.011,
+          "description": "Clamshell front locking latch (right)"
+        },
+        {
+          "name": "pod_arm_link2_elbow_collar",
+          "subsystem": "telescoping_arm",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0102,
+          "description": "Link 2 bored elbow pivot collar coupling Link 2 telescoping barrel"
+        },
+        {
+          "name": "pod_arm_link3_wrist_collar",
+          "subsystem": "telescoping_arm",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.006,
+          "description": "Distal telescoping Link 3 wrist mounting collar"
+        },
+        {
+          "name": "pod_arm_wipe_spool_supply",
+          "subsystem": "telescoping_arm",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0055,
+          "description": "Compact ChangePod wipe-web cartridge supply spool"
+        },
+        {
+          "name": "pod_arm_wipe_spool_takeup",
+          "subsystem": "telescoping_arm",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0055,
+          "description": "Compact ChangePod wipe-web cartridge takeup spool"
+        },
+        {
+          "name": "pod_arm_wipe_web_head",
+          "subsystem": "telescoping_arm",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0727,
+          "description": "Compact ChangePod downward-facing continuous wipe-web wrist cartridge (standard_tabbed)"
+        },
+        {
+          "name": "pod_track_arm_carriage",
+          "subsystem": "telescoping_arm",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0721,
+          "description": "Sliding rear-track carriage carrying 3-link telescoping wipe arm"
+        },
+        {
+          "name": "pod_track_end_mount_left",
+          "subsystem": "telescoping_arm",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0442,
+          "description": "Rear arm traverse rail end support block (left)"
+        },
+        {
+          "name": "pod_track_end_mount_right",
+          "subsystem": "telescoping_arm",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0442,
+          "description": "Rear arm traverse rail end support block (right)"
+        }
+      ]
+    },
+    "cots_hardware_and_drive": {
+      "part_count": 16,
+      "est_mass_kg": 2.346,
+      "parts": [
+        {
+          "name": "pod_head_leaf_slide_front",
+          "subsystem": "bed_and_bolsters",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0726,
+          "description": "Telescoping head extension leaf linear slide guide rail (front)"
+        },
+        {
+          "name": "pod_head_leaf_slide_rear",
+          "subsystem": "bed_and_bolsters",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0726,
+          "description": "Telescoping head extension leaf linear slide guide rail (rear)"
+        },
+        {
+          "name": "pod_lid_hinge_shaft",
+          "subsystem": "pod_lid",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.3523,
+          "description": "Exterior rear clamshell pod full-width stainless hinge rod"
+        },
+        {
+          "name": "pod_lid_locking_stay_left",
+          "subsystem": "pod_lid",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0071,
+          "description": "Mechanical locking clamshell lid stay (left)"
+        },
+        {
+          "name": "pod_lid_locking_stay_right",
+          "subsystem": "pod_lid",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0071,
+          "description": "Mechanical locking clamshell lid stay (right)"
+        },
+        {
+          "name": "pod_head_leaf_slide_riser_front",
+          "subsystem": "pod_shell",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.3764,
+          "description": "Lower shell slide-rail support web (front)"
+        },
+        {
+          "name": "pod_head_leaf_slide_riser_rear",
+          "subsystem": "pod_shell",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.3764,
+          "description": "Lower shell slide-rail support web (rear)"
+        },
+        {
+          "name": "pod_hinge_knuckle_center",
+          "subsystem": "pod_shell",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0109,
+          "description": "Rear clamshell barrel hinge strap knuckle (center)"
+        },
+        {
+          "name": "pod_hinge_knuckle_left",
+          "subsystem": "pod_shell",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0109,
+          "description": "Rear clamshell barrel hinge strap knuckle (left)"
+        },
+        {
+          "name": "pod_hinge_knuckle_right",
+          "subsystem": "pod_shell",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0109,
+          "description": "Rear clamshell barrel hinge strap knuckle (right)"
+        },
+        {
+          "name": "pod_arm_elbow_pin",
+          "subsystem": "telescoping_arm",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0126,
+          "description": "8 mm elbow hinge pin coupling Link 1 and Link 2 collar"
+        },
+        {
+          "name": "pod_arm_elevation_mast",
+          "subsystem": "telescoping_arm",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0884,
+          "description": "Telescoping vertical arm mast rising out of pod track carriage"
+        },
+        {
+          "name": "pod_arm_link3_telescoping_rod",
+          "subsystem": "telescoping_arm",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0801,
+          "description": "Telescoping Link 3 wrist extension shaft (ext=0 mm)"
+        },
+        {
+          "name": "pod_rear_traverse_rail",
+          "subsystem": "telescoping_arm",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.29,
+          "description": "14 mm hardened rear arm traverse track inside pod rim"
+        },
+        {
+          "name": "pod_track_drive_pulley",
+          "subsystem": "telescoping_arm",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0125,
+          "description": "GT2 track belt drive timing pulley on NEMA-17 shaft"
+        },
+        {
+          "name": "pod_track_nema17_motor",
+          "subsystem": "telescoping_arm",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5656,
+          "description": "Rear-channel NEMA-17 track traverse drive stepper motor"
+        }
+      ]
+    },
+    "soft_contact_and_consumables": {
+      "part_count": 8,
+      "est_mass_kg": 4.127,
+      "parts": [
+        {
+          "name": "pod_changing_pad",
+          "subsystem": "bed_and_bolsters",
+          "material": "pu_foam",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.4719,
+          "description": "Washdown contoured ChangePod changing pad"
+        },
+        {
+          "name": "pod_pad_support_pedestal",
+          "subsystem": "bed_and_bolsters",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.3766,
+          "description": "Hollow flanged pod structural floor riser supporting changing pad"
+        },
+        {
+          "name": "pod_lid_supply_liner",
+          "subsystem": "pod_lid",
+          "material": "petg",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 2.1335,
+          "description": "Clamshell lid interior supply holder (standard_tabbed)"
+        },
+        {
+          "name": "pod_rubber_foot_left_front",
+          "subsystem": "pod_shell",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0341,
+          "description": "Non-slip tabletop pod foot (left_front)"
+        },
+        {
+          "name": "pod_rubber_foot_left_rear",
+          "subsystem": "pod_shell",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0341,
+          "description": "Non-slip tabletop pod foot (left_rear)"
+        },
+        {
+          "name": "pod_rubber_foot_right_front",
+          "subsystem": "pod_shell",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0341,
+          "description": "Non-slip tabletop pod foot (right_front)"
+        },
+        {
+          "name": "pod_rubber_foot_right_rear",
+          "subsystem": "pod_shell",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0341,
+          "description": "Non-slip tabletop pod foot (right_rear)"
+        },
+        {
+          "name": "pod_arm_compliant_wipe_roller",
+          "subsystem": "telescoping_arm",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0081,
+          "description": "Downward-facing compliant silicone wiping roller on 3-link telescoping ChangePod arm"
+        }
+      ]
+    }
+  },
+  "cots_fastener_schedule": [
+    {
+      "item": "M4x12 stainless button-head screws + heat-set inserts",
+      "qty_est": 28,
+      "cad_modeled": false
+    },
+    {
+      "item": "6 mm stainless rear clamshell hinge pin + nylon washers",
+      "qty_est": 2,
+      "cad_modeled": false
+    },
+    {
+      "item": "MGN9H miniature linear carriage + rail (rear arm track)",
+      "qty_est": 1,
+      "cad_modeled": false
+    },
+    {
+      "item": "Telescoping arm return torsion/extension spring set",
+      "qty_est": 2,
+      "cad_modeled": false
+    },
+    {
+      "item": "Over-center silicone-gasket toggle draw latches",
+      "qty_est": 2,
+      "cad_modeled": false
+    }
+  ],
+  "assembly_sequence": [
+    "1. Install hollow flanged pad support deck, head-leaf linear slide rails, and front toggle-latch catch plates inside lower shell.",
+    "2. Pin twin rear barrel hinge knuckles and folding mechanical lid stays linking upper clamshell lid to base.",
+    "3. Mount rear track NEMA-17 drive, linear rail carriage, and 3-link telescoping wipe-web arm with return springs.",
+    "4. Snap in washdown contoured pad and compact replaceable wipe-web cassette roller."
+  ],
+  "serviceability_notes": "Clamshell opens 95 deg for full wipe-down; telescoping arm stows cleanly in dedicated rear track channel."
+}

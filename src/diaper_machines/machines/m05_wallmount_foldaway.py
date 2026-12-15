@@ -53,6 +53,7 @@ from diaper_machines.subsystems._geom import (
     cylinder_along,
     dogbone_link_profile,
     extruded_polygon,
+    flanged_motor_mount,
     hollow_cabinet_box,
     hollow_cylinder_along,
     rounded_plate,
@@ -458,6 +459,25 @@ class M05WallMountBuilder:
             )
             contacts.append(ContactRule(rn, bp_n, "mating"))
 
+        # Structural wall-stud French-cleat anchor rails spanning between left & right vertical wall rails
+        for c_name, cz_c in (("upper", 1405.0), ("lower", cz0 + 48.0)):
+            cl_n = f"wall_french_cleat_{c_name}"
+            parts.append(
+                PartNode(
+                    name=cl_n,
+                    shape=cq.Workplane("XY").box(2.0 * rail_x - 28.4, 12.0, 38.0).val(),
+                    location=make_location((0.0, -(bp_t + 6.2), cz_c)),
+                    category="fabricated-study",
+                    material="aluminum_6061",
+                    description=f"Wall-stud French-cleat structural anchor bar ({c_name})",
+                    color=(0.56, 0.62, 0.68),
+                    subsystem="wall_cabinet",
+                )
+            )
+            contacts.append(ContactRule(cl_n, bp_n, "mating"))
+            contacts.append(ContactRule(cl_n, "wall_vertical_rail_left", "mating"))
+            contacts.append(ContactRule(cl_n, "wall_vertical_rail_right", "mating"))
+
         # Right vertical linear guide shaft for stowable SCARA arm carriage (shaft at y = -58 mm)
         arm_shaft_y = -58.0
         arm_shaft_n = "assist_arm_vertical_shaft"
@@ -491,6 +511,38 @@ class M05WallMountBuilder:
             )
             contacts.append(ContactRule(sup_n, arm_shaft_n, "sliding", min_clearance_mm=0.2))
             contacts.append(ContactRule(sup_n, "wall_vertical_rail_right", "mating"))
+
+        # Bottom shaft stop collar & NEMA-17 vertical leadscrew drive motor beneath assist_arm_shaft_mount_bot
+        sh_col_n = "assist_arm_shaft_stop_collar"
+        parts.append(
+            PartNode(
+                name=sh_col_n,
+                shape=hollow_cylinder_along(10.0, 12.5, 7.25, axis="z"),
+                location=make_location((rail_x, arm_shaft_y, 1031.2)),
+                category="cots-hardware",
+                material="steel",
+                description="Clamped lower vertical travel hard-stop collar on assist-arm shaft",
+                color=(0.30, 0.34, 0.40),
+                subsystem="assist_arm",
+            )
+        )
+        contacts.append(ContactRule(sh_col_n, arm_shaft_n, "sliding", min_clearance_mm=0.15))
+        contacts.append(ContactRule(sh_col_n, "assist_arm_shaft_mount_bot", "mating"))
+
+        arm_mot_n = "assist_arm_lift_nema17_motor"
+        parts.append(
+            PartNode(
+                name=arm_mot_n,
+                shape=flanged_motor_mount(32.0, 36.0, 6.0, 12.0, axis="z"),
+                location=make_location((rail_x, arm_shaft_y - 3.0, 1001.2)),
+                category="cots-hardware",
+                material="steel",
+                description="Wall-cabinet NEMA-17 vertical lift drive motor below assist-arm shaft",
+                color=(0.22, 0.26, 0.32),
+                subsystem="assist_arm",
+            )
+        )
+        contacts.append(ContactRule(arm_mot_n, "assist_arm_shaft_mount_bot", "mating"))
 
         # Top red mechanical stow latch seated flush (0.2 mm) beneath top cap
         latch_parts, latch_contacts = build_bay_interlock_latch(
@@ -609,6 +661,27 @@ class M05WallMountBuilder:
             contacts.append(ContactRule(w_st_n, f"gas_strut_{side}_wall_stud", "mating"))
             contacts.append(ContactRule(w_st_n, f"gas_strut_{side}_strut_barrel", "sliding", min_clearance_mm=0.5))
             contacts.append(ContactRule(w_st_n, f"wall_cabinet_side_{side}", "mating"))
+            wc_col_n = f"gas_strut_{side}_wall_clevis_collar"
+            parts.append(
+                PartNode(
+                    name=wc_col_n,
+                    shape=hollow_cylinder_along(8.0, 12.0, 6.7, axis="x"),
+                    location=make_location(
+                        (
+                            sx * (wall_inner_x - 4.2),
+                            p.hinge_y_mm + p.strut_wall_y_offset_mm,
+                            p.hinge_z_mm + p.strut_wall_z_offset_mm,
+                        )
+                    ),
+                    category="cots-hardware",
+                    material="steel",
+                    description=f"Gas strut wall-side flanged clevis anchor collar ({side})",
+                    color=(0.72, 0.76, 0.80),
+                    subsystem="mechanisms",
+                )
+            )
+            contacts.append(ContactRule(wc_col_n, w_st_n, "sliding", min_clearance_mm=0.1))
+            contacts.append(ContactRule(wc_col_n, f"wall_cabinet_side_{side}", "mating"))
             contacts.append(ContactRule(f"gas_strut_{side}_table_stud", "murphy_structural_deck", "mating"))
             contacts.append(ContactRule(f"gas_strut_{side}_table_stud", "murphy_outer_lid_panel", "mating"))
 

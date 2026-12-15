@@ -418,3 +418,336 @@ def clevis_yoke(
     )
     bore = cq.Workplane("XZ").center(0.0, pz).circle(pd / 2.0).extrude(dy + 4.0, both=True)
     return body.cut(slot).cut(bore).val()
+
+
+def _orient_axis_shape(shape: cq.Shape, axis: str) -> cq.Shape:
+    """Rotate a canonical Z-axis primitive onto 'x', 'y', or 'z'."""
+    ax = axis.lower()
+    if ax == "z":
+        return shape
+    if ax == "y":
+        return shape.rotate((0.0, 0.0, 0.0), (1.0, 0.0, 0.0), -90.0)
+    if ax == "x":
+        return shape.rotate((0.0, 0.0, 0.0), (0.0, 1.0, 0.0), 90.0)
+    raise ValueError(f"Unsupported axis: {axis!r}")
+
+
+@lru_cache(maxsize=256)
+def pillow_block_bearing(
+    bore_dia_mm: float,
+    housing_od_mm: float,
+    width_along_axis_mm: float,
+    base_span_mm: float,
+    center_height_mm: float,
+    *,
+    base_t_mm: float = 8.0,
+    axis: str = "y",
+) -> cq.Shape:
+    """Mounted UCP / flanged pillow-block bearing centered at bore origin, foot bottom at -center_height_mm (Z)."""
+    bd = round(float(bore_dia_mm), 6)
+    od = round(float(housing_od_mm), 6)
+    w_ax = round(float(width_along_axis_mm), 6)
+    span = round(float(base_span_mm), 6)
+    ch = round(float(center_height_mm), 6)
+    bt = round(float(base_t_mm), 6)
+    ax = axis.lower()
+    if ax not in ("x", "y"):
+        raise ValueError("pillow_block_bearing supports horizontal bore axis 'x' or 'y'")
+
+    # Build canonical bore along Y (so X is lateral base span, Z is vertical height)
+    ring = cq.Workplane("XZ").circle(od / 2.0).extrude(w_ax / 2.0, both=True)
+    neck_h = max(4.0, ch - bt * 0.5)
+    neck = (
+        cq.Workplane("XY")
+        .transformed(offset=(0.0, 0.0, -neck_h / 2.0))
+        .box(od * 0.88, w_ax * 0.92, neck_h)
+    )
+    base = (
+        cq.Workplane("XY")
+        .transformed(offset=(0.0, 0.0, -ch + bt / 2.0))
+        .box(span, w_ax, bt)
+    )
+    solid = ring.union(neck).union(base)
+    # Bore through Y and two vertical mounting bolt holes on base ears
+    bore = cq.Workplane("XZ").circle(bd / 2.0).extrude(w_ax + 6.0, both=True)
+    solid = solid.cut(bore)
+    ear_x = max(od * 0.5 + 5.0, span * 0.38)
+    bolt_r = min(3.2, max(2.0, bt * 0.35))
+    if ear_x + bolt_r + 2.0 < span * 0.5:
+        for sx in (-1.0, 1.0):
+            hole = (
+                cq.Workplane("XY")
+                .center(sx * ear_x, 0.0)
+                .circle(bolt_r)
+                .extrude(ch * 2.0 + 4.0, both=True)
+            )
+            solid = solid.cut(hole)
+    val = solid.val()
+    if ax == "x":
+        val = val.rotate((0.0, 0.0, 0.0), (0.0, 0.0, 1.0), 90.0)
+    return val
+
+
+@lru_cache(maxsize=256)
+def shaft_support_sk(
+    shaft_dia_mm: float,
+    center_height_mm: float,
+    *,
+    base_span_mm: float = 52.0,
+    thickness_mm: float = 16.0,
+    base_t_mm: float = 8.0,
+    axis: str = "x",
+) -> cq.Shape:
+    """Standard SK-series aluminum linear shaft end-support block centered at bore origin, base at z=-center_height_mm."""
+    sd = round(float(shaft_dia_mm), 6)
+    ch = round(float(center_height_mm), 6)
+    span = round(float(base_span_mm), 6)
+    th = round(float(thickness_mm), 6)
+    bt = round(float(base_t_mm), 6)
+    ax = axis.lower()
+    if ax not in ("x", "y"):
+        raise ValueError("shaft_support_sk supports horizontal shaft axis 'x' or 'y'")
+
+    # Canonical shaft along Y: upright tower in X-Z, base spanning X
+    tower_w = max(sd + 14.0, span * 0.52)
+    tower_top = sd * 0.5 + 10.0
+    tower_h = ch + tower_top
+    tower = (
+        cq.Workplane("XY")
+        .transformed(offset=(0.0, 0.0, -ch + tower_h / 2.0))
+        .box(tower_w, th, tower_h)
+    )
+    base = (
+        cq.Workplane("XY")
+        .transformed(offset=(0.0, 0.0, -ch + bt / 2.0))
+        .box(span, th, bt)
+    )
+    solid = tower.union(base)
+    bore = cq.Workplane("XZ").circle(sd / 2.0).extrude(th + 6.0, both=True)
+    # Top clamping split relief slot
+    slot = (
+        cq.Workplane("XY")
+        .transformed(offset=(0.0, 0.0, sd * 0.25 + tower_top * 0.5))
+        .box(2.0, th + 4.0, tower_top + sd * 0.5)
+    )
+    solid = solid.cut(bore).cut(slot)
+    ear_x = max(tower_w * 0.5 + 4.5, span * 0.39)
+    if ear_x + 4.0 < span * 0.5:
+        for sx in (-1.0, 1.0):
+            hole = (
+                cq.Workplane("XY")
+                .center(sx * ear_x, 0.0)
+                .circle(2.8)
+                .extrude(ch * 2.0 + 4.0, both=True)
+            )
+            solid = solid.cut(hole)
+    val = solid.val()
+    if ax == "x":
+        val = val.rotate((0.0, 0.0, 0.0), (0.0, 0.0, 1.0), 90.0)
+    return val
+
+
+@lru_cache(maxsize=256)
+def flanged_motor_mount(
+    nema_size_mm: float = 42.0,
+    body_len_mm: float = 46.0,
+    shaft_dia_mm: float = 6.0,
+    shaft_len_mm: float = 20.0,
+    *,
+    flange_t_mm: float = 6.0,
+    axis: str = "z",
+) -> cq.Shape:
+    """NEMA stepper motor with mounting flange plate at z=0, motor body toward -axis, output shaft toward +axis."""
+    ns = round(float(nema_size_mm), 6)
+    bl = round(float(body_len_mm), 6)
+    sd = round(float(shaft_dia_mm), 6)
+    sl = round(float(shaft_len_mm), 6)
+    ft = round(float(flange_t_mm), 6)
+
+    # Canonical along Z: flange spans [-ft, 0], body spans [-ft - bl, -ft], pilot + shaft toward +Z
+    flange = (
+        cq.Workplane("XY")
+        .transformed(offset=(0.0, 0.0, -ft / 2.0))
+        .box(ns + 8.0, ns + 8.0, ft)
+    )
+    body = (
+        cq.Workplane("XY")
+        .transformed(offset=(0.0, 0.0, -ft - bl / 2.0))
+        .box(ns, ns, bl)
+    )
+    pilot_r = min(ns * 0.32, 19.0)
+    pilot = cq.Workplane("XY").circle(pilot_r).extrude(2.5)
+    shaft = cq.Workplane("XY").circle(sd / 2.0).extrude(sl)
+    solid = flange.union(body).union(pilot).union(shaft)
+    return _orient_axis_shape(solid.val(), axis)
+
+
+@lru_cache(maxsize=256)
+def timing_pulley(
+    pitch_dia_mm: float = 26.0,
+    width_mm: float = 14.0,
+    bore_dia_mm: float = 8.0,
+    *,
+    flange_margin_mm: float = 3.5,
+    flange_t_mm: float = 2.0,
+    axis: str = "z",
+) -> cq.Shape:
+    """Flanged GT2/HTD timing pulley or belt idler centered at origin with central bore along axis."""
+    pd = round(float(pitch_dia_mm), 6)
+    w = round(float(width_mm), 6)
+    bd = round(float(bore_dia_mm), 6)
+    fm = round(float(flange_margin_mm), 6)
+    ft = round(float(flange_t_mm), 6)
+
+    core = cq.Workplane("XY").circle(pd / 2.0).extrude(w / 2.0, both=True)
+    fl_r = pd / 2.0 + fm
+    fl_top = (
+        cq.Workplane("XY")
+        .workplane(offset=w / 2.0 - ft)
+        .circle(fl_r)
+        .extrude(ft)
+    )
+    fl_bot = (
+        cq.Workplane("XY")
+        .workplane(offset=-w / 2.0)
+        .circle(fl_r)
+        .extrude(ft)
+    )
+    solid = core.union(fl_top).union(fl_bot)
+    if bd >= 2.0 and bd < pd - 3.0:
+        bore = cq.Workplane("XY").circle(bd / 2.0).extrude(w + 4.0, both=True)
+        solid = solid.cut(bore)
+    return _orient_axis_shape(solid.val(), axis)
+
+
+@lru_cache(maxsize=256)
+def hinge_knuckle(
+    outer_dia_mm: float = 18.0,
+    pin_dia_mm: float = 8.0,
+    length_mm: float = 26.0,
+    *,
+    leaf_w_mm: float = 24.0,
+    leaf_t_mm: float = 5.0,
+    axis: str = "x",
+) -> cq.Shape:
+    """Machined barrel hinge knuckle with integral mounting leaf tang (+Y in canonical X-axis orientation)."""
+    od = round(float(outer_dia_mm), 6)
+    pd = round(float(pin_dia_mm), 6)
+    ln = round(float(length_mm), 6)
+    lw = round(float(leaf_w_mm), 6)
+    lt = round(float(leaf_t_mm), 6)
+
+    # Canonical pin axis along Z, mounting leaf protruding along +X
+    barrel = cq.Workplane("XY").circle(od / 2.0).extrude(ln / 2.0, both=True)
+    leaf = (
+        cq.Workplane("XY")
+        .transformed(offset=(od * 0.35 + lw * 0.5, 0.0, 0.0))
+        .box(lw, lt, ln)
+    )
+    solid = barrel.union(leaf)
+    if pd >= 2.0 and pd < od - 3.0:
+        bore = cq.Workplane("XY").circle(pd / 2.0).extrude(ln + 4.0, both=True)
+        solid = solid.cut(bore)
+    return _orient_axis_shape(solid.val(), axis)
+
+
+@lru_cache(maxsize=256)
+def torsion_spring_barrel(
+    outer_dia_mm: float = 22.0,
+    inner_dia_mm: float = 12.0,
+    length_mm: float = 28.0,
+    *,
+    tang_len_mm: float = 16.0,
+    axis: str = "x",
+) -> cq.Shape:
+    """Coiled torsion-spring barrel housing with preload tang (single watertight solid for CAD/MuJoCo)."""
+    od = round(float(outer_dia_mm), 6)
+    id_ = round(float(inner_dia_mm), 6)
+    ln = round(float(length_mm), 6)
+    tl = round(float(tang_len_mm), 6)
+
+    barrel = cq.Workplane("XY").circle(od / 2.0).extrude(ln / 2.0, both=True)
+    # Two radial preload tangs at +/- ends
+    tang1 = (
+        cq.Workplane("XY")
+        .transformed(offset=(od * 0.4 + tl * 0.5, 0.0, ln * 0.38))
+        .box(tl, 4.0, 4.0)
+    )
+    tang2 = (
+        cq.Workplane("XY")
+        .transformed(offset=(0.0, od * 0.4 + tl * 0.5, -ln * 0.38))
+        .box(4.0, tl, 4.0)
+    )
+    solid = barrel.union(tang1).union(tang2)
+    if id_ >= 2.0 and id_ < od - 3.0:
+        bore = cq.Workplane("XY").circle(id_ / 2.0).extrude(ln + 4.0, both=True)
+        solid = solid.cut(bore)
+    return _orient_axis_shape(solid.val(), axis)
+
+
+@lru_cache(maxsize=128)
+def caster_wheel_assembly(
+    wheel_dia_mm: float = 44.0,
+    wheel_w_mm: float = 18.0,
+    mount_h_mm: float = 54.0,
+) -> cq.Shape:
+    """Compact industrial/luggage caster wheel assembly: top plate flush at z=0, wheel bottom at z=-mount_h_mm."""
+    wd = round(float(wheel_dia_mm), 6)
+    ww = round(float(wheel_w_mm), 6)
+    mh = round(float(mount_h_mm), 6)
+
+    plate_t = 5.0
+    plate = (
+        cq.Workplane("XY")
+        .transformed(offset=(0.0, 0.0, -plate_t / 2.0))
+        .box(wd * 0.9, ww + 16.0, plate_t)
+    )
+    wheel_z = -mh + wd / 2.0
+    yoke_h = max(8.0, -plate_t - wheel_z + 6.0)
+    yoke_z = -plate_t - yoke_h / 2.0
+    fork_l = (
+        cq.Workplane("XY")
+        .transformed(offset=(0.0, -(ww / 2.0 + 3.0), yoke_z))
+        .box(wd * 0.48, 4.0, yoke_h)
+    )
+    fork_r = (
+        cq.Workplane("XY")
+        .transformed(offset=(0.0, (ww / 2.0 + 3.0), yoke_z))
+        .box(wd * 0.48, 4.0, yoke_h)
+    )
+    wheel = (
+        cq.Workplane("XZ")
+        .center(0.0, wheel_z)
+        .circle(wd / 2.0)
+        .extrude(ww / 2.0, both=True)
+    )
+    axle = (
+        cq.Workplane("XZ")
+        .center(0.0, wheel_z)
+        .circle(4.0)
+        .extrude(ww / 2.0 + 6.5, both=True)
+    )
+    return plate.union(fork_l).union(fork_r).union(wheel).union(axle).val()
+
+
+@lru_cache(maxsize=128)
+def relief_valve_body(
+    body_dia_mm: float = 26.0,
+    body_h_mm: float = 42.0,
+    port_dia_mm: float = 12.0,
+) -> cq.Shape:
+    """Mechanical low-pressure relief valve body (flanged base at z=0, spring cap at +z, side vent port along +x)."""
+    bd = round(float(body_dia_mm), 6)
+    bh = round(float(body_h_mm), 6)
+    pd = round(float(port_dia_mm), 6)
+
+    flange = cq.Workplane("XY").circle(bd * 0.72).extrude(6.0)
+    stem = cq.Workplane("XY").workplane(offset=6.0).circle(bd * 0.48).extrude(bh - 14.0)
+    cap = cq.Workplane("XY").workplane(offset=bh - 8.0).polygon(6, bd * 1.12).extrude(8.0)
+    exhaust = (
+        cq.Workplane("YZ")
+        .center(0.0, bh * 0.52)
+        .circle(pd / 2.0)
+        .extrude(bd * 0.85)
+    )
+    return flange.union(stem).union(cap).union(exhaust).val()

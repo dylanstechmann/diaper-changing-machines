@@ -47,7 +47,15 @@ from diaper_machines.subsystems import (
     build_wash_dry_manifold,
     build_wipe_web_cassette,
 )
-from diaper_machines.subsystems._geom import bored_block, cylinder_along, hollow_tube, pocketed_plate, rounded_plate
+from diaper_machines.subsystems._geom import (
+    bored_block,
+    cylinder_along,
+    flanged_motor_mount,
+    hollow_tube,
+    pocketed_plate,
+    rounded_plate,
+    timing_pulley,
+)
 
 
 class M01Params(BaseMachineParams):
@@ -341,16 +349,30 @@ class M01GantryFullBuilder:
             parts.append(
                 PartNode(
                     name=mname,
-                    shape=cq.Workplane("XY").box(60.0, 60.0, 82.0).val(),
-                    location=make_location((mx, 140.0, motor_base_z + 41.0)),
-                    category="purchased-envelope",
+                    shape=flanged_motor_mount(57.0, 64.0, 8.0, 22.0, axis="z"),
+                    location=make_location((mx, 140.0, motor_base_z + 70.0)),
+                    category="cots-hardware",
                     material="steel",
-                    description=f"Base-mounted NEMA23 drive motor envelope #{idx + 1} (bolted to lower shelf)",
+                    description=f"Base-mounted NEMA-23 CoreXY drive motor #{idx + 1} (bolted to lower shelf)",
                     color=(0.24, 0.28, 0.34),
                     subsystem="cabinet_base",
                 )
             )
             contacts.append(ContactRule(mname, lower_shelf_n, "mating"))
+            pul_n = f"{mname}_pulley"
+            parts.append(
+                PartNode(
+                    name=pul_n,
+                    shape=timing_pulley(28.0, 14.0, 8.2, axis="z"),
+                    location=make_location((mx, 140.0, motor_base_z + 82.0)),
+                    category="cots-hardware",
+                    material="aluminum_6061",
+                    description=f"Flanged GT2 CoreXY drive timing pulley #{idx + 1}",
+                    color=(0.76, 0.80, 0.84),
+                    subsystem="cabinet_base",
+                )
+            )
+            contacts.append(ContactRule(pul_n, mname, "sliding", min_clearance_mm=0.05))
 
         # --- 2. Normalized Changing Bed (Z = 860..992 mm, pad top at 900 mm) ---
         bed_parts, bed_contacts = build_changing_bed(
@@ -532,6 +554,38 @@ class M01GantryFullBuilder:
                 contacts.append(ContactRule(ysup, yr_n, "sliding", min_clearance_mm=0.15))
                 contacts.append(ContactRule(ysup, f"gantry_upright_{sx_name}_{end_n}", "mating"))
                 contacts.append(ContactRule(ysup, tie_n, "mating"))
+
+                idl_z = p.gantry_height_mm - f - 7.2
+                idl_y = sy * (y_rail_len / 2.0 - 18.0)
+                ipin_n = f"gantry_corner_idler_pin_{sx_name}_{end_n}"
+                parts.append(
+                    PartNode(
+                        name=ipin_n,
+                        shape=cylinder_along(14.0, 4.0, axis="z"),
+                        location=make_location((sx * up_x, idl_y, idl_z)),
+                        category="cots-hardware",
+                        material="steel",
+                        description=f"CoreXY corner belt idler axle stud ({sx_name}_{end_n})",
+                        color=(0.72, 0.76, 0.80),
+                        subsystem="gantry_frame",
+                    )
+                )
+                contacts.append(ContactRule(ipin_n, tie_n, "mating"))
+                ipul_n = f"gantry_corner_idler_{sx_name}_{end_n}"
+                parts.append(
+                    PartNode(
+                        name=ipul_n,
+                        shape=timing_pulley(24.0, 12.0, 8.2, axis="z"),
+                        location=make_location((sx * up_x, idl_y, idl_z)),
+                        category="cots-hardware",
+                        material="aluminum_6061",
+                        description=f"Flanged GT2 CoreXY corner belt idler pulley ({sx_name}_{end_n})",
+                        color=(0.76, 0.80, 0.84),
+                        subsystem="gantry_frame",
+                    )
+                )
+                contacts.append(ContactRule(ipul_n, ipin_n, "sliding", min_clearance_mm=0.05))
+                contacts.append(ContactRule(ipul_n, tie_n, "mating"))
 
         # Status beacon mast seated cleanly atop left rear Y-rail support
         beacon_n = "status_beacon_mast"

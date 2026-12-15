@@ -1,0 +1,949 @@
+{
+  "schema": "diaper-changing-machines/machine-sub-bom/1",
+  "schema_version": 1,
+  "machine_id": "m13",
+  "code": "M13",
+  "display_name": "M13 Counterbalanced 2-DOF C-Arm Orbital Arc Changer",
+  "short_name": "Counterbalanced C-Arm",
+  "archetype_label": "2-DOF Orbital C-Arm",
+  "diaper_mode_reference": "standard_tabbed",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "cad_bom_totals": {
+    "part_count": 96,
+    "printable_part_count": 26,
+    "cots_modeled_part_count": 30,
+    "fabricated_part_count": 29,
+    "soft_consumable_part_count": 11,
+    "total_estimated_mass_kg": 67.3
+  },
+  "groups": {
+    "fabricated_structural": {
+      "part_count": 29,
+      "est_mass_kg": 37.21,
+      "parts": [
+        {
+          "name": "bed_drain_rim_foot",
+          "subsystem": "bed_and_bolsters",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0907,
+          "description": "Sealed wipe-clean end curb (foot)"
+        },
+        {
+          "name": "bed_drain_rim_front",
+          "subsystem": "bed_and_bolsters",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1658,
+          "description": "Sealed wipe-clean perimeter curb (front)"
+        },
+        {
+          "name": "bed_drain_rim_head",
+          "subsystem": "bed_and_bolsters",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0907,
+          "description": "Sealed wipe-clean end curb (head)"
+        },
+        {
+          "name": "bed_drain_rim_rear",
+          "subsystem": "bed_and_bolsters",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1658,
+          "description": "Sealed wipe-clean perimeter curb (rear)"
+        },
+        {
+          "name": "bed_structural_deck",
+          "subsystem": "bed_and_bolsters",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 7.9734,
+          "description": "Ribbed lightweight changing deck pan (820x460 mm nominal pad envelope)"
+        },
+        {
+          "name": "carm_curved_orbital_rail",
+          "subsystem": "carm_orbital",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 2.9502,
+          "description": "Counterbalanced curved C-arm orbital arc rail (R=445 mm, span=140 deg)"
+        },
+        {
+          "name": "carm_trunnion_cheek_left",
+          "subsystem": "carm_pedestal",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.352,
+          "description": "Stationary orbital C-arm roller bearing trunnion cheek (left)"
+        },
+        {
+          "name": "carm_trunnion_cheek_right",
+          "subsystem": "carm_pedestal",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.352,
+          "description": "Stationary orbital C-arm roller bearing trunnion cheek (right)"
+        },
+        {
+          "name": "carm_head_carrier_plate",
+          "subsystem": "carm_radial_head",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.4145,
+          "description": "C-arm radial breakaway toolhead mounting plate"
+        },
+        {
+          "name": "beam_bottom_cross_left",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5702,
+          "description": "Pedestal bottom cross tube (left)"
+        },
+        {
+          "name": "beam_bottom_cross_right",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5702,
+          "description": "Pedestal bottom cross tube (right)"
+        },
+        {
+          "name": "beam_bottom_long_front",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.985,
+          "description": "Pedestal bottom longitudinal tube (front)"
+        },
+        {
+          "name": "beam_bottom_long_rear",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.985,
+          "description": "Pedestal bottom longitudinal tube (rear)"
+        },
+        {
+          "name": "beam_top_cross_left",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5702,
+          "description": "Pedestal top cross tube (left)"
+        },
+        {
+          "name": "beam_top_cross_right",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5702,
+          "description": "Pedestal top cross tube (right)"
+        },
+        {
+          "name": "beam_top_long_front",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.985,
+          "description": "Pedestal top longitudinal tube (front)"
+        },
+        {
+          "name": "beam_top_long_rear",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.985,
+          "description": "Pedestal top longitudinal tube (rear)"
+        },
+        {
+          "name": "cabinet_top_subdeck",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 9.1546,
+          "description": "Pocketed lightweight pedestal top sub-deck supporting normalized changing bed"
+        },
+        {
+          "name": "lower_left_service_shelf",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.1707,
+          "description": "Ribbed left lower cabinet shelf keeping right-rear C-arm counterweight arc clear"
+        },
+        {
+          "name": "post_left_front",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8626,
+          "description": "Table pedestal corner post (left_front)"
+        },
+        {
+          "name": "post_left_rear",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8626,
+          "description": "Table pedestal corner post (left_rear)"
+        },
+        {
+          "name": "post_right_front",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8626,
+          "description": "Table pedestal corner post (right_front)"
+        },
+        {
+          "name": "post_right_rear",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8626,
+          "description": "Table pedestal corner post (right_rear)"
+        },
+        {
+          "name": "m13_mag_follower_plate",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.3805,
+          "description": "Spring-biased diaper stack follower plate"
+        },
+        {
+          "name": "m13_mag_magazine_housing",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.5011,
+          "description": "Pre-spread diaper magazine housing (standard_tabbed)"
+        },
+        {
+          "name": "m13_waste_sealed_waste_pail",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.7273,
+          "description": "Removable sealed soiled-diaper waste pail"
+        },
+        {
+          "name": "carm_wipe_clean_supply_spool",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0261,
+          "description": "Continuous clean non-woven wipe-web supply roll envelope"
+        },
+        {
+          "name": "carm_wipe_soiled_takeup_spool",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0226,
+          "description": "Sealed soiled wipe-web take-up spool (one-way ratcheted)"
+        },
+        {
+          "name": "carm_wipe_tension_drag_brake",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0011,
+          "description": "Friction drag-brake disc maintaining uniform web tension"
+        }
+      ]
+    },
+    "printable_petg_pom": {
+      "part_count": 26,
+      "est_mass_kg": 1.641,
+      "parts": [
+        {
+          "name": "carm_trunnion_roller_1",
+          "subsystem": "carm_pedestal",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0082,
+          "description": "Stationary C-arm curved-rail guide roller #1"
+        },
+        {
+          "name": "carm_trunnion_roller_2",
+          "subsystem": "carm_pedestal",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0082,
+          "description": "Stationary C-arm curved-rail guide roller #2"
+        },
+        {
+          "name": "carm_trunnion_roller_3",
+          "subsystem": "carm_pedestal",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0082,
+          "description": "Stationary C-arm curved-rail guide roller #3"
+        },
+        {
+          "name": "carm_trunnion_roller_4",
+          "subsystem": "carm_pedestal",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0082,
+          "description": "Stationary C-arm curved-rail guide roller #4"
+        },
+        {
+          "name": "carm_radial_plunge_guide",
+          "subsystem": "carm_radial_head",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.1559,
+          "description": "Bored radial stroke linear guide housing bolted flush to C-arm tip"
+        },
+        {
+          "name": "carm_std_tab_finger_a",
+          "subsystem": "carm_radial_head",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0065,
+          "description": "Standard-tabbed compliant contour peeler/presser finger (a)"
+        },
+        {
+          "name": "carm_std_tab_finger_b",
+          "subsystem": "carm_radial_head",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0065,
+          "description": "Standard-tabbed compliant contour peeler/presser finger (b)"
+        },
+        {
+          "name": "m13_mag_escapement_shuttle",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0629,
+          "description": "Single-unit diaper escapement feed bar"
+        },
+        {
+          "name": "m13_mag_tab_retainer_finger_left",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0044,
+          "description": "Compliant friction retention lip for loose standard tabbed diapers (left)"
+        },
+        {
+          "name": "m13_mag_tab_retainer_finger_right",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0044,
+          "description": "Compliant friction retention lip for loose standard tabbed diapers (right)"
+        },
+        {
+          "name": "carm_breakaway_lower_seat_collar",
+          "subsystem": "passive_safety",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0364,
+          "description": "Kinematic seat lower breakaway collar with tether retention boss"
+        },
+        {
+          "name": "m13_waste_drop_chute_throat",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.7066,
+          "description": "Smooth baffled gravity drop chute throat"
+        },
+        {
+          "name": "m13_waste_rocker_clevis_front_a",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (front_a)"
+        },
+        {
+          "name": "m13_waste_rocker_clevis_front_b",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (front_b)"
+        },
+        {
+          "name": "m13_waste_rocker_clevis_rear_a",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (rear_a)"
+        },
+        {
+          "name": "m13_waste_rocker_clevis_rear_b",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (rear_b)"
+        },
+        {
+          "name": "m13_waste_tab_peel_rocker_front",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.021,
+          "description": "Compliant side tab-peeler rocker (front, angle=0.0 deg)"
+        },
+        {
+          "name": "m13_waste_tab_peel_rocker_rear",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.021,
+          "description": "Compliant side tab-peeler rocker (rear, angle=0.0 deg)"
+        },
+        {
+          "name": "m13_waste_twist_seal_liner_ring",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.4529,
+          "description": "Continuous tubular-liner twist-seal cassette ring"
+        },
+        {
+          "name": "carm_wipe_cassette_housing",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.1143,
+          "description": "Quick-release dishwasher-safe wipe-web cassette shell (101x92 mm)"
+        },
+        {
+          "name": "carm_wipe_flexure_arm_front",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0007,
+          "description": "Bored spring-flexure compliance yoke (front)"
+        },
+        {
+          "name": "carm_wipe_flexure_arm_rear",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0007,
+          "description": "Bored spring-flexure compliance yoke (rear)"
+        },
+        {
+          "name": "carm_wipe_latch_front",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0013,
+          "description": "Quick-release cassette grip latch (front)"
+        },
+        {
+          "name": "carm_wipe_latch_rear",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0013,
+          "description": "Quick-release cassette grip latch (rear)"
+        },
+        {
+          "name": "carm_wipe_oneway_ratchet_wheel",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0016,
+          "description": "14-tooth one-way ratchet wheel preventing soiled web back-feed"
+        },
+        {
+          "name": "carm_wipe_ratchet_pawl",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0004,
+          "description": "Spring-biased anti-reverse ratchet pawl engaging take-up wheel"
+        }
+      ]
+    },
+    "cots_hardware_and_drive": {
+      "part_count": 30,
+      "est_mass_kg": 26.702,
+      "parts": [
+        {
+          "name": "carm_rear_counterweight",
+          "subsystem": "carm_orbital",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 4.3244,
+          "description": "Steel rear orbital counterweight ensuring passive rear-detent retraction on power loss"
+        },
+        {
+          "name": "carm_orbital_drive_motor",
+          "subsystem": "carm_pedestal",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.6555,
+          "description": "Rear pedestal NEMA-23 orbital belt drive motor"
+        },
+        {
+          "name": "carm_orbital_drive_pulley",
+          "subsystem": "carm_pedestal",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0326,
+          "description": "Flanged HTD drive timing pulley on pedestal orbital motor shaft"
+        },
+        {
+          "name": "carm_orbital_motor_bracket",
+          "subsystem": "carm_pedestal",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1601,
+          "description": "Left-side pedestal NEMA-23 orbital drive motor mounting bracket"
+        },
+        {
+          "name": "carm_pedestal_floor_plinth",
+          "subsystem": "carm_pedestal",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 7.6233,
+          "description": "Weighted floor plinth tying stationary rear C-arm pedestal to table frame"
+        },
+        {
+          "name": "carm_pedestal_gusset_left",
+          "subsystem": "carm_pedestal",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8365,
+          "description": "Pedestal column floor-plinth reinforcement gusset (left)"
+        },
+        {
+          "name": "carm_pedestal_gusset_right",
+          "subsystem": "carm_pedestal",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8365,
+          "description": "Pedestal column floor-plinth reinforcement gusset (right)"
+        },
+        {
+          "name": "carm_rear_pedestal_column",
+          "subsystem": "carm_pedestal",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 10.2395,
+          "description": "Single stationary rear pedestal column supporting orbital C-arm bearing"
+        },
+        {
+          "name": "carm_trunnion_bearing_cap_1_left",
+          "subsystem": "carm_pedestal",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0107,
+          "description": "Trunnion guide roller outer bearing retaining cap #1 (left)"
+        },
+        {
+          "name": "carm_trunnion_bearing_cap_1_right",
+          "subsystem": "carm_pedestal",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0107,
+          "description": "Trunnion guide roller outer bearing retaining cap #1 (right)"
+        },
+        {
+          "name": "carm_trunnion_bearing_cap_2_left",
+          "subsystem": "carm_pedestal",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0107,
+          "description": "Trunnion guide roller outer bearing retaining cap #2 (left)"
+        },
+        {
+          "name": "carm_trunnion_bearing_cap_2_right",
+          "subsystem": "carm_pedestal",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0107,
+          "description": "Trunnion guide roller outer bearing retaining cap #2 (right)"
+        },
+        {
+          "name": "carm_trunnion_bearing_cap_3_left",
+          "subsystem": "carm_pedestal",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0107,
+          "description": "Trunnion guide roller outer bearing retaining cap #3 (left)"
+        },
+        {
+          "name": "carm_trunnion_bearing_cap_3_right",
+          "subsystem": "carm_pedestal",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0107,
+          "description": "Trunnion guide roller outer bearing retaining cap #3 (right)"
+        },
+        {
+          "name": "carm_trunnion_bearing_cap_4_left",
+          "subsystem": "carm_pedestal",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0107,
+          "description": "Trunnion guide roller outer bearing retaining cap #4 (left)"
+        },
+        {
+          "name": "carm_trunnion_bearing_cap_4_right",
+          "subsystem": "carm_pedestal",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0107,
+          "description": "Trunnion guide roller outer bearing retaining cap #4 (right)"
+        },
+        {
+          "name": "carm_trunnion_driven_pulley",
+          "subsystem": "carm_pedestal",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.06,
+          "description": "Flanged HTD driven timing pulley on C-arm trunnion housing"
+        },
+        {
+          "name": "carm_trunnion_pulley_boss",
+          "subsystem": "carm_pedestal",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0099,
+          "description": "Trunnion orbital driven pulley stub shaft"
+        },
+        {
+          "name": "carm_radial_plunge_shaft",
+          "subsystem": "carm_radial_head",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.2762,
+          "description": "20 mm spring-limited radial plunge shaft (DOF #2, L=112.0 mm)"
+        },
+        {
+          "name": "m13_mag_follower_spring",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.075,
+          "description": "Magazine follower compression spring envelope"
+        },
+        {
+          "name": "carm_breakaway_magnetic_detent_ring",
+          "subsystem": "passive_safety",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1421,
+          "description": "Calibrated magnetic breakaway coupling ring (nominal 10-12 N simulation assumption; unmeasured hardware)"
+        },
+        {
+          "name": "carm_breakaway_upper_flange",
+          "subsystem": "passive_safety",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0696,
+          "description": "Magnetic breakaway upper drive flange"
+        },
+        {
+          "name": "carm_radial_retract_hard_stop_collar",
+          "subsystem": "passive_safety",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0289,
+          "description": "Mechanical travel hard-stop collar"
+        },
+        {
+          "name": "carm_radial_retract_return_spring_env",
+          "subsystem": "passive_safety",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0758,
+          "description": "Passive power-loss return spring envelope"
+        },
+        {
+          "name": "m13_waste_odor_flap_hinge_pin",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.015,
+          "description": "Stainless hinge axle pinning odor-seal flap cleanly across chute walls"
+        },
+        {
+          "name": "m13_waste_odor_interlock_flap",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0722,
+          "description": "Mechanical odor-seal interlock flap (open=0.0 deg)"
+        },
+        {
+          "name": "m13_waste_rocker_pin_front",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0093,
+          "description": "6 mm tab-peeler rocker pivot pin (front)"
+        },
+        {
+          "name": "m13_waste_rocker_pin_rear",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0093,
+          "description": "6 mm tab-peeler rocker pivot pin (rear)"
+        },
+        {
+          "name": "carm_wipe_supply_spindle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0294,
+          "description": "Supply roll spindle shaft running in bored housing journals"
+        },
+        {
+          "name": "carm_wipe_takeup_spindle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0354,
+          "description": "Take-up drive shaft extending to external one-way ratchet"
+        }
+      ]
+    },
+    "soft_contact_and_consumables": {
+      "part_count": 11,
+      "est_mass_kg": 1.747,
+      "parts": [
+        {
+          "name": "bed_containment_bolster_front",
+          "subsystem": "bed_and_bolsters",
+          "material": "pu_foam",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.3254,
+          "description": "Tapered soft side containment bolster (92 mm height, front)"
+        },
+        {
+          "name": "bed_containment_bolster_rear",
+          "subsystem": "bed_and_bolsters",
+          "material": "pu_foam",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.3254,
+          "description": "Tapered soft side containment bolster (92 mm height, rear)"
+        },
+        {
+          "name": "bed_elastomer_mattress",
+          "subsystem": "bed_and_bolsters",
+          "material": "pu_foam",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.7516,
+          "description": "Unclippable seamless washdown closed-cell PU foam changing mattress"
+        },
+        {
+          "name": "carm_rear_park_detent_bumper",
+          "subsystem": "carm_pedestal",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1198,
+          "description": "Passive rear park detent elastomer bumper cap stopping power-loss return swing"
+        },
+        {
+          "name": "foot_left_front",
+          "subsystem": "chassis",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0441,
+          "description": "Anti-slip leveling foot (left_front)"
+        },
+        {
+          "name": "foot_left_rear",
+          "subsystem": "chassis",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0441,
+          "description": "Anti-slip leveling foot (left_rear)"
+        },
+        {
+          "name": "foot_right_front",
+          "subsystem": "chassis",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0441,
+          "description": "Anti-slip leveling foot (right_front)"
+        },
+        {
+          "name": "foot_right_rear",
+          "subsystem": "chassis",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0441,
+          "description": "Anti-slip leveling foot (right_rear)"
+        },
+        {
+          "name": "carm_radial_retract_elastomer_bumper",
+          "subsystem": "passive_safety",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0058,
+          "description": "End-of-stroke compliant elastomer bumper"
+        },
+        {
+          "name": "carm_wipe_compliant_silicone_roller",
+          "subsystem": "wipe_web_cassette",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0104,
+          "description": "Soft Shore-30A compliant wiping roller carrying fresh continuous web"
+        },
+        {
+          "name": "carm_wipe_roller_axle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0324,
+          "description": "Compliant wiping roller core axle"
+        }
+      ]
+    }
+  },
+  "cots_fastener_schedule": [
+    {
+      "item": "M8x25 SHCS + frame bolts (rear pedestal & chassis)",
+      "qty_est": 48,
+      "cad_modeled": false
+    },
+    {
+      "item": "7206B angular-contact trunnion bearings (main C-arm pivot)",
+      "qty_est": 2,
+      "cad_modeled": false
+    },
+    {
+      "item": "V-groove Delrin guide rollers (orbital arc follower carriage)",
+      "qty_est": 4,
+      "cad_modeled": false
+    },
+    {
+      "item": "HTD-5M drive belt + flanged timing pulley (orbital drive)",
+      "qty_est": 1,
+      "cad_modeled": false
+    },
+    {
+      "item": "M10 counterweight clamp studs + Shore-70A rear detent bumper",
+      "qty_est": 1,
+      "cad_modeled": false
+    }
+  ],
+  "assembly_sequence": [
+    "1. Assemble table chassis, hollow rear pedestal base, pocketed bed deck, and lower sealed waste pail bay.",
+    "2. Fit angular-contact trunnion bearing housing, orbital drive timing pulley, NEMA-23 drive bracket, and rear elastomer detent bumper.",
+    "3. Mount curved aluminum C-arm rail, bolted steel rear static counterweight (verifying negative net gravity torque), and V-roller carriage.",
+    "4. Attach spring-limited radial plunge head with 12 N magnetic breakaway collar, wipe-web cassette, and rear diaper magazine."
+  ],
+  "serviceability_notes": "Only 2 active DOF in indexed_cassette mode (3 in standard_tabbed); entire C-arm parks behind the bed for unobstructed access."
+}

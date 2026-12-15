@@ -26,3 +26,41 @@ uv run --extra cad --extra geom diaper-cad validate --machine m10
 uv run --extra cad --extra geom diaper-cad sweep --machine m10
 uv run --extra cad --extra geom diaper-cad build --machine m10
 ```
+
+<!-- BEGIN SUB-BOM DOSSIER -->
+## Sub-BOM, Hardware Schedule & Assembly Dossier
+
+Structured machine-readable artifacts: [`profile.json`](profile.json) | [`sub-bom.json`](sub-bom.json) | [`subsystem-evidence.json`](subsystem-evidence.json).
+
+- **Exact CAD BOM (`standard_tabbed` / `indexed_cassette`):** `138` / `137` solids (`159.31 kg` total; `7.118 kg` moving in occupant zone; `5 -> 4` active DOF, `1` manual DOF).
+- **MuJoCo 4.1.0 & Studio Verification (Simulation Only):** `3/3` phantom sizes (`18/18` scenarios PASS), `max 64v` convex collision hulls, available as Studio preset `m10` (`STUDIO_PRESET_MACHINES`). All 6 physical protective functions remain `unmeasured` on hardware.
+
+### Modeled CAD Sub-BOM Breakdown (`standard_tabbed`)
+
+| Procurement / Fabrication Bucket | Modeled Solids | Est. Mass (kg) | Sample Key Components |
+|---|---:|---:|---|
+| Fabricated Structural (CNC / Sheet / Tube / Ply) | 44 | 94.363 | `arch1_load_column_front`, `arch1_load_column_rear`, `arch1_load_overhead_header`, `arch2_peel_column_front`, ... (+40 more) |
+| 3D-Printable Study Parts (PETG / POM, <=250 mm bed) | 33 | 2.368 | `arch2_peel_finger_a`, `arch2_peel_finger_b`, `arch2_peel_plunge_guide`, `arch3_clean_plunge_guide`, ... (+29 more) |
+| Modeled COTS Hardware, Bearings & Drives | 50 | 61.049 | `arch2_peel_plunge_rod`, `arch3_clean_plunge_rod`, `arch4_apply_plunge_rod`, `conveyor_drive_motor_bracket`, ... (+46 more) |
+| Soft Contact, Elastomers & Consumables | 11 | 1.528 | `tunnel_foot_1_front`, `tunnel_foot_1_rear`, `tunnel_foot_2_front`, `tunnel_foot_2_rear`, ... (+7 more) |
+| **Total Modeled CAD Assembly** | **138** | **159.308** | Reconciled 100% with `profile.json` |
+
+### Unmodeled COTS Fastener & Hardware Schedule (`cad_modeled: false`)
+
+| COTS Component / Fastener Callout | Est. Qty | Modeled in B-Rep? |
+|---|---:|---|
+| M8x25 SHCS + T-nuts (4-arch commercial conveyor frame) | 88 | No (`cad_modeled: false`) |
+| 6001-2RS shielded ball bearings (17 conveyor transfer rollers) | 34 | No (`cad_modeled: false`) |
+| Conveyor drive timing belt + NEMA-23 geared roller drive | 1 | No (`cad_modeled: false`) |
+| POM lateral V-guide rollers (indexed cradle pallet tracking) | 4 | No (`cad_modeled: false`) |
+| Hardwired E-stop mushroom switch + mechanical stop-pin spring | 1 | No (`cad_modeled: false`) |
+
+### Assembly Sequence & Serviceability
+
+- 1. Erect 4-arch modular aluminum frame, hollow operator E-stop pedestal, and side bearing strips housing 17 conveyor rollers.
+- 2. Install conveyor drive motor + belt guard, lateral pallet V-guides, and fail-closed mechanical entry-gate/E-stop pallet stop pin.
+- 3. Fit Arch 2 peel/seal head, Arch 3 wash/wipe/dry head with 12 N magnetic breakaway collar, and Arch 4 diaper apply head.
+- 4. Seat lightweight pocketed washdown cradle pallet, wipe-web cassette, and under-arch sealed twist-bagger waste pail.
+- **Serviceability:** Removable cradle pallet lifts off rollers for sanitization; mechanical steel stop-pin blocks pallet indexing when gate or E-stop is active.
+
+<!-- END SUB-BOM DOSSIER -->

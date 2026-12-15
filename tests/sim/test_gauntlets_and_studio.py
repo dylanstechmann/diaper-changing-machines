@@ -334,8 +334,8 @@ def test_studio_sidecar_plugins_initialization_presets_faults_and_stepping():
     assert sim_p.power_loss_active is True
     assert float(handle.model.actuator_gainprm.max()) == 0.0
 
-    # 3. Switch machine preset across all 6 flagship Studio presets
-    assert len(STUDIO_PRESET_MACHINES) == 6
+    # 3. Switch machine preset across all 14 Studio presets (M01..M14)
+    assert len(STUDIO_PRESET_MACHINES) == 14
     for preset_id, _ in STUDIO_PRESET_MACHINES:
         sim_p.on_machine_preset(MachinePresetSnapshot(machine_id=preset_id, diaper_mode="standard_tabbed"))
         assert sim_p.machine_id == preset_id

@@ -57,9 +57,9 @@ Building alongside the preserved `.blend` concepts (`M01`–`M10`) and the untou
 - **MuJoCo 4.1.0 Dynamics, Fail-Safe Gauntlets & `mujoco.studio` Workspace (`src/diaper_machines/sim/`):**
   - Automated CadQuery -> `trimesh` / `manifold3d` -> MJCF compiler (`cad_to_mjcf.py`) enforcing `group="2"` zero-mass visuals, `group="3"` `<= 64`-vertex convex collision hulls preserving open perineal apertures, BOM-matched inertia tensors, and atomic staging/publish safety.
   - Composable non-mutating `MjSpec` safety-monitor rig + nonliving articulated phantom + compliant hinged-flap (and optional deformable `<flexcomp>`) diaper proxy running 6-scenario fail-closed gauntlets (`motors_off`, `powered_hold`, `nominal_cycle`, multi-axis `perturbed_cycle`, `fault_mid_cycle_power_loss`, `fault_workspace_intrusion`) across all 14 machines × 3 phantom sizes (`42/42` runs, `252/252` scenarios PASS), including 8 machines with active `12 N` magnetic breakaway collars (`M01`, `M03`, `M04`, `M07`, `M10`, `M11`, `M12`, `M13`).
-  - Live Dear ImGui + ImPlot `mujoco.studio` sidecar plugins (`src/diaper_machines/sim/studio/`) and headless `MUJOCO_GL=osmesa` 6-panel turntable keyframe sheets (`renders_and_audit.py`).
-- **Stdlib-Validated Machine Profiles, Evidence Ledgers & Cross-Morphology Benchmark:**
-  - Per-machine profiles and honest Stage-2 subsystem evidence ledgers live at `machines/m01..m14/profile.json` and `machines/m01..m14/subsystem-evidence.json`, validated by zero-dependency stock `python3` (`src/diaper_machines/ledger.py`). All physical protective functions (`pinch_force_limit`, `power_loss_retraction`, `e_stop_latency`, `scald_pressure_cutoff`, `uv_shutter_interlock`, `sanitization_barrier`) remain explicitly `unmeasured` on hardware.
+  - Live Dear ImGui + ImPlot `mujoco.studio` sidecar plugins (`src/diaper_machines/sim/studio/`) covering all 14 machines (`M01`–`M14`, grouped by archetype with live compiled mass, actuator count, breakaway status, and phantom yaw telemetry) and headless `MUJOCO_GL=osmesa` 6-panel turntable keyframe sheets (`renders_and_audit.py`).
+- **Stdlib-Validated Machine Profiles, Hardware Sub-BOMs, Evidence Ledgers & Cross-Morphology Benchmark:**
+  - Per-machine profiles, reconciled procurement/hardware sub-BOMs, dossier READMEs, and honest Stage-2 subsystem evidence ledgers live at `machines/m01..m14/{profile.json,sub-bom.json,subsystem-evidence.json,README.md}`, validated by zero-dependency stock `python3` (`src/diaper_machines/ledger.py`, `src/diaper_machines/sub_bom.py`). All physical protective functions (`pinch_force_limit`, `power_loss_retraction`, `e_stop_latency`, `scald_pressure_cutoff`, `uv_shutter_interlock`, `sanitization_barrier`) remain explicitly `unmeasured` on hardware, and unmodeled COTS fasteners/seals are explicitly marked `cad_modeled: false`.
   - Full cross-morphology comparison across all 14 machines (both diaper modes) plus two strictly descriptive humanoid reference rows (*Bare Humanoid* and *Humanoid + M14 Cassette Fixture*):
     - Markdown scorecard: [`docs/NON_HUMANOID_BENCHMARK.md`](docs/NON_HUMANOID_BENCHMARK.md)
     - Machine-readable JSON: [`machines/benchmark-summary.json`](machines/benchmark-summary.json)
@@ -67,9 +67,10 @@ Building alongside the preserved `.blend` concepts (`M01`–`M10`) and the untou
 ### Quick Verification Commands
 
 ```bash
-# 1. Zero-dependency stdlib unit tests, evidence ledgers & benchmark parity (stock python3)
+# 1. Zero-dependency stdlib unit tests, evidence ledgers, sub-BOMs & benchmark parity (stock python3)
 python3 -m unittest discover -s tests/unit -v
 PYTHONPATH=src python3 -m diaper_machines.ledger --check
+PYTHONPATH=src python3 -m diaper_machines.sub_bom --check
 PYTHONPATH=src python3 -m diaper_machines.benchmark.compare --check
 
 # 2. Unified CLI (validate, dual-mode sweep, fail-closed build, benchmark check)

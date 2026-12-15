@@ -5,6 +5,7 @@ traces, and ``SimHistory`` timeline scrubbing."""
 from __future__ import annotations
 
 from .messages import (
+    STUDIO_PRESET_GROUPS,
     STUDIO_PRESET_MACHINES,
     InjectFaultEvent,
     MachinePresetSnapshot,
@@ -18,6 +19,7 @@ __all__ = [
     "DiaperMachineViewerPlugin",
     "InjectFaultEvent",
     "MachinePresetSnapshot",
+    "STUDIO_PRESET_GROUPS",
     "STUDIO_PRESET_MACHINES",
     "SafetyTelemetrySnapshot",
 ]

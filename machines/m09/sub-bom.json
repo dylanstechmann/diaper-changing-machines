@@ -1,0 +1,1102 @@
+{
+  "schema": "diaper-changing-machines/machine-sub-bom/1",
+  "schema_version": 1,
+  "machine_id": "m09",
+  "code": "M09",
+  "display_name": "M09 NeoPod Segmented Continuum Arms + Mechanical UV Interlock",
+  "short_name": "NeoPod Continuum",
+  "archetype_label": "Continuum Pod",
+  "diaper_mode_reference": "standard_tabbed",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "cad_bom_totals": {
+    "part_count": 113,
+    "printable_part_count": 22,
+    "cots_modeled_part_count": 68,
+    "fabricated_part_count": 10,
+    "soft_consumable_part_count": 13,
+    "total_estimated_mass_kg": 78.022
+  },
+  "groups": {
+    "fabricated_structural": {
+      "part_count": 10,
+      "est_mass_kg": 61.289,
+      "parts": [
+        {
+          "name": "neopod_arched_canopy_shell",
+          "subsystem": "canopy",
+          "material": "petg",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 7.6351,
+          "description": "Counterbalanced 6 mm thermoformed arched NeoPod canopy (open=64.0 deg)"
+        },
+        {
+          "name": "neopod_mag_follower_plate",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.3805,
+          "description": "Spring-biased diaper stack follower plate"
+        },
+        {
+          "name": "neopod_mag_magazine_housing",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.5011,
+          "description": "Pre-spread diaper magazine housing (standard_tabbed)"
+        },
+        {
+          "name": "neopod_waste_sealed_waste_pail",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.6558,
+          "description": "Removable sealed soiled-diaper waste pail"
+        },
+        {
+          "name": "neopod_floor_inner_pan",
+          "subsystem": "pod_pedestal",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 5.8737,
+          "description": "3.5 mm sheet-aluminum lower pedestal internal equipment floor pan"
+        },
+        {
+          "name": "neopod_pedestal_drum",
+          "subsystem": "pod_pedestal",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 22.351,
+          "description": "Rolled 3.5 mm aluminum NeoPod pedestal shell (D=1060 mm)"
+        },
+        {
+          "name": "neopod_upper_deck",
+          "subsystem": "pod_pedestal",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 14.3938,
+          "description": "Ribbed underside-pocketed aluminum NeoPod structural upper changing deck plate"
+        },
+        {
+          "name": "occupancy_weight_scale_plate",
+          "subsystem": "uv_interlock",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 5.5623,
+          "description": "Spring-loaded 6 mm bed occupancy weight-scale plate (occ=10.0 kg)"
+        },
+        {
+          "name": "uv_mechanical_shutter",
+          "subsystem": "uv_interlock",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.5294,
+          "description": "Spring-closed opaque mechanical UV sanitization shutter (open_frac=0.00)"
+        },
+        {
+          "name": "uv_sanitization_lamp_bay",
+          "subsystem": "uv_interlock",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 1.4062,
+          "description": "Recessed empty-cycle UV sanitization lamp bay envelope (bioburden reduction unmeasured)"
+        }
+      ]
+    },
+    "printable_petg_pom": {
+      "part_count": 22,
+      "est_mass_kg": 1.405,
+      "parts": [
+        {
+          "name": "cont_front_spacer_disc_1",
+          "subsystem": "continuum_arms",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0106,
+          "description": "Constant-curvature continuum tendon spacer disc #1 (cont_front)"
+        },
+        {
+          "name": "cont_front_spacer_disc_2",
+          "subsystem": "continuum_arms",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0106,
+          "description": "Constant-curvature continuum tendon spacer disc #2 (cont_front)"
+        },
+        {
+          "name": "cont_front_spacer_disc_3",
+          "subsystem": "continuum_arms",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0106,
+          "description": "Constant-curvature continuum tendon spacer disc #3 (cont_front)"
+        },
+        {
+          "name": "cont_front_spacer_disc_4",
+          "subsystem": "continuum_arms",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0106,
+          "description": "Constant-curvature continuum tendon spacer disc #4 (cont_front)"
+        },
+        {
+          "name": "cont_front_spacer_disc_5",
+          "subsystem": "continuum_arms",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0106,
+          "description": "Constant-curvature continuum tendon spacer disc #5 (cont_front)"
+        },
+        {
+          "name": "cont_rear_spacer_disc_1",
+          "subsystem": "continuum_arms",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0106,
+          "description": "Constant-curvature continuum tendon spacer disc #1 (cont_rear)"
+        },
+        {
+          "name": "cont_rear_spacer_disc_2",
+          "subsystem": "continuum_arms",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0106,
+          "description": "Constant-curvature continuum tendon spacer disc #2 (cont_rear)"
+        },
+        {
+          "name": "cont_rear_spacer_disc_3",
+          "subsystem": "continuum_arms",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0106,
+          "description": "Constant-curvature continuum tendon spacer disc #3 (cont_rear)"
+        },
+        {
+          "name": "cont_rear_spacer_disc_4",
+          "subsystem": "continuum_arms",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0106,
+          "description": "Constant-curvature continuum tendon spacer disc #4 (cont_rear)"
+        },
+        {
+          "name": "cont_rear_spacer_disc_5",
+          "subsystem": "continuum_arms",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0106,
+          "description": "Constant-curvature continuum tendon spacer disc #5 (cont_rear)"
+        },
+        {
+          "name": "cont_rear_std_tab_pinch_tip",
+          "subsystem": "continuum_arms",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0168,
+          "description": "Continuum compliant standard-tabbed micro-gripper tip"
+        },
+        {
+          "name": "neopod_mag_escapement_shuttle",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0629,
+          "description": "Single-unit diaper escapement feed bar"
+        },
+        {
+          "name": "neopod_mag_tab_retainer_finger_left",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0044,
+          "description": "Compliant friction retention lip for loose standard tabbed diapers (left)"
+        },
+        {
+          "name": "neopod_mag_tab_retainer_finger_right",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0044,
+          "description": "Compliant friction retention lip for loose standard tabbed diapers (right)"
+        },
+        {
+          "name": "neopod_waste_drop_chute_throat",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.7066,
+          "description": "Smooth baffled gravity drop chute throat"
+        },
+        {
+          "name": "neopod_waste_rocker_clevis_front_a",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (front_a)"
+        },
+        {
+          "name": "neopod_waste_rocker_clevis_front_b",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (front_b)"
+        },
+        {
+          "name": "neopod_waste_rocker_clevis_rear_a",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (rear_a)"
+        },
+        {
+          "name": "neopod_waste_rocker_clevis_rear_b",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (rear_b)"
+        },
+        {
+          "name": "neopod_waste_tab_peel_rocker_front",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.021,
+          "description": "Compliant side tab-peeler rocker (front, angle=0.0 deg)"
+        },
+        {
+          "name": "neopod_waste_tab_peel_rocker_rear",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.021,
+          "description": "Compliant side tab-peeler rocker (rear, angle=0.0 deg)"
+        },
+        {
+          "name": "neopod_waste_twist_seal_liner_ring",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.4529,
+          "description": "Continuous tubular-liner twist-seal cassette ring"
+        }
+      ]
+    },
+    "cots_hardware_and_drive": {
+      "part_count": 68,
+      "est_mass_kg": 8.677,
+      "parts": [
+        {
+          "name": "canopy_hinge_arm_left",
+          "subsystem": "canopy",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0573,
+          "description": "Canopy rear hinge knuckle arm (left)"
+        },
+        {
+          "name": "canopy_hinge_arm_right",
+          "subsystem": "canopy",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0573,
+          "description": "Canopy rear hinge knuckle arm (right)"
+        },
+        {
+          "name": "canopy_hinge_bracket_left",
+          "subsystem": "canopy",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0667,
+          "description": "Rear counterbalanced canopy hinge pillow block (left)"
+        },
+        {
+          "name": "canopy_hinge_bracket_right",
+          "subsystem": "canopy",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0667,
+          "description": "Rear counterbalanced canopy hinge pillow block (right)"
+        },
+        {
+          "name": "canopy_hinge_bushing_left",
+          "subsystem": "canopy",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0184,
+          "description": "Outboard flanged bronze canopy hinge sleeve bushing (left)"
+        },
+        {
+          "name": "canopy_hinge_bushing_right",
+          "subsystem": "canopy",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0184,
+          "description": "Outboard flanged bronze canopy hinge sleeve bushing (right)"
+        },
+        {
+          "name": "canopy_hinge_shaft",
+          "subsystem": "canopy",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.4617,
+          "description": "12 mm stainless canopy hinge axle"
+        },
+        {
+          "name": "canopy_strut_left_strut_barrel",
+          "subsystem": "canopy",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.2939,
+          "description": "Counterbalance gas strut cylinder barrel (left)"
+        },
+        {
+          "name": "canopy_strut_left_strut_rod",
+          "subsystem": "canopy",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.2726,
+          "description": "Counterbalance gas strut piston rod (left)"
+        },
+        {
+          "name": "canopy_strut_left_table_stud",
+          "subsystem": "canopy",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0167,
+          "description": "Gas strut upper canopy anchor stud (left)"
+        },
+        {
+          "name": "canopy_strut_left_wall_stud",
+          "subsystem": "canopy",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0167,
+          "description": "Gas strut lower pedestal anchor stud (left)"
+        },
+        {
+          "name": "canopy_strut_pedestal_bracket_left",
+          "subsystem": "canopy",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0031,
+          "description": "Gas strut pedestal-side anchor standoff (left)"
+        },
+        {
+          "name": "canopy_strut_pedestal_bracket_right",
+          "subsystem": "canopy",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0031,
+          "description": "Gas strut pedestal-side anchor standoff (right)"
+        },
+        {
+          "name": "canopy_strut_right_strut_barrel",
+          "subsystem": "canopy",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.2939,
+          "description": "Counterbalance gas strut cylinder barrel (right)"
+        },
+        {
+          "name": "canopy_strut_right_strut_rod",
+          "subsystem": "canopy",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.2726,
+          "description": "Counterbalance gas strut piston rod (right)"
+        },
+        {
+          "name": "canopy_strut_right_table_stud",
+          "subsystem": "canopy",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0167,
+          "description": "Gas strut upper canopy anchor stud (right)"
+        },
+        {
+          "name": "canopy_strut_right_wall_stud",
+          "subsystem": "canopy",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0167,
+          "description": "Gas strut lower pedestal anchor stud (right)"
+        },
+        {
+          "name": "canopy_strut_shell_standoff_left",
+          "subsystem": "canopy",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0119,
+          "description": "Gas strut canopy-side anchor standoff (left)"
+        },
+        {
+          "name": "canopy_strut_shell_standoff_right",
+          "subsystem": "canopy",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0119,
+          "description": "Gas strut canopy-side anchor standoff (right)"
+        },
+        {
+          "name": "cont_front_tendon_1_seg_1",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0014,
+          "description": "Antagonistic tendon #1 channel segment #1 (cont_front)"
+        },
+        {
+          "name": "cont_front_tendon_1_seg_2",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0013,
+          "description": "Antagonistic tendon #1 channel segment #2 (cont_front)"
+        },
+        {
+          "name": "cont_front_tendon_1_seg_3",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0013,
+          "description": "Antagonistic tendon #1 channel segment #3 (cont_front)"
+        },
+        {
+          "name": "cont_front_tendon_1_seg_4",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0013,
+          "description": "Antagonistic tendon #1 channel segment #4 (cont_front)"
+        },
+        {
+          "name": "cont_front_tendon_1_seg_5",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0013,
+          "description": "Antagonistic tendon #1 channel segment #5 (cont_front)"
+        },
+        {
+          "name": "cont_front_tendon_2_seg_1",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0014,
+          "description": "Antagonistic tendon #2 channel segment #1 (cont_front)"
+        },
+        {
+          "name": "cont_front_tendon_2_seg_2",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0013,
+          "description": "Antagonistic tendon #2 channel segment #2 (cont_front)"
+        },
+        {
+          "name": "cont_front_tendon_2_seg_3",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0013,
+          "description": "Antagonistic tendon #2 channel segment #3 (cont_front)"
+        },
+        {
+          "name": "cont_front_tendon_2_seg_4",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0013,
+          "description": "Antagonistic tendon #2 channel segment #4 (cont_front)"
+        },
+        {
+          "name": "cont_front_tendon_2_seg_5",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0013,
+          "description": "Antagonistic tendon #2 channel segment #5 (cont_front)"
+        },
+        {
+          "name": "cont_front_tendon_3_seg_1",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0014,
+          "description": "Antagonistic tendon #3 channel segment #1 (cont_front)"
+        },
+        {
+          "name": "cont_front_tendon_3_seg_2",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0013,
+          "description": "Antagonistic tendon #3 channel segment #2 (cont_front)"
+        },
+        {
+          "name": "cont_front_tendon_3_seg_3",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0013,
+          "description": "Antagonistic tendon #3 channel segment #3 (cont_front)"
+        },
+        {
+          "name": "cont_front_tendon_3_seg_4",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0013,
+          "description": "Antagonistic tendon #3 channel segment #4 (cont_front)"
+        },
+        {
+          "name": "cont_front_tendon_3_seg_5",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0013,
+          "description": "Antagonistic tendon #3 channel segment #5 (cont_front)"
+        },
+        {
+          "name": "cont_front_tendon_winch_base",
+          "subsystem": "continuum_arms",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.2294,
+          "description": "3-channel antagonistic tendon winch base (cont_front)"
+        },
+        {
+          "name": "cont_rear_tendon_1_seg_1",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0014,
+          "description": "Antagonistic tendon #1 channel segment #1 (cont_rear)"
+        },
+        {
+          "name": "cont_rear_tendon_1_seg_2",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0013,
+          "description": "Antagonistic tendon #1 channel segment #2 (cont_rear)"
+        },
+        {
+          "name": "cont_rear_tendon_1_seg_3",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0013,
+          "description": "Antagonistic tendon #1 channel segment #3 (cont_rear)"
+        },
+        {
+          "name": "cont_rear_tendon_1_seg_4",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0013,
+          "description": "Antagonistic tendon #1 channel segment #4 (cont_rear)"
+        },
+        {
+          "name": "cont_rear_tendon_1_seg_5",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0013,
+          "description": "Antagonistic tendon #1 channel segment #5 (cont_rear)"
+        },
+        {
+          "name": "cont_rear_tendon_2_seg_1",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0014,
+          "description": "Antagonistic tendon #2 channel segment #1 (cont_rear)"
+        },
+        {
+          "name": "cont_rear_tendon_2_seg_2",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0013,
+          "description": "Antagonistic tendon #2 channel segment #2 (cont_rear)"
+        },
+        {
+          "name": "cont_rear_tendon_2_seg_3",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0013,
+          "description": "Antagonistic tendon #2 channel segment #3 (cont_rear)"
+        },
+        {
+          "name": "cont_rear_tendon_2_seg_4",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0013,
+          "description": "Antagonistic tendon #2 channel segment #4 (cont_rear)"
+        },
+        {
+          "name": "cont_rear_tendon_2_seg_5",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0013,
+          "description": "Antagonistic tendon #2 channel segment #5 (cont_rear)"
+        },
+        {
+          "name": "cont_rear_tendon_3_seg_1",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0014,
+          "description": "Antagonistic tendon #3 channel segment #1 (cont_rear)"
+        },
+        {
+          "name": "cont_rear_tendon_3_seg_2",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0013,
+          "description": "Antagonistic tendon #3 channel segment #2 (cont_rear)"
+        },
+        {
+          "name": "cont_rear_tendon_3_seg_3",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0013,
+          "description": "Antagonistic tendon #3 channel segment #3 (cont_rear)"
+        },
+        {
+          "name": "cont_rear_tendon_3_seg_4",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0013,
+          "description": "Antagonistic tendon #3 channel segment #4 (cont_rear)"
+        },
+        {
+          "name": "cont_rear_tendon_3_seg_5",
+          "subsystem": "continuum_arms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0013,
+          "description": "Antagonistic tendon #3 channel segment #5 (cont_rear)"
+        },
+        {
+          "name": "cont_rear_tendon_winch_base",
+          "subsystem": "continuum_arms",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.2294,
+          "description": "3-channel antagonistic tendon winch base (cont_rear)"
+        },
+        {
+          "name": "neopod_mag_follower_spring",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.075,
+          "description": "Magazine follower compression spring envelope"
+        },
+        {
+          "name": "neopod_waste_odor_flap_hinge_pin",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.015,
+          "description": "Stainless hinge axle pinning odor-seal flap cleanly across chute walls"
+        },
+        {
+          "name": "neopod_waste_odor_interlock_flap",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0722,
+          "description": "Mechanical odor-seal interlock flap (open=0.0 deg)"
+        },
+        {
+          "name": "neopod_waste_rocker_pin_front",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0093,
+          "description": "6 mm tab-peeler rocker pivot pin (front)"
+        },
+        {
+          "name": "neopod_waste_rocker_pin_rear",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0093,
+          "description": "6 mm tab-peeler rocker pivot pin (rear)"
+        },
+        {
+          "name": "cont_front_winch_motor_plate",
+          "subsystem": "pod_pedestal",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0817,
+          "description": "Under-deck pilot-bored continuum tendon winch motor flange (cont_front)"
+        },
+        {
+          "name": "cont_front_winch_nema17_motor",
+          "subsystem": "pod_pedestal",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.7398,
+          "description": "Under-deck NEMA-17 antagonistic tendon winch drive motor (cont_front)"
+        },
+        {
+          "name": "cont_rear_winch_motor_plate",
+          "subsystem": "pod_pedestal",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0817,
+          "description": "Under-deck pilot-bored continuum tendon winch motor flange (cont_rear)"
+        },
+        {
+          "name": "cont_rear_winch_nema17_motor",
+          "subsystem": "pod_pedestal",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.7398,
+          "description": "Under-deck NEMA-17 antagonistic tendon winch drive motor (cont_rear)"
+        },
+        {
+          "name": "neopod_collar_accent_ring",
+          "subsystem": "pod_pedestal",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.8109,
+          "description": "NeoPod stepped cyan perimeter collar ring"
+        },
+        {
+          "name": "occupancy_scale_spring_post_1",
+          "subsystem": "uv_interlock",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0203,
+          "description": "Mechanical occupancy weight-scale compression spring guide #1 (h=4.2 mm)"
+        },
+        {
+          "name": "occupancy_scale_spring_post_2",
+          "subsystem": "uv_interlock",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0203,
+          "description": "Mechanical occupancy weight-scale compression spring guide #2 (h=4.2 mm)"
+        },
+        {
+          "name": "occupancy_scale_spring_post_3",
+          "subsystem": "uv_interlock",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0203,
+          "description": "Mechanical occupancy weight-scale compression spring guide #3 (h=4.2 mm)"
+        },
+        {
+          "name": "occupancy_scale_spring_post_4",
+          "subsystem": "uv_interlock",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0203,
+          "description": "Mechanical occupancy weight-scale compression spring guide #4 (h=4.2 mm)"
+        },
+        {
+          "name": "uv_canopy_interlock_cam",
+          "subsystem": "uv_interlock",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0897,
+          "description": "Mechanical canopy-hinge UV shutter stop cam (blocking=True)"
+        },
+        {
+          "name": "uv_shutter_interlock_track_plate",
+          "subsystem": "uv_interlock",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 1.3072,
+          "description": "Mechanical UV shutter guide & dual-interlock cam carrier plate"
+        },
+        {
+          "name": "uv_weight_interlock_cam",
+          "subsystem": "uv_interlock",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0897,
+          "description": "Mechanical bed-occupancy weight UV shutter stop cam (blocking=True)"
+        }
+      ]
+    },
+    "soft_contact_and_consumables": {
+      "part_count": 13,
+      "est_mass_kg": 6.651,
+      "parts": [
+        {
+          "name": "neopod_contoured_mattress",
+          "subsystem": "bed_and_bolsters",
+          "material": "pu_foam",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.7801,
+          "description": "Washdown contoured closed-cell PU foam NeoPod mattress"
+        },
+        {
+          "name": "cont_front_backbone_seg_1",
+          "subsystem": "continuum_arms",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0024,
+          "description": "Compliant continuum central backbone segment #1 (cont_front)"
+        },
+        {
+          "name": "cont_front_backbone_seg_2",
+          "subsystem": "continuum_arms",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0022,
+          "description": "Compliant continuum central backbone segment #2 (cont_front)"
+        },
+        {
+          "name": "cont_front_backbone_seg_3",
+          "subsystem": "continuum_arms",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0022,
+          "description": "Compliant continuum central backbone segment #3 (cont_front)"
+        },
+        {
+          "name": "cont_front_backbone_seg_4",
+          "subsystem": "continuum_arms",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0022,
+          "description": "Compliant continuum central backbone segment #4 (cont_front)"
+        },
+        {
+          "name": "cont_front_backbone_seg_5",
+          "subsystem": "continuum_arms",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0022,
+          "description": "Compliant continuum central backbone segment #5 (cont_front)"
+        },
+        {
+          "name": "cont_front_compliant_wipe_tip",
+          "subsystem": "continuum_arms",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0162,
+          "description": "Compliant soft continuum wipe-web roller tip"
+        },
+        {
+          "name": "cont_rear_backbone_seg_1",
+          "subsystem": "continuum_arms",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0024,
+          "description": "Compliant continuum central backbone segment #1 (cont_rear)"
+        },
+        {
+          "name": "cont_rear_backbone_seg_2",
+          "subsystem": "continuum_arms",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0022,
+          "description": "Compliant continuum central backbone segment #2 (cont_rear)"
+        },
+        {
+          "name": "cont_rear_backbone_seg_3",
+          "subsystem": "continuum_arms",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0022,
+          "description": "Compliant continuum central backbone segment #3 (cont_rear)"
+        },
+        {
+          "name": "cont_rear_backbone_seg_4",
+          "subsystem": "continuum_arms",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0022,
+          "description": "Compliant continuum central backbone segment #4 (cont_rear)"
+        },
+        {
+          "name": "cont_rear_backbone_seg_5",
+          "subsystem": "continuum_arms",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0022,
+          "description": "Compliant continuum central backbone segment #5 (cont_rear)"
+        },
+        {
+          "name": "neopod_floor_base_ring",
+          "subsystem": "pod_pedestal",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 5.8321,
+          "description": "Anti-slip circular NeoPod perimeter floor ring"
+        }
+      ]
+    }
+  },
+  "cots_fastener_schedule": [
+    {
+      "item": "M6x20 SHCS + M4 brass inserts (pedestal & canopy ribs)",
+      "qty_est": 52,
+      "cad_modeled": false
+    },
+    {
+      "item": "0.8 mm braided UHMWPE/steel continuum drive tendons (6x)",
+      "qty_est": 6,
+      "cad_modeled": false
+    },
+    {
+      "item": "608-2RS bearings (canopy rear hinge & tendon winch shafts)",
+      "qty_est": 8,
+      "cad_modeled": false
+    },
+    {
+      "item": "Dual canopy gas struts + 10 mm ball-stud clevises",
+      "qty_est": 2,
+      "cad_modeled": false
+    },
+    {
+      "item": "Calibration compression springs (occupancy weight-scale UV cam)",
+      "qty_est": 4,
+      "cad_modeled": false
+    }
+  ],
+  "assembly_sequence": [
+    "1. Assemble pocketed circular pedestal base, service bay, waste pail cradle, and 6-drum continuum tendon winch manifold.",
+    "2. Install occupancy weight-scale cam plate and canopy-hinge cam linkage driving dual fail-closed mechanical UV shutter locks.",
+    "3. Mount counterbalanced clamshell canopy on rear pillow-block hinge shaft and gas-strut clevis brackets.",
+    "4. Thread twin 3-tendon Shore-30A silicone + POM-disc continuum arms, install wipe-web cassette, and verify UV shutter lockout."
+  ],
+  "serviceability_notes": "Dual independent steel cams physically block UV shutter opening if canopy > 0.5 deg or bed_occupancy_kg > 0 kg."
+}

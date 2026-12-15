@@ -27,10 +27,10 @@
           "status": "verified_in_cad_and_mujoco",
           "scope_note": "Exact CadQuery B-Rep solid validity, connectivity, keep-out clearances, and MuJoCo static/drop audit.",
           "metrics": {
-            "bom_part_count_std": 99,
+            "bom_part_count_std": 104,
             "connectivity_components": 1,
             "floor_clip_count": 0,
-            "total_mass_kg": 41.495,
+            "total_mass_kg": 41.577,
             "mjcf_audit_status": "pass",
             "mjcf_max_hull_verts": 64
           }

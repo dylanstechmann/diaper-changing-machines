@@ -47,21 +47,21 @@
       "manual_dof": 1,
       "joint_count": 5,
       "actuator_count": 2,
-      "bom_part_count": 129,
+      "bom_part_count": 138,
       "printable_part_count": 31,
       "connectivity_components": 1,
       "floor_clip_count": 0,
       "stowed_footprint_mm": [
         3430.0,
         1346.4,
-        1586.3
+        1586.2
       ],
       "deployed_footprint_mm": [
         3430.0,
         1346.4,
-        1586.3
+        1586.2
       ],
-      "total_estimated_mass_kg": 153.592,
+      "total_estimated_mass_kg": 159.309,
       "moving_mass_kg": 16.254,
       "moving_mass_in_occupant_zone_kg": 7.118,
       "min_moving_clearance_mm": 3.6,
@@ -74,21 +74,21 @@
       "manual_dof": 1,
       "joint_count": 5,
       "actuator_count": 2,
-      "bom_part_count": 128,
+      "bom_part_count": 137,
       "printable_part_count": 32,
       "connectivity_components": 1,
       "floor_clip_count": 0,
       "stowed_footprint_mm": [
         3430.0,
         1346.4,
-        1586.3
+        1586.2
       ],
       "deployed_footprint_mm": [
         3430.0,
         1346.4,
-        1586.3
+        1586.2
       ],
-      "total_estimated_mass_kg": 153.875,
+      "total_estimated_mass_kg": 159.592,
       "moving_mass_kg": 16.532,
       "moving_mass_in_occupant_zone_kg": 7.396,
       "min_moving_clearance_mm": 3.6,
@@ -137,10 +137,10 @@
   },
   "simulation_summary": {
     "mjcf_compiled": true,
-    "mjcf_bom_mass_kg": 153.592,
-    "mjcf_compiled_mass_kg": 153.5917,
-    "mjcf_visual_geom_count": 61,
-    "mjcf_collision_geom_count": 151,
+    "mjcf_bom_mass_kg": 159.3087,
+    "mjcf_compiled_mass_kg": 159.3088,
+    "mjcf_visual_geom_count": 64,
+    "mjcf_collision_geom_count": 160,
     "mjcf_max_collision_hull_verts": 64,
     "mjcf_motors_off_settle_status": "pass",
     "mjcf_audit_status": "pass",
@@ -161,7 +161,7 @@
     "peak_simulated_pinch_opposing_force_n": 0.0,
     "peak_simulated_intrusion_obstacle_force_n": 35.424,
     "peak_simulated_post_trip_obstacle_force_n": 14.166,
-    "min_simulated_head_clearance_mm": 312.28,
+    "min_simulated_head_clearance_mm": 312.27,
     "min_simulated_torso_clearance_mm": 213.37,
     "power_loss_retraction_sim_verified": true,
     "intrusion_fault_sim_verified": true

@@ -1,0 +1,814 @@
+{
+  "schema": "diaper-changing-machines/machine-sub-bom/1",
+  "schema_version": 1,
+  "machine_id": "m14",
+  "code": "M14",
+  "display_name": "M14 Co-Designed Mechanical Assist Cassette Cradle (Zero-Electronics)",
+  "short_name": "Mechanical Assist Cradle",
+  "archetype_label": "Zero-Electronics",
+  "diaper_mode_reference": "standard_tabbed",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "cad_bom_totals": {
+    "part_count": 81,
+    "printable_part_count": 26,
+    "cots_modeled_part_count": 24,
+    "fabricated_part_count": 18,
+    "soft_consumable_part_count": 13,
+    "total_estimated_mass_kg": 26.643
+  },
+  "groups": {
+    "fabricated_structural": {
+      "part_count": 18,
+      "est_mass_kg": 20.273,
+      "parts": [
+        {
+          "name": "bed_drain_rim_foot",
+          "subsystem": "bed_and_bolsters",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0907,
+          "description": "Sealed wipe-clean end curb (foot)"
+        },
+        {
+          "name": "bed_drain_rim_front",
+          "subsystem": "bed_and_bolsters",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1658,
+          "description": "Sealed wipe-clean perimeter curb (front)"
+        },
+        {
+          "name": "bed_drain_rim_head",
+          "subsystem": "bed_and_bolsters",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0907,
+          "description": "Sealed wipe-clean end curb (head)"
+        },
+        {
+          "name": "bed_drain_rim_rear",
+          "subsystem": "bed_and_bolsters",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1658,
+          "description": "Sealed wipe-clean perimeter curb (rear)"
+        },
+        {
+          "name": "bed_structural_deck",
+          "subsystem": "bed_and_bolsters",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 9.493,
+          "description": "Ribbed lightweight changing deck pan (820x460 mm nominal pad envelope)"
+        },
+        {
+          "name": "wrap_cradle_support_bar",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.3437,
+          "description": "Under-deck stiffening rib beneath spring-loaded diaper wrap-wing cradle"
+        },
+        {
+          "name": "cradle_chute_deck_hanger_left",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1216,
+          "description": "Drop chute structural hanger bracket mated under aperture collar (left)"
+        },
+        {
+          "name": "cradle_chute_deck_hanger_right",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1216,
+          "description": "Drop chute structural hanger bracket mated under aperture collar (right)"
+        },
+        {
+          "name": "cradle_base_plinth",
+          "subsystem": "tabletop_chassis",
+          "material": "birch_ply",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 3.5862,
+          "description": "Compact tabletop cradle baseplate (880x500 mm)"
+        },
+        {
+          "name": "cradle_end_wall_left",
+          "subsystem": "tabletop_chassis",
+          "material": "birch_ply",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.0579,
+          "description": "Tabletop cradle structural end wall (left)"
+        },
+        {
+          "name": "cradle_end_wall_right",
+          "subsystem": "tabletop_chassis",
+          "material": "birch_ply",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.0579,
+          "description": "Tabletop cradle structural end wall (right)"
+        },
+        {
+          "name": "cradle_front_wall_left",
+          "subsystem": "tabletop_chassis",
+          "material": "birch_ply",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8786,
+          "description": "Tabletop cradle front wall framing waste drawer bay (left)"
+        },
+        {
+          "name": "cradle_front_wall_right",
+          "subsystem": "tabletop_chassis",
+          "material": "birch_ply",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.4527,
+          "description": "Tabletop cradle front wall framing waste drawer bay (right)"
+        },
+        {
+          "name": "cradle_rear_wall",
+          "subsystem": "tabletop_chassis",
+          "material": "birch_ply",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.8423,
+          "description": "Tabletop cradle rear enclosure wall"
+        },
+        {
+          "name": "foot_wipe_clean_supply_spool",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0391,
+          "description": "Continuous clean non-woven wipe-web supply roll envelope"
+        },
+        {
+          "name": "foot_wipe_soiled_takeup_spool",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0339,
+          "description": "Sealed soiled wipe-web take-up spool (one-way ratcheted)"
+        },
+        {
+          "name": "foot_wipe_tension_drag_brake",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0011,
+          "description": "Friction drag-brake disc maintaining uniform web tension"
+        },
+        {
+          "name": "wipe_cassette_side_tray",
+          "subsystem": "wipe_web_cassette",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.7306,
+          "description": "Foot-end side tray holding quick-release foot-actuated continuous wipe-web cassette"
+        }
+      ]
+    },
+    "printable_petg_pom": {
+      "part_count": 26,
+      "est_mass_kg": 2.528,
+      "parts": [
+        {
+          "name": "assist_cradle_contoured_saddle",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.3325,
+          "description": "Contoured pre-spread diaper cradle tray (standard_tabbed)"
+        },
+        {
+          "name": "assist_cradle_tab_micro_clamp_front_a",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0052,
+          "description": "Articulated spring micro-clamp tab gripper (front_a) for standard_tabbed mode"
+        },
+        {
+          "name": "assist_cradle_tab_micro_clamp_front_b",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0052,
+          "description": "Articulated spring micro-clamp tab gripper (front_b) for standard_tabbed mode"
+        },
+        {
+          "name": "assist_cradle_tab_micro_clamp_rear_a",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0052,
+          "description": "Articulated spring micro-clamp tab gripper (rear_a) for standard_tabbed mode"
+        },
+        {
+          "name": "assist_cradle_tab_micro_clamp_rear_b",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0052,
+          "description": "Articulated spring micro-clamp tab gripper (rear_b) for standard_tabbed mode"
+        },
+        {
+          "name": "bowden_conduit_corner_block",
+          "subsystem": "foot_treadle",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0055,
+          "description": "90-degree Bowden cable conduit anchor elbow block"
+        },
+        {
+          "name": "fixture_grip_handle_front",
+          "subsystem": "humanoid_fixture",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0545,
+          "description": "High-contrast 22 mm ergonomic / parallel-jaw wing release grip handle (front)"
+        },
+        {
+          "name": "fixture_grip_handle_rear",
+          "subsystem": "humanoid_fixture",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0545,
+          "description": "High-contrast 22 mm ergonomic / parallel-jaw wing release grip handle (rear)"
+        },
+        {
+          "name": "waste_drawer_grip_handle",
+          "subsystem": "humanoid_fixture",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.05,
+          "description": "Ergonomic front pull handle for sealed waste drawer"
+        },
+        {
+          "name": "drawer_interlock_keeper_block",
+          "subsystem": "passive_safety",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0202,
+          "description": "Bored mechanical interlock keeper housing"
+        },
+        {
+          "name": "cradle_chute_drop_chute_throat",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.7066,
+          "description": "Smooth baffled gravity drop chute throat"
+        },
+        {
+          "name": "cradle_chute_rocker_clevis_front_a",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (front_a)"
+        },
+        {
+          "name": "cradle_chute_rocker_clevis_front_b",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (front_b)"
+        },
+        {
+          "name": "cradle_chute_rocker_clevis_rear_a",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (rear_a)"
+        },
+        {
+          "name": "cradle_chute_rocker_clevis_rear_b",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (rear_b)"
+        },
+        {
+          "name": "cradle_chute_tab_peel_rocker_front",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.021,
+          "description": "Compliant side tab-peeler rocker (front, angle=0.0 deg)"
+        },
+        {
+          "name": "cradle_chute_tab_peel_rocker_rear",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.021,
+          "description": "Compliant side tab-peeler rocker (rear, angle=0.0 deg)"
+        },
+        {
+          "name": "cradle_chute_twist_seal_liner_ring",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.4529,
+          "description": "Continuous tubular-liner twist-seal cassette ring"
+        },
+        {
+          "name": "sealed_waste_slideout_drawer",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.6328,
+          "description": "Compact removable sealed soiled-diaper waste drawer beneath drop chute"
+        },
+        {
+          "name": "foot_wipe_cassette_housing",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.1408,
+          "description": "Quick-release dishwasher-safe wipe-web cassette shell (101x122 mm)"
+        },
+        {
+          "name": "foot_wipe_flexure_arm_front",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0007,
+          "description": "Bored spring-flexure compliance yoke (front)"
+        },
+        {
+          "name": "foot_wipe_flexure_arm_rear",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0007,
+          "description": "Bored spring-flexure compliance yoke (rear)"
+        },
+        {
+          "name": "foot_wipe_latch_front",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0013,
+          "description": "Quick-release cassette grip latch (front)"
+        },
+        {
+          "name": "foot_wipe_latch_rear",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0013,
+          "description": "Quick-release cassette grip latch (rear)"
+        },
+        {
+          "name": "foot_wipe_oneway_ratchet_wheel",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0016,
+          "description": "14-tooth one-way ratchet wheel preventing soiled web back-feed"
+        },
+        {
+          "name": "foot_wipe_ratchet_pawl",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0004,
+          "description": "Spring-biased anti-reverse ratchet pawl engaging take-up wheel"
+        }
+      ]
+    },
+    "cots_hardware_and_drive": {
+      "part_count": 24,
+      "est_mass_kg": 2.053,
+      "parts": [
+        {
+          "name": "wrap_wing_torsion_spring_front",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0433,
+          "description": "Calibrated <= 8.5 N wrap-wing torsion spring barrel (front)"
+        },
+        {
+          "name": "wrap_wing_torsion_spring_rear",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0433,
+          "description": "Calibrated <= 8.5 N wrap-wing torsion spring barrel (rear)"
+        },
+        {
+          "name": "bowden_bulkhead_ferrule_lower",
+          "subsystem": "foot_treadle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0266,
+          "description": "Machined Bowden cable bulkhead retention ferrule (lower)"
+        },
+        {
+          "name": "bowden_bulkhead_ferrule_upper",
+          "subsystem": "foot_treadle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0266,
+          "description": "Machined Bowden cable bulkhead retention ferrule (upper)"
+        },
+        {
+          "name": "bowden_cable_base_runner",
+          "subsystem": "foot_treadle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.04,
+          "description": "Lower mechanical Bowden cable conduit runner tying foot treadle base to cradle"
+        },
+        {
+          "name": "bowden_cable_riser_conduit",
+          "subsystem": "foot_treadle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1504,
+          "description": "Armored mechanical Bowden cable sheath routing foot treadle stroke to wipe-web ratchet"
+        },
+        {
+          "name": "foot_treadle_baseplate",
+          "subsystem": "foot_treadle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.0987,
+          "description": "Non-slip mechanical foot-treadle actuator base (Bowden-linked to wipe-web ratchet)"
+        },
+        {
+          "name": "foot_treadle_clevis_front",
+          "subsystem": "foot_treadle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0404,
+          "description": "Foot treadle hinge clevis (front)"
+        },
+        {
+          "name": "foot_treadle_clevis_rear",
+          "subsystem": "foot_treadle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0404,
+          "description": "Foot treadle hinge clevis (rear)"
+        },
+        {
+          "name": "foot_treadle_hinge_pin",
+          "subsystem": "foot_treadle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0379,
+          "description": "8 mm foot treadle hinge shaft with extended return-spring arbor"
+        },
+        {
+          "name": "treadle_return_spring_barrel",
+          "subsystem": "foot_treadle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0227,
+          "description": "Coaxial foot-treadle passive return torsion spring barrel"
+        },
+        {
+          "name": "drawer_interlock_cam_latch_bolt",
+          "subsystem": "passive_safety",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.032,
+          "description": "Mechanical interlock cam bolt (engaged=True)"
+        },
+        {
+          "name": "cradle_chute_odor_flap_hinge_pin",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.015,
+          "description": "Stainless hinge axle pinning odor-seal flap cleanly across chute walls"
+        },
+        {
+          "name": "cradle_chute_odor_interlock_flap",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0722,
+          "description": "Mechanical odor-seal interlock flap (open=0.0 deg)"
+        },
+        {
+          "name": "cradle_chute_rocker_pin_front",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0093,
+          "description": "6 mm tab-peeler rocker pivot pin (front)"
+        },
+        {
+          "name": "cradle_chute_rocker_pin_rear",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0093,
+          "description": "6 mm tab-peeler rocker pivot pin (rear)"
+        },
+        {
+          "name": "waste_drawer_slide_rail_left",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0714,
+          "description": "Slide-out waste drawer lateral alignment guide rail (left)"
+        },
+        {
+          "name": "waste_drawer_slide_rail_right",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0714,
+          "description": "Slide-out waste drawer lateral alignment guide rail (right)"
+        },
+        {
+          "name": "tabletop_foot_collar_left_front",
+          "subsystem": "tabletop_chassis",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0294,
+          "description": "Stainless tabletop grip-foot retention collar (left_front)"
+        },
+        {
+          "name": "tabletop_foot_collar_left_rear",
+          "subsystem": "tabletop_chassis",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0294,
+          "description": "Stainless tabletop grip-foot retention collar (left_rear)"
+        },
+        {
+          "name": "tabletop_foot_collar_right_front",
+          "subsystem": "tabletop_chassis",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0294,
+          "description": "Stainless tabletop grip-foot retention collar (right_front)"
+        },
+        {
+          "name": "tabletop_foot_collar_right_rear",
+          "subsystem": "tabletop_chassis",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0294,
+          "description": "Stainless tabletop grip-foot retention collar (right_rear)"
+        },
+        {
+          "name": "foot_wipe_supply_spindle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.039,
+          "description": "Supply roll spindle shaft running in bored housing journals"
+        },
+        {
+          "name": "foot_wipe_takeup_spindle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.045,
+          "description": "Take-up drive shaft extending to external one-way ratchet"
+        }
+      ]
+    },
+    "soft_contact_and_consumables": {
+      "part_count": 13,
+      "est_mass_kg": 1.789,
+      "parts": [
+        {
+          "name": "bed_aperture_soft_collar",
+          "subsystem": "bed_and_bolsters",
+          "material": "pu_foam",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0084,
+          "description": "One-piece soft elastomer perineal window collar (zero rigid sliding edges near skin)"
+        },
+        {
+          "name": "bed_containment_bolster_front",
+          "subsystem": "bed_and_bolsters",
+          "material": "pu_foam",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.3254,
+          "description": "Tapered soft side containment bolster (92 mm height, front)"
+        },
+        {
+          "name": "bed_containment_bolster_rear",
+          "subsystem": "bed_and_bolsters",
+          "material": "pu_foam",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.3254,
+          "description": "Tapered soft side containment bolster (92 mm height, rear)"
+        },
+        {
+          "name": "bed_elastomer_mattress",
+          "subsystem": "bed_and_bolsters",
+          "material": "pu_foam",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.696,
+          "description": "Unclippable seamless washdown closed-cell PU foam changing mattress"
+        },
+        {
+          "name": "assist_cradle_wrap_wing_front",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0504,
+          "description": "Compliant diaper wrap-wing (front, fold=0.0 deg, standard_tabbed)"
+        },
+        {
+          "name": "assist_cradle_wrap_wing_rear",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0504,
+          "description": "Compliant diaper wrap-wing (rear, fold=0.0 deg, standard_tabbed)"
+        },
+        {
+          "name": "foot_treadle_pedal_pad",
+          "subsystem": "foot_treadle",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1924,
+          "description": "Foot-actuated wipe-web ratchet treadle pedal (zero electronics)"
+        },
+        {
+          "name": "tabletop_pad_left_front",
+          "subsystem": "tabletop_chassis",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0203,
+          "description": "Non-slip silicone tabletop grip foot (left_front)"
+        },
+        {
+          "name": "tabletop_pad_left_rear",
+          "subsystem": "tabletop_chassis",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0203,
+          "description": "Non-slip silicone tabletop grip foot (left_rear)"
+        },
+        {
+          "name": "tabletop_pad_right_front",
+          "subsystem": "tabletop_chassis",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0203,
+          "description": "Non-slip silicone tabletop grip foot (right_front)"
+        },
+        {
+          "name": "tabletop_pad_right_rear",
+          "subsystem": "tabletop_chassis",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0203,
+          "description": "Non-slip silicone tabletop grip foot (right_rear)"
+        },
+        {
+          "name": "foot_wipe_compliant_silicone_roller",
+          "subsystem": "wipe_web_cassette",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0156,
+          "description": "Soft Shore-30A compliant wiping roller carrying fresh continuous web"
+        },
+        {
+          "name": "foot_wipe_roller_axle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0442,
+          "description": "Compliant wiping roller core axle"
+        }
+      ]
+    }
+  },
+  "cots_fastener_schedule": [
+    {
+      "item": "M5x16 stainless SHCS + brass heat-set inserts (tabletop frame)",
+      "qty_est": 34,
+      "cad_modeled": false
+    },
+    {
+      "item": "Silicone non-slip tabletop foot pads + edge lip bumpers",
+      "qty_est": 4,
+      "cad_modeled": false
+    },
+    {
+      "item": "Calibrated stainless torsion springs (<=8.5 N wrap-wing ceiling)",
+      "qty_est": 2,
+      "cad_modeled": false
+    },
+    {
+      "item": "1.5 mm stainless Bowden cable + lined housing + bulkhead ferrules",
+      "qty_est": 1,
+      "cad_modeled": false
+    },
+    {
+      "item": "Drawer slide guides + 14-tooth ratchet pawl return spring",
+      "qty_est": 2,
+      "cad_modeled": false
+    }
+  ],
+  "assembly_sequence": [
+    "1. Assemble compact tabletop chassis with non-slip foot pads, slide-out waste drawer rails, and aperture-preserving pocketed deck.",
+    "2. Fit curved wrap-wings with torsion-spring hinge barrels (<=8.5 N cap) and dual caregiver / parallel-jaw humanoid handles.",
+    "3. Route Bowden cable through bulkhead ferrules from floor foot-treadle to 14-tooth one-way wipe-web ratchet cassette.",
+    "4. Seat seamless removable washdown elastomer cradle and verify slide-out waste drawer presence-interlock cam."
+  ],
+  "serviceability_notes": "Zero electronics, <=360 mm tabletop height; cradle, wipe-web cassette, and sealed waste drawer all detach for sink/dishwasher cleaning."
+}

@@ -20,3 +20,41 @@ uv run --extra cad --extra geom diaper-cad validate --machine m01
 uv run --extra cad --extra geom diaper-cad sweep --machine m01
 uv run --extra cad --extra geom diaper-cad build --machine m01
 ```
+
+<!-- BEGIN SUB-BOM DOSSIER -->
+## Sub-BOM, Hardware Schedule & Assembly Dossier
+
+Structured machine-readable artifacts: [`profile.json`](profile.json) | [`sub-bom.json`](sub-bom.json) | [`subsystem-evidence.json`](subsystem-evidence.json).
+
+- **Exact CAD BOM (`standard_tabbed` / `indexed_cassette`):** `124` / `123` solids (`68.33 kg` total; `7.643 kg` moving in occupant zone; `5 -> 4` active DOF, `0` manual DOF).
+- **MuJoCo 4.1.0 & Studio Verification (Simulation Only):** `3/3` phantom sizes (`18/18` scenarios PASS), `max 64v` convex collision hulls, available as Studio preset `m01` (`STUDIO_PRESET_MACHINES`). All 6 physical protective functions remain `unmeasured` on hardware.
+
+### Modeled CAD Sub-BOM Breakdown (`standard_tabbed`)
+
+| Procurement / Fabrication Bucket | Modeled Solids | Est. Mass (kg) | Sample Key Components |
+|---|---:|---:|---|
+| Fabricated Structural (CNC / Sheet / Tube / Ply) | 48 | 50.930 | `bed_drain_rim_foot`, `bed_drain_rim_front`, `bed_drain_rim_head`, `bed_drain_rim_rear`, ... (+44 more) |
+| 3D-Printable Study Parts (PETG / POM, <=250 mm bed) | 33 | 2.272 | `side_mag_escapement_shuttle`, `side_mag_tab_retainer_finger_left`, `side_mag_tab_retainer_finger_right`, `bridge_y_truck_left`, ... (+29 more) |
+| Modeled COTS Hardware, Bearings & Drives | 29 | 13.095 | `cabinet_lower_motor_shelf`, `corexy_motor_a`, `corexy_motor_a_pulley`, `corexy_motor_b`, ... (+25 more) |
+| Soft Contact, Elastomers & Consumables | 14 | 2.028 | `bed_containment_bolster_front`, `bed_containment_bolster_rear`, `bed_elastomer_mattress`, `foot_left_front`, ... (+10 more) |
+| **Total Modeled CAD Assembly** | **124** | **68.325** | Reconciled 100% with `profile.json` |
+
+### Unmodeled COTS Fastener & Hardware Schedule (`cad_modeled: false`)
+
+| COTS Component / Fastener Callout | Est. Qty | Modeled in B-Rep? |
+|---|---:|---|
+| M6x16 SHCS + 3030 T-nuts (frame & corner gussets) | 48 | No (`cad_modeled: false`) |
+| LM16UU linear ball bearings (X-bridge & Y-rails) | 8 | No (`cad_modeled: false`) |
+| GT2 10 mm steel-core timing belt (CoreXY drive) | 1 | No (`cad_modeled: false`) |
+| N52 neodymium breakaway magnet set + dowel pins (<=12 N) | 1 | No (`cad_modeled: false`) |
+| Stainless compression return spring (Z-mast passive lift) | 1 | No (`cad_modeled: false`) |
+
+### Assembly Sequence & Serviceability
+
+- 1. Assemble 3030 aluminum cabinet base, pocketed structural deck, and flanged supply/controller enclosures.
+- 2. Mount base-level CoreXY NEMA-23 motor brackets, corner GT2 idler pulleys, and SK16 rail shaft supports.
+- 3. Install dual 16 mm X-bridge shafts, carriage bearing blocks, and spring-returned Z-mast with 12 N magnetic breakaway collar.
+- 4. Seat washdown contoured PU pad, warm-mist/air-knife manifold, quick-release wipe-web cassette, and sealed waste chute.
+- **Serviceability:** All motors sit in the lower cabinet away from washdown splash; wipe-web cassette and waste chute lift out tool-free.
+
+<!-- END SUB-BOM DOSSIER -->

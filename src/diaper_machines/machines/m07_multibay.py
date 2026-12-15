@@ -45,10 +45,13 @@ from diaper_machines.subsystems._geom import (
     bored_block,
     box_solid,
     cylinder_along,
+    flanged_motor_mount,
     hollow_cabinet_box,
+    hollow_cylinder_along,
     hollow_tube,
     pocketed_plate,
     rounded_plate,
+    timing_pulley,
 )
 
 
@@ -329,6 +332,70 @@ class M07MultiBayBuilder:
         contacts.append(ContactRule(header_n, "overhead_gantry_upright_left", "mating"))
         contacts.append(ContactRule(header_n, "overhead_gantry_upright_right", "mating"))
 
+        # Top-end NEMA-23 overhead rail belt drive motor + flanged GT2 drive & idler pulleys
+        dmot_x = -(w / 2.0 - 48.0)
+        dmot_n = "overhead_rail_drive_motor"
+        parts.append(
+            PartNode(
+                name=dmot_n,
+                shape=flanged_motor_mount(52.0, 50.0, 8.0, 20.0, axis="z"),
+                location=make_location((dmot_x, work_y, rail_z + 60.4 + 56.0)),
+                category="cots-hardware",
+                material="steel",
+                description="Shared overhead linear rail NEMA-23 belt transfer drive motor",
+                color=(0.22, 0.26, 0.32),
+                subsystem="overhead_rail",
+            )
+        )
+        contacts.append(ContactRule(dmot_n, header_n, "mating"))
+
+        dpul_n = "overhead_rail_drive_pulley"
+        parts.append(
+            PartNode(
+                name=dpul_n,
+                shape=timing_pulley(28.0, 12.0, 8.2, axis="z"),
+                location=make_location((dmot_x, work_y, rail_z + 60.4 + 67.0)),
+                category="cots-hardware",
+                material="aluminum_6061",
+                description="Flanged GT2 overhead rail belt drive timing pulley",
+                color=(0.76, 0.80, 0.84),
+                subsystem="overhead_rail",
+            )
+        )
+        contacts.append(ContactRule(dpul_n, dmot_n, "sliding", min_clearance_mm=0.05))
+
+        ipul_x = w / 2.0 - 48.0
+        ipin_n = "overhead_rail_idler_pin"
+        parts.append(
+            PartNode(
+                name=ipin_n,
+                shape=cylinder_along(22.0, 4.0, axis="z"),
+                location=make_location((ipul_x, work_y, rail_z + 60.4 + 11.0)),
+                category="cots-hardware",
+                material="steel",
+                description="Overhead rail return idler pulley steel axle stud",
+                color=(0.72, 0.76, 0.80),
+                subsystem="overhead_rail",
+            )
+        )
+        contacts.append(ContactRule(ipin_n, header_n, "mating"))
+
+        ipul_n = "overhead_rail_idler_pulley"
+        parts.append(
+            PartNode(
+                name=ipul_n,
+                shape=timing_pulley(28.0, 12.0, 8.2, axis="z"),
+                location=make_location((ipul_x, work_y, rail_z + 60.4 + 11.0)),
+                category="cots-hardware",
+                material="aluminum_6061",
+                description="Flanged GT2 overhead rail belt return idler pulley",
+                color=(0.76, 0.80, 0.84),
+                subsystem="overhead_rail",
+            )
+        )
+        contacts.append(ContactRule(ipul_n, ipin_n, "sliding", min_clearance_mm=0.05))
+        contacts.append(ContactRule(ipul_n, header_n, "mating"))
+
         # Twin hardened X guide rails mounted beneath header beam at y = work_y +- 42 mm
         rail_span = w - 108.4
         rail_shaft_z = rail_z - 22.0
@@ -364,6 +431,22 @@ class M07MultiBayBuilder:
                 contacts.append(ContactRule(sup_n, rn, "sliding", min_clearance_mm=0.15))
                 contacts.append(ContactRule(sup_n, f"overhead_gantry_upright_{end_n}", "mating"))
                 contacts.append(ContactRule(sup_n, header_n, "mating"))
+
+                bmp_n = f"overhead_rail_end_bumper_{rside}_{end_n}"
+                parts.append(
+                    PartNode(
+                        name=bmp_n,
+                        shape=hollow_cylinder_along(10.0, p.rail_dia_mm / 2.0 + 6.0, p.rail_dia_mm / 2.0 + 0.2, axis="x"),
+                        location=make_location((sx * (w / 2.0 - 83.8), work_y + sy * 42.0, rail_shaft_z)),
+                        category="elastomer-study",
+                        material="silicone_shore30a",
+                        description=f"Elastomer carriage travel end-stop bumper collar ({rside}_{end_n})",
+                        color=(0.24, 0.27, 0.30),
+                        subsystem="overhead_rail",
+                    )
+                )
+                contacts.append(ContactRule(bmp_n, sup_n, "mating"))
+                contacts.append(ContactRule(bmp_n, rn, "sliding", min_clearance_mm=0.15))
 
         # --- 3. Individual Changing Bays, Sanitization Partitions & Physical Mechanical Bay-Door Interlocks ---
         for b_idx in range(p.num_bays):

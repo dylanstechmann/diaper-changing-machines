@@ -11,13 +11,40 @@ import dataclasses
 
 from mujoco.studio import messages
 
-STUDIO_PRESET_MACHINES: tuple[tuple[str, str], ...] = (
-    ("m11", "M11 Under-Bed Shuttle"),
-    ("m01", "M01 3-DOF Gantry"),
-    ("m08", "M08 Mechanical Table"),
-    ("m05", "M05 WallMount FoldAway"),
-    ("m12", "M12 Pneumatic Parallel"),
-    ("m13", "M13 2-DOF Orbital C-Arm"),
+STUDIO_PRESET_GROUPS: tuple[tuple[str, tuple[tuple[str, str], ...]], ...] = (
+    (
+        "Clean-Sheet Non-Humanoid (M11-M14)",
+        (
+            ("m11", "M11 Under-Bed Shuttle"),
+            ("m12", "M12 Pneumatic Parallel"),
+            ("m13", "M13 2-DOF Orbital C-Arm"),
+            ("m14", "M14 Mechanical Cradle"),
+        ),
+    ),
+    (
+        "Home & Portable (M02/M05/M06/M08/M09)",
+        (
+            ("m02", "M02 ChangePod"),
+            ("m05", "M05 WallMount FoldAway"),
+            ("m06", "M06 TravelSuitcase"),
+            ("m08", "M08 Mechanical Table"),
+            ("m09", "M09 NeoPod Continuum"),
+        ),
+    ),
+    (
+        "Stationary & Commercial (M01/M03/M04/M07/M10)",
+        (
+            ("m01", "M01 3-DOF Gantry"),
+            ("m03", "M03 RoboNanny Bench"),
+            ("m04", "M04 Geneva Carousel"),
+            ("m07", "M07 MultiBay Station"),
+            ("m10", "M10 Conveyor Tunnel"),
+        ),
+    ),
+)
+
+STUDIO_PRESET_MACHINES: tuple[tuple[str, str], ...] = tuple(
+    item for _, group_items in STUDIO_PRESET_GROUPS for item in group_items
 )
 
 
@@ -55,6 +82,10 @@ class SafetyTelemetrySnapshot(messages.Snapshot):
     machine_id: str = "m11"
     diaper_mode: str = "standard_tabbed"
     phantom_size: str = "nominal_12m"
+    compiled_mass_kg: float = 0.0
+    actuator_count: int = 0
+    has_breakaway: bool = False
+    phantom_yaw_deg: float = 0.0
     sim_time_s: float = 0.0
     cycle_running: bool = True
     power_loss_active: bool = False

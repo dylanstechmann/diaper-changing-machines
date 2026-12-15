@@ -47,24 +47,24 @@
       "manual_dof": 0,
       "joint_count": 4,
       "actuator_count": 3,
-      "bom_part_count": 131,
+      "bom_part_count": 145,
       "printable_part_count": 41,
       "connectivity_components": 1,
       "floor_clip_count": 0,
       "stowed_footprint_mm": [
-        1301.1,
-        641.1,
-        968.1
+        1301.0,
+        641.0,
+        968.0
       ],
       "deployed_footprint_mm": [
-        1301.1,
-        641.1,
-        968.1
+        1301.0,
+        641.0,
+        968.0
       ],
-      "total_estimated_mass_kg": 69.722,
+      "total_estimated_mass_kg": 72.471,
       "moving_mass_kg": 12.42,
       "moving_mass_in_occupant_zone_kg": 0.0,
-      "min_moving_clearance_mm": 3.01,
+      "min_moving_clearance_mm": 2.4,
       "min_head_keepout_clearance_mm": 20.0,
       "min_torso_keepout_clearance_mm": 20.0
     },
@@ -74,24 +74,24 @@
       "manual_dof": 0,
       "joint_count": 4,
       "actuator_count": 3,
-      "bom_part_count": 131,
+      "bom_part_count": 145,
       "printable_part_count": 41,
       "connectivity_components": 1,
       "floor_clip_count": 0,
       "stowed_footprint_mm": [
-        1301.1,
-        641.1,
-        968.1
+        1301.0,
+        641.0,
+        968.0
       ],
       "deployed_footprint_mm": [
-        1301.1,
-        641.1,
-        968.1
+        1301.0,
+        641.0,
+        968.0
       ],
-      "total_estimated_mass_kg": 69.708,
+      "total_estimated_mass_kg": 72.457,
       "moving_mass_kg": 12.416,
       "moving_mass_in_occupant_zone_kg": 0.0,
-      "min_moving_clearance_mm": 3.01,
+      "min_moving_clearance_mm": 2.4,
       "min_head_keepout_clearance_mm": 20.0,
       "min_torso_keepout_clearance_mm": 20.0
     }
@@ -139,10 +139,10 @@
   },
   "simulation_summary": {
     "mjcf_compiled": true,
-    "mjcf_bom_mass_kg": 69.7221,
-    "mjcf_compiled_mass_kg": 69.722,
-    "mjcf_visual_geom_count": 60,
-    "mjcf_collision_geom_count": 172,
+    "mjcf_bom_mass_kg": 72.4713,
+    "mjcf_compiled_mass_kg": 72.4713,
+    "mjcf_visual_geom_count": 64,
+    "mjcf_collision_geom_count": 186,
     "mjcf_max_collision_hull_verts": 64,
     "mjcf_motors_off_settle_status": "pass",
     "mjcf_audit_status": "pass",

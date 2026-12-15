@@ -25,3 +25,41 @@ uv run --extra cad --extra geom diaper-cad validate --machine m11
 uv run --extra cad --extra geom diaper-cad sweep --machine m11
 uv run --extra cad --extra geom diaper-cad build --machine m11
 ```
+
+<!-- BEGIN SUB-BOM DOSSIER -->
+## Sub-BOM, Hardware Schedule & Assembly Dossier
+
+Structured machine-readable artifacts: [`profile.json`](profile.json) | [`sub-bom.json`](sub-bom.json) | [`subsystem-evidence.json`](subsystem-evidence.json).
+
+- **Exact CAD BOM (`standard_tabbed` / `indexed_cassette`):** `145` / `145` solids (`72.47 kg` total; `0.000 kg` moving in occupant zone; `5 -> 4` active DOF, `0` manual DOF).
+- **MuJoCo 4.1.0 & Studio Verification (Simulation Only):** `3/3` phantom sizes (`18/18` scenarios PASS), `max 64v` convex collision hulls, available as Studio preset `m11` (`STUDIO_PRESET_MACHINES`). All 6 physical protective functions remain `unmeasured` on hardware.
+
+### Modeled CAD Sub-BOM Breakdown (`standard_tabbed`)
+
+| Procurement / Fabrication Bucket | Modeled Solids | Est. Mass (kg) | Sample Key Components |
+|---|---:|---:|---|
+| Fabricated Structural (CNC / Sheet / Tube / Ply) | 55 | 54.961 | `bed_drain_rim_foot`, `bed_drain_rim_front`, `bed_drain_rim_head`, `bed_drain_rim_rear`, ... (+51 more) |
+| 3D-Printable Study Parts (PETG / POM, <=250 mm bed) | 43 | 2.397 | `bed_thigh_pivot_bracket_front`, `bed_thigh_pivot_bracket_rear`, `cass_c_apply_contoured_saddle`, `cass_c_apply_tab_micro_clamp_front_a`, ... (+39 more) |
+| Modeled COTS Hardware, Bearings & Drives | 32 | 13.217 | `bed_thigh_tilt_pivot_shaft`, `under_mag_follower_spring`, `elev_force_limiter_front_magnetic_detent_ring`, `elev_force_limiter_rear_magnetic_detent_ring`, ... (+28 more) |
+| Soft Contact, Elastomers & Consumables | 15 | 1.896 | `bed_aperture_soft_collar`, `bed_containment_bolster_front`, `bed_containment_bolster_rear`, `bed_elastomer_mattress`, ... (+11 more) |
+| **Total Modeled CAD Assembly** | **145** | **72.471** | Reconciled 100% with `profile.json` |
+
+### Unmodeled COTS Fastener & Hardware Schedule (`cad_modeled: false`)
+
+| COTS Component / Fastener Callout | Est. Qty | Modeled in B-Rep? |
+|---|---:|---|
+| M6x20 SHCS + 35 mm extrusion corner brackets (chassis) | 56 | No (`cad_modeled: false`) |
+| SK22 shaft supports + LM22UU pillow blocks (twin 22 mm shuttle rails) | 8 | No (`cad_modeled: false`) |
+| SFU1605 ballscrew / TR12 leadscrew + NEMA-23 shuttle drive | 1 | No (`cad_modeled: false`) |
+| N52 magnetic breakaway elevator coupling kit (<=10 N cap) | 1 | No (`cad_modeled: false`) |
+| Stainless compression springs (downward power-loss elevator retract) | 2 | No (`cad_modeled: false`) |
+
+### Assembly Sequence & Serviceability
+
+- 1. Build 35 mm pedestal chassis, 2 mm aluminum cladding, drip pan, and aperture-preserving underside-pocketed structural deck.
+- 2. Bolt twin 22 mm hardened shuttle shafts into SK22 end supports, install LM22UU shuttle carriage blocks and NEMA-23 leadscrew drive.
+- 3. Assemble vertical elevator column with downward gravity + spring power-loss retraction and calibrated <=10 N magnetic coupling.
+- 4. Drop in 3 dishwasher-safe modular cassettes (Peel/Seal, Wash-Wipe-Dry, Pre-Spread Apply), seamless open-aperture PU cradle, and sealed waste pail.
+- **Serviceability:** 0.00 kg overhead moving mass; all 3 cassettes slide out from the front bay for washdown without disturbing the drive train.
+
+<!-- END SUB-BOM DOSSIER -->

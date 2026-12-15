@@ -138,11 +138,20 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
 
     def _build_telemetry_snapshot(self, data: mujoco.MjData) -> studio_messages.SafetyTelemetrySnapshot:
         mon = self._monitor
+        asset = self._current_asset
+        mass_kg = float(asset.compiled_total_mass_kg) if asset is not None else 0.0
+        has_bw = bool(asset.breakaway_welds) if asset is not None else False
+        yaw_deg = float(asset.phantom_yaw_deg) if asset is not None else 0.0
+        nu = int(self.handle.model.nu) if (self._handle is not None and self.handle.model is not None) else 0
         if mon is None:
             return studio_messages.SafetyTelemetrySnapshot(
                 machine_id=self.machine_id,
                 diaper_mode=self.diaper_mode,
                 phantom_size=self.phantom_size,
+                compiled_mass_kg=mass_kg,
+                actuator_count=nu,
+                has_breakaway=has_bw,
+                phantom_yaw_deg=yaw_deg,
                 sim_time_s=float(data.time),
                 cycle_running=self.cycle_running,
                 power_loss_active=self.power_loss_active,
@@ -154,6 +163,10 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
             machine_id=self.machine_id,
             diaper_mode=self.diaper_mode,
             phantom_size=self.phantom_size,
+            compiled_mass_kg=mass_kg,
+            actuator_count=nu,
+            has_breakaway=has_bw,
+            phantom_yaw_deg=yaw_deg,
             sim_time_s=float(data.time),
             cycle_running=self.cycle_running,
             power_loss_active=self.power_loss_active,

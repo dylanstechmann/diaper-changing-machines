@@ -45,7 +45,15 @@ from diaper_machines.subsystems import (
     build_wash_dry_manifold,
     build_wipe_web_cassette,
 )
-from diaper_machines.subsystems._geom import bored_block, cylinder_along, hollow_cylinder_along, hollow_tube, rounded_plate
+from diaper_machines.subsystems._geom import (
+    bored_block,
+    cylinder_along,
+    flanged_motor_mount,
+    hollow_cylinder_along,
+    hollow_tube,
+    rounded_plate,
+    timing_pulley,
+)
 
 
 class M11Params(BaseMachineParams):
@@ -513,17 +521,32 @@ class M11UnderbedShuttleBuilder:
             parts.append(
                 PartNode(
                     name=elev_ped_n,
-                    shape=cq.Workplane("XY").box(144.0, 56.0, 24.0).val(),
+                    shape=bored_block(144.0, 56.0, 24.0, 28.0, bore_axis="z"),
                     location=make_location((p.aperture_center_x_mm, ey, elev_base_z)),
                     category="fabricated-study",
                     material="aluminum_6061",
-                    description=f"Under-aperture vertical lift actuator housing ({side})",
+                    description=f"Bored under-aperture vertical lift actuator housing ({side})",
                     color=(0.34, 0.40, 0.48),
                     subsystem="underbed_elevator",
                 )
             )
             contacts.append(ContactRule(elev_ped_n, "elevator_mount_beam_left", "mating"))
             contacts.append(ContactRule(elev_ped_n, "elevator_mount_beam_right", "mating"))
+
+            elev_mot_n = f"elevator_nema17_drive_{side}"
+            parts.append(
+                PartNode(
+                    name=elev_mot_n,
+                    shape=flanged_motor_mount(42.0, 44.0, 6.0, 22.0, axis="z"),
+                    location=make_location((p.aperture_center_x_mm, ey, elev_base_z - 12.2)),
+                    category="cots-hardware",
+                    material="steel",
+                    description=f"Under-pedestal NEMA-17 lift drive motor coupled into bored actuator housing ({side})",
+                    color=(0.22, 0.26, 0.32),
+                    subsystem="underbed_elevator",
+                )
+            )
+            contacts.append(ContactRule(elev_mot_n, elev_ped_n, "mating"))
 
             sp_parts, sp_contacts = build_spring_retract_stop(
                 prefix=f"elev_retract_{side}",
@@ -552,6 +575,22 @@ class M11UnderbedShuttleBuilder:
                 )
             )
             contacts.append(ContactRule(guide_cyl_n, elev_ped_n, "mating"))
+
+            guide_bush_n = f"elevator_guide_flange_bushing_{side}"
+            parts.append(
+                PartNode(
+                    name=guide_bush_n,
+                    shape=hollow_cylinder_along(10.0, 24.0, 14.3, axis="z"),
+                    location=make_location((p.aperture_center_x_mm, ey, elev_base_z + 12.2 + guide_cyl_h + 5.2)),
+                    category="cots-hardware",
+                    material="pom_acetal",
+                    description=f"Top flanged linear guide bushing collar on elevator barrel ({side})",
+                    color=(0.82, 0.62, 0.24),
+                    subsystem="underbed_elevator",
+                )
+            )
+            contacts.append(ContactRule(guide_bush_n, guide_cyl_n, "mating"))
+            contacts.append(ContactRule(guide_bush_n, f"elevator_lift_column_{side}", "sliding", min_clearance_mm=0.2))
 
             plunger_n = f"elevator_lift_column_{side}"
             parts.append(
@@ -641,6 +680,22 @@ class M11UnderbedShuttleBuilder:
                 contacts.append(ContactRule(sup_n, rname, "sliding", min_clearance_mm=0.15))
                 contacts.append(ContactRule(sup_n, f"beam_rail_cross_{end}", "mating"))
 
+                collar_n = f"shuttle_rail_stop_collar_{side}_{end}"
+                parts.append(
+                    PartNode(
+                        name=collar_n,
+                        shape=hollow_cylinder_along(10.0, p.rail_diameter_mm / 2.0 + 6.5, p.rail_diameter_mm / 2.0 + 0.2, axis="x"),
+                        location=make_location((sx * (w / 2.0 - f - 31.6), ry, rail_z)),
+                        category="cots-hardware",
+                        material="steel",
+                        description=f"Clamped shaft end-stop retaining collar ({side}_{end})",
+                        color=(0.30, 0.34, 0.40),
+                        subsystem="underbed_shuttle",
+                    )
+                )
+                contacts.append(ContactRule(collar_n, sup_n, "mating"))
+                contacts.append(ContactRule(collar_n, rname, "sliding", min_clearance_mm=0.15))
+
             # Twin sliding bearing blocks per rail carrying the 3-cassette shuttle frame
             for b_end, bx_off in (("left", -p.cassette_pitch_mm), ("right", p.cassette_pitch_mm)):
                 bn = f"shuttle_bearing_{side}_{b_end}"
@@ -659,6 +714,102 @@ class M11UnderbedShuttleBuilder:
                     )
                 )
                 contacts.append(ContactRule(bn, rname, "sliding", min_clearance_mm=p.rail_radial_clearance_mm - 0.03))
+
+        # Rear-corridor shuttle NEMA-23 belt drive + idler pulley assembly (Y = 246 mm, clear of shuttle & rear beams)
+        drv_y = 246.0
+        drv_x_l = -(w / 2.0 - f - 28.2)
+        drv_x_r = w / 2.0 - f - 25.2
+        drv_brk_n = "shuttle_drive_motor_bracket"
+        parts.append(
+            PartNode(
+                name=drv_brk_n,
+                shape=bored_block(56.0, 54.0, 10.0, 31.0, bore_axis="z"),
+                location=make_location((drv_x_l, drv_y, rail_z - 12.0)),
+                category="fabricated-study",
+                material="aluminum_6061",
+                description="Shuttle NEMA-23 drive motor mounting bracket bolted to left rail crossbeam",
+                color=(0.42, 0.48, 0.56),
+                subsystem="underbed_shuttle",
+            )
+        )
+        contacts.append(ContactRule(drv_brk_n, "beam_rail_cross_left", "mating"))
+
+        drv_mot_n = "shuttle_drive_nema23_motor"
+        parts.append(
+            PartNode(
+                name=drv_mot_n,
+                shape=flanged_motor_mount(46.0, 48.0, 8.0, 24.0, axis="z"),
+                location=make_location((drv_x_l, drv_y, rail_z - 17.2)),
+                category="cots-hardware",
+                material="steel",
+                description="Base-corridor NEMA-23 shuttle linear drive motor",
+                color=(0.22, 0.26, 0.32),
+                subsystem="underbed_shuttle",
+            )
+        )
+        contacts.append(ContactRule(drv_mot_n, drv_brk_n, "mating"))
+
+        drv_pul_n = "shuttle_drive_timing_pulley"
+        parts.append(
+            PartNode(
+                name=drv_pul_n,
+                shape=timing_pulley(26.0, 12.0, 8.2, axis="z"),
+                location=make_location((drv_x_l, drv_y, rail_z + 1.0)),
+                category="cots-hardware",
+                material="aluminum_6061",
+                description="Flanged GT2 shuttle drive timing pulley on NEMA-23 shaft",
+                color=(0.76, 0.80, 0.84),
+                subsystem="underbed_shuttle",
+            )
+        )
+        contacts.append(ContactRule(drv_pul_n, drv_mot_n, "sliding", min_clearance_mm=0.05))
+        contacts.append(ContactRule(drv_pul_n, drv_brk_n, "mating"))
+
+        idl_brk_n = "shuttle_idler_bracket"
+        parts.append(
+            PartNode(
+                name=idl_brk_n,
+                shape=bored_block(50.0, 50.0, 10.0, 8.4, bore_axis="z"),
+                location=make_location((drv_x_r, drv_y, rail_z - 12.0)),
+                category="fabricated-study",
+                material="aluminum_6061",
+                description="Shuttle return belt idler tension bracket bolted to right rail crossbeam",
+                color=(0.42, 0.48, 0.56),
+                subsystem="underbed_shuttle",
+            )
+        )
+        contacts.append(ContactRule(idl_brk_n, "beam_rail_cross_right", "mating"))
+
+        idl_pin_n = "shuttle_idler_axle_pin"
+        parts.append(
+            PartNode(
+                name=idl_pin_n,
+                shape=cylinder_along(28.0, 4.0, axis="z"),
+                location=make_location((drv_x_r, drv_y, rail_z - 3.0)),
+                category="cots-hardware",
+                material="steel",
+                description="8 mm steel axle pin for shuttle belt return idler pulley",
+                color=(0.74, 0.78, 0.82),
+                subsystem="underbed_shuttle",
+            )
+        )
+        contacts.append(ContactRule(idl_pin_n, idl_brk_n, "sliding", min_clearance_mm=0.1))
+
+        idl_pul_n = "shuttle_idler_timing_pulley"
+        parts.append(
+            PartNode(
+                name=idl_pul_n,
+                shape=timing_pulley(26.0, 12.0, 8.2, axis="z"),
+                location=make_location((drv_x_r, drv_y, rail_z + 1.0)),
+                category="cots-hardware",
+                material="aluminum_6061",
+                description="Flanged GT2 shuttle belt return idler pulley",
+                color=(0.76, 0.80, 0.84),
+                subsystem="underbed_shuttle",
+            )
+        )
+        contacts.append(ContactRule(idl_pul_n, idl_pin_n, "sliding", min_clearance_mm=0.05))
+        contacts.append(ContactRule(idl_pul_n, idl_brk_n, "mating"))
 
         # Shuttle side stringers (front/rear beams supporting all 3 cassette trays at Z_top = 592.2 mm)
         shuttle_span_x = 2.0 * p.cassette_pitch_mm + 198.0

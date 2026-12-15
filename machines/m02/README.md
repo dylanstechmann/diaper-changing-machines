@@ -22,3 +22,41 @@ uv run --extra cad --extra geom diaper-cad validate --machine m02
 uv run --extra cad --extra geom diaper-cad sweep --machine m02
 uv run --extra cad --extra geom diaper-cad build --machine m02
 ```
+
+<!-- BEGIN SUB-BOM DOSSIER -->
+## Sub-BOM, Hardware Schedule & Assembly Dossier
+
+Structured machine-readable artifacts: [`profile.json`](profile.json) | [`sub-bom.json`](sub-bom.json) | [`subsystem-evidence.json`](subsystem-evidence.json).
+
+- **Exact CAD BOM (`standard_tabbed` / `indexed_cassette`):** `45` / `44` solids (`21.66 kg` total; `0.463 kg` moving in occupant zone; `5 -> 4` active DOF, `2` manual DOF).
+- **MuJoCo 4.1.0 & Studio Verification (Simulation Only):** `3/3` phantom sizes (`18/18` scenarios PASS), `max 64v` convex collision hulls, available as Studio preset `m02` (`STUDIO_PRESET_MACHINES`). All 6 physical protective functions remain `unmeasured` on hardware.
+
+### Modeled CAD Sub-BOM Breakdown (`standard_tabbed`)
+
+| Procurement / Fabrication Bucket | Modeled Solids | Est. Mass (kg) | Sample Key Components |
+|---|---:|---:|---|
+| Fabricated Structural (CNC / Sheet / Tube / Ply) | 6 | 14.812 | `pod_head_extension_leaf`, `changepod_clamshell_lid`, `changepod_lower_base`, `pod_battery_pack_housing`, ... (+2 more) |
+| 3D-Printable Study Parts (PETG / POM, <=250 mm bed) | 15 | 0.370 | `pod_front_latch_keeper_left`, `pod_front_latch_keeper_right`, `pod_lid_standard_tab_clip_1`, `pod_lid_standard_tab_clip_2`, ... (+11 more) |
+| Modeled COTS Hardware, Bearings & Drives | 16 | 2.346 | `pod_head_leaf_slide_front`, `pod_head_leaf_slide_rear`, `pod_lid_hinge_shaft`, `pod_lid_locking_stay_left`, ... (+12 more) |
+| Soft Contact, Elastomers & Consumables | 8 | 4.127 | `pod_changing_pad`, `pod_pad_support_pedestal`, `pod_lid_supply_liner`, `pod_rubber_foot_left_front`, ... (+4 more) |
+| **Total Modeled CAD Assembly** | **45** | **21.655** | Reconciled 100% with `profile.json` |
+
+### Unmodeled COTS Fastener & Hardware Schedule (`cad_modeled: false`)
+
+| COTS Component / Fastener Callout | Est. Qty | Modeled in B-Rep? |
+|---|---:|---|
+| M4x12 stainless button-head screws + heat-set inserts | 28 | No (`cad_modeled: false`) |
+| 6 mm stainless rear clamshell hinge pin + nylon washers | 2 | No (`cad_modeled: false`) |
+| MGN9H miniature linear carriage + rail (rear arm track) | 1 | No (`cad_modeled: false`) |
+| Telescoping arm return torsion/extension spring set | 2 | No (`cad_modeled: false`) |
+| Over-center silicone-gasket toggle draw latches | 2 | No (`cad_modeled: false`) |
+
+### Assembly Sequence & Serviceability
+
+- 1. Install hollow flanged pad support deck, head-leaf linear slide rails, and front toggle-latch catch plates inside lower shell.
+- 2. Pin twin rear barrel hinge knuckles and folding mechanical lid stays linking upper clamshell lid to base.
+- 3. Mount rear track NEMA-17 drive, linear rail carriage, and 3-link telescoping wipe-web arm with return springs.
+- 4. Snap in washdown contoured pad and compact replaceable wipe-web cassette roller.
+- **Serviceability:** Clamshell opens 95 deg for full wipe-down; telescoping arm stows cleanly in dedicated rear track channel.
+
+<!-- END SUB-BOM DOSSIER -->

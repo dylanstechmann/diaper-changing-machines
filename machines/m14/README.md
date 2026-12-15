@@ -22,3 +22,41 @@ uv run --extra cad --extra geom diaper-cad validate --machine m14
 uv run --extra cad --extra geom diaper-cad sweep --machine m14
 uv run --extra cad --extra geom diaper-cad build --machine m14
 ```
+
+<!-- BEGIN SUB-BOM DOSSIER -->
+## Sub-BOM, Hardware Schedule & Assembly Dossier
+
+Structured machine-readable artifacts: [`profile.json`](profile.json) | [`sub-bom.json`](sub-bom.json) | [`subsystem-evidence.json`](subsystem-evidence.json).
+
+- **Exact CAD BOM (`standard_tabbed` / `indexed_cassette`):** `81` / `81` solids (`26.64 kg` total; `0.000 kg` moving in occupant zone; `0 -> 0` active DOF, `3` manual DOF).
+- **MuJoCo 4.1.0 & Studio Verification (Simulation Only):** `3/3` phantom sizes (`18/18` scenarios PASS), `max 64v` convex collision hulls, available as Studio preset `m14` (`STUDIO_PRESET_MACHINES`). All 6 physical protective functions remain `unmeasured` on hardware.
+
+### Modeled CAD Sub-BOM Breakdown (`standard_tabbed`)
+
+| Procurement / Fabrication Bucket | Modeled Solids | Est. Mass (kg) | Sample Key Components |
+|---|---:|---:|---|
+| Fabricated Structural (CNC / Sheet / Tube / Ply) | 18 | 20.273 | `bed_drain_rim_foot`, `bed_drain_rim_front`, `bed_drain_rim_head`, `bed_drain_rim_rear`, ... (+14 more) |
+| 3D-Printable Study Parts (PETG / POM, <=250 mm bed) | 26 | 2.528 | `assist_cradle_contoured_saddle`, `assist_cradle_tab_micro_clamp_front_a`, `assist_cradle_tab_micro_clamp_front_b`, `assist_cradle_tab_micro_clamp_rear_a`, ... (+22 more) |
+| Modeled COTS Hardware, Bearings & Drives | 24 | 2.053 | `wrap_wing_torsion_spring_front`, `wrap_wing_torsion_spring_rear`, `bowden_bulkhead_ferrule_lower`, `bowden_bulkhead_ferrule_upper`, ... (+20 more) |
+| Soft Contact, Elastomers & Consumables | 13 | 1.789 | `bed_aperture_soft_collar`, `bed_containment_bolster_front`, `bed_containment_bolster_rear`, `bed_elastomer_mattress`, ... (+9 more) |
+| **Total Modeled CAD Assembly** | **81** | **26.643** | Reconciled 100% with `profile.json` |
+
+### Unmodeled COTS Fastener & Hardware Schedule (`cad_modeled: false`)
+
+| COTS Component / Fastener Callout | Est. Qty | Modeled in B-Rep? |
+|---|---:|---|
+| M5x16 stainless SHCS + brass heat-set inserts (tabletop frame) | 34 | No (`cad_modeled: false`) |
+| Silicone non-slip tabletop foot pads + edge lip bumpers | 4 | No (`cad_modeled: false`) |
+| Calibrated stainless torsion springs (<=8.5 N wrap-wing ceiling) | 2 | No (`cad_modeled: false`) |
+| 1.5 mm stainless Bowden cable + lined housing + bulkhead ferrules | 1 | No (`cad_modeled: false`) |
+| Drawer slide guides + 14-tooth ratchet pawl return spring | 2 | No (`cad_modeled: false`) |
+
+### Assembly Sequence & Serviceability
+
+- 1. Assemble compact tabletop chassis with non-slip foot pads, slide-out waste drawer rails, and aperture-preserving pocketed deck.
+- 2. Fit curved wrap-wings with torsion-spring hinge barrels (<=8.5 N cap) and dual caregiver / parallel-jaw humanoid handles.
+- 3. Route Bowden cable through bulkhead ferrules from floor foot-treadle to 14-tooth one-way wipe-web ratchet cassette.
+- 4. Seat seamless removable washdown elastomer cradle and verify slide-out waste drawer presence-interlock cam.
+- **Serviceability:** Zero electronics, <=360 mm tabletop height; cradle, wipe-web cassette, and sealed waste drawer all detach for sink/dishwasher cleaning.
+
+<!-- END SUB-BOM DOSSIER -->

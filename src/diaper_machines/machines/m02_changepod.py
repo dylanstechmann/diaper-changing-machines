@@ -46,10 +46,12 @@ from diaper_machines.subsystems._geom import (
     cylinder_along,
     dogbone_link_profile,
     extruded_polygon,
+    flanged_motor_mount,
     hollow_cabinet_box,
     hollow_cylinder_along,
     pocketed_plate,
     rounded_plate,
+    timing_pulley,
 )
 
 
@@ -364,6 +366,39 @@ class M02ChangePodBuilder:
         contacts.append(ContactRule(leaf_n, lower_n, "sliding", min_clearance_mm=0.2))
         contacts.append(ContactRule(leaf_n, pad_n, "sliding", min_clearance_mm=0.2))
 
+        # Twin internal aluminum drawer slide rails & floor risers guiding the telescoping head extension leaf
+        slide_riser_h = (pad_z - 29.2) - (foot_h + wall + 0.2)
+        for s_side, s_y in (("front", -193.0), ("rear", 121.0)):
+            sl_n = f"pod_head_leaf_slide_{s_side}"
+            parts.append(
+                PartNode(
+                    name=sl_n,
+                    shape=box_solid(240.0, 8.0, 14.0),
+                    location=make_location((-180.0, s_y, pad_z - 22.0)),
+                    category="cots-hardware",
+                    material="aluminum_6061",
+                    description=f"Telescoping head extension leaf linear slide guide rail ({s_side})",
+                    color=(0.64, 0.68, 0.74),
+                    subsystem="bed_and_bolsters",
+                )
+            )
+            sr_n = f"pod_head_leaf_slide_riser_{s_side}"
+            parts.append(
+                PartNode(
+                    name=sr_n,
+                    shape=box_solid(240.0, 8.0, slide_riser_h),
+                    location=make_location((-180.0, s_y, foot_h + wall + 0.2 + slide_riser_h / 2.0)),
+                    category="fabricated-study",
+                    material="aluminum_6061",
+                    description=f"Lower shell slide-rail support web ({s_side})",
+                    color=(0.72, 0.76, 0.80),
+                    subsystem="pod_shell",
+                )
+            )
+            contacts.append(ContactRule(sl_n, sr_n, "mating"))
+            contacts.append(ContactRule(sr_n, lower_n, "mating"))
+            contacts.append(ContactRule(sl_n, leaf_n, "sliding", min_clearance_mm=1.0))
+
         # --- 3. Exterior Rear-Hinged Mint-Teal Clamshell Lid + Side-Channel Locking Lid Stays ---
         hinge_y = W / 2.0 + 5.2
         hinge_z = foot_h + h_low + 0.4
@@ -384,6 +419,23 @@ class M02ChangePodBuilder:
         )
         contacts.append(ContactRule(hpin_n, lower_n, "mating"))
 
+        for kn_name, kx in (("left", -230.0), ("center", 0.0), ("right", 230.0)):
+            kn_n = f"pod_hinge_knuckle_{kn_name}"
+            parts.append(
+                PartNode(
+                    name=kn_n,
+                    shape=box_solid(28.0, 9.6, 15.0),
+                    location=make_location((kx, W / 2.0 + 5.0, hinge_z - 12.5)),
+                    category="cots-hardware",
+                    material="aluminum_6061",
+                    description=f"Rear clamshell barrel hinge strap knuckle ({kn_name})",
+                    color=(0.56, 0.62, 0.68),
+                    subsystem="pod_shell",
+                )
+            )
+            contacts.append(ContactRule(kn_n, hpin_n, "mating"))
+            contacts.append(ContactRule(kn_n, lower_n, "mating"))
+
         lid_frame = compose_locations(hinge_origin, make_location((0.0, 0.0, 0.0), rot_axis=(1.0, 0.0, 0.0), rot_deg=-lid_deg))
         lid_n = "changepod_clamshell_lid"
         parts.append(
@@ -401,6 +453,24 @@ class M02ChangePodBuilder:
         )
         contacts.append(ContactRule(lid_n, lower_n, "mating"))
         contacts.append(ContactRule(lid_n, hpin_n, "mating"))
+
+        for side, sx in (("left", -1.0), ("right", 1.0)):
+            kp_n = f"pod_front_latch_keeper_{side}"
+            parts.append(
+                PartNode(
+                    name=kp_n,
+                    shape=box_solid(36.0, 9.0, 14.0),
+                    location=compose_locations(lid_frame, make_location((sx * 195.0, -(hinge_y + W / 2.0 + 4.7), 12.0))),
+                    category="printable-study",
+                    material="pom_acetal",
+                    description=f"Clamshell lid front toggle-latch keeper hook ({side})",
+                    moving=True,
+                    color=(0.48, 0.54, 0.60),
+                    subsystem="pod_lid",
+                    printable=True,
+                )
+            )
+            contacts.append(ContactRule(kp_n, lid_n, "mating"))
 
         tray_n = "pod_lid_supply_liner"
         parts.append(
@@ -518,6 +588,52 @@ class M02ChangePodBuilder:
             )
             contacts.append(ContactRule(sup_n, lower_n, "mating"))
             contacts.append(ContactRule(sup_n, rail_n, "sliding", min_clearance_mm=0.2))
+
+        # Compact rear-bay NEMA-17 traverse drive motor, timing pulley, and 12V battery housing
+        batt_n = "pod_battery_pack_housing"
+        parts.append(
+            PartNode(
+                name=batt_n,
+                shape=hollow_cabinet_box(160.0, 62.0, 48.0, wall_mm=3.0, corner_r_mm=5.0, open_face="bottom", flange_mm=10.0),
+                location=make_location((-140.0, y_track, foot_h + wall + 24.2)),
+                category="fabricated-study",
+                material="aluminum_6061",
+                description="Rear-bay shielded 12V battery & BMS controller enclosure",
+                color=(0.30, 0.36, 0.42),
+                subsystem="pod_shell",
+            )
+        )
+        contacts.append(ContactRule(batt_n, lower_n, "mating"))
+
+        tmot_n = "pod_track_nema17_motor"
+        parts.append(
+            PartNode(
+                name=tmot_n,
+                shape=flanged_motor_mount(38.0, 40.0, 6.0, 18.0, axis="z"),
+                location=make_location((18.0, y_track, foot_h + wall + 46.2)),
+                category="cots-hardware",
+                material="steel",
+                description="Rear-channel NEMA-17 track traverse drive stepper motor",
+                color=(0.22, 0.26, 0.32),
+                subsystem="telescoping_arm",
+            )
+        )
+        contacts.append(ContactRule(tmot_n, lower_n, "mating"))
+
+        tpul_n = "pod_track_drive_pulley"
+        parts.append(
+            PartNode(
+                name=tpul_n,
+                shape=timing_pulley(22.0, 10.0, 6.2, axis="z"),
+                location=make_location((18.0, y_track, foot_h + wall + 56.2)),
+                category="cots-hardware",
+                material="aluminum_6061",
+                description="GT2 track belt drive timing pulley on NEMA-17 shaft",
+                color=(0.76, 0.80, 0.84),
+                subsystem="telescoping_arm",
+            )
+        )
+        contacts.append(ContactRule(tpul_n, tmot_n, "sliding", min_clearance_mm=0.05))
 
         carr_n = "pod_track_arm_carriage"
         parts.append(
@@ -724,6 +840,24 @@ class M02ChangePodBuilder:
             )
         )
         contacts.append(ContactRule(roller_n, head_n, "mating"))
+
+        for sp_name, sy_sp in (("supply", -15.6), ("takeup", 15.6)):
+            sp_n = f"pod_arm_wipe_spool_{sp_name}"
+            parts.append(
+                PartNode(
+                    name=sp_n,
+                    shape=cylinder_along(46.0, 5.2, axis="x"),
+                    location=make_location((ee_x, ee_y + sy_sp, l2_z - 28.8 - 5.4)),
+                    category="printable-study",
+                    material="pom_acetal",
+                    description=f"Compact ChangePod wipe-web cartridge {sp_name} spool",
+                    moving=True,
+                    color=(0.88, 0.90, 0.92),
+                    subsystem="telescoping_arm",
+                    printable=True,
+                )
+            )
+            contacts.append(ContactRule(sp_n, head_n, "mating"))
 
         is_deployed = lid_deg >= 85.0 and head_ext >= p.head_leaf_ext_mm - 5.0
         return AssemblyGraph(

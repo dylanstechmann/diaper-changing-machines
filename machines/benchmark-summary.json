@@ -106,7 +106,7 @@
         "cad_validation_status": "pass",
         "active_dof": 5,
         "manual_dof": 0,
-        "bom_part_count": 114,
+        "bom_part_count": 124,
         "printable_part_count": 31,
         "stowed_footprint_mm": [
           1468.5,
@@ -120,7 +120,7 @@
         ],
         "stowed_footprint_area_m2": 0.941,
         "deployed_footprint_area_m2": 0.941,
-        "total_estimated_mass_kg": 69.104,
+        "total_estimated_mass_kg": 68.326,
         "moving_mass_kg": 7.643,
         "moving_mass_in_occupant_zone_kg": 7.643,
         "min_moving_clearance_mm": 2.0,
@@ -131,7 +131,7 @@
         "cad_validation_status": "pass",
         "active_dof": 4,
         "manual_dof": 0,
-        "bom_part_count": 113,
+        "bom_part_count": 123,
         "printable_part_count": 32,
         "stowed_footprint_mm": [
           1468.5,
@@ -145,7 +145,7 @@
         ],
         "stowed_footprint_area_m2": 0.941,
         "deployed_footprint_area_m2": 0.941,
-        "total_estimated_mass_kg": 69.197,
+        "total_estimated_mass_kg": 68.418,
         "moving_mass_kg": 7.728,
         "moving_mass_in_occupant_zone_kg": 7.728,
         "min_moving_clearance_mm": 2.0,
@@ -158,7 +158,7 @@
         "scope": "full_gauntlet_3_phantom_sizes",
         "mjcf_audit_status": "pass",
         "mjcf_motors_off_settle_status": "pass",
-        "mjcf_max_collision_hull_verts": 63,
+        "mjcf_max_collision_hull_verts": 64,
         "osmesa_keyframe_rendered": true,
         "gauntlet_pass_rate": "3/3 phantom sizes (18/18 scenarios)",
         "gauntlet_passed_runs": 3,
@@ -217,8 +217,8 @@
         "cad_validation_status": "pass",
         "active_dof": 5,
         "manual_dof": 2,
-        "bom_part_count": 31,
-        "printable_part_count": 11,
+        "bom_part_count": 45,
+        "printable_part_count": 15,
         "stowed_footprint_mm": [
           680.0,
           462.2,
@@ -227,14 +227,14 @@
         "deployed_footprint_mm": [
           815.0,
           591.1,
-          587.9
+          596.6
         ],
         "stowed_footprint_area_m2": 0.314,
         "deployed_footprint_area_m2": 0.482,
-        "total_estimated_mass_kg": 19.869,
-        "moving_mass_kg": 10.349,
-        "moving_mass_in_occupant_zone_kg": 0.452,
-        "min_moving_clearance_mm": 2.5,
+        "total_estimated_mass_kg": 21.655,
+        "moving_mass_kg": 10.373,
+        "moving_mass_in_occupant_zone_kg": 0.463,
+        "min_moving_clearance_mm": 2.0,
         "min_head_keepout_clearance_mm": 19.0,
         "min_torso_keepout_clearance_mm": 20.0
       },
@@ -242,8 +242,8 @@
         "cad_validation_status": "pass",
         "active_dof": 4,
         "manual_dof": 2,
-        "bom_part_count": 30,
-        "printable_part_count": 10,
+        "bom_part_count": 44,
+        "printable_part_count": 14,
         "stowed_footprint_mm": [
           680.0,
           462.2,
@@ -252,14 +252,14 @@
         "deployed_footprint_mm": [
           815.0,
           591.1,
-          587.9
+          596.6
         ],
         "stowed_footprint_area_m2": 0.314,
         "deployed_footprint_area_m2": 0.482,
-        "total_estimated_mass_kg": 19.891,
-        "moving_mass_kg": 10.371,
-        "moving_mass_in_occupant_zone_kg": 0.452,
-        "min_moving_clearance_mm": 2.5,
+        "total_estimated_mass_kg": 21.677,
+        "moving_mass_kg": 10.395,
+        "moving_mass_in_occupant_zone_kg": 0.463,
+        "min_moving_clearance_mm": 2.0,
         "min_head_keepout_clearance_mm": 19.0,
         "min_torso_keepout_clearance_mm": 20.0,
         "active_dof_delta_vs_standard": -1,
@@ -280,10 +280,10 @@
         "peak_simulated_phantom_shear_force_n": 0.0,
         "peak_simulated_bolster_force_n": 0.0,
         "peak_simulated_pinch_opposing_force_n": 0.0,
-        "peak_simulated_intrusion_obstacle_force_n": 23.933,
+        "peak_simulated_intrusion_obstacle_force_n": 24.041,
         "peak_simulated_post_trip_obstacle_force_n": 0.0,
         "min_simulated_head_clearance_mm": 26.1,
-        "min_simulated_torso_clearance_mm": 32.19,
+        "min_simulated_torso_clearance_mm": 32.0,
         "power_loss_retraction_direction": "upward_spring_retract_away_from_occupant",
         "power_loss_retraction_sim_verified": true,
         "intrusion_fault_sim_verified": true,
@@ -326,21 +326,21 @@
         "cad_validation_status": "pass",
         "active_dof": 10,
         "manual_dof": 0,
-        "bom_part_count": 81,
+        "bom_part_count": 90,
         "printable_part_count": 20,
         "stowed_footprint_mm": [
           1224.0,
-          681.1,
-          1540.3
+          681.0,
+          1540.2
         ],
         "deployed_footprint_mm": [
           1224.0,
-          681.1,
-          1540.3
+          681.0,
+          1540.2
         ],
         "stowed_footprint_area_m2": 0.834,
         "deployed_footprint_area_m2": 0.834,
-        "total_estimated_mass_kg": 54.706,
+        "total_estimated_mass_kg": 56.493,
         "moving_mass_kg": 1.331,
         "moving_mass_in_occupant_zone_kg": 1.331,
         "min_moving_clearance_mm": 4.0,
@@ -351,21 +351,21 @@
         "cad_validation_status": "pass",
         "active_dof": 8,
         "manual_dof": 0,
-        "bom_part_count": 79,
+        "bom_part_count": 88,
         "printable_part_count": 20,
         "stowed_footprint_mm": [
           1224.0,
-          681.1,
-          1540.3
+          681.0,
+          1540.2
         ],
         "deployed_footprint_mm": [
           1224.0,
-          681.1,
-          1540.3
+          681.0,
+          1540.2
         ],
         "stowed_footprint_area_m2": 0.834,
         "deployed_footprint_area_m2": 0.834,
-        "total_estimated_mass_kg": 54.744,
+        "total_estimated_mass_kg": 56.531,
         "moving_mass_kg": 1.363,
         "moving_mass_in_occupant_zone_kg": 1.363,
         "min_moving_clearance_mm": 4.0,
@@ -435,7 +435,7 @@
         "cad_validation_status": "pass",
         "active_dof": 5,
         "manual_dof": 0,
-        "bom_part_count": 114,
+        "bom_part_count": 131,
         "printable_part_count": 33,
         "stowed_footprint_mm": [
           2479.4,
@@ -449,7 +449,7 @@
         ],
         "stowed_footprint_area_m2": 5.554,
         "deployed_footprint_area_m2": 5.554,
-        "total_estimated_mass_kg": 393.87,
+        "total_estimated_mass_kg": 399.945,
         "moving_mass_kg": 110.626,
         "moving_mass_in_occupant_zone_kg": 50.804,
         "min_moving_clearance_mm": 2.59,
@@ -460,7 +460,7 @@
         "cad_validation_status": "pass",
         "active_dof": 4,
         "manual_dof": 0,
-        "bom_part_count": 111,
+        "bom_part_count": 128,
         "printable_part_count": 32,
         "stowed_footprint_mm": [
           2479.4,
@@ -474,7 +474,7 @@
         ],
         "stowed_footprint_area_m2": 5.554,
         "deployed_footprint_area_m2": 5.554,
-        "total_estimated_mass_kg": 394.291,
+        "total_estimated_mass_kg": 400.366,
         "moving_mass_kg": 111.036,
         "moving_mass_in_occupant_zone_kg": 51.213,
         "min_moving_clearance_mm": 2.59,
@@ -544,7 +544,7 @@
         "cad_validation_status": "pass",
         "active_dof": 4,
         "manual_dof": 1,
-        "bom_part_count": 63,
+        "bom_part_count": 69,
         "printable_part_count": 14,
         "stowed_footprint_mm": [
           1080.0,
@@ -558,7 +558,7 @@
         ],
         "stowed_footprint_area_m2": 0.163,
         "deployed_footprint_area_m2": 0.693,
-        "total_estimated_mass_kg": 41.896,
+        "total_estimated_mass_kg": 44.431,
         "moving_mass_kg": 9.565,
         "moving_mass_in_occupant_zone_kg": 0.713,
         "min_moving_clearance_mm": 3.81,
@@ -569,7 +569,7 @@
         "cad_validation_status": "pass",
         "active_dof": 3,
         "manual_dof": 1,
-        "bom_part_count": 62,
+        "bom_part_count": 68,
         "printable_part_count": 15,
         "stowed_footprint_mm": [
           1080.0,
@@ -583,7 +583,7 @@
         ],
         "stowed_footprint_area_m2": 0.163,
         "deployed_footprint_area_m2": 0.693,
-        "total_estimated_mass_kg": 41.903,
+        "total_estimated_mass_kg": 44.438,
         "moving_mass_kg": 9.569,
         "moving_mass_in_occupant_zone_kg": 0.717,
         "min_moving_clearance_mm": 3.81,
@@ -653,24 +653,24 @@
         "cad_validation_status": "pass",
         "active_dof": 4,
         "manual_dof": 3,
-        "bom_part_count": 46,
-        "printable_part_count": 6,
+        "bom_part_count": 59,
+        "printable_part_count": 11,
         "stowed_footprint_mm": [
-          538.0,
+          555.4,
           359.4,
-          213.3
+          213.7
         ],
         "deployed_footprint_mm": [
           790.0,
           459.3,
-          1134.5
+          1141.4
         ],
-        "stowed_footprint_area_m2": 0.193,
+        "stowed_footprint_area_m2": 0.2,
         "deployed_footprint_area_m2": 0.363,
-        "total_estimated_mass_kg": 12.141,
-        "moving_mass_kg": 12.141,
-        "moving_mass_in_occupant_zone_kg": 0.425,
-        "min_moving_clearance_mm": 2.21,
+        "total_estimated_mass_kg": 12.216,
+        "moving_mass_kg": 12.216,
+        "moving_mass_in_occupant_zone_kg": 0.433,
+        "min_moving_clearance_mm": 2.1,
         "min_head_keepout_clearance_mm": 19.0,
         "min_torso_keepout_clearance_mm": 20.0
       },
@@ -678,24 +678,24 @@
         "cad_validation_status": "pass",
         "active_dof": 3,
         "manual_dof": 3,
-        "bom_part_count": 45,
-        "printable_part_count": 5,
+        "bom_part_count": 58,
+        "printable_part_count": 10,
         "stowed_footprint_mm": [
-          538.0,
+          555.4,
           359.4,
-          213.3
+          213.7
         ],
         "deployed_footprint_mm": [
           790.0,
           459.3,
-          1134.5
+          1141.4
         ],
-        "stowed_footprint_area_m2": 0.193,
+        "stowed_footprint_area_m2": 0.2,
         "deployed_footprint_area_m2": 0.363,
-        "total_estimated_mass_kg": 12.159,
-        "moving_mass_kg": 12.159,
-        "moving_mass_in_occupant_zone_kg": 0.425,
-        "min_moving_clearance_mm": 2.21,
+        "total_estimated_mass_kg": 12.235,
+        "moving_mass_kg": 12.235,
+        "moving_mass_in_occupant_zone_kg": 0.433,
+        "min_moving_clearance_mm": 2.1,
         "min_head_keepout_clearance_mm": 19.0,
         "min_torso_keepout_clearance_mm": 20.0,
         "active_dof_delta_vs_standard": -1,
@@ -716,7 +716,7 @@
         "peak_simulated_phantom_shear_force_n": 0.0,
         "peak_simulated_bolster_force_n": 0.0,
         "peak_simulated_pinch_opposing_force_n": 0.0,
-        "peak_simulated_intrusion_obstacle_force_n": 23.217,
+        "peak_simulated_intrusion_obstacle_force_n": 23.3,
         "peak_simulated_post_trip_obstacle_force_n": 0.0,
         "min_simulated_head_clearance_mm": 16.75,
         "min_simulated_torso_clearance_mm": 34.55,
@@ -762,21 +762,21 @@
         "cad_validation_status": "pass",
         "active_dof": 4,
         "manual_dof": 4,
-        "bom_part_count": 114,
+        "bom_part_count": 122,
         "printable_part_count": 25,
         "stowed_footprint_mm": [
           3080.4,
           940.0,
-          1691.0
+          1716.4
         ],
         "deployed_footprint_mm": [
           3080.4,
           940.0,
-          1691.0
+          1716.4
         ],
         "stowed_footprint_area_m2": 2.896,
         "deployed_footprint_area_m2": 2.896,
-        "total_estimated_mass_kg": 166.43,
+        "total_estimated_mass_kg": 167.76,
         "moving_mass_kg": 6.859,
         "moving_mass_in_occupant_zone_kg": 6.859,
         "min_moving_clearance_mm": 3.81,
@@ -787,21 +787,21 @@
         "cad_validation_status": "pass",
         "active_dof": 3,
         "manual_dof": 4,
-        "bom_part_count": 113,
+        "bom_part_count": 121,
         "printable_part_count": 26,
         "stowed_footprint_mm": [
           3080.4,
           940.0,
-          1691.0
+          1716.4
         ],
         "deployed_footprint_mm": [
           3080.4,
           940.0,
-          1691.0
+          1716.4
         ],
         "stowed_footprint_area_m2": 2.896,
         "deployed_footprint_area_m2": 2.896,
-        "total_estimated_mass_kg": 166.5,
+        "total_estimated_mass_kg": 167.831,
         "moving_mass_kg": 6.921,
         "moving_mass_in_occupant_zone_kg": 6.921,
         "min_moving_clearance_mm": 3.81,
@@ -871,7 +871,7 @@
         "cad_validation_status": "pass",
         "active_dof": 0,
         "manual_dof": 3,
-        "bom_part_count": 99,
+        "bom_part_count": 104,
         "printable_part_count": 26,
         "stowed_footprint_mm": [
           1020.0,
@@ -885,7 +885,7 @@
         ],
         "stowed_footprint_area_m2": 0.864,
         "deployed_footprint_area_m2": 0.864,
-        "total_estimated_mass_kg": 41.495,
+        "total_estimated_mass_kg": 41.577,
         "moving_mass_kg": 2.446,
         "moving_mass_in_occupant_zone_kg": 0.0,
         "min_moving_clearance_mm": 2.3,
@@ -896,7 +896,7 @@
         "cad_validation_status": "pass",
         "active_dof": 0,
         "manual_dof": 3,
-        "bom_part_count": 99,
+        "bom_part_count": 104,
         "printable_part_count": 28,
         "stowed_footprint_mm": [
           1020.0,
@@ -910,7 +910,7 @@
         ],
         "stowed_footprint_area_m2": 0.864,
         "deployed_footprint_area_m2": 0.864,
-        "total_estimated_mass_kg": 41.51,
+        "total_estimated_mass_kg": 41.592,
         "moving_mass_kg": 2.446,
         "moving_mass_in_occupant_zone_kg": 0.0,
         "min_moving_clearance_mm": 2.3,
@@ -980,7 +980,7 @@
         "cad_validation_status": "pass",
         "active_dof": 6,
         "manual_dof": 1,
-        "bom_part_count": 107,
+        "bom_part_count": 113,
         "printable_part_count": 20,
         "stowed_footprint_mm": [
           1068.0,
@@ -994,7 +994,7 @@
         ],
         "stowed_footprint_area_m2": 1.255,
         "deployed_footprint_area_m2": 1.255,
-        "total_estimated_mass_kg": 76.342,
+        "total_estimated_mass_kg": 78.022,
         "moving_mass_kg": 18.986,
         "moving_mass_in_occupant_zone_kg": 11.975,
         "min_moving_clearance_mm": 3.52,
@@ -1005,7 +1005,7 @@
         "cad_validation_status": "pass",
         "active_dof": 4,
         "manual_dof": 1,
-        "bom_part_count": 107,
+        "bom_part_count": 113,
         "printable_part_count": 22,
         "stowed_footprint_mm": [
           1068.0,
@@ -1019,7 +1019,7 @@
         ],
         "stowed_footprint_area_m2": 1.255,
         "deployed_footprint_area_m2": 1.255,
-        "total_estimated_mass_kg": 76.344,
+        "total_estimated_mass_kg": 78.024,
         "moving_mass_kg": 18.986,
         "moving_mass_in_occupant_zone_kg": 11.974,
         "min_moving_clearance_mm": 3.52,
@@ -1089,21 +1089,21 @@
         "cad_validation_status": "pass",
         "active_dof": 5,
         "manual_dof": 1,
-        "bom_part_count": 129,
+        "bom_part_count": 138,
         "printable_part_count": 31,
         "stowed_footprint_mm": [
           3430.0,
           1346.4,
-          1586.3
+          1586.2
         ],
         "deployed_footprint_mm": [
           3430.0,
           1346.4,
-          1586.3
+          1586.2
         ],
         "stowed_footprint_area_m2": 4.618,
         "deployed_footprint_area_m2": 4.618,
-        "total_estimated_mass_kg": 153.592,
+        "total_estimated_mass_kg": 159.309,
         "moving_mass_kg": 16.254,
         "moving_mass_in_occupant_zone_kg": 7.118,
         "min_moving_clearance_mm": 3.6,
@@ -1114,21 +1114,21 @@
         "cad_validation_status": "pass",
         "active_dof": 4,
         "manual_dof": 1,
-        "bom_part_count": 128,
+        "bom_part_count": 137,
         "printable_part_count": 32,
         "stowed_footprint_mm": [
           3430.0,
           1346.4,
-          1586.3
+          1586.2
         ],
         "deployed_footprint_mm": [
           3430.0,
           1346.4,
-          1586.3
+          1586.2
         ],
         "stowed_footprint_area_m2": 4.618,
         "deployed_footprint_area_m2": 4.618,
-        "total_estimated_mass_kg": 153.875,
+        "total_estimated_mass_kg": 159.592,
         "moving_mass_kg": 16.532,
         "moving_mass_in_occupant_zone_kg": 7.396,
         "min_moving_clearance_mm": 3.6,
@@ -1154,7 +1154,7 @@
         "peak_simulated_pinch_opposing_force_n": 0.0,
         "peak_simulated_intrusion_obstacle_force_n": 35.424,
         "peak_simulated_post_trip_obstacle_force_n": 14.166,
-        "min_simulated_head_clearance_mm": 312.28,
+        "min_simulated_head_clearance_mm": 312.27,
         "min_simulated_torso_clearance_mm": 213.37,
         "power_loss_retraction_direction": "upward_spring_retract_away_from_occupant",
         "power_loss_retraction_sim_verified": true,
@@ -1198,24 +1198,24 @@
         "cad_validation_status": "pass",
         "active_dof": 5,
         "manual_dof": 0,
-        "bom_part_count": 131,
+        "bom_part_count": 145,
         "printable_part_count": 41,
         "stowed_footprint_mm": [
-          1301.1,
-          641.1,
-          968.1
+          1301.0,
+          641.0,
+          968.0
         ],
         "deployed_footprint_mm": [
-          1301.1,
-          641.1,
-          968.1
+          1301.0,
+          641.0,
+          968.0
         ],
         "stowed_footprint_area_m2": 0.834,
         "deployed_footprint_area_m2": 0.834,
-        "total_estimated_mass_kg": 69.722,
+        "total_estimated_mass_kg": 72.471,
         "moving_mass_kg": 12.42,
         "moving_mass_in_occupant_zone_kg": 0.0,
-        "min_moving_clearance_mm": 3.01,
+        "min_moving_clearance_mm": 2.4,
         "min_head_keepout_clearance_mm": 20.0,
         "min_torso_keepout_clearance_mm": 20.0
       },
@@ -1223,24 +1223,24 @@
         "cad_validation_status": "pass",
         "active_dof": 4,
         "manual_dof": 0,
-        "bom_part_count": 131,
+        "bom_part_count": 145,
         "printable_part_count": 41,
         "stowed_footprint_mm": [
-          1301.1,
-          641.1,
-          968.1
+          1301.0,
+          641.0,
+          968.0
         ],
         "deployed_footprint_mm": [
-          1301.1,
-          641.1,
-          968.1
+          1301.0,
+          641.0,
+          968.0
         ],
         "stowed_footprint_area_m2": 0.834,
         "deployed_footprint_area_m2": 0.834,
-        "total_estimated_mass_kg": 69.708,
+        "total_estimated_mass_kg": 72.457,
         "moving_mass_kg": 12.416,
         "moving_mass_in_occupant_zone_kg": 0.0,
-        "min_moving_clearance_mm": 3.01,
+        "min_moving_clearance_mm": 2.4,
         "min_head_keepout_clearance_mm": 20.0,
         "min_torso_keepout_clearance_mm": 20.0,
         "active_dof_delta_vs_standard": -1,
@@ -1307,21 +1307,21 @@
         "cad_validation_status": "pass",
         "active_dof": 4,
         "manual_dof": 0,
-        "bom_part_count": 81,
+        "bom_part_count": 86,
         "printable_part_count": 17,
         "stowed_footprint_mm": [
-          1081.1,
-          681.1,
-          1256.5
+          1081.0,
+          681.0,
+          1256.4
         ],
         "deployed_footprint_mm": [
-          1081.1,
-          681.1,
-          1256.5
+          1081.0,
+          681.0,
+          1256.4
         ],
         "stowed_footprint_area_m2": 0.736,
         "deployed_footprint_area_m2": 0.736,
-        "total_estimated_mass_kg": 51.565,
+        "total_estimated_mass_kg": 49.692,
         "moving_mass_kg": 1.689,
         "moving_mass_in_occupant_zone_kg": 1.689,
         "min_moving_clearance_mm": 2.2,
@@ -1332,21 +1332,21 @@
         "cad_validation_status": "pass",
         "active_dof": 3,
         "manual_dof": 0,
-        "bom_part_count": 80,
+        "bom_part_count": 85,
         "printable_part_count": 18,
         "stowed_footprint_mm": [
-          1081.1,
-          681.1,
-          1256.5
+          1081.0,
+          681.0,
+          1256.4
         ],
         "deployed_footprint_mm": [
-          1081.1,
-          681.1,
-          1256.5
+          1081.0,
+          681.0,
+          1256.4
         ],
         "stowed_footprint_area_m2": 0.736,
         "deployed_footprint_area_m2": 0.736,
-        "total_estimated_mass_kg": 51.567,
+        "total_estimated_mass_kg": 49.694,
         "moving_mass_kg": 1.691,
         "moving_mass_in_occupant_zone_kg": 1.691,
         "min_moving_clearance_mm": 2.2,
@@ -1359,7 +1359,7 @@
         "scope": "full_gauntlet_3_phantom_sizes",
         "mjcf_audit_status": "pass",
         "mjcf_motors_off_settle_status": "pass",
-        "mjcf_max_collision_hull_verts": 63,
+        "mjcf_max_collision_hull_verts": 64,
         "osmesa_keyframe_rendered": true,
         "gauntlet_pass_rate": "3/3 phantom sizes (18/18 scenarios)",
         "gauntlet_passed_runs": 3,
@@ -1416,21 +1416,21 @@
         "cad_validation_status": "pass",
         "active_dof": 3,
         "manual_dof": 0,
-        "bom_part_count": 81,
+        "bom_part_count": 96,
         "printable_part_count": 24,
         "stowed_footprint_mm": [
-          1041.1,
-          933.9,
-          1300.3
+          1041.0,
+          933.8,
+          1300.2
         ],
         "deployed_footprint_mm": [
-          1041.1,
-          933.9,
-          1300.3
+          1041.0,
+          933.8,
+          1300.2
         ],
         "stowed_footprint_area_m2": 0.972,
         "deployed_footprint_area_m2": 0.972,
-        "total_estimated_mass_kg": 63.624,
+        "total_estimated_mass_kg": 67.301,
         "moving_mass_kg": 8.77,
         "moving_mass_in_occupant_zone_kg": 4.446,
         "min_moving_clearance_mm": 2.0,
@@ -1441,21 +1441,21 @@
         "cad_validation_status": "pass",
         "active_dof": 2,
         "manual_dof": 0,
-        "bom_part_count": 80,
+        "bom_part_count": 95,
         "printable_part_count": 25,
         "stowed_footprint_mm": [
-          1041.1,
-          933.9,
-          1300.3
+          1041.0,
+          933.8,
+          1300.2
         ],
         "deployed_footprint_mm": [
-          1041.1,
-          933.9,
-          1300.3
+          1041.0,
+          933.8,
+          1300.2
         ],
         "stowed_footprint_area_m2": 0.972,
         "deployed_footprint_area_m2": 0.972,
-        "total_estimated_mass_kg": 63.65,
+        "total_estimated_mass_kg": 67.327,
         "moving_mass_kg": 8.793,
         "moving_mass_in_occupant_zone_kg": 4.469,
         "min_moving_clearance_mm": 2.0,
@@ -1468,7 +1468,7 @@
         "scope": "full_gauntlet_3_phantom_sizes",
         "mjcf_audit_status": "pass",
         "mjcf_motors_off_settle_status": "pass",
-        "mjcf_max_collision_hull_verts": 63,
+        "mjcf_max_collision_hull_verts": 64,
         "osmesa_keyframe_rendered": true,
         "gauntlet_pass_rate": "3/3 phantom sizes (18/18 scenarios)",
         "gauntlet_passed_runs": 3,
@@ -1525,21 +1525,21 @@
         "cad_validation_status": "pass",
         "active_dof": 0,
         "manual_dof": 3,
-        "bom_part_count": 70,
+        "bom_part_count": 81,
         "printable_part_count": 26,
         "stowed_footprint_mm": [
           1029.0,
-          524.4,
+          526.7,
           336.0
         ],
         "deployed_footprint_mm": [
           1029.0,
-          524.4,
+          526.7,
           336.0
         ],
-        "stowed_footprint_area_m2": 0.54,
-        "deployed_footprint_area_m2": 0.54,
-        "total_estimated_mass_kg": 26.215,
+        "stowed_footprint_area_m2": 0.542,
+        "deployed_footprint_area_m2": 0.542,
+        "total_estimated_mass_kg": 26.644,
         "moving_mass_kg": 1.476,
         "moving_mass_in_occupant_zone_kg": 0.0,
         "min_moving_clearance_mm": 4.89,
@@ -1550,21 +1550,21 @@
         "cad_validation_status": "pass",
         "active_dof": 0,
         "manual_dof": 3,
-        "bom_part_count": 70,
+        "bom_part_count": 81,
         "printable_part_count": 24,
         "stowed_footprint_mm": [
           1029.0,
-          524.4,
+          526.7,
           336.0
         ],
         "deployed_footprint_mm": [
           1029.0,
-          524.4,
+          526.7,
           336.0
         ],
-        "stowed_footprint_area_m2": 0.54,
-        "deployed_footprint_area_m2": 0.54,
-        "total_estimated_mass_kg": 26.211,
+        "stowed_footprint_area_m2": 0.542,
+        "deployed_footprint_area_m2": 0.542,
+        "total_estimated_mass_kg": 26.64,
         "moving_mass_kg": 1.472,
         "moving_mass_in_occupant_zone_kg": 0.0,
         "min_moving_clearance_mm": 4.89,
@@ -1688,10 +1688,10 @@
       },
       "active_dof_description": "Same humanoid (~28-44+ active DOF) + M14 passive cradle (0 active / 3 manual DOF); fixture collapses fine finger tabbing into gross wing-folds",
       "manual_dof_description": "3 passive fixture DOF on M14 (wrap wings, foot treadle wipe-web, slide waste drawer)",
-      "moving_mass_in_occupant_zone_description": "Retains ~8-15+ kg overhead humanoid arms (M14 adds 0.0 kg overhead moving mass; 26.21 kg static tabletop cradle)",
-      "stowed_footprint_description": "Humanoid (~600x450x1700 mm) + M14 tabletop cradle (1029x524x336 mm)",
-      "deployed_footprint_description": "Humanoid working envelope + M14 tabletop cradle (1029x524x336 mm)",
-      "bom_part_count_description": "Humanoid BOM + 70 M14 mechanical fixture solids",
+      "moving_mass_in_occupant_zone_description": "Retains ~8-15+ kg overhead humanoid arms (M14 adds 0.0 kg overhead moving mass; 26.64 kg static tabletop cradle)",
+      "stowed_footprint_description": "Humanoid (~600x450x1700 mm) + M14 tabletop cradle (1029x527x336 mm)",
+      "deployed_footprint_description": "Humanoid working envelope + M14 tabletop cradle (1029x527x336 mm)",
+      "bom_part_count_description": "Humanoid BOM + 81 M14 mechanical fixture solids",
       "peak_simulated_phantom_contact_force_n": null,
       "power_loss_retraction_direction": "m14_cradle_passively_safe_but_humanoid_arms_still_lack_passive_retraction",
       "washdown_and_cassette_modularity": {

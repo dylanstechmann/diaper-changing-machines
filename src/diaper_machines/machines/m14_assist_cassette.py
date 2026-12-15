@@ -48,7 +48,9 @@ from diaper_machines.subsystems._geom import (
     bored_block,
     cylinder_along,
     extruded_polygon,
+    hollow_cylinder_along,
     rounded_plate,
+    torsion_spring_barrel,
 )
 
 
@@ -206,11 +208,13 @@ class M14AssistCassetteBuilder:
         for sx_n, sx in (("left", -1.0), ("right", 1.0)):
             for sy_n, sy in (("front", -1.0), ("rear", 1.0)):
                 fn = f"tabletop_pad_{sx_n}_{sy_n}"
+                fx = sx * (L / 2.0 - 46.0)
+                fy = sy * (W / 2.0 - 42.0)
                 parts.append(
                     PartNode(
                         name=fn,
                         shape=cylinder_along(foot_h, 24.0, axis="z"),
-                        location=make_location((sx * (L / 2.0 - 46.0), sy * (W / 2.0 - 42.0), foot_h / 2.0)),
+                        location=make_location((fx, fy, foot_h / 2.0)),
                         category="elastomer-study",
                         material="silicone_shore30a",
                         description=f"Non-slip silicone tabletop grip foot ({sx_n}_{sy_n})",
@@ -218,6 +222,21 @@ class M14AssistCassetteBuilder:
                         subsystem="tabletop_chassis",
                     )
                 )
+                fc_n = f"tabletop_foot_collar_{sx_n}_{sy_n}"
+                parts.append(
+                    PartNode(
+                        name=fc_n,
+                        shape=hollow_cylinder_along(6.0, 28.0, 24.2, axis="z"),
+                        location=make_location((fx, fy, foot_h - 3.0)),
+                        category="cots-hardware",
+                        material="steel",
+                        description=f"Stainless tabletop grip-foot retention collar ({sx_n}_{sy_n})",
+                        color=(0.70, 0.74, 0.78),
+                        subsystem="tabletop_chassis",
+                    )
+                )
+                contacts.append(ContactRule(fc_n, fn, "sliding", min_clearance_mm=0.1))
+                contacts.append(ContactRule(fc_n, "cradle_base_plinth", "mating"))
 
         base_n = "cradle_base_plinth"
         parts.append(
@@ -362,6 +381,27 @@ class M14AssistCassetteBuilder:
             contacts.append(ContactRule(hn, f"bed_drain_rim_{side}", "mating"))
             contacts.append(ContactRule(hn, f"bed_containment_bolster_{side}", "mating"))
 
+            ts_n = f"wrap_wing_torsion_spring_{side}"
+            parts.append(
+                PartNode(
+                    name=ts_n,
+                    shape=torsion_spring_barrel(18.0, 8.0, 26.0, tang_len_mm=8.0, axis="x"),
+                    location=make_location(
+                        (cradle_x - 62.0, sy * (rim_outer_y + 11.2), H + 16.2 + 10.5),
+                        rot_axis=(1.0, 0.0, 0.0),
+                        rot_deg=135.0,
+                    ),
+                    category="cots-hardware",
+                    material="steel",
+                    description=f"Calibrated <= {p.wrap_spring_force_n:.1f} N wrap-wing torsion spring barrel ({side})",
+                    color=(0.72, 0.76, 0.80),
+                    subsystem="diaper_magazine_and_cradle",
+                )
+            )
+            contacts.append(ContactRule(ts_n, "bed_structural_deck", "mating"))
+            contacts.append(ContactRule(ts_n, f"bed_drain_rim_{side}", "mating"))
+            contacts.append(ContactRule(ts_n, f"bed_containment_bolster_{side}", "mating"))
+
         # --- 4. Sealed Gravity Drop Chute + Slide-Out Soiled Waste Cassette Drawer (Under Aperture) ---
         peel_deg = pose.get("peel_deg", 0.0)
         drawer_pull = pose.get("drawer_pull_mm", 0.0)
@@ -422,6 +462,24 @@ class M14AssistCassetteBuilder:
         )
         contacts.append(ContactRule(drw_n, base_n, "sliding", min_clearance_mm=0.2))
         contacts.append(ContactRule(drw_n, "cradle_chute_twist_seal_liner_ring", "sliding", min_clearance_mm=1.0))
+
+        for side, sx in (("left", -1.0), ("right", 1.0)):
+            rail_n = f"waste_drawer_slide_rail_{side}"
+            parts.append(
+                PartNode(
+                    name=rail_n,
+                    shape=cq.Workplane("XY").box(9.0, 210.0, 14.0).val(),
+                    location=make_location((ap_x + sx * 109.0, -118.6, foot_h + base_t + 7.2)),
+                    category="cots-hardware",
+                    material="aluminum_6061",
+                    description=f"Slide-out waste drawer lateral alignment guide rail ({side})",
+                    color=(0.64, 0.68, 0.74),
+                    subsystem="peel_and_waste_bagger",
+                )
+            )
+            contacts.append(ContactRule(rail_n, base_n, "mating"))
+            contacts.append(ContactRule(rail_n, f"cradle_front_wall_{side}", "mating"))
+            contacts.append(ContactRule(rail_n, drw_n, "sliding", min_clearance_mm=1.5))
 
         drw_handle_n = "waste_drawer_grip_handle"
         parts.append(
@@ -549,6 +607,26 @@ class M14AssistCassetteBuilder:
         contacts.append(ContactRule(conduit_h_n, elbow_n, "mating"))
         contacts.append(ContactRule(conduit_h_n, tr_base_n, "mating"))
 
+        for pos_name, fz, mate_part in (
+            ("upper", H - 14.2 - 8.2, wipe_shelf_n),
+            ("lower", 12.2 + 8.2, elbow_n),
+        ):
+            fer_n = f"bowden_bulkhead_ferrule_{pos_name}"
+            parts.append(
+                PartNode(
+                    name=fer_n,
+                    shape=hollow_cylinder_along(16.0, 10.0, 5.7, axis="z"),
+                    location=make_location((L / 2.0 + 68.0, -68.0, fz)),
+                    category="cots-hardware",
+                    material="steel",
+                    description=f"Machined Bowden cable bulkhead retention ferrule ({pos_name})",
+                    color=(0.76, 0.64, 0.28),
+                    subsystem="foot_treadle",
+                )
+            )
+            contacts.append(ContactRule(fer_n, mate_part, "mating"))
+            contacts.append(ContactRule(fer_n, conduit_v_n, "sliding", min_clearance_mm=0.1))
+
         # Twin heel clevis blocks + hinge pin + hinged treadle pedal pad
         for side, sy in (("front", -1.0), ("rear", 1.0)):
             cn = f"foot_treadle_clevis_{side}"
@@ -570,17 +648,33 @@ class M14AssistCassetteBuilder:
         parts.append(
             PartNode(
                 name=tr_pin_n,
-                shape=cylinder_along(82.0, 4.0, axis="y"),
-                location=make_location((tr_x - 42.0, tr_y, 28.2)),
+                shape=cylinder_along(96.0, 4.0, axis="y"),
+                location=make_location((tr_x - 42.0, tr_y + 5.0, 28.2)),
                 category="stock",
                 material="steel",
-                description="8 mm foot treadle hinge shaft",
+                description="8 mm foot treadle hinge shaft with extended return-spring arbor",
                 color=(0.72, 0.76, 0.80),
                 subsystem="foot_treadle",
             )
         )
         contacts.append(ContactRule(tr_pin_n, "foot_treadle_clevis_front", "sliding", min_clearance_mm=0.2))
         contacts.append(ContactRule(tr_pin_n, "foot_treadle_clevis_rear", "sliding", min_clearance_mm=0.2))
+
+        tr_spr_n = "treadle_return_spring_barrel"
+        parts.append(
+            PartNode(
+                name=tr_spr_n,
+                shape=hollow_cylinder_along(10.0, 10.5, 4.25, axis="y"),
+                location=make_location((tr_x - 42.0, tr_y + 42.2, 28.2)),
+                category="cots-hardware",
+                material="steel",
+                description="Coaxial foot-treadle passive return torsion spring barrel",
+                color=(0.82, 0.62, 0.24),
+                subsystem="foot_treadle",
+            )
+        )
+        contacts.append(ContactRule(tr_spr_n, tr_pin_n, "sliding", min_clearance_mm=0.15))
+        contacts.append(ContactRule(tr_spr_n, "foot_treadle_clevis_rear", "mating"))
 
         tr_poly = [(-10.0, -6.5), (104.0, -6.5), (104.0, 6.5), (-10.0, 6.5)]
         tr_pad_n = "foot_treadle_pedal_pad"

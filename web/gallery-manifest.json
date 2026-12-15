@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-14T09:15:50.597748+00:00",
+  "generated_at_utc": "2026-12-14T23:17:53.468693+00:00",
   "status_boundary": {
     "simulation_only": true,
     "physical_operation_authorized": false,
@@ -29,44 +29,44 @@
       "bounds_mm": {
         "min_mm": [
           -729.5,
-          -320.5511,
-          -0.0682
+          -320.5,
+          -0.0
         ],
         "max_mm": [
           739.0,
-          320.5511,
-          1686.5268
+          320.5,
+          1686.5
         ],
         "size_mm": [
           1468.5,
-          641.1023,
-          1686.595
+          641.0,
+          1686.5
         ]
       },
       "nominal_bounds_mm": {
         "min_mm": [
           -729.5,
-          -320.5511,
-          -0.0682
+          -320.5,
+          -0.0
         ],
         "max_mm": [
           739.0,
-          320.5511,
-          1686.5268
+          320.5,
+          1686.5
         ],
         "size_mm": [
           1468.5,
-          641.1023,
-          1686.595
+          641.0,
+          1686.5
         ]
       },
       "mass_summary": {
-        "part_count": 114,
+        "part_count": 124,
         "printable_part_count": 33,
-        "total_estimated_mass_kg": 69.104,
+        "total_estimated_mass_kg": 68.326,
         "moving_estimated_mass_kg": 7.643,
         "overhead_moving_mass_kg": 7.643,
-        "mjcf_total_estimated_mass_kg": 69.104
+        "mjcf_total_estimated_mass_kg": 68.326
       },
       "dof": {
         "active_dof": 5,
@@ -463,24 +463,46 @@
         {
           "name": "corexy_motor_a",
           "subsystem": "cabinet_base",
-          "category": "purchased-envelope",
+          "category": "cots-hardware",
           "material": "steel",
           "moving": false,
           "printable": false,
-          "volume_mm3": 295200.0,
-          "est_mass_kg": 2.3173,
-          "description": "Base-mounted NEMA23 drive motor envelope #1 (bolted to lower shelf)"
+          "volume_mm3": 236879.18,
+          "est_mass_kg": 1.8595,
+          "description": "Base-mounted NEMA-23 CoreXY drive motor #1 (bolted to lower shelf)"
+        },
+        {
+          "name": "corexy_motor_a_pulley",
+          "subsystem": "cabinet_base",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 9266.63,
+          "est_mass_kg": 0.025,
+          "description": "Flanged GT2 CoreXY drive timing pulley #1"
         },
         {
           "name": "corexy_motor_b",
           "subsystem": "cabinet_base",
-          "category": "purchased-envelope",
+          "category": "cots-hardware",
           "material": "steel",
           "moving": false,
           "printable": false,
-          "volume_mm3": 295200.0,
-          "est_mass_kg": 2.3173,
-          "description": "Base-mounted NEMA23 drive motor envelope #2 (bolted to lower shelf)"
+          "volume_mm3": 236879.18,
+          "est_mass_kg": 1.8595,
+          "description": "Base-mounted NEMA-23 CoreXY drive motor #2 (bolted to lower shelf)"
+        },
+        {
+          "name": "corexy_motor_b_pulley",
+          "subsystem": "cabinet_base",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 9266.63,
+          "est_mass_kg": 0.025,
+          "description": "Flanged GT2 CoreXY drive timing pulley #2"
         },
         {
           "name": "foot_left_front",
@@ -723,6 +745,94 @@
           "volume_mm3": 209440.0,
           "est_mass_kg": 0.5655,
           "description": "X-carriage mounting plate carrying spring-retracted Z-mast"
+        },
+        {
+          "name": "gantry_corner_idler_left_front",
+          "subsystem": "gantry_frame",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 6004.46,
+          "est_mass_kg": 0.0162,
+          "description": "Flanged GT2 CoreXY corner belt idler pulley (left_front)"
+        },
+        {
+          "name": "gantry_corner_idler_left_rear",
+          "subsystem": "gantry_frame",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 6004.46,
+          "est_mass_kg": 0.0162,
+          "description": "Flanged GT2 CoreXY corner belt idler pulley (left_rear)"
+        },
+        {
+          "name": "gantry_corner_idler_pin_left_front",
+          "subsystem": "gantry_frame",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 703.72,
+          "est_mass_kg": 0.0055,
+          "description": "CoreXY corner belt idler axle stud (left_front)"
+        },
+        {
+          "name": "gantry_corner_idler_pin_left_rear",
+          "subsystem": "gantry_frame",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 703.72,
+          "est_mass_kg": 0.0055,
+          "description": "CoreXY corner belt idler axle stud (left_rear)"
+        },
+        {
+          "name": "gantry_corner_idler_pin_right_front",
+          "subsystem": "gantry_frame",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 703.72,
+          "est_mass_kg": 0.0055,
+          "description": "CoreXY corner belt idler axle stud (right_front)"
+        },
+        {
+          "name": "gantry_corner_idler_pin_right_rear",
+          "subsystem": "gantry_frame",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 703.72,
+          "est_mass_kg": 0.0055,
+          "description": "CoreXY corner belt idler axle stud (right_rear)"
+        },
+        {
+          "name": "gantry_corner_idler_right_front",
+          "subsystem": "gantry_frame",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 6004.46,
+          "est_mass_kg": 0.0162,
+          "description": "Flanged GT2 CoreXY corner belt idler pulley (right_front)"
+        },
+        {
+          "name": "gantry_corner_idler_right_rear",
+          "subsystem": "gantry_frame",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 6004.46,
+          "est_mass_kg": 0.0162,
+          "description": "Flanged GT2 CoreXY corner belt idler pulley (right_rear)"
         },
         {
           "name": "gantry_upright_left_front",
@@ -1471,44 +1581,44 @@
       "bounds_mm": {
         "min_mm": [
           -475.0,
-          -232.2974,
-          -0.0536
+          -232.2,
+          -0.0
         ],
         "max_mm": [
           340.0,
           352.0653,
-          587.871
+          596.6351
         ],
         "size_mm": [
           815.0,
-          584.3628,
-          587.9246
+          584.2653,
+          596.6351
         ]
       },
       "nominal_bounds_mm": {
         "min_mm": [
           -340.0,
-          -232.2974,
-          -0.0536
+          -232.2,
+          -0.0
         ],
         "max_mm": [
           340.0,
-          230.0117,
+          230.0,
           232.8
         ],
         "size_mm": [
           680.0,
-          462.3091,
-          232.8536
+          462.2,
+          232.8
         ]
       },
       "mass_summary": {
-        "part_count": 31,
-        "printable_part_count": 11,
-        "total_estimated_mass_kg": 19.869,
-        "moving_estimated_mass_kg": 10.349,
-        "overhead_moving_mass_kg": 0.452,
-        "mjcf_total_estimated_mass_kg": 19.869
+        "part_count": 45,
+        "printable_part_count": 15,
+        "total_estimated_mass_kg": 21.655,
+        "moving_estimated_mass_kg": 10.373,
+        "overhead_moving_mass_kg": 0.463,
+        "mjcf_total_estimated_mass_kg": 21.655
       },
       "dof": {
         "active_dof": 5,
@@ -1518,7 +1628,7 @@
       },
       "keepout": {
         "samples_evaluated": 16,
-        "min_moving_clearance_mm": 2.5,
+        "min_moving_clearance_mm": 2.0,
         "min_keepout_margin_mm": 4.0,
         "worst_clearances": [
           {
@@ -1684,6 +1794,28 @@
           "description": "Slide-out telescoping head extension leaf (ext=0 mm)"
         },
         {
+          "name": "pod_head_leaf_slide_front",
+          "subsystem": "bed_and_bolsters",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 26880.0,
+          "est_mass_kg": 0.0726,
+          "description": "Telescoping head extension leaf linear slide guide rail (front)"
+        },
+        {
+          "name": "pod_head_leaf_slide_rear",
+          "subsystem": "bed_and_bolsters",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 26880.0,
+          "est_mass_kg": 0.0726,
+          "description": "Telescoping head extension leaf linear slide guide rail (rear)"
+        },
+        {
           "name": "pod_pad_support_pedestal",
           "subsystem": "bed_and_bolsters",
           "category": "fabricated-study",
@@ -1704,6 +1836,28 @@
           "volume_mm3": 4623440.0,
           "est_mass_kg": 5.8718,
           "description": "Mint-teal hinged clamshell canopy lid (open=0.0 deg)"
+        },
+        {
+          "name": "pod_front_latch_keeper_left",
+          "subsystem": "pod_lid",
+          "category": "printable-study",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "volume_mm3": 4536.0,
+          "est_mass_kg": 0.0064,
+          "description": "Clamshell lid front toggle-latch keeper hook (left)"
+        },
+        {
+          "name": "pod_front_latch_keeper_right",
+          "subsystem": "pod_lid",
+          "category": "printable-study",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "volume_mm3": 4536.0,
+          "est_mass_kg": 0.0064,
+          "description": "Clamshell lid front toggle-latch keeper hook (right)"
         },
         {
           "name": "pod_lid_hinge_shaft",
@@ -1783,6 +1937,17 @@
           "description": "Portable clamshell ChangePod white lower shell (680x440 mm)"
         },
         {
+          "name": "pod_battery_pack_housing",
+          "subsystem": "pod_shell",
+          "category": "fabricated-study",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 93912.0,
+          "est_mass_kg": 0.2536,
+          "description": "Rear-bay shielded 12V battery & BMS controller enclosure"
+        },
+        {
           "name": "pod_front_carry_ring",
           "subsystem": "pod_shell",
           "category": "printable-study",
@@ -1814,6 +1979,61 @@
           "volume_mm3": 7776.0,
           "est_mass_kg": 0.011,
           "description": "Clamshell front locking latch (right)"
+        },
+        {
+          "name": "pod_head_leaf_slide_riser_front",
+          "subsystem": "pod_shell",
+          "category": "fabricated-study",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 139392.0,
+          "est_mass_kg": 0.3764,
+          "description": "Lower shell slide-rail support web (front)"
+        },
+        {
+          "name": "pod_head_leaf_slide_riser_rear",
+          "subsystem": "pod_shell",
+          "category": "fabricated-study",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 139392.0,
+          "est_mass_kg": 0.3764,
+          "description": "Lower shell slide-rail support web (rear)"
+        },
+        {
+          "name": "pod_hinge_knuckle_center",
+          "subsystem": "pod_shell",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 4032.0,
+          "est_mass_kg": 0.0109,
+          "description": "Rear clamshell barrel hinge strap knuckle (center)"
+        },
+        {
+          "name": "pod_hinge_knuckle_left",
+          "subsystem": "pod_shell",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 4032.0,
+          "est_mass_kg": 0.0109,
+          "description": "Rear clamshell barrel hinge strap knuckle (left)"
+        },
+        {
+          "name": "pod_hinge_knuckle_right",
+          "subsystem": "pod_shell",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 4032.0,
+          "est_mass_kg": 0.0109,
+          "description": "Rear clamshell barrel hinge strap knuckle (right)"
         },
         {
           "name": "pod_rubber_foot_left_front",
@@ -1948,6 +2168,28 @@
           "description": "Distal telescoping Link 3 wrist mounting collar"
         },
         {
+          "name": "pod_arm_wipe_spool_supply",
+          "subsystem": "telescoping_arm",
+          "category": "printable-study",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "volume_mm3": 3907.64,
+          "est_mass_kg": 0.0055,
+          "description": "Compact ChangePod wipe-web cartridge supply spool"
+        },
+        {
+          "name": "pod_arm_wipe_spool_takeup",
+          "subsystem": "telescoping_arm",
+          "category": "printable-study",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "volume_mm3": 3907.64,
+          "est_mass_kg": 0.0055,
+          "description": "Compact ChangePod wipe-web cartridge takeup spool"
+        },
+        {
           "name": "pod_arm_wipe_web_head",
           "subsystem": "telescoping_arm",
           "category": "printable-study",
@@ -1981,6 +2223,17 @@
           "description": "Sliding rear-track carriage carrying 3-link telescoping wipe arm"
         },
         {
+          "name": "pod_track_drive_pulley",
+          "subsystem": "telescoping_arm",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 4620.97,
+          "est_mass_kg": 0.0125,
+          "description": "GT2 track belt drive timing pulley on NEMA-17 shaft"
+        },
+        {
           "name": "pod_track_end_mount_left",
           "subsystem": "telescoping_arm",
           "category": "printable-study",
@@ -2001,6 +2254,17 @@
           "volume_mm3": 34777.4,
           "est_mass_kg": 0.0442,
           "description": "Rear arm traverse rail end support block (right)"
+        },
+        {
+          "name": "pod_track_nema17_motor",
+          "subsystem": "telescoping_arm",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 72055.59,
+          "est_mass_kg": 0.5656,
+          "description": "Rear-channel NEMA-17 track traverse drive stepper motor"
         }
       ]
     },
@@ -2023,44 +2287,44 @@
       "bounds_mm": {
         "min_mm": [
           -612.0,
-          -340.5511,
-          -0.0682
+          -340.5,
+          -0.0
         ],
         "max_mm": [
           612.0,
-          340.5511,
+          340.5,
           1540.2
         ],
         "size_mm": [
           1224.0,
-          681.1023,
-          1540.2682
+          681.0,
+          1540.2
         ]
       },
       "nominal_bounds_mm": {
         "min_mm": [
           -612.0,
-          -340.5511,
-          -0.0682
+          -340.5,
+          -0.0
         ],
         "max_mm": [
           612.0,
-          340.5511,
+          340.5,
           1540.2
         ],
         "size_mm": [
           1224.0,
-          681.1023,
-          1540.2682
+          681.0,
+          1540.2
         ]
       },
       "mass_summary": {
-        "part_count": 81,
+        "part_count": 90,
         "printable_part_count": 22,
-        "total_estimated_mass_kg": 54.706,
+        "total_estimated_mass_kg": 56.493,
         "moving_estimated_mass_kg": 1.331,
         "overhead_moving_mass_kg": 1.331,
-        "mjcf_total_estimated_mass_kg": 54.706
+        "mjcf_total_estimated_mass_kg": 56.493
       },
       "dof": {
         "active_dof": 10,
@@ -2311,6 +2575,17 @@
           "description": "Ribbed lightweight changing deck pan (820x460 mm nominal pad envelope)"
         },
         {
+          "name": "arm_front_column_base_flange",
+          "subsystem": "bench_arm_front",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 26053.1,
+          "est_mass_kg": 0.0703,
+          "description": "Bolted vertical column base flange collar (front)"
+        },
+        {
           "name": "arm_front_column_mast",
           "subsystem": "bench_arm_front",
           "category": "stock",
@@ -2320,6 +2595,28 @@
           "volume_mm3": 369953.95,
           "est_mass_kg": 2.9041,
           "description": "5-DOF bench arm stationary vertical Z-slide column (front)"
+        },
+        {
+          "name": "arm_front_column_nema17_motor",
+          "subsystem": "bench_arm_front",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 94303.3,
+          "est_mass_kg": 0.7403,
+          "description": "Top-mounted NEMA-17 vertical column leadscrew lift drive (front)"
+        },
+        {
+          "name": "arm_front_column_top_cap",
+          "subsystem": "bench_arm_front",
+          "category": "fabricated-study",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 28440.0,
+          "est_mass_kg": 0.0768,
+          "description": "Vertical Z-column top lift-motor mounting cap (front)"
         },
         {
           "name": "arm_front_elbow_pin",
@@ -2410,6 +2707,17 @@
           "description": "5-DOF arm dual-bore vertical Z-slide turret collar (front)"
         },
         {
+          "name": "arm_rear_column_base_flange",
+          "subsystem": "bench_arm_rear",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 26053.1,
+          "est_mass_kg": 0.0703,
+          "description": "Bolted vertical column base flange collar (rear)"
+        },
+        {
           "name": "arm_rear_column_mast",
           "subsystem": "bench_arm_rear",
           "category": "stock",
@@ -2419,6 +2727,28 @@
           "volume_mm3": 369953.95,
           "est_mass_kg": 2.9041,
           "description": "5-DOF bench arm stationary vertical Z-slide column (rear)"
+        },
+        {
+          "name": "arm_rear_column_nema17_motor",
+          "subsystem": "bench_arm_rear",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 94303.3,
+          "est_mass_kg": 0.7403,
+          "description": "Top-mounted NEMA-17 vertical column leadscrew lift drive (rear)"
+        },
+        {
+          "name": "arm_rear_column_top_cap",
+          "subsystem": "bench_arm_rear",
+          "category": "fabricated-study",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 28440.0,
+          "est_mass_kg": 0.0768,
+          "description": "Vertical Z-column top lift-motor mounting cap (rear)"
         },
         {
           "name": "arm_rear_elbow_pin",
@@ -3070,6 +3400,39 @@
           "description": "Continuous tubular-liner twist-seal cassette ring"
         },
         {
+          "name": "magnetic_dock_locator_pin_1",
+          "subsystem": "tool_dock",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 502.65,
+          "est_mass_kg": 0.0039,
+          "description": "Kinematic alignment dowel pin on magnetic tool dock bay #1"
+        },
+        {
+          "name": "magnetic_dock_locator_pin_2",
+          "subsystem": "tool_dock",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 502.65,
+          "est_mass_kg": 0.0039,
+          "description": "Kinematic alignment dowel pin on magnetic tool dock bay #2"
+        },
+        {
+          "name": "magnetic_dock_locator_pin_3",
+          "subsystem": "tool_dock",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 502.65,
+          "est_mass_kg": 0.0039,
+          "description": "Kinematic alignment dowel pin on magnetic tool dock bay #3"
+        },
+        {
           "name": "magnetic_dock_socket_1",
           "subsystem": "tool_dock",
           "category": "printable-study",
@@ -3166,12 +3529,12 @@
         ]
       },
       "mass_summary": {
-        "part_count": 114,
+        "part_count": 131,
         "printable_part_count": 35,
-        "total_estimated_mass_kg": 393.87,
+        "total_estimated_mass_kg": 399.945,
         "moving_estimated_mass_kg": 110.626,
-        "overhead_moving_mass_kg": 50.804,
-        "mjcf_total_estimated_mass_kg": 393.87
+        "overhead_moving_mass_kg": 53.744,
+        "mjcf_total_estimated_mass_kg": 399.945
       },
       "dof": {
         "active_dof": 5,
@@ -3341,6 +3704,182 @@
           "volume_mm3": 12787538.74,
           "est_mass_kg": 14.322,
           "description": "Anti-slip circular commercial carousel perimeter floor base ring"
+        },
+        {
+          "name": "rotary_thrust_pedestal_1",
+          "subsystem": "carousel_base",
+          "category": "stock",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 243808.8,
+          "est_mass_kg": 0.6583,
+          "description": "Peripheral rotary deck thrust-roller support stanchion #1"
+        },
+        {
+          "name": "rotary_thrust_pedestal_2",
+          "subsystem": "carousel_base",
+          "category": "stock",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 243808.8,
+          "est_mass_kg": 0.6583,
+          "description": "Peripheral rotary deck thrust-roller support stanchion #2"
+        },
+        {
+          "name": "rotary_thrust_pedestal_3",
+          "subsystem": "carousel_base",
+          "category": "stock",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 243808.8,
+          "est_mass_kg": 0.6583,
+          "description": "Peripheral rotary deck thrust-roller support stanchion #3"
+        },
+        {
+          "name": "rotary_thrust_pedestal_4",
+          "subsystem": "carousel_base",
+          "category": "stock",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 243808.8,
+          "est_mass_kg": 0.6583,
+          "description": "Peripheral rotary deck thrust-roller support stanchion #4"
+        },
+        {
+          "name": "rotary_thrust_pedestal_5",
+          "subsystem": "carousel_base",
+          "category": "stock",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 243808.8,
+          "est_mass_kg": 0.6583,
+          "description": "Peripheral rotary deck thrust-roller support stanchion #5"
+        },
+        {
+          "name": "rotary_thrust_pedestal_6",
+          "subsystem": "carousel_base",
+          "category": "stock",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 243808.8,
+          "est_mass_kg": 0.6583,
+          "description": "Peripheral rotary deck thrust-roller support stanchion #6"
+        },
+        {
+          "name": "rotary_thrust_pedestal_7",
+          "subsystem": "carousel_base",
+          "category": "stock",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 243808.8,
+          "est_mass_kg": 0.6583,
+          "description": "Peripheral rotary deck thrust-roller support stanchion #7"
+        },
+        {
+          "name": "rotary_thrust_pedestal_8",
+          "subsystem": "carousel_base",
+          "category": "stock",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 243808.8,
+          "est_mass_kg": 0.6583,
+          "description": "Peripheral rotary deck thrust-roller support stanchion #8"
+        },
+        {
+          "name": "rotary_thrust_roller_1",
+          "subsystem": "carousel_base",
+          "category": "cots-hardware",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 25421.77,
+          "est_mass_kg": 0.0358,
+          "description": "Peripheral POM thrust support caster roller under rotary table #1"
+        },
+        {
+          "name": "rotary_thrust_roller_2",
+          "subsystem": "carousel_base",
+          "category": "cots-hardware",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 25421.77,
+          "est_mass_kg": 0.0358,
+          "description": "Peripheral POM thrust support caster roller under rotary table #2"
+        },
+        {
+          "name": "rotary_thrust_roller_3",
+          "subsystem": "carousel_base",
+          "category": "cots-hardware",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 25421.77,
+          "est_mass_kg": 0.0358,
+          "description": "Peripheral POM thrust support caster roller under rotary table #3"
+        },
+        {
+          "name": "rotary_thrust_roller_4",
+          "subsystem": "carousel_base",
+          "category": "cots-hardware",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 25421.77,
+          "est_mass_kg": 0.0358,
+          "description": "Peripheral POM thrust support caster roller under rotary table #4"
+        },
+        {
+          "name": "rotary_thrust_roller_5",
+          "subsystem": "carousel_base",
+          "category": "cots-hardware",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 25421.77,
+          "est_mass_kg": 0.0358,
+          "description": "Peripheral POM thrust support caster roller under rotary table #5"
+        },
+        {
+          "name": "rotary_thrust_roller_6",
+          "subsystem": "carousel_base",
+          "category": "cots-hardware",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 25421.77,
+          "est_mass_kg": 0.0358,
+          "description": "Peripheral POM thrust support caster roller under rotary table #6"
+        },
+        {
+          "name": "rotary_thrust_roller_7",
+          "subsystem": "carousel_base",
+          "category": "cots-hardware",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 25421.77,
+          "est_mass_kg": 0.0358,
+          "description": "Peripheral POM thrust support caster roller under rotary table #7"
+        },
+        {
+          "name": "rotary_thrust_roller_8",
+          "subsystem": "carousel_base",
+          "category": "cots-hardware",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 25421.77,
+          "est_mass_kg": 0.0358,
+          "description": "Peripheral POM thrust support caster roller under rotary table #8"
         },
         {
           "name": "slewing_support_arm_1",
@@ -3704,6 +4243,17 @@
           "volume_mm3": 775533.84,
           "est_mass_kg": 1.0935,
           "description": "4-slot Geneva indexing wheel (C=190 mm, 75% dwell)"
+        },
+        {
+          "name": "geneva_drive_base_flange",
+          "subsystem": "geneva_drive",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 66462.09,
+          "est_mass_kg": 0.5217,
+          "description": "Bolted Geneva gearbox mounting flange ring anchored to base plinth"
         },
         {
           "name": "geneva_drive_crank_arm",
@@ -4605,12 +5155,12 @@
         ]
       },
       "mass_summary": {
-        "part_count": 63,
+        "part_count": 69,
         "printable_part_count": 16,
-        "total_estimated_mass_kg": 41.896,
+        "total_estimated_mass_kg": 44.431,
         "moving_estimated_mass_kg": 9.565,
         "overhead_moving_mass_kg": 0.713,
-        "mjcf_total_estimated_mass_kg": 41.896
+        "mjcf_total_estimated_mass_kg": 44.431
       },
       "dof": {
         "active_dof": 4,
@@ -4784,6 +5334,17 @@
           "description": "SCARA elbow pivot pin"
         },
         {
+          "name": "assist_arm_lift_nema17_motor",
+          "subsystem": "assist_arm",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 47556.16,
+          "est_mass_kg": 0.3733,
+          "description": "Wall-cabinet NEMA-17 vertical lift drive motor below assist-arm shaft"
+        },
+        {
           "name": "assist_arm_link1",
           "subsystem": "assist_arm",
           "category": "fabricated-study",
@@ -4837,6 +5398,17 @@
           "volume_mm3": 20127.14,
           "est_mass_kg": 0.0256,
           "description": "Assist arm vertical shaft support (top)"
+        },
+        {
+          "name": "assist_arm_shaft_stop_collar",
+          "subsystem": "assist_arm",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 3257.44,
+          "est_mass_kg": 0.0256,
+          "description": "Clamped lower vertical travel hard-stop collar on assist-arm shaft"
         },
         {
           "name": "assist_arm_shoulder_pin",
@@ -4971,6 +5543,17 @@
           "description": "Gas strut clevis mount stud (table_stud)"
         },
         {
+          "name": "gas_strut_left_wall_clevis_collar",
+          "subsystem": "mechanisms",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 2490.91,
+          "est_mass_kg": 0.0196,
+          "description": "Gas strut wall-side flanged clevis anchor collar (left)"
+        },
+        {
           "name": "gas_strut_left_wall_standoff",
           "subsystem": "mechanisms",
           "category": "fabricated-study",
@@ -5024,6 +5607,17 @@
           "volume_mm3": 2123.72,
           "est_mass_kg": 0.0167,
           "description": "Gas strut clevis mount stud (table_stud)"
+        },
+        {
+          "name": "gas_strut_right_wall_clevis_collar",
+          "subsystem": "mechanisms",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 2490.91,
+          "est_mass_kg": 0.0196,
+          "description": "Gas strut wall-side flanged clevis anchor collar (right)"
         },
         {
           "name": "gas_strut_right_wall_standoff",
@@ -5268,6 +5862,28 @@
           "description": "Slim hollow aluminum cabinet top cap"
         },
         {
+          "name": "wall_french_cleat_lower",
+          "subsystem": "wall_cabinet",
+          "category": "fabricated-study",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 388329.6,
+          "est_mass_kg": 1.0485,
+          "description": "Wall-stud French-cleat structural anchor bar (lower)"
+        },
+        {
+          "name": "wall_french_cleat_upper",
+          "subsystem": "wall_cabinet",
+          "category": "fabricated-study",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 388329.6,
+          "est_mass_kg": 1.0485,
+          "description": "Wall-stud French-cleat structural anchor bar (upper)"
+        },
+        {
           "name": "wall_vertical_rail_left",
           "subsystem": "wall_cabinet",
           "category": "stock",
@@ -5465,43 +6081,43 @@
         "min_mm": [
           -395.0,
           -179.2,
-          2.2708
+          2.3
         ],
         "max_mm": [
           395.0,
           280.1425,
-          1136.8455
+          1143.7043
         ],
         "size_mm": [
           790.0,
           459.3425,
-          1134.5747
+          1141.4043
         ]
       },
       "nominal_bounds_mm": {
         "min_mm": [
-          -269.0,
+          -279.2,
           -179.2,
-          2.4708
+          2.1
         ],
         "max_mm": [
-          269.0,
-          180.2107,
+          276.2,
+          180.2,
           215.8
         ],
         "size_mm": [
-          538.0,
-          359.4107,
-          213.3292
+          555.4,
+          359.4,
+          213.7
         ]
       },
       "mass_summary": {
-        "part_count": 46,
-        "printable_part_count": 6,
-        "total_estimated_mass_kg": 12.141,
-        "moving_estimated_mass_kg": 12.141,
-        "overhead_moving_mass_kg": 0.425,
-        "mjcf_total_estimated_mass_kg": 12.141
+        "part_count": 59,
+        "printable_part_count": 11,
+        "total_estimated_mass_kg": 12.216,
+        "moving_estimated_mass_kg": 12.216,
+        "overhead_moving_mass_kg": 0.433,
+        "mjcf_total_estimated_mass_kg": 12.216
       },
       "dof": {
         "active_dof": 4,
@@ -5511,7 +6127,7 @@
       },
       "keepout": {
         "samples_evaluated": 16,
-        "min_moving_clearance_mm": 2.2091,
+        "min_moving_clearance_mm": 2.1,
         "min_keepout_margin_mm": 4.0,
         "worst_clearances": [
           {
@@ -5543,7 +6159,7 @@
       "kinematic_highlights": [
         {
           "label": "Stowed Carry-On Box",
-          "value": "538 x 359 x 213 mm"
+          "value": "555 x 359 x 214 mm"
         },
         {
           "label": "Deployed Floor Zmin",
@@ -5736,6 +6352,28 @@
           "description": "Downward-facing compact compliant silicone wiping roller on travel arm head"
         },
         {
+          "name": "assist_arm_wipe_spool_supply",
+          "subsystem": "assist_arm",
+          "category": "printable-study",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "volume_mm3": 3040.06,
+          "est_mass_kg": 0.0043,
+          "description": "Compact travel wipe-web cartridge supply spool"
+        },
+        {
+          "name": "assist_arm_wipe_spool_takeup",
+          "subsystem": "assist_arm",
+          "category": "printable-study",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "volume_mm3": 3040.06,
+          "est_mass_kg": 0.0043,
+          "description": "Compact travel wipe-web cartridge takeup spool"
+        },
+        {
           "name": "suitcase_center_pad",
           "subsystem": "bed_and_bolsters",
           "category": "elastomer-study",
@@ -5857,6 +6495,28 @@
           "description": "Hinged carry-on clamshell upper lid (open=0.0 deg)"
         },
         {
+          "name": "suitcase_lid_latch_keeper_left",
+          "subsystem": "suitcase_lid",
+          "category": "printable-study",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "volume_mm3": 2856.0,
+          "est_mass_kg": 0.004,
+          "description": "Suitcase lid front latch catch keeper (left)"
+        },
+        {
+          "name": "suitcase_lid_latch_keeper_right",
+          "subsystem": "suitcase_lid",
+          "category": "printable-study",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "volume_mm3": 2856.0,
+          "est_mass_kg": 0.004,
+          "description": "Suitcase lid front latch catch keeper (right)"
+        },
+        {
           "name": "suitcase_front_carry_handle",
           "subsystem": "suitcase_shell",
           "category": "printable-study",
@@ -5899,6 +6559,61 @@
           "volume_mm3": 2765536.0,
           "est_mass_kg": 3.5122,
           "description": "Carry-on hard-shell lower suitcase body (538x342x112 mm)"
+        },
+        {
+          "name": "suitcase_luggage_wheel_front",
+          "subsystem": "suitcase_shell",
+          "category": "cots-hardware",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": false,
+          "volume_mm3": 8042.48,
+          "est_mass_kg": 0.0113,
+          "description": "Flush carry-on luggage rolling caster wheel (front, clear of wing slot)"
+        },
+        {
+          "name": "suitcase_luggage_wheel_rear",
+          "subsystem": "suitcase_shell",
+          "category": "cots-hardware",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": false,
+          "volume_mm3": 8042.48,
+          "est_mass_kg": 0.0113,
+          "description": "Flush carry-on luggage rolling caster wheel (rear, clear of wing slot)"
+        },
+        {
+          "name": "suitcase_pull_handle_grip",
+          "subsystem": "suitcase_shell",
+          "category": "printable-study",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "volume_mm3": 9166.5,
+          "est_mass_kg": 0.0129,
+          "description": "Flush retractable carry-on luggage pull-handle grip bar"
+        },
+        {
+          "name": "suitcase_pull_handle_rail_front",
+          "subsystem": "suitcase_shell",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "volume_mm3": 2520.0,
+          "est_mass_kg": 0.0068,
+          "description": "Retractable carry-on luggage handle side rail (front)"
+        },
+        {
+          "name": "suitcase_pull_handle_rail_rear",
+          "subsystem": "suitcase_shell",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "volume_mm3": 2520.0,
+          "est_mass_kg": 0.0068,
+          "description": "Retractable carry-on luggage handle side rail (rear)"
         },
         {
           "name": "leg_inner_rod_left_front",
@@ -6121,6 +6836,50 @@
           "description": "Non-slip telescoping leg foot pad (right_rear, zero floor clipping)"
         },
         {
+          "name": "leg_telescoping_lock_collar_left_front",
+          "subsystem": "telescoping_legs",
+          "category": "cots-hardware",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": false,
+          "volume_mm3": 1727.18,
+          "est_mass_kg": 0.0024,
+          "description": "Spring-detent telescoping leg twist-lock collar (left_front)"
+        },
+        {
+          "name": "leg_telescoping_lock_collar_left_rear",
+          "subsystem": "telescoping_legs",
+          "category": "cots-hardware",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": false,
+          "volume_mm3": 1727.18,
+          "est_mass_kg": 0.0024,
+          "description": "Spring-detent telescoping leg twist-lock collar (left_rear)"
+        },
+        {
+          "name": "leg_telescoping_lock_collar_right_front",
+          "subsystem": "telescoping_legs",
+          "category": "cots-hardware",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": false,
+          "volume_mm3": 1727.18,
+          "est_mass_kg": 0.0024,
+          "description": "Spring-detent telescoping leg twist-lock collar (right_front)"
+        },
+        {
+          "name": "leg_telescoping_lock_collar_right_rear",
+          "subsystem": "telescoping_legs",
+          "category": "cots-hardware",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": false,
+          "volume_mm3": 1727.18,
+          "est_mass_kg": 0.0024,
+          "description": "Spring-detent telescoping leg twist-lock collar (right_rear)"
+        },
+        {
           "name": "leg_upper_tube_left_front",
           "subsystem": "telescoping_legs",
           "category": "stock",
@@ -6185,44 +6944,44 @@
       "bounds_mm": {
         "min_mm": [
           -1540.2,
-          -470.0548,
-          -0.0731
+          -470.0,
+          -0.0
         ],
         "max_mm": [
           1540.2,
-          470.0548,
-          1691.0
+          470.0,
+          1716.4
         ],
         "size_mm": [
           3080.4,
-          940.1096,
-          1691.0731
+          940.0,
+          1716.4
         ]
       },
       "nominal_bounds_mm": {
         "min_mm": [
           -1540.2,
-          -470.0548,
-          -0.0731
+          -470.0,
+          -0.0
         ],
         "max_mm": [
           1540.2,
-          470.0548,
-          1691.0
+          470.0,
+          1716.4
         ],
         "size_mm": [
           3080.4,
-          940.1096,
-          1691.0731
+          940.0,
+          1716.4
         ]
       },
       "mass_summary": {
-        "part_count": 114,
+        "part_count": 122,
         "printable_part_count": 27,
-        "total_estimated_mass_kg": 166.43,
+        "total_estimated_mass_kg": 167.76,
         "moving_estimated_mass_kg": 6.859,
         "overhead_moving_mass_kg": 6.859,
-        "mjcf_total_estimated_mass_kg": 166.43
+        "mjcf_total_estimated_mass_kg": 167.76
       },
       "dof": {
         "active_dof": 4,
@@ -7032,6 +7791,72 @@
           "description": "MultiBay shared overhead gantry column (right)"
         },
         {
+          "name": "overhead_rail_drive_motor",
+          "subsystem": "overhead_rail",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 159854.33,
+          "est_mass_kg": 1.2549,
+          "description": "Shared overhead linear rail NEMA-23 belt transfer drive motor"
+        },
+        {
+          "name": "overhead_rail_drive_pulley",
+          "subsystem": "overhead_rail",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 8140.75,
+          "est_mass_kg": 0.022,
+          "description": "Flanged GT2 overhead rail belt drive timing pulley"
+        },
+        {
+          "name": "overhead_rail_end_bumper_front_left",
+          "subsystem": "overhead_rail",
+          "category": "elastomer-study",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 5138.39,
+          "est_mass_kg": 0.0058,
+          "description": "Elastomer carriage travel end-stop bumper collar (front_left)"
+        },
+        {
+          "name": "overhead_rail_end_bumper_front_right",
+          "subsystem": "overhead_rail",
+          "category": "elastomer-study",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 5138.39,
+          "est_mass_kg": 0.0058,
+          "description": "Elastomer carriage travel end-stop bumper collar (front_right)"
+        },
+        {
+          "name": "overhead_rail_end_bumper_rear_left",
+          "subsystem": "overhead_rail",
+          "category": "elastomer-study",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 5138.39,
+          "est_mass_kg": 0.0058,
+          "description": "Elastomer carriage travel end-stop bumper collar (rear_left)"
+        },
+        {
+          "name": "overhead_rail_end_bumper_rear_right",
+          "subsystem": "overhead_rail",
+          "category": "elastomer-study",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 5138.39,
+          "est_mass_kg": 0.0058,
+          "description": "Elastomer carriage travel end-stop bumper collar (rear_right)"
+        },
+        {
           "name": "overhead_rail_endblock_front_left",
           "subsystem": "overhead_rail",
           "category": "printable-study",
@@ -7074,6 +7899,28 @@
           "volume_mm3": 28558.05,
           "est_mass_kg": 0.0363,
           "description": "Overhead rail end support block (rear_right)"
+        },
+        {
+          "name": "overhead_rail_idler_pin",
+          "subsystem": "overhead_rail",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 1105.84,
+          "est_mass_kg": 0.0087,
+          "description": "Overhead rail return idler pulley steel axle stud"
+        },
+        {
+          "name": "overhead_rail_idler_pulley",
+          "subsystem": "overhead_rail",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 8140.75,
+          "est_mass_kg": 0.022,
+          "description": "Flanged GT2 overhead rail belt return idler pulley"
         },
         {
           "name": "shared_overhead_rail_front",
@@ -7613,8 +8460,8 @@
       "bounds_mm": {
         "min_mm": [
           -510.0,
-          -379.2268,
-          -0.0585
+          -379.2,
+          -0.0
         ],
         "max_mm": [
           510.0,
@@ -7623,15 +8470,15 @@
         ],
         "size_mm": [
           1020.0,
-          846.6268,
-          1066.0585
+          846.6,
+          1066.0
         ]
       },
       "nominal_bounds_mm": {
         "min_mm": [
           -510.0,
-          -379.2268,
-          -0.0585
+          -379.2,
+          -0.0
         ],
         "max_mm": [
           510.0,
@@ -7640,17 +8487,17 @@
         ],
         "size_mm": [
           1020.0,
-          846.6268,
-          1066.0585
+          846.6,
+          1066.0
         ]
       },
       "mass_summary": {
-        "part_count": 99,
+        "part_count": 104,
         "printable_part_count": 28,
-        "total_estimated_mass_kg": 41.495,
+        "total_estimated_mass_kg": 41.577,
         "moving_estimated_mass_kg": 2.446,
         "overhead_moving_mass_kg": 0.0,
-        "mjcf_total_estimated_mass_kg": 41.495
+        "mjcf_total_estimated_mass_kg": 41.577
       },
       "dof": {
         "active_dof": 0,
@@ -7818,6 +8665,17 @@
           "description": "Hollow flanged low-friction conveyor belt support pan"
         },
         {
+          "name": "conveyor_pawl_torsion_spring",
+          "subsystem": "conveyor_bed",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 1005.06,
+          "est_mass_kg": 0.0079,
+          "description": "Coaxial torsion return spring biasing anti-reverse ratchet pawl onto teeth"
+        },
+        {
           "name": "conveyor_roller_left_idler",
           "subsystem": "conveyor_bed",
           "category": "fabricated-study",
@@ -7827,6 +8685,50 @@
           "volume_mm3": 191514.32,
           "est_mass_kg": 0.5171,
           "description": "Hollow conveyor belt roller drum (left_idler, D=28 mm)"
+        },
+        {
+          "name": "conveyor_roller_pillow_cap_left_idler_front",
+          "subsystem": "conveyor_bed",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 2342.06,
+          "est_mass_kg": 0.0184,
+          "description": "Flanged bronze/steel conveyor axle bearing cap (left_idler_front)"
+        },
+        {
+          "name": "conveyor_roller_pillow_cap_left_idler_rear",
+          "subsystem": "conveyor_bed",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 2342.06,
+          "est_mass_kg": 0.0184,
+          "description": "Flanged bronze/steel conveyor axle bearing cap (left_idler_rear)"
+        },
+        {
+          "name": "conveyor_roller_pillow_cap_right_drive_front",
+          "subsystem": "conveyor_bed",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 2342.06,
+          "est_mass_kg": 0.0184,
+          "description": "Flanged bronze/steel conveyor axle bearing cap (right_drive_front)"
+        },
+        {
+          "name": "conveyor_roller_pillow_cap_right_drive_rear",
+          "subsystem": "conveyor_bed",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 2342.06,
+          "est_mass_kg": 0.0184,
+          "description": "Flanged bronze/steel conveyor axle bearing cap (right_drive_rear)"
         },
         {
           "name": "conveyor_roller_right_drive",
@@ -8926,12 +9828,12 @@
         ]
       },
       "mass_summary": {
-        "part_count": 107,
+        "part_count": 113,
         "printable_part_count": 22,
-        "total_estimated_mass_kg": 76.342,
+        "total_estimated_mass_kg": 78.022,
         "moving_estimated_mass_kg": 18.986,
         "overhead_moving_mass_kg": 11.975,
-        "mjcf_total_estimated_mass_kg": 76.342
+        "mjcf_total_estimated_mass_kg": 78.022
       },
       "dof": {
         "active_dof": 6,
@@ -9124,6 +10026,28 @@
           "volume_mm3": 24702.76,
           "est_mass_kg": 0.0667,
           "description": "Rear counterbalanced canopy hinge pillow block (right)"
+        },
+        {
+          "name": "canopy_hinge_bushing_left",
+          "subsystem": "canopy",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 2342.06,
+          "est_mass_kg": 0.0184,
+          "description": "Outboard flanged bronze canopy hinge sleeve bushing (left)"
+        },
+        {
+          "name": "canopy_hinge_bushing_right",
+          "subsystem": "canopy",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 2342.06,
+          "est_mass_kg": 0.0184,
+          "description": "Outboard flanged bronze canopy hinge sleeve bushing (right)"
         },
         {
           "name": "canopy_hinge_shaft",
@@ -10083,6 +11007,50 @@
           "description": "Continuous tubular-liner twist-seal cassette ring"
         },
         {
+          "name": "cont_front_winch_motor_plate",
+          "subsystem": "pod_pedestal",
+          "category": "fabricated-study",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 30242.97,
+          "est_mass_kg": 0.0817,
+          "description": "Under-deck pilot-bored continuum tendon winch motor flange (cont_front)"
+        },
+        {
+          "name": "cont_front_winch_nema17_motor",
+          "subsystem": "pod_pedestal",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 94246.75,
+          "est_mass_kg": 0.7398,
+          "description": "Under-deck NEMA-17 antagonistic tendon winch drive motor (cont_front)"
+        },
+        {
+          "name": "cont_rear_winch_motor_plate",
+          "subsystem": "pod_pedestal",
+          "category": "fabricated-study",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 30242.97,
+          "est_mass_kg": 0.0817,
+          "description": "Under-deck pilot-bored continuum tendon winch motor flange (cont_rear)"
+        },
+        {
+          "name": "cont_rear_winch_nema17_motor",
+          "subsystem": "pod_pedestal",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 94246.75,
+          "est_mass_kg": 0.7398,
+          "description": "Under-deck NEMA-17 antagonistic tendon winch drive motor (cont_rear)"
+        },
+        {
           "name": "neopod_collar_accent_ring",
           "subsystem": "pod_pedestal",
           "category": "fabricated-study",
@@ -10268,8 +11236,8 @@
       "bounds_mm": {
         "min_mm": [
           -1560.0,
-          -621.2585,
-          -0.0682
+          -621.2,
+          -0.0
         ],
         "max_mm": [
           1870.0,
@@ -10278,15 +11246,15 @@
         ],
         "size_mm": [
           3430.0,
-          1346.4585,
-          1586.2682
+          1346.4,
+          1586.2
         ]
       },
       "nominal_bounds_mm": {
         "min_mm": [
           -1560.0,
-          -621.2585,
-          -0.0682
+          -621.2,
+          -0.0
         ],
         "max_mm": [
           1870.0,
@@ -10295,17 +11263,17 @@
         ],
         "size_mm": [
           3430.0,
-          1346.4585,
-          1586.2682
+          1346.4,
+          1586.2
         ]
       },
       "mass_summary": {
-        "part_count": 129,
+        "part_count": 138,
         "printable_part_count": 33,
-        "total_estimated_mass_kg": 153.592,
+        "total_estimated_mass_kg": 159.309,
         "moving_estimated_mass_kg": 16.254,
         "overhead_moving_mass_kg": 7.118,
-        "mjcf_total_estimated_mass_kg": 153.592
+        "mjcf_total_estimated_mass_kg": 159.309
       },
       "dof": {
         "active_dof": 5,
@@ -10719,6 +11687,61 @@
           "description": "Arch 4 standard-tabbed compliant clamp (b)"
         },
         {
+          "name": "conveyor_drive_motor_bracket",
+          "subsystem": "conveyor_frame",
+          "category": "fabricated-study",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 31680.0,
+          "est_mass_kg": 0.2487,
+          "description": "Conveyor roller drive motor mounting plate bolted under rear side rail"
+        },
+        {
+          "name": "conveyor_drive_nema23_motor",
+          "subsystem": "conveyor_frame",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 210887.18,
+          "est_mass_kg": 1.6555,
+          "description": "Conveyor roller-bed NEMA-23 transfer drive motor"
+        },
+        {
+          "name": "conveyor_drive_timing_pulley",
+          "subsystem": "conveyor_frame",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 10630.08,
+          "est_mass_kg": 0.0287,
+          "description": "Flanged HTD conveyor roller drive timing pulley"
+        },
+        {
+          "name": "conveyor_roller_bearing_strip_front",
+          "subsystem": "conveyor_frame",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 624000.0,
+          "est_mass_kg": 1.6848,
+          "description": "Conveyor roller-axle outer bearing retainer strip (front)"
+        },
+        {
+          "name": "conveyor_roller_bearing_strip_rear",
+          "subsystem": "conveyor_frame",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 624000.0,
+          "est_mass_kg": 1.6848,
+          "description": "Conveyor roller-axle outer bearing retainer strip (rear)"
+        },
+        {
           "name": "conveyor_side_rail_front",
           "subsystem": "conveyor_frame",
           "category": "stock",
@@ -10739,6 +11762,50 @@
           "volume_mm3": 1769040.0,
           "est_mass_kg": 4.7764,
           "description": "Full-length 3120 mm conveyor side bed rail (rear)"
+        },
+        {
+          "name": "pallet_lateral_guide_front_1",
+          "subsystem": "conveyor_frame",
+          "category": "cots-hardware",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 73440.0,
+          "est_mass_kg": 0.1036,
+          "description": "POM lateral pallet tracking guide rail mounted on conveyor side beam (front_1)"
+        },
+        {
+          "name": "pallet_lateral_guide_front_2",
+          "subsystem": "conveyor_frame",
+          "category": "cots-hardware",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 73440.0,
+          "est_mass_kg": 0.1036,
+          "description": "POM lateral pallet tracking guide rail mounted on conveyor side beam (front_2)"
+        },
+        {
+          "name": "pallet_lateral_guide_rear_1",
+          "subsystem": "conveyor_frame",
+          "category": "cots-hardware",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 73440.0,
+          "est_mass_kg": 0.1036,
+          "description": "POM lateral pallet tracking guide rail mounted on conveyor side beam (rear_1)"
+        },
+        {
+          "name": "pallet_lateral_guide_rear_2",
+          "subsystem": "conveyor_frame",
+          "category": "cots-hardware",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 73440.0,
+          "est_mass_kg": 0.1036,
+          "description": "POM lateral pallet tracking guide rail mounted on conveyor side beam (rear_2)"
         },
         {
           "name": "tunnel_foot_1_front",
@@ -11883,44 +12950,44 @@
       "bounds_mm": {
         "min_mm": [
           -650.5,
-          -320.5511,
-          -0.0682
+          -320.5,
+          -0.0
         ],
         "max_mm": [
-          650.5682,
-          320.5511,
+          650.5,
+          320.5,
           968.0
         ],
         "size_mm": [
-          1301.0682,
-          641.1023,
-          968.0682
+          1301.0,
+          641.0,
+          968.0
         ]
       },
       "nominal_bounds_mm": {
         "min_mm": [
           -650.5,
-          -320.5511,
-          -0.0682
+          -320.5,
+          -0.0
         ],
         "max_mm": [
-          650.5682,
-          320.5511,
+          650.5,
+          320.5,
           968.0
         ],
         "size_mm": [
-          1301.0682,
-          641.1023,
-          968.0682
+          1301.0,
+          641.0,
+          968.0
         ]
       },
       "mass_summary": {
-        "part_count": 131,
+        "part_count": 145,
         "printable_part_count": 43,
-        "total_estimated_mass_kg": 69.722,
+        "total_estimated_mass_kg": 72.471,
         "moving_estimated_mass_kg": 12.42,
         "overhead_moving_mass_kg": 0.0,
-        "mjcf_total_estimated_mass_kg": 69.722
+        "mjcf_total_estimated_mass_kg": 72.471
       },
       "dof": {
         "active_dof": 5,
@@ -11930,7 +12997,7 @@
       },
       "keepout": {
         "samples_evaluated": 16,
-        "min_moving_clearance_mm": 3.0067,
+        "min_moving_clearance_mm": 2.4,
         "min_keepout_margin_mm": 5.0,
         "worst_clearances": [
           {
@@ -12968,9 +14035,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 193536.0,
-          "est_mass_kg": 0.5225,
-          "description": "Under-aperture vertical lift actuator housing (front)"
+          "volume_mm3": 178757.95,
+          "est_mass_kg": 0.4826,
+          "description": "Bored under-aperture vertical lift actuator housing (front)"
         },
         {
           "name": "elevator_base_pedestal_rear",
@@ -12979,9 +14046,9 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 193536.0,
-          "est_mass_kg": 0.5225,
-          "description": "Under-aperture vertical lift actuator housing (rear)"
+          "volume_mm3": 178757.95,
+          "est_mass_kg": 0.4826,
+          "description": "Bored under-aperture vertical lift actuator housing (rear)"
         },
         {
           "name": "elevator_guide_cylinder_front",
@@ -13004,6 +14071,28 @@
           "volume_mm3": 78670.51,
           "est_mass_kg": 0.2124,
           "description": "Stationary telescoping elevator guide barrel keeping plunger continuously engaged (rear)"
+        },
+        {
+          "name": "elevator_guide_flange_bushing_front",
+          "subsystem": "underbed_elevator",
+          "category": "cots-hardware",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 11671.33,
+          "est_mass_kg": 0.0165,
+          "description": "Top flanged linear guide bushing collar on elevator barrel (front)"
+        },
+        {
+          "name": "elevator_guide_flange_bushing_rear",
+          "subsystem": "underbed_elevator",
+          "category": "cots-hardware",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 11671.33,
+          "est_mass_kg": 0.0165,
+          "description": "Top flanged linear guide bushing collar on elevator barrel (rear)"
         },
         {
           "name": "elevator_lift_column_front",
@@ -13059,6 +14148,28 @@
           "volume_mm3": 165000.0,
           "est_mass_kg": 0.4455,
           "description": "Under-aperture elevator cross support (right)"
+        },
+        {
+          "name": "elevator_nema17_drive_front",
+          "subsystem": "underbed_elevator",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 94586.04,
+          "est_mass_kg": 0.7425,
+          "description": "Under-pedestal NEMA-17 lift drive motor coupled into bored actuator housing (front)"
+        },
+        {
+          "name": "elevator_nema17_drive_rear",
+          "subsystem": "underbed_elevator",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 94586.04,
+          "est_mass_kg": 0.7425,
+          "description": "Under-pedestal NEMA-17 lift drive motor coupled into bored actuator housing (rear)"
         },
         {
           "name": "shuttle_bay_cleat_1_front",
@@ -13149,6 +14260,39 @@
           "description": "Low-friction POM linear bearing block (rear_right)"
         },
         {
+          "name": "shuttle_drive_motor_bracket",
+          "subsystem": "underbed_shuttle",
+          "category": "fabricated-study",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 22692.32,
+          "est_mass_kg": 0.0613,
+          "description": "Shuttle NEMA-23 drive motor mounting bracket bolted to left rail crossbeam"
+        },
+        {
+          "name": "shuttle_drive_nema23_motor",
+          "subsystem": "underbed_shuttle",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 121846.5,
+          "est_mass_kg": 0.9565,
+          "description": "Base-corridor NEMA-23 shuttle linear drive motor"
+        },
+        {
+          "name": "shuttle_drive_timing_pulley",
+          "subsystem": "underbed_shuttle",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 7034.91,
+          "est_mass_kg": 0.019,
+          "description": "Flanged GT2 shuttle drive timing pulley on NEMA-23 shaft"
+        },
+        {
           "name": "shuttle_end_tie_1",
           "subsystem": "underbed_shuttle",
           "category": "fabricated-study",
@@ -13171,6 +14315,39 @@
           "description": "Shuttle outer structural end tie bar #2"
         },
         {
+          "name": "shuttle_idler_axle_pin",
+          "subsystem": "underbed_shuttle",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 1407.43,
+          "est_mass_kg": 0.011,
+          "description": "8 mm steel axle pin for shuttle belt return idler pulley"
+        },
+        {
+          "name": "shuttle_idler_bracket",
+          "subsystem": "underbed_shuttle",
+          "category": "fabricated-study",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 24445.82,
+          "est_mass_kg": 0.066,
+          "description": "Shuttle return belt idler tension bracket bolted to right rail crossbeam"
+        },
+        {
+          "name": "shuttle_idler_timing_pulley",
+          "subsystem": "underbed_shuttle",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 7034.91,
+          "est_mass_kg": 0.019,
+          "description": "Flanged GT2 shuttle belt return idler pulley"
+        },
+        {
           "name": "shuttle_rail_front",
           "subsystem": "underbed_shuttle",
           "category": "stock",
@@ -13191,6 +14368,50 @@
           "volume_mm3": 458440.05,
           "est_mass_kg": 3.5988,
           "description": "Hardened 22 mm under-deck shuttle guide shaft (rear)"
+        },
+        {
+          "name": "shuttle_rail_stop_collar_front_left",
+          "subsystem": "underbed_shuttle",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 5680.31,
+          "est_mass_kg": 0.0446,
+          "description": "Clamped shaft end-stop retaining collar (front_left)"
+        },
+        {
+          "name": "shuttle_rail_stop_collar_front_right",
+          "subsystem": "underbed_shuttle",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 5680.31,
+          "est_mass_kg": 0.0446,
+          "description": "Clamped shaft end-stop retaining collar (front_right)"
+        },
+        {
+          "name": "shuttle_rail_stop_collar_rear_left",
+          "subsystem": "underbed_shuttle",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 5680.31,
+          "est_mass_kg": 0.0446,
+          "description": "Clamped shaft end-stop retaining collar (rear_left)"
+        },
+        {
+          "name": "shuttle_rail_stop_collar_rear_right",
+          "subsystem": "underbed_shuttle",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 5680.31,
+          "est_mass_kg": 0.0446,
+          "description": "Clamped shaft end-stop retaining collar (rear_right)"
         },
         {
           "name": "shuttle_rail_support_front_left",
@@ -13532,44 +14753,44 @@
       "bounds_mm": {
         "min_mm": [
           -540.5,
-          -340.5511,
-          -0.0682
+          -340.5,
+          -0.0
         ],
         "max_mm": [
-          540.5682,
-          340.5511,
-          1256.4292
+          540.5,
+          340.5,
+          1256.4
         ],
         "size_mm": [
-          1081.0682,
-          681.1023,
-          1256.4974
+          1081.0,
+          681.0,
+          1256.4
         ]
       },
       "nominal_bounds_mm": {
         "min_mm": [
           -540.5,
-          -340.5511,
-          -0.0682
+          -340.5,
+          -0.0
         ],
         "max_mm": [
-          540.5682,
-          340.5511,
-          1256.4292
+          540.5,
+          340.5,
+          1256.4
         ],
         "size_mm": [
-          1081.0682,
-          681.1023,
-          1256.4974
+          1081.0,
+          681.0,
+          1256.4
         ]
       },
       "mass_summary": {
-        "part_count": 81,
+        "part_count": 86,
         "printable_part_count": 19,
-        "total_estimated_mass_kg": 51.565,
+        "total_estimated_mass_kg": 49.692,
         "moving_estimated_mass_kg": 1.689,
         "overhead_moving_mass_kg": 1.689,
-        "mjcf_total_estimated_mass_kg": 51.565
+        "mjcf_total_estimated_mass_kg": 49.692
       },
       "dof": {
         "active_dof": 4,
@@ -14064,24 +15285,46 @@
         {
           "name": "base_5bar_motor_left",
           "subsystem": "parallel_drive_base",
-          "category": "purchased-envelope",
+          "category": "cots-hardware",
           "material": "steel",
           "moving": false,
           "printable": false,
-          "volume_mm3": 376832.0,
-          "est_mass_kg": 2.9581,
-          "description": "Base-mounted 5-bar parallel drive motor (left, anchored on lower shelf)"
+          "volume_mm3": 250583.61,
+          "est_mass_kg": 1.9671,
+          "description": "Base-mounted NEMA-23 5-bar parallel drive motor (left, anchored on lower shelf)"
+        },
+        {
+          "name": "base_5bar_motor_pulley_left",
+          "subsystem": "parallel_drive_base",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 13121.93,
+          "est_mass_kg": 0.0354,
+          "description": "Flanged base drive timing pulley on NEMA-23 shaft (left)"
+        },
+        {
+          "name": "base_5bar_motor_pulley_right",
+          "subsystem": "parallel_drive_base",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 13121.93,
+          "est_mass_kg": 0.0354,
+          "description": "Flanged base drive timing pulley on NEMA-23 shaft (right)"
         },
         {
           "name": "base_5bar_motor_right",
           "subsystem": "parallel_drive_base",
-          "category": "purchased-envelope",
+          "category": "cots-hardware",
           "material": "steel",
           "moving": false,
           "printable": false,
-          "volume_mm3": 376832.0,
-          "est_mass_kg": 2.9581,
-          "description": "Base-mounted 5-bar parallel drive motor (right, anchored on lower shelf)"
+          "volume_mm3": 250583.61,
+          "est_mass_kg": 1.9671,
+          "description": "Base-mounted NEMA-23 5-bar parallel drive motor (right, anchored on lower shelf)"
         },
         {
           "name": "five_bar_distal_left",
@@ -14211,8 +15454,8 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 137570.4,
-          "est_mass_kg": 0.3714,
+          "volume_mm3": 132739.2,
+          "est_mass_kg": 0.3584,
           "description": "Rear 5-bar parallel vertical drive mast (left)"
         },
         {
@@ -14222,8 +15465,8 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "volume_mm3": 137570.4,
-          "est_mass_kg": 0.3714,
+          "volume_mm3": 132739.2,
+          "est_mass_kg": 0.3584,
           "description": "Rear 5-bar parallel vertical drive mast (right)"
         },
         {
@@ -14236,6 +15479,28 @@
           "volume_mm3": 90619.2,
           "est_mass_kg": 0.2447,
           "description": "Rear 5-bar parallel structural tie bridge between drive masts"
+        },
+        {
+          "name": "parallel_shoulder_bearing_housing_left",
+          "subsystem": "parallel_frame",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 10718.23,
+          "est_mass_kg": 0.0289,
+          "description": "Flanged shoulder bearing housing seated atop rear drive mast (left)"
+        },
+        {
+          "name": "parallel_shoulder_bearing_housing_right",
+          "subsystem": "parallel_frame",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 10718.23,
+          "est_mass_kg": 0.0289,
+          "description": "Flanged shoulder bearing housing seated atop rear drive mast (right)"
         },
         {
           "name": "head_retract_elastomer_bumper",
@@ -14447,15 +15712,26 @@
           "description": "Low-pressure centrifugal air blower envelope for soft silicone hip-lift bladders"
         },
         {
+          "name": "pneumatic_manifold_quick_connect",
+          "subsystem": "pneumatic_bladders",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 5629.99,
+          "est_mass_kg": 0.0152,
+          "description": "Quick-disconnect pneumatic riser manifold coupler collar"
+        },
+        {
           "name": "relief_valve_calibrated_spring_cap",
           "subsystem": "pneumatic_bladders",
-          "category": "printable-study",
+          "category": "cots-hardware",
           "material": "pom_acetal",
           "moving": false,
           "printable": true,
-          "volume_mm3": 55292.03,
-          "est_mass_kg": 0.078,
-          "description": "Calibrated mechanical dead-weight / spring relief cap (<5 kPa vent envelope)"
+          "volume_mm3": 48734.52,
+          "est_mass_kg": 0.0687,
+          "description": "Calibrated mechanical dead-weight / spring relief valve body with hex cap and vent port (<5 kPa)"
         },
         {
           "name": "soft_pneumatic_hip_bladder_1",
@@ -14621,44 +15897,44 @@
       "bounds_mm": {
         "min_mm": [
           -520.5,
-          -320.5511,
-          -0.0682
+          -320.5,
+          -0.0
         ],
         "max_mm": [
-          520.5682,
+          520.5,
           613.3066,
-          1300.2123
+          1300.181
         ],
         "size_mm": [
-          1041.0682,
-          933.8578,
-          1300.2805
+          1041.0,
+          933.8066,
+          1300.181
         ]
       },
       "nominal_bounds_mm": {
         "min_mm": [
           -520.5,
-          -320.5511,
-          -0.0682
+          -320.5,
+          -0.0
         ],
         "max_mm": [
-          520.5682,
+          520.5,
           613.3066,
-          1300.2123
+          1300.181
         ],
         "size_mm": [
-          1041.0682,
-          933.8578,
-          1300.2805
+          1041.0,
+          933.8066,
+          1300.181
         ]
       },
       "mass_summary": {
-        "part_count": 81,
+        "part_count": 96,
         "printable_part_count": 26,
-        "total_estimated_mass_kg": 63.624,
+        "total_estimated_mass_kg": 67.301,
         "moving_estimated_mass_kg": 8.77,
         "overhead_moving_mass_kg": 4.446,
-        "mjcf_total_estimated_mass_kg": 63.624
+        "mjcf_total_estimated_mass_kg": 67.301
       },
       "dof": {
         "active_dof": 3,
@@ -14896,6 +16172,39 @@
           "description": "Steel rear orbital counterweight ensuring passive rear-detent retraction on power loss"
         },
         {
+          "name": "carm_orbital_drive_motor",
+          "subsystem": "carm_pedestal",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 210887.18,
+          "est_mass_kg": 1.6555,
+          "description": "Rear pedestal NEMA-23 orbital belt drive motor"
+        },
+        {
+          "name": "carm_orbital_drive_pulley",
+          "subsystem": "carm_pedestal",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 12081.5,
+          "est_mass_kg": 0.0326,
+          "description": "Flanged HTD drive timing pulley on pedestal orbital motor shaft"
+        },
+        {
+          "name": "carm_orbital_motor_bracket",
+          "subsystem": "carm_pedestal",
+          "category": "fabricated-study",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 20400.0,
+          "est_mass_kg": 0.1601,
+          "description": "Left-side pedestal NEMA-23 orbital drive motor mounting bracket"
+        },
+        {
           "name": "carm_pedestal_floor_plinth",
           "subsystem": "carm_pedestal",
           "category": "fabricated-study",
@@ -14905,6 +16214,28 @@
           "volume_mm3": 971123.13,
           "est_mass_kg": 7.6233,
           "description": "Weighted floor plinth tying stationary rear C-arm pedestal to table frame"
+        },
+        {
+          "name": "carm_pedestal_gusset_left",
+          "subsystem": "carm_pedestal",
+          "category": "fabricated-study",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 106560.0,
+          "est_mass_kg": 0.8365,
+          "description": "Pedestal column floor-plinth reinforcement gusset (left)"
+        },
+        {
+          "name": "carm_pedestal_gusset_right",
+          "subsystem": "carm_pedestal",
+          "category": "fabricated-study",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 106560.0,
+          "est_mass_kg": 0.8365,
+          "description": "Pedestal column floor-plinth reinforcement gusset (right)"
         },
         {
           "name": "carm_rear_park_detent_bumper",
@@ -14929,6 +16260,94 @@
           "description": "Single stationary rear pedestal column supporting orbital C-arm bearing"
         },
         {
+          "name": "carm_trunnion_bearing_cap_1_left",
+          "subsystem": "carm_pedestal",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 1361.88,
+          "est_mass_kg": 0.0107,
+          "description": "Trunnion guide roller outer bearing retaining cap #1 (left)"
+        },
+        {
+          "name": "carm_trunnion_bearing_cap_1_right",
+          "subsystem": "carm_pedestal",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 1361.88,
+          "est_mass_kg": 0.0107,
+          "description": "Trunnion guide roller outer bearing retaining cap #1 (right)"
+        },
+        {
+          "name": "carm_trunnion_bearing_cap_2_left",
+          "subsystem": "carm_pedestal",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 1361.88,
+          "est_mass_kg": 0.0107,
+          "description": "Trunnion guide roller outer bearing retaining cap #2 (left)"
+        },
+        {
+          "name": "carm_trunnion_bearing_cap_2_right",
+          "subsystem": "carm_pedestal",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 1361.88,
+          "est_mass_kg": 0.0107,
+          "description": "Trunnion guide roller outer bearing retaining cap #2 (right)"
+        },
+        {
+          "name": "carm_trunnion_bearing_cap_3_left",
+          "subsystem": "carm_pedestal",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 1361.88,
+          "est_mass_kg": 0.0107,
+          "description": "Trunnion guide roller outer bearing retaining cap #3 (left)"
+        },
+        {
+          "name": "carm_trunnion_bearing_cap_3_right",
+          "subsystem": "carm_pedestal",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 1361.88,
+          "est_mass_kg": 0.0107,
+          "description": "Trunnion guide roller outer bearing retaining cap #3 (right)"
+        },
+        {
+          "name": "carm_trunnion_bearing_cap_4_left",
+          "subsystem": "carm_pedestal",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 1361.88,
+          "est_mass_kg": 0.0107,
+          "description": "Trunnion guide roller outer bearing retaining cap #4 (left)"
+        },
+        {
+          "name": "carm_trunnion_bearing_cap_4_right",
+          "subsystem": "carm_pedestal",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 1361.88,
+          "est_mass_kg": 0.0107,
+          "description": "Trunnion guide roller outer bearing retaining cap #4 (right)"
+        },
+        {
           "name": "carm_trunnion_cheek_left",
           "subsystem": "carm_pedestal",
           "category": "fabricated-study",
@@ -14949,6 +16368,28 @@
           "volume_mm3": 130359.0,
           "est_mass_kg": 0.352,
           "description": "Stationary orbital C-arm roller bearing trunnion cheek (right)"
+        },
+        {
+          "name": "carm_trunnion_driven_pulley",
+          "subsystem": "carm_pedestal",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 22232.61,
+          "est_mass_kg": 0.06,
+          "description": "Flanged HTD driven timing pulley on C-arm trunnion housing"
+        },
+        {
+          "name": "carm_trunnion_pulley_boss",
+          "subsystem": "carm_pedestal",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 1256.64,
+          "est_mass_kg": 0.0099,
+          "description": "Trunnion orbital driven pulley stub shaft"
         },
         {
           "name": "carm_trunnion_roller_1",
@@ -15697,44 +17138,44 @@
       "bounds_mm": {
         "min_mm": [
           -440.0,
-          -262.2,
-          -0.0585
+          -263.3622,
+          -0.0
         ],
         "max_mm": [
           589.0,
-          262.2,
+          263.3622,
           336.0
         ],
         "size_mm": [
           1029.0,
-          524.4,
-          336.0585
+          526.7245,
+          336.0
         ]
       },
       "nominal_bounds_mm": {
         "min_mm": [
           -440.0,
-          -262.2,
-          -0.0585
+          -263.3622,
+          -0.0
         ],
         "max_mm": [
           589.0,
-          262.2,
+          263.3622,
           336.0
         ],
         "size_mm": [
           1029.0,
-          524.4,
-          336.0585
+          526.7245,
+          336.0
         ]
       },
       "mass_summary": {
-        "part_count": 70,
+        "part_count": 81,
         "printable_part_count": 26,
-        "total_estimated_mass_kg": 26.215,
+        "total_estimated_mass_kg": 26.644,
         "moving_estimated_mass_kg": 1.476,
         "overhead_moving_mass_kg": 0.0,
-        "mjcf_total_estimated_mass_kg": 26.215
+        "mjcf_total_estimated_mass_kg": 26.644
       },
       "dof": {
         "active_dof": 0,
@@ -16062,6 +17503,50 @@
           "description": "Under-deck stiffening rib beneath spring-loaded diaper wrap-wing cradle"
         },
         {
+          "name": "wrap_wing_torsion_spring_front",
+          "subsystem": "diaper_magazine_and_cradle",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 5510.08,
+          "est_mass_kg": 0.0433,
+          "description": "Calibrated <= 8.5 N wrap-wing torsion spring barrel (front)"
+        },
+        {
+          "name": "wrap_wing_torsion_spring_rear",
+          "subsystem": "diaper_magazine_and_cradle",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 5510.08,
+          "est_mass_kg": 0.0433,
+          "description": "Calibrated <= 8.5 N wrap-wing torsion spring barrel (rear)"
+        },
+        {
+          "name": "bowden_bulkhead_ferrule_lower",
+          "subsystem": "foot_treadle",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 3393.42,
+          "est_mass_kg": 0.0266,
+          "description": "Machined Bowden cable bulkhead retention ferrule (lower)"
+        },
+        {
+          "name": "bowden_bulkhead_ferrule_upper",
+          "subsystem": "foot_treadle",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 3393.42,
+          "est_mass_kg": 0.0266,
+          "description": "Machined Bowden cable bulkhead retention ferrule (upper)"
+        },
+        {
           "name": "bowden_cable_base_runner",
           "subsystem": "foot_treadle",
           "category": "stock",
@@ -16134,9 +17619,9 @@
           "material": "steel",
           "moving": false,
           "printable": false,
-          "volume_mm3": 4121.77,
-          "est_mass_kg": 0.0324,
-          "description": "8 mm foot treadle hinge shaft"
+          "volume_mm3": 4825.49,
+          "est_mass_kg": 0.0379,
+          "description": "8 mm foot treadle hinge shaft with extended return-spring arbor"
         },
         {
           "name": "foot_treadle_pedal_pad",
@@ -16148,6 +17633,17 @@
           "volume_mm3": 71262.75,
           "est_mass_kg": 0.1924,
           "description": "Foot-actuated wipe-web ratchet treadle pedal (zero electronics)"
+        },
+        {
+          "name": "treadle_return_spring_barrel",
+          "subsystem": "foot_treadle",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 2896.16,
+          "est_mass_kg": 0.0227,
+          "description": "Coaxial foot-treadle passive return torsion spring barrel"
         },
         {
           "name": "fixture_grip_handle_front",
@@ -16370,6 +17866,28 @@
           "description": "Compact removable sealed soiled-diaper waste drawer beneath drop chute"
         },
         {
+          "name": "waste_drawer_slide_rail_left",
+          "subsystem": "peel_and_waste_bagger",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 26460.0,
+          "est_mass_kg": 0.0714,
+          "description": "Slide-out waste drawer lateral alignment guide rail (left)"
+        },
+        {
+          "name": "waste_drawer_slide_rail_right",
+          "subsystem": "peel_and_waste_bagger",
+          "category": "cots-hardware",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 26460.0,
+          "est_mass_kg": 0.0714,
+          "description": "Slide-out waste drawer lateral alignment guide rail (right)"
+        },
+        {
           "name": "cradle_base_plinth",
           "subsystem": "tabletop_chassis",
           "category": "fabricated-study",
@@ -16434,6 +17952,50 @@
           "volume_mm3": 2709312.0,
           "est_mass_kg": 1.8423,
           "description": "Tabletop cradle rear enclosure wall"
+        },
+        {
+          "name": "tabletop_foot_collar_left_front",
+          "subsystem": "tabletop_chassis",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 3739.0,
+          "est_mass_kg": 0.0294,
+          "description": "Stainless tabletop grip-foot retention collar (left_front)"
+        },
+        {
+          "name": "tabletop_foot_collar_left_rear",
+          "subsystem": "tabletop_chassis",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 3739.0,
+          "est_mass_kg": 0.0294,
+          "description": "Stainless tabletop grip-foot retention collar (left_rear)"
+        },
+        {
+          "name": "tabletop_foot_collar_right_front",
+          "subsystem": "tabletop_chassis",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 3739.0,
+          "est_mass_kg": 0.0294,
+          "description": "Stainless tabletop grip-foot retention collar (right_front)"
+        },
+        {
+          "name": "tabletop_foot_collar_right_rear",
+          "subsystem": "tabletop_chassis",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 3739.0,
+          "est_mass_kg": 0.0294,
+          "description": "Stainless tabletop grip-foot retention collar (right_rear)"
         },
         {
           "name": "tabletop_pad_left_front",

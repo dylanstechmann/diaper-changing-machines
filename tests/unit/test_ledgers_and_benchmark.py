@@ -41,6 +41,11 @@ from diaper_machines.ledger import (  # noqa: E402
     validate_subsystem_evidence,
 )
 from diaper_machines.schemas import REQUIRED_STATUS_BOUNDARY, SchemaValidationError  # noqa: E402
+from diaper_machines.sub_bom import (  # noqa: E402
+    SUB_BOM_SCHEMA,
+    validate_all_sub_boms,
+    validate_machine_sub_bom,
+)
 
 
 class StdlibLedgerAndBenchmarkTests(unittest.TestCase):
@@ -342,10 +347,32 @@ class StdlibLedgerAndBenchmarkTests(unittest.TestCase):
         with self.assertRaises(SchemaValidationError):
             loads_strict_json('{"x": Infinity}')
 
+    def test_all_14_sub_boms_reconcile_with_profiles_and_enforce_honesty(self):
+        sub_boms = validate_all_sub_boms(ROOT)
+        self.assertEqual(set(sub_boms.keys()), set(EXPECTED_MACHINE_IDS))
+        for mid, sb in sub_boms.items():
+            self.assertEqual(sb["schema"], SUB_BOM_SCHEMA)
+            self.assertEqual(sb["status_boundary"], REQUIRED_STATUS_BOUNDARY)
+            self.assertGreater(sb["cad_bom_totals"]["cots_modeled_part_count"], 0, f"{mid} has no modeled COTS parts")
+            readme_txt = (ROOT / "machines" / mid / "README.md").read_text(encoding="utf-8")
+            self.assertIn("<!-- BEGIN SUB-BOM DOSSIER -->", readme_txt)
+
+        # Negative test: claiming an unmodeled fastener is cad_modeled=True must fail
+        bad_sb = copy.deepcopy(sub_boms["m11"])
+        bad_sb["cots_fastener_schedule"][0]["cad_modeled"] = True
+        with self.assertRaises(SchemaValidationError):
+            validate_machine_sub_bom(bad_sb)
+
+        # Negative test: tampering part count out of parity with profile.json must fail
+        bad_cnt = copy.deepcopy(sub_boms["m11"])
+        bad_cnt["cad_bom_totals"]["part_count"] += 1
+        with self.assertRaises(SchemaValidationError):
+            validate_machine_sub_bom(bad_cnt, profile=load_machine_profile(ROOT, "m11"))
+
     def test_stdlib_cli_check_commands_succeed_with_stock_python3(self):
         env = dict(os.environ)
         env["PYTHONPATH"] = str(SRC)
-        for mod in ("diaper_machines.ledger", "diaper_machines.benchmark.compare"):
+        for mod in ("diaper_machines.ledger", "diaper_machines.sub_bom", "diaper_machines.benchmark.compare"):
             proc = subprocess.run(
                 [sys.executable, "-m", mod, "--check"],
                 cwd=ROOT,

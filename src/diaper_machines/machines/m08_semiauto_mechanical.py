@@ -476,6 +476,23 @@ class M08SemiAutoMechanicalBuilder:
             contacts.append(ContactRule(sh_n, "containment_rail_front", "sliding", min_clearance_mm=0.2))
             contacts.append(ContactRule(sh_n, "containment_rail_rear", "sliding", min_clearance_mm=0.2))
 
+            for rside, rsy in (("front", -1.0), ("rear", 1.0)):
+                cap_n = f"conveyor_roller_pillow_cap_{end_n}_{rside}"
+                parts.append(
+                    PartNode(
+                        name=cap_n,
+                        shape=hollow_cylinder_along(8.0, 11.5, 6.25, axis="y"),
+                        location=make_location((rx, rsy * (rail_y + rail_t / 2.0 + 4.2), roller_z)),
+                        category="cots-hardware",
+                        material="steel",
+                        description=f"Flanged bronze/steel conveyor axle bearing cap ({end_n}_{rside})",
+                        color=(0.76, 0.62, 0.28),
+                        subsystem="conveyor_bed",
+                    )
+                )
+                contacts.append(ContactRule(cap_n, sh_n, "sliding", min_clearance_mm=0.2))
+                contacts.append(ContactRule(cap_n, f"containment_rail_{rside}", "mating"))
+
         # Hand-crank one-way 16-tooth ratchet wheel + anti-reverse pawl + crank handle OUTSIDE tabletop edge
         rx_drive = p.belt_length_mm / 2.0
         ratchet_y = -(W / 2.0 + 14.0)
@@ -536,6 +553,22 @@ class M08SemiAutoMechanicalBuilder:
         contacts.append(ContactRule(pawl_n, ratchet_n, "mating"))
         contacts.append(ContactRule(pawl_n, pawl_post_n, "sliding", min_clearance_mm=0.2))
         contacts.append(ContactRule(pawl_post_n, "containment_rail_front", "mating"))
+
+        pawl_spr_n = "conveyor_pawl_torsion_spring"
+        parts.append(
+            PartNode(
+                name=pawl_spr_n,
+                shape=hollow_cylinder_along(8.0, 6.8, 2.5, axis="y"),
+                location=make_location((rx_drive - 41.5, ratchet_y + 9.2, roller_z + 23.0)),
+                category="cots-hardware",
+                material="steel",
+                description="Coaxial torsion return spring biasing anti-reverse ratchet pawl onto teeth",
+                color=(0.82, 0.64, 0.26),
+                subsystem="conveyor_bed",
+            )
+        )
+        contacts.append(ContactRule(pawl_spr_n, pawl_post_n, "sliding", min_clearance_mm=0.15))
+        contacts.append(ContactRule(pawl_spr_n, pawl_n, "mating"))
 
         # Hand crank arm + ergonomic grip knob cleanly forward of tabletop edge for full 360-deg swing
         crank_arm_y = ratchet_y - 22.0

@@ -47,21 +47,21 @@
       "manual_dof": 4,
       "joint_count": 6,
       "actuator_count": 2,
-      "bom_part_count": 114,
+      "bom_part_count": 122,
       "printable_part_count": 25,
       "connectivity_components": 1,
       "floor_clip_count": 0,
       "stowed_footprint_mm": [
         3080.4,
         940.0,
-        1691.0
+        1716.4
       ],
       "deployed_footprint_mm": [
         3080.4,
         940.0,
-        1691.0
+        1716.4
       ],
-      "total_estimated_mass_kg": 166.43,
+      "total_estimated_mass_kg": 167.76,
       "moving_mass_kg": 6.859,
       "moving_mass_in_occupant_zone_kg": 6.859,
       "min_moving_clearance_mm": 3.81,
@@ -74,21 +74,21 @@
       "manual_dof": 4,
       "joint_count": 6,
       "actuator_count": 2,
-      "bom_part_count": 113,
+      "bom_part_count": 121,
       "printable_part_count": 26,
       "connectivity_components": 1,
       "floor_clip_count": 0,
       "stowed_footprint_mm": [
         3080.4,
         940.0,
-        1691.0
+        1716.4
       ],
       "deployed_footprint_mm": [
         3080.4,
         940.0,
-        1691.0
+        1716.4
       ],
-      "total_estimated_mass_kg": 166.5,
+      "total_estimated_mass_kg": 167.831,
       "moving_mass_kg": 6.921,
       "moving_mass_in_occupant_zone_kg": 6.921,
       "min_moving_clearance_mm": 3.81,
@@ -138,10 +138,10 @@
   },
   "simulation_summary": {
     "mjcf_compiled": true,
-    "mjcf_bom_mass_kg": 166.4296,
-    "mjcf_compiled_mass_kg": 166.4294,
-    "mjcf_visual_geom_count": 52,
-    "mjcf_collision_geom_count": 143,
+    "mjcf_bom_mass_kg": 167.7601,
+    "mjcf_compiled_mass_kg": 167.7604,
+    "mjcf_visual_geom_count": 55,
+    "mjcf_collision_geom_count": 151,
     "mjcf_max_collision_hull_verts": 63,
     "mjcf_motors_off_settle_status": "pass",
     "mjcf_audit_status": "pass",

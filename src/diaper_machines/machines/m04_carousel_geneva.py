@@ -341,6 +341,44 @@ class M04CarouselGenevaBuilder:
             contacts.append(ContactRule(brace_n, leg_n, "mating"))
             contacts.append(ContactRule(brace_n, upper_ped_n, "mating"))
 
+        # 8 peripheral rotary table thrust support rollers at R = 740 mm (between Geneva drive & outer columns)
+        roller_r_orb = 740.0
+        roller_wheel_r = 17.0
+        roller_ped_h = table_z - plinth_h - (2.0 * roller_wheel_r + 0.6)
+        for r_idx in range(8):
+            rang = 22.5 + r_idx * 45.0
+            rrad = math.radians(rang)
+            rx, ry = roller_r_orb * math.cos(rrad), roller_r_orb * math.sin(rrad)
+            rped_n = f"rotary_thrust_pedestal_{r_idx + 1}"
+            parts.append(
+                PartNode(
+                    name=rped_n,
+                    shape=hollow_tube(roller_ped_h, 34.0, 3.0, axis="z"),
+                    location=make_location((rx, ry, plinth_h + 0.2 + roller_ped_h / 2.0)),
+                    category="stock",
+                    material="aluminum_6061",
+                    description=f"Peripheral rotary deck thrust-roller support stanchion #{r_idx + 1}",
+                    color=(0.52, 0.56, 0.62),
+                    subsystem="carousel_base",
+                )
+            )
+            contacts.append(ContactRule(rped_n, plinth_n, "mating"))
+            rwhl_n = f"rotary_thrust_roller_{r_idx + 1}"
+            parts.append(
+                PartNode(
+                    name=rwhl_n,
+                    shape=cylinder_along(28.0, roller_wheel_r, axis="x"),
+                    location=make_location((rx, ry, table_z - roller_wheel_r - 0.3), rot_axis=(0.0, 0.0, 1.0), rot_deg=rang),
+                    category="cots-hardware",
+                    material="pom_acetal",
+                    description=f"Peripheral POM thrust support caster roller under rotary table #{r_idx + 1}",
+                    color=(0.94, 0.62, 0.18),
+                    subsystem="carousel_base",
+                )
+            )
+            contacts.append(ContactRule(rwhl_n, rped_n, "mating"))
+            contacts.append(ContactRule(rwhl_n, "carousel_rotary_deck", "sliding", min_clearance_mm=0.2))
+
         # --- 2. Parametric 4-Slot Geneva Wheel + Offset Drive Crank + Locking Crescent Cam ---
         center_shaft_n = "carousel_center_shaft"
         shaft_len = (table_z - 0.2) - (plinth_h + 0.2)
@@ -399,6 +437,22 @@ class M04CarouselGenevaBuilder:
             )
         )
         contacts.append(ContactRule(drv_ped_n, plinth_n, "mating"))
+
+        drv_flg_n = "geneva_drive_base_flange"
+        parts.append(
+            PartNode(
+                name=drv_flg_n,
+                shape=hollow_cylinder_along(14.0, 62.0, 48.3, axis="z"),
+                location=make_location((cx, 0.0, plinth_h + 7.2)),
+                category="cots-hardware",
+                material="steel",
+                description="Bolted Geneva gearbox mounting flange ring anchored to base plinth",
+                color=(0.44, 0.48, 0.54),
+                subsystem="geneva_drive",
+            )
+        )
+        contacts.append(ContactRule(drv_flg_n, plinth_n, "mating"))
+        contacts.append(ContactRule(drv_flg_n, drv_ped_n, "sliding", min_clearance_mm=0.2))
 
         drv_shaft_n = "geneva_drive_crank_shaft"
         drv_sh_len = geneva_z + 10.0 - (plinth_h + 12.0)

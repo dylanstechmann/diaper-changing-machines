@@ -22,3 +22,41 @@ uv run --extra cad --extra geom diaper-cad validate --machine m13
 uv run --extra cad --extra geom diaper-cad sweep --machine m13
 uv run --extra cad --extra geom diaper-cad build --machine m13
 ```
+
+<!-- BEGIN SUB-BOM DOSSIER -->
+## Sub-BOM, Hardware Schedule & Assembly Dossier
+
+Structured machine-readable artifacts: [`profile.json`](profile.json) | [`sub-bom.json`](sub-bom.json) | [`subsystem-evidence.json`](subsystem-evidence.json).
+
+- **Exact CAD BOM (`standard_tabbed` / `indexed_cassette`):** `96` / `95` solids (`67.30 kg` total; `4.446 kg` moving in occupant zone; `3 -> 2` active DOF, `0` manual DOF).
+- **MuJoCo 4.1.0 & Studio Verification (Simulation Only):** `3/3` phantom sizes (`18/18` scenarios PASS), `max 64v` convex collision hulls, available as Studio preset `m13` (`STUDIO_PRESET_MACHINES`). All 6 physical protective functions remain `unmeasured` on hardware.
+
+### Modeled CAD Sub-BOM Breakdown (`standard_tabbed`)
+
+| Procurement / Fabrication Bucket | Modeled Solids | Est. Mass (kg) | Sample Key Components |
+|---|---:|---:|---|
+| Fabricated Structural (CNC / Sheet / Tube / Ply) | 29 | 37.210 | `bed_drain_rim_foot`, `bed_drain_rim_front`, `bed_drain_rim_head`, `bed_drain_rim_rear`, ... (+25 more) |
+| 3D-Printable Study Parts (PETG / POM, <=250 mm bed) | 26 | 1.641 | `carm_trunnion_roller_1`, `carm_trunnion_roller_2`, `carm_trunnion_roller_3`, `carm_trunnion_roller_4`, ... (+22 more) |
+| Modeled COTS Hardware, Bearings & Drives | 30 | 26.702 | `carm_rear_counterweight`, `carm_orbital_drive_motor`, `carm_orbital_drive_pulley`, `carm_orbital_motor_bracket`, ... (+26 more) |
+| Soft Contact, Elastomers & Consumables | 11 | 1.747 | `bed_containment_bolster_front`, `bed_containment_bolster_rear`, `bed_elastomer_mattress`, `carm_rear_park_detent_bumper`, ... (+7 more) |
+| **Total Modeled CAD Assembly** | **96** | **67.300** | Reconciled 100% with `profile.json` |
+
+### Unmodeled COTS Fastener & Hardware Schedule (`cad_modeled: false`)
+
+| COTS Component / Fastener Callout | Est. Qty | Modeled in B-Rep? |
+|---|---:|---|
+| M8x25 SHCS + frame bolts (rear pedestal & chassis) | 48 | No (`cad_modeled: false`) |
+| 7206B angular-contact trunnion bearings (main C-arm pivot) | 2 | No (`cad_modeled: false`) |
+| V-groove Delrin guide rollers (orbital arc follower carriage) | 4 | No (`cad_modeled: false`) |
+| HTD-5M drive belt + flanged timing pulley (orbital drive) | 1 | No (`cad_modeled: false`) |
+| M10 counterweight clamp studs + Shore-70A rear detent bumper | 1 | No (`cad_modeled: false`) |
+
+### Assembly Sequence & Serviceability
+
+- 1. Assemble table chassis, hollow rear pedestal base, pocketed bed deck, and lower sealed waste pail bay.
+- 2. Fit angular-contact trunnion bearing housing, orbital drive timing pulley, NEMA-23 drive bracket, and rear elastomer detent bumper.
+- 3. Mount curved aluminum C-arm rail, bolted steel rear static counterweight (verifying negative net gravity torque), and V-roller carriage.
+- 4. Attach spring-limited radial plunge head with 12 N magnetic breakaway collar, wipe-web cassette, and rear diaper magazine.
+- **Serviceability:** Only 2 active DOF in indexed_cassette mode (3 in standard_tabbed); entire C-arm parks behind the bed for unobstructed access.
+
+<!-- END SUB-BOM DOSSIER -->

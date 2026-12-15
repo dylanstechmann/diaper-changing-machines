@@ -48,10 +48,13 @@ from diaper_machines.subsystems._geom import (
     cylinder_along,
     dogbone_link_profile,
     extruded_polygon,
+    flanged_motor_mount,
     hollow_cylinder_along,
     hollow_tube,
     pocketed_plate,
+    relief_valve_body,
     rounded_plate,
+    timing_pulley,
 )
 
 
@@ -352,16 +355,31 @@ class M12PneumaticParallelBuilder:
             parts.append(
                 PartNode(
                     name=mn,
-                    shape=cq.Workplane("XY").box(64.0, 64.0, 92.0).val(),
-                    location=make_location((mx, py - 70.0, shelf_top + 46.0)),
-                    category="purchased-envelope",
+                    shape=flanged_motor_mount(57.0, 68.0, 10.0, 24.0, axis="z"),
+                    location=make_location((mx, py - 70.0, shelf_top + 74.0)),
+                    category="cots-hardware",
                     material="steel",
-                    description=f"Base-mounted 5-bar parallel drive motor ({side}, anchored on lower shelf)",
+                    description=f"Base-mounted NEMA-23 5-bar parallel drive motor ({side}, anchored on lower shelf)",
                     color=(0.24, 0.28, 0.34),
                     subsystem="parallel_drive_base",
                 )
             )
             contacts.append(ContactRule(mn, lower_shelf_n, "mating"))
+
+            mpul_n = f"base_5bar_motor_pulley_{side}"
+            parts.append(
+                PartNode(
+                    name=mpul_n,
+                    shape=timing_pulley(32.0, 16.0, 10.2, axis="z"),
+                    location=make_location((mx, py - 70.0, shelf_top + 86.0)),
+                    category="cots-hardware",
+                    material="aluminum_6061",
+                    description=f"Flanged base drive timing pulley on NEMA-23 shaft ({side})",
+                    color=(0.76, 0.80, 0.84),
+                    subsystem="parallel_drive_base",
+                )
+            )
+            contacts.append(ContactRule(mpul_n, mn, "sliding", min_clearance_mm=0.05))
 
         # Low-pressure pneumatic blower + mechanical <5 kPa dead-weight/spring relief valve manifold
         blower_n = "pneumatic_low_pressure_blower"
@@ -399,17 +417,33 @@ class M12PneumaticParallelBuilder:
         parts.append(
             PartNode(
                 name=relief_cap_n,
-                shape=cylinder_along(44.0, 20.0, axis="z"),
-                location=make_location((-112.0, 100.0, shelf_top + 78.2 + 22.0)),
-                category="printable-study",
+                shape=relief_valve_body(34.0, 48.0, 12.0),
+                location=make_location((-112.0, 100.0, shelf_top + 78.2)),
+                category="cots-hardware",
                 material="pom_acetal",
-                description="Calibrated mechanical dead-weight / spring relief cap (<5 kPa vent envelope)",
+                description="Calibrated mechanical dead-weight / spring relief valve body with hex cap and vent port (<5 kPa)",
                 color=(0.92, 0.58, 0.18),
                 subsystem="pneumatic_bladders",
                 printable=True,
             )
         )
         contacts.append(ContactRule(relief_cap_n, relief_body_n, "mating"))
+
+        qc_n = "pneumatic_manifold_quick_connect"
+        parts.append(
+            PartNode(
+                name=qc_n,
+                shape=hollow_cylinder_along(18.0, 15.0, 11.2, axis="z"),
+                location=make_location((-56.0, 100.0, shelf_top + 78.2 + 9.0)),
+                category="cots-hardware",
+                material="aluminum_6061",
+                description="Quick-disconnect pneumatic riser manifold coupler collar",
+                color=(0.76, 0.80, 0.84),
+                subsystem="pneumatic_bladders",
+            )
+        )
+        contacts.append(ContactRule(qc_n, relief_body_n, "mating"))
+        contacts.append(ContactRule(qc_n, "pneumatic_bladder_riser_tube", "sliding", min_clearance_mm=0.1))
 
         # Vertical air supply riser tube from relief manifold up into underside of structural deck
         riser_h = (h - subdeck_t) - (shelf_top + 78.2) - 0.4
@@ -492,7 +526,7 @@ class M12PneumaticParallelBuilder:
 
         # --- 3. Rear Stationary 5-Bar Drive Mast + Vertical Torque Shafts from Base Motors ---
         z_plane = p.parallel_plane_z_mm
-        tower_top_z = z_plane - 7.4  # stops cleanly 2.4 mm below 5-bar proximal link underside (z_plane - 5.0)!
+        tower_top_z = z_plane - 19.6  # leaves room for 12 mm flanged shoulder bearing housing 2.4 mm clear below proximal link!
         tower_h = tower_top_z - (h + 0.2)
         for side, mx in (("left", ol_x), ("right", or_x)):
             tn = f"parallel_rear_tower_post_{side}"
@@ -509,6 +543,23 @@ class M12PneumaticParallelBuilder:
                 )
             )
             contacts.append(ContactRule(tn, subdeck_n, "mating"))
+
+            brg_n = f"parallel_shoulder_bearing_housing_{side}"
+            parts.append(
+                PartNode(
+                    name=brg_n,
+                    shape=hollow_cylinder_along(12.0, 18.0, 6.3, axis="z"),
+                    location=make_location((mx, p.parallel_base_y_mm, tower_top_z + 6.2)),
+                    category="cots-hardware",
+                    material="aluminum_6061",
+                    description=f"Flanged shoulder bearing housing seated atop rear drive mast ({side})",
+                    color=(0.76, 0.80, 0.84),
+                    subsystem="parallel_frame",
+                )
+            )
+            contacts.append(ContactRule(brg_n, tn, "mating"))
+            contacts.append(ContactRule(brg_n, f"parallel_base_torque_shaft_{side}", "sliding", min_clearance_mm=0.2))
+            contacts.append(ContactRule(brg_n, f"five_bar_proximal_{side}", "mating"))
 
             # Internal base-to-top vertical torque drive shaft routed cleanly inside hollow rear mast
             sh_z0 = h + 0.4

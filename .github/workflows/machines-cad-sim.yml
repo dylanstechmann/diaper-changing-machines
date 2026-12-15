@@ -44,9 +44,10 @@ jobs:
           persist-credentials: false
       - name: Run zero-dependency stdlib unit tests
         run: python3 -m unittest discover -s tests/unit -v
-      - name: Validate all 14 machine ledgers and benchmark parity (stdlib-only)
+      - name: Validate all 14 machine ledgers, sub-BOMs, and benchmark parity (stdlib-only)
         run: |
           PYTHONPATH=src python3 -m diaper_machines.ledger --check
+          PYTHONPATH=src python3 -m diaper_machines.sub_bom --check
           PYTHONPATH=src python3 -m diaper_machines.benchmark.compare --check
       - name: Run secrets-guard scan across tracked files
         run: python3 .claude/skills/secrets-guard/scripts/scan_secrets.py --worktree

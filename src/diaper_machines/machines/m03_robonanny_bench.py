@@ -50,7 +50,9 @@ from diaper_machines.subsystems._geom import (
     cylinder_along,
     dogbone_link_profile,
     extruded_polygon,
+    flanged_motor_mount,
     hollow_cabinet_box,
+    hollow_cylinder_along,
     hollow_tube,
     pocketed_plate,
     rounded_plate,
@@ -535,6 +537,20 @@ class M03RoboNannyBenchBuilder:
                 )
             )
             contacts.append(ContactRule(sock_n, dock_wall_n, "mating"))
+            lpin_n = f"magnetic_dock_locator_pin_{bay_idx + 1}"
+            parts.append(
+                PartNode(
+                    name=lpin_n,
+                    shape=cylinder_along(10.0, 4.0, axis="x"),
+                    location=make_location((dock_x - 31.4, by, p.arm_park_z_mm - 52.0 + 18.0)),
+                    category="cots-hardware",
+                    material="steel",
+                    description=f"Kinematic alignment dowel pin on magnetic tool dock bay #{bay_idx + 1}",
+                    color=(0.74, 0.78, 0.82),
+                    subsystem="tool_dock",
+                )
+            )
+            contacts.append(ContactRule(lpin_n, sock_n, "mating"))
 
         # --- 4. Dual 5-DOF Planar-Plus-Wrist Bench Arms (Solved via Exact Analytic IK!) ---
         df, dr = self._dock_targets(p)
@@ -577,6 +593,52 @@ class M03RoboNannyBenchBuilder:
                 )
             )
             contacts.append(ContactRule(col_n, bench_top_n, "mating"))
+
+            cbase_n = f"arm_{side}_column_base_flange"
+            parts.append(
+                PartNode(
+                    name=cbase_n,
+                    shape=hollow_cylinder_along(16.0, 28.0, 16.3, axis="z"),
+                    location=make_location((col_x, by, h + 8.2)),
+                    category="cots-hardware",
+                    material="aluminum_6061",
+                    description=f"Bolted vertical column base flange collar ({side})",
+                    color=(0.68, 0.72, 0.78),
+                    subsystem=f"bench_arm_{side}",
+                )
+            )
+            contacts.append(ContactRule(cbase_n, bench_top_n, "mating"))
+            contacts.append(ContactRule(cbase_n, col_n, "sliding", min_clearance_mm=0.2))
+
+            ctop_n = f"arm_{side}_column_top_cap"
+            parts.append(
+                PartNode(
+                    name=ctop_n,
+                    shape=rounded_plate(54.0, 54.0, 10.0, corner_r_mm=6.0),
+                    location=make_location((col_x, by, h + col_h + 5.4)),
+                    category="fabricated-study",
+                    material="aluminum_6061",
+                    description=f"Vertical Z-column top lift-motor mounting cap ({side})",
+                    color=(0.48, 0.54, 0.60),
+                    subsystem=f"bench_arm_{side}",
+                )
+            )
+            contacts.append(ContactRule(ctop_n, col_n, "mating"))
+
+            cmot_n = f"arm_{side}_column_nema17_motor"
+            parts.append(
+                PartNode(
+                    name=cmot_n,
+                    shape=flanged_motor_mount(42.0, 44.0, 6.0, 12.0, axis="z"),
+                    location=make_location((col_x, by, h + col_h + 10.6 + 50.0)),
+                    category="cots-hardware",
+                    material="steel",
+                    description=f"Top-mounted NEMA-17 vertical column leadscrew lift drive ({side})",
+                    color=(0.22, 0.26, 0.32),
+                    subsystem=f"bench_arm_{side}",
+                )
+            )
+            contacts.append(ContactRule(cmot_n, ctop_n, "mating"))
 
             # DOF #1: Dual-bore vertical Z-slide turret collar (column bore at col_x, shoulder bore at bx!)
             z_arm = ik["z_slide_mm"]

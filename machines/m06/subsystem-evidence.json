@@ -27,10 +27,10 @@
           "status": "verified_in_cad_and_mujoco",
           "scope_note": "Exact CadQuery B-Rep solid validity, connectivity, keep-out clearances, and MuJoCo static/drop audit.",
           "metrics": {
-            "bom_part_count_std": 46,
+            "bom_part_count_std": 59,
             "connectivity_components": 1,
             "floor_clip_count": 0,
-            "total_mass_kg": 12.141,
+            "total_mass_kg": 12.216,
             "mjcf_audit_status": "pass",
             "mjcf_max_hull_verts": 64
           }
@@ -55,7 +55,7 @@
             "active_dof_standard_tabbed": 4,
             "active_dof_indexed_cassette": 3,
             "manual_dof": 3,
-            "moving_mass_in_occupant_zone_kg": 0.425,
+            "moving_mass_in_occupant_zone_kg": 0.433,
             "gauntlet_scope": "full_gauntlet_3_phantom_sizes"
           }
         },
@@ -150,7 +150,7 @@
           "metrics": {
             "peak_pinch_opposing_force_n": 0.0,
             "peak_effector_phantom_normal_n": 0.0,
-            "intrusion_peak_obstacle_n": 23.217,
+            "intrusion_peak_obstacle_n": 23.3,
             "intrusion_post_trip_obstacle_n": 0.0,
             "magnetic_breakaway_tripped_all_sizes": null
           },

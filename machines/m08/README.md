@@ -18,3 +18,41 @@ uv run --extra cad --extra geom diaper-cad validate --machine m08
 uv run --extra cad --extra geom diaper-cad sweep --machine m08
 uv run --extra cad --extra geom diaper-cad build --machine m08
 ```
+
+<!-- BEGIN SUB-BOM DOSSIER -->
+## Sub-BOM, Hardware Schedule & Assembly Dossier
+
+Structured machine-readable artifacts: [`profile.json`](profile.json) | [`sub-bom.json`](sub-bom.json) | [`subsystem-evidence.json`](subsystem-evidence.json).
+
+- **Exact CAD BOM (`standard_tabbed` / `indexed_cassette`):** `104` / `104` solids (`41.58 kg` total; `0.000 kg` moving in occupant zone; `0 -> 0` active DOF, `3` manual DOF).
+- **MuJoCo 4.1.0 & Studio Verification (Simulation Only):** `3/3` phantom sizes (`18/18` scenarios PASS), `max 64v` convex collision hulls, available as Studio preset `m08` (`STUDIO_PRESET_MACHINES`). All 6 physical protective functions remain `unmeasured` on hardware.
+
+### Modeled CAD Sub-BOM Breakdown (`standard_tabbed`)
+
+| Procurement / Fabrication Bucket | Modeled Solids | Est. Mass (kg) | Sample Key Components |
+|---|---:|---:|---|
+| Fabricated Structural (CNC / Sheet / Tube / Ply) | 27 | 31.750 | `containment_rail_front`, `containment_rail_rear`, `conveyor_bed_platen`, `manual_hand_crank_arm`, ... (+23 more) |
+| 3D-Printable Study Parts (PETG / POM, <=250 mm bed) | 28 | 1.776 | `conveyor_anti_reverse_pawl`, `conveyor_oneway_ratchet_wheel`, `manual_hand_crank_grip`, `gravity_mag_escapement_shuttle`, ... (+24 more) |
+| Modeled COTS Hardware, Bearings & Drives | 40 | 5.006 | `conveyor_pawl_torsion_spring`, `conveyor_roller_left_idler`, `conveyor_roller_pillow_cap_left_idler_front`, `conveyor_roller_pillow_cap_left_idler_rear`, ... (+36 more) |
+| Soft Contact, Elastomers & Consumables | 9 | 3.043 | `conveyor_wipe_clean_belt`, `foot_pedal_pad`, `mechanical_thigh_tilt_bolster`, `glide_foot_left_front`, ... (+5 more) |
+| **Total Modeled CAD Assembly** | **104** | **41.577** | Reconciled 100% with `profile.json` |
+
+### Unmodeled COTS Fastener & Hardware Schedule (`cad_modeled: false`)
+
+| COTS Component / Fastener Callout | Est. Qty | Modeled in B-Rep? |
+|---|---:|---|
+| M6x40 carriage bolts + locknuts (birch/aluminum table frame) | 32 | No (`cad_modeled: false`) |
+| Flanged bronze sleeve bushings (8x12x10 mm, 4-bar & bolster pivots) | 10 | No (`cad_modeled: false`) |
+| Stainless cotter/circlip retaining rings (clevis pins) | 12 | No (`cad_modeled: false`) |
+| Extension return springs (foot pedal & ratchet anti-reverse pawl) | 2 | No (`cad_modeled: false`) |
+| 608-2RS shielded bearings (conveyor roller axles) | 8 | No (`cad_modeled: false`) |
+
+### Assembly Sequence & Serviceability
+
+- 1. Assemble birch/aluminum table frame, floor tie rail, flanged hollow conveyor bed platen, and under-table waste bin guides.
+- 2. Press bronze flanged bushings into 4-bar stanchions, assemble DXF Grashof 4-bar linkage, and install heel-hinged foot pedal.
+- 3. Couple foot pedal to crank pin A and rocker pin B to bolster bell-crank via machined forked clevis rod-ends and coaxial steel pins.
+- 4. Mount hollow conveyor rollers in pillow-block caps, fit 16-tooth POM ratchet wheel + spring-loaded pawl, wipe-web cassette, and cam chute latch.
+- **Serviceability:** Zero electronics / zero motors enable complete manual spray/wipe washdown and simple hand-tool maintenance.
+
+<!-- END SUB-BOM DOSSIER -->

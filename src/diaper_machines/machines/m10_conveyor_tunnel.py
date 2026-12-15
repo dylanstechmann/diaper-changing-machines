@@ -48,10 +48,12 @@ from diaper_machines.subsystems._geom import (
     bored_block,
     box_solid,
     cylinder_along,
+    flanged_motor_mount,
     hollow_cabinet_box,
     hollow_tube,
     pocketed_plate,
     rounded_plate,
+    timing_pulley,
 )
 
 
@@ -287,6 +289,68 @@ class M10ConveyorTunnelBuilder:
             for a_idx in range(4):
                 contacts.append(ContactRule(sr_n, f"tunnel_leg_{a_idx + 1}_{side}", "mating"))
 
+            bst_n = f"conveyor_roller_bearing_strip_{side}"
+            parts.append(
+                PartNode(
+                    name=bst_n,
+                    shape=box_solid(L - 120.0, 8.0, 26.0),
+                    location=make_location((0.0, sy * (rail_y + f / 2.0 + 4.2), H - 1.0)),
+                    category="cots-hardware",
+                    material="aluminum_6061",
+                    description=f"Conveyor roller-axle outer bearing retainer strip ({side})",
+                    color=(0.44, 0.48, 0.54),
+                    subsystem="conveyor_frame",
+                )
+            )
+            contacts.append(ContactRule(bst_n, sr_n, "mating"))
+
+        # Under-rail conveyor roller drive NEMA-23 motor + timing pulley anchored beneath rear side rail near Arch 1
+        cmot_x = ax[0] + 90.0
+        cmot_brk_n = "conveyor_drive_motor_bracket"
+        parts.append(
+            PartNode(
+                name=cmot_brk_n,
+                shape=box_solid(66.0, 60.0, 8.0),
+                location=make_location((cmot_x, rail_y, H - f - 4.2)),
+                category="fabricated-study",
+                material="steel",
+                description="Conveyor roller drive motor mounting plate bolted under rear side rail",
+                color=(0.36, 0.40, 0.46),
+                subsystem="conveyor_frame",
+            )
+        )
+        contacts.append(ContactRule(cmot_brk_n, "conveyor_side_rail_rear", "mating"))
+
+        cmot_n = "conveyor_drive_nema23_motor"
+        parts.append(
+            PartNode(
+                name=cmot_n,
+                shape=flanged_motor_mount(57.0, 56.0, 8.0, 22.0, axis="y"),
+                location=make_location((cmot_x, rail_y + 38.0, H - f - 41.0)),
+                category="cots-hardware",
+                material="steel",
+                description="Conveyor roller-bed NEMA-23 transfer drive motor",
+                color=(0.22, 0.26, 0.32),
+                subsystem="conveyor_frame",
+            )
+        )
+        contacts.append(ContactRule(cmot_n, cmot_brk_n, "mating"))
+
+        cpul_n = "conveyor_drive_timing_pulley"
+        parts.append(
+            PartNode(
+                name=cpul_n,
+                shape=timing_pulley(30.0, 14.0, 8.2, axis="y"),
+                location=make_location((cmot_x, rail_y + 49.0, H - f - 41.0)),
+                category="cots-hardware",
+                material="aluminum_6061",
+                description="Flanged HTD conveyor roller drive timing pulley",
+                color=(0.76, 0.80, 0.84),
+                subsystem="conveyor_frame",
+            )
+        )
+        contacts.append(ContactRule(cpul_n, cmot_n, "sliding", min_clearance_mm=0.05))
+
         # Continuous roller-bed array spanning between front and rear side rails (17 aluminum rollers!)
         roller_r = p.roller_diameter_mm / 2.0
         roller_len = W - 2.0 * f - 4.0
@@ -328,6 +392,26 @@ class M10ConveyorTunnelBuilder:
         )
         for r_idx in range(n_rollers):
             contacts.append(ContactRule(pal_n, f"conveyor_bed_roller_{r_idx + 1}", "sliding", min_clearance_mm=0.2))
+
+        # Low-friction POM lateral pallet tracking guide strips mounted atop side rails clear of arch columns & rollers
+        guide_xs = (0.5 * (ax[0] + ax[1]) + 110.0, 0.5 * (ax[2] + ax[3]) - 110.0)
+        for gside, gsy in (("front", -1.0), ("rear", 1.0)):
+            for gidx, gx in enumerate(guide_xs):
+                gd_n = f"pallet_lateral_guide_{gside}_{gidx + 1}"
+                parts.append(
+                    PartNode(
+                        name=gd_n,
+                        shape=box_solid(180.0, 12.0, 34.0),
+                        location=make_location((gx, gsy * (W / 2.0 - f + 6.0), H + 17.2)),
+                        category="cots-hardware",
+                        material="pom_acetal",
+                        description=f"POM lateral pallet tracking guide rail mounted on conveyor side beam ({gside}_{gidx + 1})",
+                        color=(0.94, 0.62, 0.18),
+                        subsystem="conveyor_frame",
+                    )
+                )
+                contacts.append(ContactRule(gd_n, f"conveyor_side_rail_{gside}", "mating"))
+                contacts.append(ContactRule(gd_n, pal_n, "sliding", min_clearance_mm=1.5))
 
         pal_pad_n = "indexed_pallet_changing_pad"
         parts.append(

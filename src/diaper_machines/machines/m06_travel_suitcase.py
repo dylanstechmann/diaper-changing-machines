@@ -335,6 +335,59 @@ class M06TravelSuitcaseBuilder:
             )
             contacts.append(ContactRule(lat_n, lower_n, "mating"))
 
+        # Low-profile right-end telescoping luggage pull handle (below wing pass-through slot) & left-end carry-on roller wheels (within <=560x360x230 IATA!)
+        for hside, hsy in (("front", -48.0), ("rear", 48.0)):
+            hr_n = f"suitcase_pull_handle_rail_{hside}"
+            parts.append(
+                PartNode(
+                    name=hr_n,
+                    shape=box_solid(7.0, 12.0, 30.0),
+                    location=make_location((L / 2.0 + 3.7, hsy, z_tray + 22.0)),
+                    category="cots-hardware",
+                    material="aluminum_6061",
+                    description=f"Retractable carry-on luggage handle side rail ({hside})",
+                    moving=True,
+                    color=(0.48, 0.52, 0.58),
+                    subsystem="suitcase_shell",
+                )
+            )
+            contacts.append(ContactRule(hr_n, lower_n, "mating"))
+        hgrip_n = "suitcase_pull_handle_grip"
+        parts.append(
+            PartNode(
+                name=hgrip_n,
+                shape=rounded_plate(7.0, 110.0, 12.0, corner_r_mm=3.0),
+                location=make_location((L / 2.0 + 3.7, 0.0, z_tray + 43.2)),
+                category="printable-study",
+                material="pom_acetal",
+                description="Flush retractable carry-on luggage pull-handle grip bar",
+                moving=True,
+                color=(0.30, 0.34, 0.40),
+                subsystem="suitcase_shell",
+                printable=True,
+            )
+        )
+        contacts.append(ContactRule(hgrip_n, "suitcase_pull_handle_rail_front", "mating"))
+        contacts.append(ContactRule(hgrip_n, "suitcase_pull_handle_rail_rear", "mating"))
+        contacts.append(ContactRule(hgrip_n, lower_n, "mating"))
+
+        for wside, wsy in (("front", -152.0), ("rear", 126.0)):
+            whl_n = f"suitcase_luggage_wheel_{wside}"
+            parts.append(
+                PartNode(
+                    name=whl_n,
+                    shape=cylinder_along(10.0, 16.0, axis="x"),
+                    location=make_location((-(L / 2.0 + 5.2), wsy, z_tray + 24.0)),
+                    category="cots-hardware",
+                    material="pom_acetal",
+                    description=f"Flush carry-on luggage rolling caster wheel ({wside}, clear of wing slot)",
+                    moving=True,
+                    color=(0.24, 0.27, 0.30),
+                    subsystem="suitcase_shell",
+                )
+            )
+            contacts.append(ContactRule(whl_n, lower_n, "mating"))
+
         # --- 2. Four Two-Stage Folding + Telescoping Legs + Diagonal Locking Struts (Zero Floor Clip!) ---
         leg_x = L / 2.0 - 44.0
         leg_y = W / 2.0 - 42.0
@@ -394,6 +447,22 @@ class M06TravelSuitcaseBuilder:
                     )
                 )
                 contacts.append(ContactRule(up_n, piv_n, "mating"))
+
+                lcol_n = f"leg_telescoping_lock_collar_{sx_n}_{sy_n}"
+                parts.append(
+                    PartNode(
+                        name=lcol_n,
+                        shape=hollow_cylinder_along(14.0, 12.4, 10.7, axis="z"),
+                        location=compose_locations(leg_origin, make_location((0.0, 0.0, -(11.2 + up_len - 7.0)))),
+                        category="cots-hardware",
+                        material="pom_acetal",
+                        description=f"Spring-detent telescoping leg twist-lock collar ({sx_n}_{sy_n})",
+                        moving=True,
+                        color=(0.24, 0.28, 0.34),
+                        subsystem="telescoping_legs",
+                    )
+                )
+                contacts.append(ContactRule(lcol_n, up_n, "sliding", min_clearance_mm=0.15))
 
                 # Inner sliding extension shaft cleanly concentric inside upper tube
                 in_len = max(110.0, leg_total_len - 22.0)
@@ -558,6 +627,24 @@ class M06TravelSuitcaseBuilder:
         )
         contacts.append(ContactRule(lid_n, lower_n, "mating"))
         contacts.append(ContactRule(lid_n, hpin_n, "mating"))
+
+        for side, sx in (("left", -1.0), ("right", 1.0)):
+            lkp_n = f"suitcase_lid_latch_keeper_{side}"
+            parts.append(
+                PartNode(
+                    name=lkp_n,
+                    shape=box_solid(34.0, 7.0, 12.0),
+                    location=compose_locations(lid_frame, make_location((sx * 145.0, -(hinge_y + W / 2.0 + 3.7), 10.0))),
+                    category="printable-study",
+                    material="pom_acetal",
+                    description=f"Suitcase lid front latch catch keeper ({side})",
+                    moving=True,
+                    color=(0.44, 0.48, 0.54),
+                    subsystem="suitcase_lid",
+                    printable=True,
+                )
+            )
+            contacts.append(ContactRule(lkp_n, lid_n, "mating"))
 
         org_n = "lid_organizer_panel"
         parts.append(
@@ -779,6 +866,24 @@ class M06TravelSuitcaseBuilder:
             )
         )
         contacts.append(ContactRule(roller_n, head_n, "mating"))
+
+        for sp_name, sy_sp in (("supply", -14.2), ("takeup", 14.2)):
+            sp_n = f"assist_arm_wipe_spool_{sp_name}"
+            parts.append(
+                PartNode(
+                    name=sp_n,
+                    shape=cylinder_along(42.0, 4.8, axis="x"),
+                    location=make_location((ee_x, ee_y + sy_sp, l2_z - 24.4 - 5.0)),
+                    category="printable-study",
+                    material="pom_acetal",
+                    description=f"Compact travel wipe-web cartridge {sp_name} spool",
+                    moving=True,
+                    color=(0.88, 0.90, 0.92),
+                    subsystem="assist_arm",
+                    printable=True,
+                )
+            )
+            contacts.append(ContactRule(sp_n, head_n, "mating"))
 
         is_deployed = (fold_deg <= 1.0) and (ext_frac >= 0.99) and (lid_deg >= 85.0) and (wing_ext >= p.bed_wing_extension_mm - 5.0)
         return AssemblyGraph(

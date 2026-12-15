@@ -49,9 +49,11 @@ from diaper_machines.subsystems._geom import (
     bored_block,
     box_solid,
     cylinder_along,
+    flanged_motor_mount,
     hollow_tube,
     pocketed_plate,
     rounded_plate,
+    timing_pulley,
 )
 
 
@@ -416,6 +418,70 @@ class M13CArmOrbitalBuilder:
         )
         contacts.append(ContactRule(col_n, ped_tie_n, "mating"))
 
+        # Base gusset ribs + rear orbital NEMA-23 drive motor and flanged timing pulleys
+        for side, sx in (("left", -1.0), ("right", 1.0)):
+            gus_n = f"carm_pedestal_gusset_{side}"
+            parts.append(
+                PartNode(
+                    name=gus_n,
+                    shape=box_solid(16.0, 74.0, 90.0),
+                    location=make_location((cx + sx * 45.2, ped_y_col, foot_h + 45.2)),
+                    category="fabricated-study",
+                    material="steel",
+                    description=f"Pedestal column floor-plinth reinforcement gusset ({side})",
+                    color=(0.36, 0.42, 0.48),
+                    subsystem="carm_pedestal",
+                )
+            )
+            contacts.append(ContactRule(gus_n, col_n, "mating"))
+            contacts.append(ContactRule(gus_n, ped_tie_n, "mating"))
+
+        mot_z = bearing_z - 115.0
+        mot_brk_n = "carm_orbital_motor_bracket"
+        parts.append(
+            PartNode(
+                name=mot_brk_n,
+                shape=box_solid(30.0, 68.0, 10.0),
+                location=make_location((cx - 52.2, ped_y_col, mot_z - 37.8)),
+                category="fabricated-study",
+                material="steel",
+                description="Left-side pedestal NEMA-23 orbital drive motor mounting bracket",
+                color=(0.36, 0.42, 0.48),
+                subsystem="carm_pedestal",
+            )
+        )
+        contacts.append(ContactRule(mot_brk_n, col_n, "mating"))
+
+        mot_n = "carm_orbital_drive_motor"
+        parts.append(
+            PartNode(
+                name=mot_n,
+                shape=flanged_motor_mount(57.0, 56.0, 8.0, 22.0, axis="x"),
+                location=make_location((cx - 64.0, ped_y_col, mot_z)),
+                category="cots-hardware",
+                material="steel",
+                description="Rear pedestal NEMA-23 orbital belt drive motor",
+                color=(0.22, 0.26, 0.32),
+                subsystem="carm_pedestal",
+            )
+        )
+        contacts.append(ContactRule(mot_n, mot_brk_n, "mating"))
+
+        mpul_n = "carm_orbital_drive_pulley"
+        parts.append(
+            PartNode(
+                name=mpul_n,
+                shape=timing_pulley(32.0, 14.0, 8.2, axis="x"),
+                location=make_location((cx - 52.0, ped_y_col, mot_z)),
+                category="cots-hardware",
+                material="aluminum_6061",
+                description="Flanged HTD drive timing pulley on pedestal orbital motor shaft",
+                color=(0.76, 0.80, 0.84),
+                subsystem="carm_pedestal",
+            )
+        )
+        contacts.append(ContactRule(mpul_n, mot_n, "sliding", min_clearance_mm=0.05))
+
         # Twin side cheek plates of the stationary C-arm orbital trunnion bearing butted flush onto front face of column!
         # Column front face sits at ped_y_col - 37.0 = bearing_y + 78.0; cheeks span y in [bearing_y - 38.0, bearing_y + 77.6]
         cheek_y0 = bearing_y - 38.0
@@ -458,6 +524,52 @@ class M13CArmOrbitalBuilder:
             contacts.append(ContactRule(rn, "carm_trunnion_cheek_left", "mating"))
             contacts.append(ContactRule(rn, "carm_trunnion_cheek_right", "mating"))
             contacts.append(ContactRule(rn, "carm_curved_orbital_rail", "sliding", min_clearance_mm=0.3))
+            for c_side, c_sx in (("left", -1.0), ("right", 1.0)):
+                cap_n = f"carm_trunnion_bearing_cap_{r_idx + 1}_{c_side}"
+                parts.append(
+                    PartNode(
+                        name=cap_n,
+                        shape=cylinder_along(6.0, 8.5, axis="x"),
+                        location=make_location((cx + c_sx * 28.2, ry, cz + rz)),
+                        category="cots-hardware",
+                        material="steel",
+                        description=f"Trunnion guide roller outer bearing retaining cap #{r_idx + 1} ({c_side})",
+                        color=(0.70, 0.74, 0.78),
+                        subsystem="carm_pedestal",
+                    )
+                )
+                contacts.append(ContactRule(cap_n, f"carm_trunnion_cheek_{c_side}", "mating"))
+
+        tpul_boss_n = "carm_trunnion_pulley_boss"
+        parts.append(
+            PartNode(
+                name=tpul_boss_n,
+                shape=cylinder_along(16.0, 5.0, axis="x"),
+                location=make_location((cx - 33.2, bearing_y, bearing_z)),
+                category="cots-hardware",
+                material="steel",
+                description="Trunnion orbital driven pulley stub shaft",
+                color=(0.72, 0.76, 0.80),
+                subsystem="carm_pedestal",
+            )
+        )
+        contacts.append(ContactRule(tpul_boss_n, "carm_trunnion_cheek_left", "mating"))
+
+        tpul_n = "carm_trunnion_driven_pulley"
+        parts.append(
+            PartNode(
+                name=tpul_n,
+                shape=timing_pulley(44.0, 14.0, 10.2, axis="x"),
+                location=make_location((cx - 34.0, bearing_y, bearing_z)),
+                category="cots-hardware",
+                material="aluminum_6061",
+                description="Flanged HTD driven timing pulley on C-arm trunnion housing",
+                color=(0.76, 0.80, 0.84),
+                subsystem="carm_pedestal",
+            )
+        )
+        contacts.append(ContactRule(tpul_n, tpul_boss_n, "sliding", min_clearance_mm=0.05))
+        contacts.append(ContactRule(tpul_n, "carm_trunnion_cheek_left", "mating"))
 
         # Rear elastomer park detent bumper cap seated flush atop 74x74 pedestal column walls
         det_n = "carm_rear_park_detent_bumper"

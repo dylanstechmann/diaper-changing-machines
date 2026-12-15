@@ -1,0 +1,611 @@
+{
+  "schema": "diaper-changing-machines/machine-sub-bom/1",
+  "schema_version": 1,
+  "machine_id": "m06",
+  "code": "M06",
+  "display_name": "M06 Portable Carry-On TravelSuitcase Changer",
+  "short_name": "TravelSuitcase",
+  "archetype_label": "Portable Clamshell",
+  "diaper_mode_reference": "standard_tabbed",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "cad_bom_totals": {
+    "part_count": 59,
+    "printable_part_count": 11,
+    "cots_modeled_part_count": 27,
+    "fabricated_part_count": 10,
+    "soft_consumable_part_count": 11,
+    "total_estimated_mass_kg": 12.216
+  },
+  "groups": {
+    "fabricated_structural": {
+      "part_count": 10,
+      "est_mass_kg": 8.294,
+      "parts": [
+        {
+          "name": "assist_arm_corner_turret",
+          "subsystem": "assist_arm",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1001,
+          "description": "Corner telescoping wipe-arm turret housing in rear suitcase bay"
+        },
+        {
+          "name": "assist_arm_link1",
+          "subsystem": "assist_arm",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0629,
+          "description": "Fold-out travel assist arm Link 1 (L=155 mm)"
+        },
+        {
+          "name": "assist_arm_link2",
+          "subsystem": "assist_arm",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0505,
+          "description": "Fold-out travel assist arm Link 2 (L=145 mm)"
+        },
+        {
+          "name": "lid_organizer_panel",
+          "subsystem": "suitcase_lid",
+          "material": "petg",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 1.3307,
+          "description": "Inside-lid slim supply organizer backing (standard_tabbed)"
+        },
+        {
+          "name": "suitcase_clamshell_lid",
+          "subsystem": "suitcase_lid",
+          "material": "petg",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 2.98,
+          "description": "Hinged carry-on clamshell upper lid (open=0.0 deg)"
+        },
+        {
+          "name": "suitcase_lower_shell",
+          "subsystem": "suitcase_shell",
+          "material": "petg",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 3.5122,
+          "description": "Carry-on hard-shell lower suitcase body (538x342x112 mm)"
+        },
+        {
+          "name": "leg_upper_tube_left_front",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0645,
+          "description": "Upper telescoping leg outer tube (left_front)"
+        },
+        {
+          "name": "leg_upper_tube_left_rear",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0645,
+          "description": "Upper telescoping leg outer tube (left_rear)"
+        },
+        {
+          "name": "leg_upper_tube_right_front",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0645,
+          "description": "Upper telescoping leg outer tube (right_front)"
+        },
+        {
+          "name": "leg_upper_tube_right_rear",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0645,
+          "description": "Upper telescoping leg outer tube (right_rear)"
+        }
+      ]
+    },
+    "printable_petg_pom": {
+      "part_count": 11,
+      "est_mass_kg": 0.156,
+      "parts": [
+        {
+          "name": "assist_arm_compact_wipe_head",
+          "subsystem": "assist_arm",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0618,
+          "description": "Compact downward-facing travel wipe-web & tab-assist wrist head (standard_tabbed)"
+        },
+        {
+          "name": "assist_arm_wipe_spool_supply",
+          "subsystem": "assist_arm",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0043,
+          "description": "Compact travel wipe-web cartridge supply spool"
+        },
+        {
+          "name": "assist_arm_wipe_spool_takeup",
+          "subsystem": "assist_arm",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0043,
+          "description": "Compact travel wipe-web cartridge takeup spool"
+        },
+        {
+          "name": "lid_std_diaper_pocket_1",
+          "subsystem": "suitcase_lid",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0098,
+          "description": "Lid elastic retention pocket for standard tabbed diapers #1"
+        },
+        {
+          "name": "lid_std_diaper_pocket_2",
+          "subsystem": "suitcase_lid",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0098,
+          "description": "Lid elastic retention pocket for standard tabbed diapers #2"
+        },
+        {
+          "name": "suitcase_lid_latch_keeper_left",
+          "subsystem": "suitcase_lid",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.004,
+          "description": "Suitcase lid front latch catch keeper (left)"
+        },
+        {
+          "name": "suitcase_lid_latch_keeper_right",
+          "subsystem": "suitcase_lid",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.004,
+          "description": "Suitcase lid front latch catch keeper (right)"
+        },
+        {
+          "name": "suitcase_front_carry_handle",
+          "subsystem": "suitcase_shell",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.03,
+          "description": "Low-profile flush luggage carry handle on front shell wall"
+        },
+        {
+          "name": "suitcase_front_latch_left",
+          "subsystem": "suitcase_shell",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0074,
+          "description": "Suitcase clamshell snap latch (left)"
+        },
+        {
+          "name": "suitcase_front_latch_right",
+          "subsystem": "suitcase_shell",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0074,
+          "description": "Suitcase clamshell snap latch (right)"
+        },
+        {
+          "name": "suitcase_pull_handle_grip",
+          "subsystem": "suitcase_shell",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0129,
+          "description": "Flush retractable carry-on luggage pull-handle grip bar"
+        }
+      ]
+    },
+    "cots_hardware_and_drive": {
+      "part_count": 27,
+      "est_mass_kg": 3.017,
+      "parts": [
+        {
+          "name": "assist_arm_elbow_pin",
+          "subsystem": "assist_arm",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0099,
+          "description": "8 mm fold-out assist arm elbow hinge pin"
+        },
+        {
+          "name": "assist_arm_telescoping_mast",
+          "subsystem": "assist_arm",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1327,
+          "description": "Telescoping corner assist-arm elevation mast"
+        },
+        {
+          "name": "telescoping_bed_wing_foot",
+          "subsystem": "bed_and_bolsters",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 1.0938,
+          "description": "Pocketed lightweight telescoping fold-out bed wing (foot, ext=0 mm)"
+        },
+        {
+          "name": "telescoping_bed_wing_head",
+          "subsystem": "bed_and_bolsters",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 1.0938,
+          "description": "Pocketed lightweight telescoping fold-out bed wing (head, ext=0 mm)"
+        },
+        {
+          "name": "clamshell_rear_hinge_pin",
+          "subsystem": "suitcase_lid",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.233,
+          "description": "Exterior rear full-width clamshell lid stainless hinge rod"
+        },
+        {
+          "name": "lid_locking_stay_left",
+          "subsystem": "suitcase_lid",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0058,
+          "description": "Mechanical locking clamshell lid stay (left)"
+        },
+        {
+          "name": "lid_locking_stay_right",
+          "subsystem": "suitcase_lid",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0058,
+          "description": "Mechanical locking clamshell lid stay (right)"
+        },
+        {
+          "name": "suitcase_luggage_wheel_front",
+          "subsystem": "suitcase_shell",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0113,
+          "description": "Flush carry-on luggage rolling caster wheel (front, clear of wing slot)"
+        },
+        {
+          "name": "suitcase_luggage_wheel_rear",
+          "subsystem": "suitcase_shell",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0113,
+          "description": "Flush carry-on luggage rolling caster wheel (rear, clear of wing slot)"
+        },
+        {
+          "name": "suitcase_pull_handle_rail_front",
+          "subsystem": "suitcase_shell",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0068,
+          "description": "Retractable carry-on luggage handle side rail (front)"
+        },
+        {
+          "name": "suitcase_pull_handle_rail_rear",
+          "subsystem": "suitcase_shell",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0068,
+          "description": "Retractable carry-on luggage handle side rail (rear)"
+        },
+        {
+          "name": "leg_inner_rod_left_front",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0686,
+          "description": "Telescoping inner leg extension shaft (left_front)"
+        },
+        {
+          "name": "leg_inner_rod_left_rear",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0686,
+          "description": "Telescoping inner leg extension shaft (left_rear)"
+        },
+        {
+          "name": "leg_inner_rod_right_front",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0686,
+          "description": "Telescoping inner leg extension shaft (right_front)"
+        },
+        {
+          "name": "leg_inner_rod_right_rear",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0686,
+          "description": "Telescoping inner leg extension shaft (right_rear)"
+        },
+        {
+          "name": "leg_locking_strut_left_front",
+          "subsystem": "telescoping_legs",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0081,
+          "description": "Mechanical folding diagonal leg-locking strut (left_front)"
+        },
+        {
+          "name": "leg_locking_strut_left_rear",
+          "subsystem": "telescoping_legs",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0081,
+          "description": "Mechanical folding diagonal leg-locking strut (left_rear)"
+        },
+        {
+          "name": "leg_locking_strut_right_front",
+          "subsystem": "telescoping_legs",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0081,
+          "description": "Mechanical folding diagonal leg-locking strut (right_front)"
+        },
+        {
+          "name": "leg_locking_strut_right_rear",
+          "subsystem": "telescoping_legs",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0081,
+          "description": "Mechanical folding diagonal leg-locking strut (right_rear)"
+        },
+        {
+          "name": "leg_pivot_clevis_left_front",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0224,
+          "description": "Folding leg cylindrical pivot trunnion (left_front)"
+        },
+        {
+          "name": "leg_pivot_clevis_left_rear",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0224,
+          "description": "Folding leg cylindrical pivot trunnion (left_rear)"
+        },
+        {
+          "name": "leg_pivot_clevis_right_front",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0224,
+          "description": "Folding leg cylindrical pivot trunnion (right_front)"
+        },
+        {
+          "name": "leg_pivot_clevis_right_rear",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0224,
+          "description": "Folding leg cylindrical pivot trunnion (right_rear)"
+        },
+        {
+          "name": "leg_telescoping_lock_collar_left_front",
+          "subsystem": "telescoping_legs",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0024,
+          "description": "Spring-detent telescoping leg twist-lock collar (left_front)"
+        },
+        {
+          "name": "leg_telescoping_lock_collar_left_rear",
+          "subsystem": "telescoping_legs",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0024,
+          "description": "Spring-detent telescoping leg twist-lock collar (left_rear)"
+        },
+        {
+          "name": "leg_telescoping_lock_collar_right_front",
+          "subsystem": "telescoping_legs",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0024,
+          "description": "Spring-detent telescoping leg twist-lock collar (right_front)"
+        },
+        {
+          "name": "leg_telescoping_lock_collar_right_rear",
+          "subsystem": "telescoping_legs",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0024,
+          "description": "Spring-detent telescoping leg twist-lock collar (right_rear)"
+        }
+      ]
+    },
+    "soft_contact_and_consumables": {
+      "part_count": 11,
+      "est_mass_kg": 0.749,
+      "parts": [
+        {
+          "name": "assist_arm_wipe_roller",
+          "subsystem": "assist_arm",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0068,
+          "description": "Downward-facing compact compliant silicone wiping roller on travel arm head"
+        },
+        {
+          "name": "suitcase_center_pad",
+          "subsystem": "bed_and_bolsters",
+          "material": "pu_foam",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.2713,
+          "description": "Washdown center closed-cell PU changing pad seated forward of rear arm bay"
+        },
+        {
+          "name": "suitcase_center_pad_riser",
+          "subsystem": "bed_and_bolsters",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.4337,
+          "description": "Hollow lightweight floor riser anchoring center changing pad cleanly between retracted wings"
+        },
+        {
+          "name": "leg_pivot_pad_left_front",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0042,
+          "description": "Under-chassis folding leg mounting boss (left_front)"
+        },
+        {
+          "name": "leg_pivot_pad_left_rear",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0042,
+          "description": "Under-chassis folding leg mounting boss (left_rear)"
+        },
+        {
+          "name": "leg_pivot_pad_right_front",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0042,
+          "description": "Under-chassis folding leg mounting boss (right_front)"
+        },
+        {
+          "name": "leg_pivot_pad_right_rear",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0042,
+          "description": "Under-chassis folding leg mounting boss (right_rear)"
+        },
+        {
+          "name": "leg_rubber_foot_left_front",
+          "subsystem": "telescoping_legs",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0051,
+          "description": "Non-slip telescoping leg foot pad (left_front, zero floor clipping)"
+        },
+        {
+          "name": "leg_rubber_foot_left_rear",
+          "subsystem": "telescoping_legs",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0051,
+          "description": "Non-slip telescoping leg foot pad (left_rear, zero floor clipping)"
+        },
+        {
+          "name": "leg_rubber_foot_right_front",
+          "subsystem": "telescoping_legs",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0051,
+          "description": "Non-slip telescoping leg foot pad (right_front, zero floor clipping)"
+        },
+        {
+          "name": "leg_rubber_foot_right_rear",
+          "subsystem": "telescoping_legs",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0051,
+          "description": "Non-slip telescoping leg foot pad (right_rear, zero floor clipping)"
+        }
+      ]
+    }
+  },
+  "cots_fastener_schedule": [
+    {
+      "item": "M4x10 stainless screws + locknuts (shell hinges & latches)",
+      "qty_est": 32,
+      "cad_modeled": false
+    },
+    {
+      "item": "Spring-loaded stainless detent lock pins (4 folding telescoping legs)",
+      "qty_est": 8,
+      "cad_modeled": false
+    },
+    {
+      "item": "608ZZ luggage caster bearings + telescoping handle detents",
+      "qty_est": 4,
+      "cad_modeled": false
+    },
+    {
+      "item": "12V LiFePO4 pack BMS + inline blade fuse (unmeasured hardware)",
+      "qty_est": 1,
+      "cad_modeled": false
+    }
+  ],
+  "assembly_sequence": [
+    "1. Fit recessed luggage caster wheels, telescoping pull handle, corner bumpers, and snap latches onto hard-shell base.",
+    "2. Mount four 2-stage folding telescoping aluminum legs with diagonal locking struts and spring detent lock pins.",
+    "3. Install pocketed carry-on bed deck, slotted slide-out head/foot extension wings, and rear lid hinge knuckles.",
+    "4. Fit corner rear-channel wipe-web assist arm with passive spring return and compact travel wipe roller."
+  ],
+  "serviceability_notes": "Folds into IATA carry-on envelope (538x359x213 mm); wipe-clean folding wings detach without tools."
+}
