@@ -31,18 +31,18 @@ uv run --extra cad --extra geom diaper-cad build --machine m11
 
 Structured machine-readable artifacts: [`profile.json`](profile.json) | [`sub-bom.json`](sub-bom.json) | [`subsystem-evidence.json`](subsystem-evidence.json).
 
-- **Exact CAD BOM (`standard_tabbed` / `indexed_cassette`):** `145` / `145` solids (`72.47 kg` total; `0.000 kg` moving in occupant zone; `5 -> 4` active DOF, `0` manual DOF).
+- **Exact CAD BOM (`standard_tabbed` / `indexed_cassette`):** `151` / `151` solids (`65.93 kg` total; `0.000 kg` moving in occupant zone; `5 -> 4` active DOF, `0` manual DOF).
 - **MuJoCo 4.1.0 & Studio Verification (Simulation Only):** `3/3` phantom sizes (`18/18` scenarios PASS), `max 64v` convex collision hulls, available as Studio preset `m11` (`STUDIO_PRESET_MACHINES`). All 6 physical protective functions remain `unmeasured` on hardware.
 
 ### Modeled CAD Sub-BOM Breakdown (`standard_tabbed`)
 
 | Procurement / Fabrication Bucket | Modeled Solids | Est. Mass (kg) | Sample Key Components |
 |---|---:|---:|---|
-| Fabricated Structural (CNC / Sheet / Tube / Ply) | 55 | 54.961 | `bed_drain_rim_foot`, `bed_drain_rim_front`, `bed_drain_rim_head`, `bed_drain_rim_rear`, ... (+51 more) |
+| Fabricated Structural (CNC / Sheet / Tube / Ply) | 55 | 47.944 | `bed_drain_rim_foot`, `bed_drain_rim_front`, `bed_drain_rim_head`, `bed_drain_rim_rear`, ... (+51 more) |
 | 3D-Printable Study Parts (PETG / POM, <=250 mm bed) | 43 | 2.397 | `bed_thigh_pivot_bracket_front`, `bed_thigh_pivot_bracket_rear`, `cass_c_apply_contoured_saddle`, `cass_c_apply_tab_micro_clamp_front_a`, ... (+39 more) |
-| Modeled COTS Hardware, Bearings & Drives | 32 | 13.217 | `bed_thigh_tilt_pivot_shaft`, `under_mag_follower_spring`, `elev_force_limiter_front_magnetic_detent_ring`, `elev_force_limiter_rear_magnetic_detent_ring`, ... (+28 more) |
+| Modeled COTS Hardware, Bearings & Drives | 38 | 13.697 | `bed_thigh_tilt_pivot_shaft`, `transport_wheel_bracket_left`, `transport_wheel_bracket_right`, `transport_wheel_left`, ... (+34 more) |
 | Soft Contact, Elastomers & Consumables | 15 | 1.896 | `bed_aperture_soft_collar`, `bed_containment_bolster_front`, `bed_containment_bolster_rear`, `bed_elastomer_mattress`, ... (+11 more) |
-| **Total Modeled CAD Assembly** | **145** | **72.471** | Reconciled 100% with `profile.json` |
+| **Total Modeled CAD Assembly** | **151** | **65.933** | Reconciled 100% with `profile.json` |
 
 ### Unmodeled COTS Fastener & Hardware Schedule (`cad_modeled: false`)
 

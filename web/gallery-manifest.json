@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-14T23:17:53.468693+00:00",
+  "generated_at_utc": "2026-12-15T05:51:26.115789+00:00",
   "status_boundary": {
     "simulation_only": true,
     "physical_operation_authorized": false,
@@ -8460,44 +8460,44 @@
       "bounds_mm": {
         "min_mm": [
           -510.0,
-          -379.2,
+          -368.0,
           -0.0
         ],
         "max_mm": [
           510.0,
-          467.4,
-          1066.0
+          376.2,
+          1090.2
         ],
         "size_mm": [
           1020.0,
-          846.6,
-          1066.0
+          744.2,
+          1090.2
         ]
       },
       "nominal_bounds_mm": {
         "min_mm": [
           -510.0,
-          -379.2,
+          -368.0,
           -0.0
         ],
         "max_mm": [
           510.0,
-          467.4,
-          1066.0
+          376.2,
+          1090.2
         ],
         "size_mm": [
           1020.0,
-          846.6,
-          1066.0
+          744.2,
+          1090.2
         ]
       },
       "mass_summary": {
         "part_count": 104,
         "printable_part_count": 28,
-        "total_estimated_mass_kg": 41.577,
-        "moving_estimated_mass_kg": 2.446,
+        "total_estimated_mass_kg": 41.171,
+        "moving_estimated_mass_kg": 2.44,
         "overhead_moving_mass_kg": 0.0,
-        "mjcf_total_estimated_mass_kg": 41.577
+        "mjcf_total_estimated_mass_kg": 41.171
       },
       "dof": {
         "active_dof": 0,
@@ -8825,9 +8825,9 @@
           "material": "petg",
           "moving": true,
           "printable": true,
-          "volume_mm3": 18246.37,
-          "est_mass_kg": 0.0232,
-          "description": "Ergonomic rotating manual hand-crank grip"
+          "volume_mm3": 13684.78,
+          "est_mass_kg": 0.0174,
+          "description": "Compact ergonomic rotating manual hand-crank grip (tucked within 760 mm doorway depth)"
         },
         {
           "name": "gravity_mag_escapement_shuttle",
@@ -8847,8 +8847,8 @@
           "material": "pom_acetal",
           "moving": false,
           "printable": false,
-          "volume_mm3": 188576.0,
-          "est_mass_kg": 0.2659,
+          "volume_mm3": 151392.0,
+          "est_mass_kg": 0.2135,
           "description": "Spring-biased diaper stack follower plate"
         },
         {
@@ -8869,8 +8869,8 @@
           "material": "petg",
           "moving": false,
           "printable": false,
-          "volume_mm3": 921562.8,
-          "est_mass_kg": 1.1704,
+          "volume_mm3": 822106.8,
+          "est_mass_kg": 1.0441,
           "description": "Pre-spread diaper magazine housing (standard_tabbed)"
         },
         {
@@ -8880,9 +8880,9 @@
           "material": "birch_ply",
           "moving": false,
           "printable": false,
-          "volume_mm3": 763200.0,
-          "est_mass_kg": 0.519,
-          "description": "Rear cantilevered supply shelf keeping head end completely open for toddler_p95"
+          "volume_mm3": 437568.0,
+          "est_mass_kg": 0.2975,
+          "description": "Compact flush rear supply extension keeping total Y-depth <= 750 mm for standard 760 mm home doorways"
         },
         {
           "name": "gravity_mag_tab_retainer_finger_left",
@@ -12955,12 +12955,12 @@
         ],
         "max_mm": [
           650.5,
-          320.5,
+          359.0,
           968.0
         ],
         "size_mm": [
           1301.0,
-          641.0,
+          679.5,
           968.0
         ]
       },
@@ -12972,22 +12972,22 @@
         ],
         "max_mm": [
           650.5,
-          320.5,
+          359.0,
           968.0
         ],
         "size_mm": [
           1301.0,
-          641.0,
+          679.5,
           968.0
         ]
       },
       "mass_summary": {
-        "part_count": 145,
+        "part_count": 151,
         "printable_part_count": 43,
-        "total_estimated_mass_kg": 72.471,
+        "total_estimated_mass_kg": 65.934,
         "moving_estimated_mass_kg": 12.42,
         "overhead_moving_mass_kg": 0.0,
-        "mjcf_total_estimated_mass_kg": 72.471
+        "mjcf_total_estimated_mass_kg": 65.934
       },
       "dof": {
         "active_dof": 5,
@@ -13234,7 +13234,7 @@
           "printable": false,
           "volume_mm3": 3624295.77,
           "est_mass_kg": 9.7856,
-          "description": "Ribbed lightweight changing deck pan (860x460 mm nominal pad envelope)"
+          "description": "Ribbed lightweight changing deck pan (860x460 mm nominal pad envelope, aluminum_6061)"
         },
         {
           "name": "bed_thigh_pivot_bracket_front",
@@ -13504,45 +13504,45 @@
           "name": "lower_bay_drip_tray",
           "subsystem": "chassis",
           "category": "fabricated-study",
-          "material": "aluminum_6061",
+          "material": "petg",
           "moving": false,
           "printable": false,
           "volume_mm3": 1386528.0,
-          "est_mass_kg": 3.7436,
-          "description": "Removable 2 mm sheet-aluminum lower service drip pan seated on bottom beams"
+          "est_mass_kg": 1.7609,
+          "description": "Removable 2 mm washdown PETG lower service drip pan seated on bottom beams"
         },
         {
           "name": "panel_rear_cladding",
           "subsystem": "chassis",
           "category": "fabricated-study",
-          "material": "aluminum_6061",
+          "material": "petg",
           "moving": false,
           "printable": false,
           "volume_mm3": 1847592.0,
-          "est_mass_kg": 4.9885,
-          "description": "2 mm sheet-aluminum rear washdown enclosure panel"
+          "est_mass_kg": 2.3464,
+          "description": "2 mm washdown PETG nursery rear enclosure panel"
         },
         {
           "name": "panel_side_left",
           "subsystem": "chassis",
           "category": "fabricated-study",
-          "material": "aluminum_6061",
+          "material": "petg",
           "moving": false,
           "printable": false,
           "volume_mm3": 836472.0,
-          "est_mass_kg": 2.2585,
-          "description": "2 mm sheet-aluminum side enclosure panel (left)"
+          "est_mass_kg": 1.0623,
+          "description": "2 mm washdown PETG nursery side enclosure panel (left)"
         },
         {
           "name": "panel_side_right",
           "subsystem": "chassis",
           "category": "fabricated-study",
-          "material": "aluminum_6061",
+          "material": "petg",
           "moving": false,
           "printable": false,
           "volume_mm3": 836472.0,
-          "est_mass_kg": 2.2585,
-          "description": "2 mm sheet-aluminum side enclosure panel (right)"
+          "est_mass_kg": 1.0623,
+          "description": "2 mm washdown PETG nursery side enclosure panel (right)"
         },
         {
           "name": "post_left_front",
@@ -13587,6 +13587,72 @@
           "volume_mm3": 324096.0,
           "est_mass_kg": 0.8751,
           "description": "Pedestal corner post 35x35 mm (right_rear)"
+        },
+        {
+          "name": "transport_wheel_bracket_left",
+          "subsystem": "chassis",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 10368.0,
+          "est_mass_kg": 0.0814,
+          "description": "Lower rear tilt-and-roll nursery transport wheel mounting plate (left)"
+        },
+        {
+          "name": "transport_wheel_bracket_right",
+          "subsystem": "chassis",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 10368.0,
+          "est_mass_kg": 0.0814,
+          "description": "Lower rear tilt-and-roll nursery transport wheel mounting plate (right)"
+        },
+        {
+          "name": "transport_wheel_left",
+          "subsystem": "chassis",
+          "category": "cots-hardware",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 16286.02,
+          "est_mass_kg": 0.023,
+          "description": "Recessed rear tilt-and-roll nursery transport wheel (left, 2.5 mm floor clearance at rest)"
+        },
+        {
+          "name": "transport_wheel_right",
+          "subsystem": "chassis",
+          "category": "cots-hardware",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 16286.02,
+          "est_mass_kg": 0.023,
+          "description": "Recessed rear tilt-and-roll nursery transport wheel (right, 2.5 mm floor clearance at rest)"
+        },
+        {
+          "name": "wall_antitip_bracket_left",
+          "subsystem": "chassis",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 17280.0,
+          "est_mass_kg": 0.1356,
+          "description": "Rear ASTM-F2057-style home nursery wall anti-tip tether bracket (left)"
+        },
+        {
+          "name": "wall_antitip_bracket_right",
+          "subsystem": "chassis",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 17280.0,
+          "est_mass_kg": 0.1356,
+          "description": "Rear ASTM-F2057-style home nursery wall anti-tip tether bracket (right)"
         },
         {
           "name": "cass_c_apply_contoured_saddle",
@@ -17143,12 +17209,12 @@
         ],
         "max_mm": [
           589.0,
-          263.3622,
+          264.2,
           336.0
         ],
         "size_mm": [
           1029.0,
-          526.7245,
+          527.5622,
           336.0
         ]
       },
@@ -17160,22 +17226,22 @@
         ],
         "max_mm": [
           589.0,
-          263.3622,
+          264.2,
           336.0
         ],
         "size_mm": [
           1029.0,
-          526.7245,
+          527.5622,
           336.0
         ]
       },
       "mass_summary": {
-        "part_count": 81,
+        "part_count": 85,
         "printable_part_count": 26,
-        "total_estimated_mass_kg": 26.644,
+        "total_estimated_mass_kg": 19.721,
         "moving_estimated_mass_kg": 1.476,
         "overhead_moving_mass_kg": 0.0,
-        "mjcf_total_estimated_mass_kg": 26.644
+        "mjcf_total_estimated_mass_kg": 19.721
       },
       "dof": {
         "active_dof": 0,
@@ -17407,12 +17473,12 @@
           "name": "bed_structural_deck",
           "subsystem": "bed_and_bolsters",
           "category": "fabricated-study",
-          "material": "aluminum_6061",
+          "material": "birch_ply",
           "moving": false,
           "printable": false,
           "volume_mm3": 3515931.58,
-          "est_mass_kg": 9.493,
-          "description": "Ribbed lightweight changing deck pan (820x460 mm nominal pad envelope)"
+          "est_mass_kg": 2.3908,
+          "description": "Ribbed lightweight changing deck pan (820x460 mm nominal pad envelope, birch_ply)"
         },
         {
           "name": "assist_cradle_contoured_saddle",
@@ -17952,6 +18018,50 @@
           "volume_mm3": 2709312.0,
           "est_mass_kg": 1.8423,
           "description": "Tabletop cradle rear enclosure wall"
+        },
+        {
+          "name": "dresser_clamp_pad_left",
+          "subsystem": "tabletop_chassis",
+          "category": "elastomer-study",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 2304.0,
+          "est_mass_kg": 0.0026,
+          "description": "Non-marring silicone dresser-edge anti-slide bumper pad (left)"
+        },
+        {
+          "name": "dresser_clamp_pad_right",
+          "subsystem": "tabletop_chassis",
+          "category": "elastomer-study",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 2304.0,
+          "est_mass_kg": 0.0026,
+          "description": "Non-marring silicone dresser-edge anti-slide bumper pad (right)"
+        },
+        {
+          "name": "dresser_edge_clamp_left",
+          "subsystem": "tabletop_chassis",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 11088.0,
+          "est_mass_kg": 0.087,
+          "description": "Rear home dresser-edge anti-slide retention C-clamp bracket (left, 18-38 mm lip)"
+        },
+        {
+          "name": "dresser_edge_clamp_right",
+          "subsystem": "tabletop_chassis",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 11088.0,
+          "est_mass_kg": 0.087,
+          "description": "Rear home dresser-edge anti-slide retention C-clamp bracket (right, 18-38 mm lip)"
         },
         {
           "name": "tabletop_foot_collar_left_front",

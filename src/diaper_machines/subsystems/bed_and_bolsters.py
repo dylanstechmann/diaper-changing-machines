@@ -96,6 +96,7 @@ def build_changing_bed(
     pad_length_mm: float = 820.0,
     pad_width_mm: float = 460.0,
     deck_thickness_mm: float = 16.0,
+    deck_material: str = "aluminum_6061",
     mattress_thickness_mm: float = 24.0,
     bolster_height_mm: float = 92.0,
     bolster_base_width_mm: float = 54.0,
@@ -135,16 +136,17 @@ def build_changing_bed(
     )
 
     deck_name = f"{prefix}_structural_deck"
+    deck_color = (0.84, 0.76, 0.64) if deck_material == "birch_ply" else (0.82, 0.85, 0.88)
     parts.append(
         PartNode(
             name=deck_name,
             shape=deck_shape,
             location=loc((0.0, 0.0, deck_thickness_mm / 2.0)),
             category="fabricated-study",
-            material="aluminum_6061",
-            description=f"Ribbed lightweight changing deck pan ({pad_length_mm:.0f}x{pad_width_mm:.0f} mm nominal pad envelope)",
+            material=deck_material,
+            description=f"Ribbed lightweight changing deck pan ({pad_length_mm:.0f}x{pad_width_mm:.0f} mm nominal pad envelope, {deck_material})",
             moving=moving_bed,
-            color=(0.82, 0.85, 0.88),
+            color=deck_color,
             subsystem="bed_and_bolsters",
         )
     )

@@ -21,6 +21,12 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from diaper_machines.benchmark.humanoid_reference import (
+    bilateral_arm_mass_kg,
+    build_humanoid_failure_mode_matrix,
+    get_humanoid_snapshot,
+    validate_humanoid_snapshot,
+)
 from diaper_machines.ledger import (
     EXPECTED_MACHINE_IDS,
     loads_strict_json,
@@ -52,7 +58,10 @@ def _fmt_dims(dims_mm: list[float]) -> str:
 
 
 def _build_humanoid_reference_rows(m14_profile: dict[str, Any]) -> list[dict[str, Any]]:
-    """Construct two strictly descriptive, non-coupled humanoid reference rows."""
+    """Construct two strictly analytical, non-coupled humanoid reference rows cited from humanoid-robotics."""
+    snap = get_humanoid_snapshot()
+    anthro = snap["anthro_01"]
+    arm_pair_kg = bilateral_arm_mass_kg()
     m14_std = m14_profile["diaper_mode_metrics"]["standard_tabbed"]
     m14_sim = m14_profile["simulation_summary"]
     m14_dims = _fmt_dims(m14_std["deployed_footprint_mm"])
@@ -69,18 +78,28 @@ def _build_humanoid_reference_rows(m14_profile: dict[str, Any]) -> list[dict[str
         {
             "reference_id": "bare_humanoid",
             "code": "REF-H1",
-            "display_name": "Bare Humanoid (Descriptive General-Purpose Reference)",
+            "display_name": "Bare Humanoid (Analytical Read-Only Reference — Anthro-01 / Pocket Pal Class)",
             "short_name": "Bare Humanoid",
             "reference_only": True,
             "measured_in_this_repo": False,
             "cross_repo_sha_coupled": False,
             "status_boundary": dict(REQUIRED_STATUS_BOUNDARY),
-            "active_dof_description": "~28-44+ actuated joints (up to ~123 anatomical joints / 44 hand-wrist DOF in high-DOF endoskeleton concepts)",
+            "cited_snapshot_date_utc": snap["snapshot_date_utc"],
+            "active_dof_description": (
+                f"Anthro-01 class: {anthro['joint_count']} joints / {anthro['dof_count']} DOF / "
+                f"{anthro['muscle_actuator_count']} Hill actuators (Pocket Pal: concept only, 0 whole-body sim)"
+            ),
             "manual_dof_description": "0 (autonomous/teleoperated)",
-            "moving_mass_in_occupant_zone_description": "~8-15+ kg bilateral arms/wrists suspended over changing pad (+ ~60-85 kg bipedal body beside table)",
-            "stowed_footprint_description": "~600x450x1700 mm standing envelope (plus separate changing table)",
-            "deployed_footprint_description": "~900x850x1700 mm standing + reach envelope over separate table",
-            "bom_part_count_description": "Very high (hundreds to thousands of actuators, sensors, bearings, hands)",
+            "moving_mass_in_occupant_zone_description": (
+                f"~{arm_pair_kg:.2f} kg bilateral arms suspended over pad "
+                f"(+ {anthro['total_mass_kg']:.2f} kg bipedal body / {anthro['torso_mass_kg']:.2f} kg torso beside table)"
+            ),
+            "stowed_footprint_description": "600x450x1700 mm standing envelope (plus separate changing table)",
+            "deployed_footprint_description": "900x850x1700 mm standing + reach envelope over separate table",
+            "bom_part_count_description": (
+                f"Anthro-01 model: {anthro['body_count']} bodies / {anthro['muscle_actuator_count']} muscles / "
+                f"{anthro['sensor_count']} sensors (no physical BOM; {anthro['blocking_gate_range']} unresolved)"
+            ),
             "peak_simulated_phantom_contact_force_n": None,
             "power_loss_retraction_direction": "uncontrolled_limp_collapse_or_brake_lock_over_pad_no_passive_retraction",
             "washdown_and_cassette_modularity": {
@@ -88,7 +107,10 @@ def _build_humanoid_reference_rows(m14_profile: dict[str, Any]) -> list[dict[str
                 "removable_wipe_web_cassette": False,
                 "seamless_washdown_bed": False,
                 "removable_sealed_waste_unit": False,
-                "notes": "Exposed multi-DOF fingers/wrists and loose individual wipe/diaper grasping create severe bio-soil washdown and sealing challenges.",
+                "notes": (
+                    "No caregiving or wet bio-soil profile exists in humanoid-robotics; exposed multi-DOF "
+                    "fingers/tendons and loose individual wipes create severe washdown and sealing challenges."
+                ),
             },
             "gauntlet_scope": "descriptive_reference_only",
             "gauntlet_pass_rate": "n/a (not simulated in this repo)",
@@ -96,35 +118,43 @@ def _build_humanoid_reference_rows(m14_profile: dict[str, Any]) -> list[dict[str
                 "electronics_required": True,
                 "fabrication_complexity": "very_high",
                 "key_open_hardware_components": [
-                    "General-purpose bipedal chassis and dexterous dual 5-finger hands (conceptual reference only)"
+                    f"Anthro-01 class bipedal architecture ({anthro['total_mass_kg']:.2f} kg, "
+                    f"{anthro['battery_pack_wh_range'][0]}-{anthro['battery_pack_wh_range'][1]} Wh pack; analytical reference only)"
                 ],
                 "unmeasured_hardware_dependencies": [
                     "Closed-loop tactile grasp & slip control on compliant wet wipes/tabs",
-                    "Whole-body standing balance under infant-wiggle disturbances",
-                    "Hardware-certified safe-torque-off preventing overhead arm drop",
+                    "Whole-body standing balance without 3.60 m overhead SafetyHarnessRig fall-arrest tether",
+                    f"All 4 Anthro-01 protective functions & {anthro['unresolved_blocking_gates']} blocking gates ({anthro['blocking_gate_range']}) unmeasured/unresolved",
                     "Sealed washdown hand coverings compatible with fine manipulation",
                 ],
             },
             "notes": (
-                "Strictly descriptive baseline representing a general-purpose humanoid working at a plain changing table. "
-                "Zero cross-repo SHA coupling and zero diaper-changing physics rollouts in this repository."
+                "Strictly analytical read-only baseline grounded in humanoid-robotics (Anthro-01 audit + Pocket Pal profile). "
+                "Zero cross-repo SHA coupling, zero runtime imports, and zero diaper-changing physics rollouts in this repository."
             ),
         },
         {
             "reference_id": "humanoid_plus_m14_fixture",
             "code": "REF-H2",
-            "display_name": "Humanoid + M14 Cassette Fixture (Descriptive Hybrid Reference)",
+            "display_name": "Humanoid + M14 Cassette Fixture (Analytical Read-Only Hybrid Reference)",
             "short_name": "Humanoid + M14 Fixture",
             "reference_only": True,
             "measured_in_this_repo": False,
             "cross_repo_sha_coupled": False,
             "status_boundary": dict(REQUIRED_STATUS_BOUNDARY),
-            "active_dof_description": f"Same humanoid (~28-44+ active DOF) + M14 passive cradle (0 active / {m14_manual_dof} manual DOF); fixture collapses fine finger tabbing into gross wing-folds",
+            "cited_snapshot_date_utc": snap["snapshot_date_utc"],
+            "active_dof_description": (
+                f"Same Anthro-01 class ({anthro['dof_count']} DOF / {anthro['muscle_actuator_count']} actuators) + "
+                f"M14 passive cradle (0 active / {m14_manual_dof} manual DOF); mirrors M22 passive laundry folding board"
+            ),
             "manual_dof_description": f"{m14_manual_dof} passive fixture DOF on M14 (wrap wings, foot treadle wipe-web, slide waste drawer)",
-            "moving_mass_in_occupant_zone_description": f"Retains ~8-15+ kg overhead humanoid arms (M14 adds {m14_oz_kg:.1f} kg overhead moving mass; {m14_mass_kg:.2f} kg static tabletop cradle)",
-            "stowed_footprint_description": f"Humanoid (~600x450x1700 mm) + M14 tabletop cradle ({m14_dims} mm)",
-            "deployed_footprint_description": f"Humanoid working envelope + M14 tabletop cradle ({m14_dims} mm)",
-            "bom_part_count_description": f"Humanoid BOM + {m14_std['bom_part_count']} M14 mechanical fixture solids",
+            "moving_mass_in_occupant_zone_description": (
+                f"Retains ~{arm_pair_kg:.2f} kg overhead humanoid arms "
+                f"(M14 adds {m14_oz_kg:.1f} kg overhead moving mass; {m14_mass_kg:.2f} kg static tabletop cradle)"
+            ),
+            "stowed_footprint_description": f"Humanoid (600x450x1700 mm) + M14 tabletop cradle ({m14_dims} mm)",
+            "deployed_footprint_description": f"Humanoid reach envelope + M14 tabletop cradle ({m14_dims} mm)",
+            "bom_part_count_description": f"Anthro-01 class model + {m14_std['bom_part_count']} M14 mechanical fixture solids",
             "peak_simulated_phantom_contact_force_n": None,
             "power_loss_retraction_direction": "m14_cradle_passively_safe_but_humanoid_arms_still_lack_passive_retraction",
             "washdown_and_cassette_modularity": {
@@ -134,7 +164,7 @@ def _build_humanoid_reference_rows(m14_profile: dict[str, Any]) -> list[dict[str
                 "removable_sealed_waste_unit": True,
                 "notes": (
                     "Co-designed M14 fixture adds washdown cradle, continuous wipe-web cassette, and sealed waste drawer, "
-                    "reducing hand contamination vs. bare humanoid, though humanoid arms/hands remain overhead."
+                    "parallel to Anthro-01 Milestone 22's passive 3-wing laundry folding board, though humanoid arms remain overhead."
                 ),
             },
             "gauntlet_scope": "descriptive_reference_only",
@@ -143,18 +173,18 @@ def _build_humanoid_reference_rows(m14_profile: dict[str, Any]) -> list[dict[str
                 "electronics_required": True,
                 "fabrication_complexity": "very_high",
                 "key_open_hardware_components": [
-                    "General-purpose humanoid reference + M14 zero-electronics tabletop cradle with parallel-jaw handles"
+                    "Anthro-01 class humanoid reference + M14 zero-electronics tabletop cradle with parallel-jaw handles"
                 ],
                 "unmeasured_hardware_dependencies": [
-                    "Humanoid grasp alignment with M14 parallel-jaw handles and foot-treadle actuation",
+                    "Humanoid grasp alignment with M14 22 mm parallel-jaw handles and foot-treadle actuation",
                     "Hardware-certified humanoid safe-torque-off preventing arm collapse over M14 cradle",
-                    "Full physical human-robot interaction safety proof (unmeasured)",
+                    f"Anthro-01 {anthro['blocking_gate_range']} unresolved & full physical HRI safety proof unmeasured",
                 ],
             },
             "notes": (
-                "Strictly descriptive hybrid reference illustrating how pairing a humanoid with the co-designed M14 passive "
-                "fixture removes loose-wipe grasping and simplifies tab folding, while still leaving overhead arm mass and "
-                "high system DOF compared with purpose-built non-humanoids (M11, M12, M13, M08, M14)."
+                "Strictly analytical read-only hybrid reference showing how pairing a humanoid with the co-designed M14 passive "
+                "fixture mirrors Anthro-01 Milestone 22's passive folding board, simplifying tab folding and wipe dispensing "
+                "while still leaving overhead arm mass and bipedal balance overhead vs. purpose-built non-humanoids."
             ),
         },
     ]
@@ -339,6 +369,11 @@ def build_benchmark_summary(root: Path | None = None) -> dict[str, Any]:
             ),
         },
         "machines": machine_rows,
+        "humanoid_analytical_snapshot": get_humanoid_snapshot(),
+        "humanoid_failure_mode_matrix": build_humanoid_failure_mode_matrix(
+            m11_mass_kg=float(profiles["m11"]["diaper_mode_metrics"]["standard_tabbed"]["total_estimated_mass_kg"]),
+            m14_mass_kg=float(profiles["m14"]["diaper_mode_metrics"]["standard_tabbed"]["total_estimated_mass_kg"]),
+        ),
         "humanoid_reference_rows": _build_humanoid_reference_rows(profiles["m14"]),
     }
     validate_no_host_paths(summary, source="benchmark-summary.json")
@@ -378,6 +413,11 @@ def validate_benchmark_summary(data: dict[str, Any], root: Path | None = None) -
                 raise SchemaValidationError(
                     f"{row.get('machine_id')}: compile_and_settle_only machine cannot report gauntlet pass count"
                 )
+
+    validate_humanoid_snapshot(data.get("humanoid_analytical_snapshot", {}))
+    fm_matrix = data.get("humanoid_failure_mode_matrix")
+    if not isinstance(fm_matrix, list) or len(fm_matrix) < 6:
+        raise SchemaValidationError("benchmark.humanoid_failure_mode_matrix must contain at least 6 analytical axes")
 
     refs = data.get("humanoid_reference_rows")
     if not isinstance(refs, list) or len(refs) != 2:
@@ -592,14 +632,35 @@ def render_benchmark_markdown(summary: dict[str, Any]) -> str:
             f"1. **Eliminating Overhead Moving Mass ({zero_oz_str} -> `0.00 kg`):** Placing active mechanics strictly below the changing deck (`M11`) or eliminating powered actuators altogether (`M08`, `M14`) removes the overhead arm-drop hazard inherent to standing humanoids (`REF-H1`, `REF-H2`) and conventional overhead gantries (`M01`, `{m01_oz:.2f} kg` overhead moving mass).",
             f"2. **Passive Gravity & Spring Retraction on Power Loss:** Purpose-built kinematics bake safe retraction into geometry — `M11` drops downward away from the cradle, `M13` swings back to a rear counterweight detent (`{m13_idx_dof}–{m13_std_dof}` active DOF), `M12` vents its `< 5 kPa` pneumatic bladders and lifts a `< 150 g` base-driven head, and `M05`/`M09` balance canopies via gas struts — whereas a general-purpose humanoid loses standing balance or relies on active motor brakes.",
             "3. **Continuous Wipe-Web Cassette vs. Loose-Wipe Dexterity:** Replacing 44-DOF finger grasping of individual wet wipes with a removable one-way ratcheted wipe-web roller cassette eliminates soiled-wipe handling and reduces active DOF to `0–5` across almost the entire non-humanoid catalog.",
-            f"4. **What *Humanoid + M14 Fixture* (`REF-H2`) Shows:** Co-designing a zero-electronics tabletop cradle (`M14`, `{m14_parts}` solids, `{m14_mass:.2f} kg`, spring-capped `<= 8.5 N` wrap-wings) simplifies tab folding and wipe dispensing even if paired with a humanoid — yet once the passive fixture exists, a human caregiver can operate `M14` directly with zero motors, zero balance failure modes, and zero overhead robotic mass.",
+            f"4. **What *Humanoid + M14 Fixture* (`REF-H2`) Shows:** Co-designing a zero-electronics tabletop cradle (`M14`, `{m14_parts}` solids, `{m14_mass:.2f} kg`, spring-capped `<= 8.5 N` wrap-wings) directly mirrors the passive 3-wing folding board needed for `Anthro-01`'s Milestone 22 dry cloth folding — yet once the passive fixture exists, a human caregiver can operate `M14` directly with zero motors, zero balance failure modes, and zero overhead robotic mass.",
             "5. **Strict Hardware Honesty:** Passing B-Rep clearance sweeps and MuJoCo 4.1.0 fail-closed gauntlets only establishes *simulation-level geometric and dynamical plausibility*. Every machine's `machines/<id>/subsystem-evidence.json` keeps all six protective functions (`pinch_force_limit`, `power_loss_retraction`, `e_stop_latency`, `scald_pressure_cutoff`, `uv_shutter_interlock`, `sanitization_barrier`) explicitly marked `hardware_status: \"unmeasured\"` pending physical bench instrumentation and owner review.",
+            "",
+            "### 5b. Analytical Humanoid Architecture & Failure-Mode Comparison (Read-Only Snapshot)",
+            "",
+            f"> **Read-Only Provenance ({summary['humanoid_analytical_snapshot']['snapshot_date_utc']}):** {summary['humanoid_analytical_snapshot']['provenance_note']}",
+            "",
+            f"- **Anthro-01 Milestone 22 Textile-Folding Lesson:** {summary['humanoid_analytical_snapshot']['anthro_01']['textile_folding_lesson']}",
+            "- **Residential Suitability Scorecard:** See [`docs/HOME_FIT.md`](HOME_FIT.md) and [`machines/home-fit-summary.json`](../machines/home-fit-summary.json) for side-by-side Track 1 (Automated Hands-Free Home) vs. Track 2 (Zero-Electronics Home Aids) doorway, lift-mass, power, washdown, and floating-base MuJoCo tip/slide stability metrics.",
+            "",
+            "| Engineering Axis | Track 1: Automated Home Non-Humanoids | Track 2: Zero-Electronics Home Aids | Bare Humanoid (`REF-H1`, Read-Only) | Humanoid + M14 Fixture (`REF-H2`, Read-Only) |",
+            "|---|---|---|---|---|",
+        ]
+    )
+    for ax in summary["humanoid_failure_mode_matrix"]:
+        lines.append(
+            f"| **{ax['axis']}** | {ax['automated_home_track']} | {ax['zero_electronics_home_track']} | "
+            f"{ax['humanoid_bare_ref']} | {ax['humanoid_plus_m14_ref']} |"
+        )
+    lines.extend(
+        [
             "",
             "## 6. Reproduction & Stdlib Verification Commands",
             "",
             "```bash",
-            "# Validate all 14 machine profiles, subsystem evidence ledgers, and benchmark parity (zero external deps):",
+            "# Validate all 14 machine profiles, evidence ledgers, sub-BOMs, Home-Fit & benchmark parity (zero external deps):",
             "PYTHONPATH=src python3 -m diaper_machines.ledger --check",
+            "PYTHONPATH=src python3 -m diaper_machines.sub_bom --check",
+            "PYTHONPATH=src python3 -m diaper_machines.home_fit --check",
             "PYTHONPATH=src python3 -m diaper_machines.benchmark.compare --check",
             "python3 -m unittest discover -s tests/unit -v",
             "",

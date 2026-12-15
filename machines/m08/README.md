@@ -24,18 +24,18 @@ uv run --extra cad --extra geom diaper-cad build --machine m08
 
 Structured machine-readable artifacts: [`profile.json`](profile.json) | [`sub-bom.json`](sub-bom.json) | [`subsystem-evidence.json`](subsystem-evidence.json).
 
-- **Exact CAD BOM (`standard_tabbed` / `indexed_cassette`):** `104` / `104` solids (`41.58 kg` total; `0.000 kg` moving in occupant zone; `0 -> 0` active DOF, `3` manual DOF).
+- **Exact CAD BOM (`standard_tabbed` / `indexed_cassette`):** `104` / `104` solids (`41.17 kg` total; `0.000 kg` moving in occupant zone; `0 -> 0` active DOF, `3` manual DOF).
 - **MuJoCo 4.1.0 & Studio Verification (Simulation Only):** `3/3` phantom sizes (`18/18` scenarios PASS), `max 64v` convex collision hulls, available as Studio preset `m08` (`STUDIO_PRESET_MACHINES`). All 6 physical protective functions remain `unmeasured` on hardware.
 
 ### Modeled CAD Sub-BOM Breakdown (`standard_tabbed`)
 
 | Procurement / Fabrication Bucket | Modeled Solids | Est. Mass (kg) | Sample Key Components |
 |---|---:|---:|---|
-| Fabricated Structural (CNC / Sheet / Tube / Ply) | 27 | 31.750 | `containment_rail_front`, `containment_rail_rear`, `conveyor_bed_platen`, `manual_hand_crank_arm`, ... (+23 more) |
-| 3D-Printable Study Parts (PETG / POM, <=250 mm bed) | 28 | 1.776 | `conveyor_anti_reverse_pawl`, `conveyor_oneway_ratchet_wheel`, `manual_hand_crank_grip`, `gravity_mag_escapement_shuttle`, ... (+24 more) |
+| Fabricated Structural (CNC / Sheet / Tube / Ply) | 27 | 31.350 | `containment_rail_front`, `containment_rail_rear`, `conveyor_bed_platen`, `manual_hand_crank_arm`, ... (+23 more) |
+| 3D-Printable Study Parts (PETG / POM, <=250 mm bed) | 28 | 1.771 | `conveyor_anti_reverse_pawl`, `conveyor_oneway_ratchet_wheel`, `manual_hand_crank_grip`, `gravity_mag_escapement_shuttle`, ... (+24 more) |
 | Modeled COTS Hardware, Bearings & Drives | 40 | 5.006 | `conveyor_pawl_torsion_spring`, `conveyor_roller_left_idler`, `conveyor_roller_pillow_cap_left_idler_front`, `conveyor_roller_pillow_cap_left_idler_rear`, ... (+36 more) |
 | Soft Contact, Elastomers & Consumables | 9 | 3.043 | `conveyor_wipe_clean_belt`, `foot_pedal_pad`, `mechanical_thigh_tilt_bolster`, `glide_foot_left_front`, ... (+5 more) |
-| **Total Modeled CAD Assembly** | **104** | **41.577** | Reconciled 100% with `profile.json` |
+| **Total Modeled CAD Assembly** | **104** | **41.171** | Reconciled 100% with `profile.json` |
 
 ### Unmodeled COTS Fastener & Hardware Schedule (`cad_modeled: false`)
 

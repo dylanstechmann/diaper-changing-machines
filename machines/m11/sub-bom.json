@@ -15,17 +15,17 @@
     "ordinary_task_benchmarks_accepted_as_proof": false
   },
   "cad_bom_totals": {
-    "part_count": 145,
+    "part_count": 151,
     "printable_part_count": 43,
-    "cots_modeled_part_count": 32,
+    "cots_modeled_part_count": 38,
     "fabricated_part_count": 55,
     "soft_consumable_part_count": 15,
-    "total_estimated_mass_kg": 72.471
+    "total_estimated_mass_kg": 65.933
   },
   "groups": {
     "fabricated_structural": {
       "part_count": 55,
-      "est_mass_kg": 54.961,
+      "est_mass_kg": 47.944,
       "parts": [
         {
           "name": "bed_drain_rim_foot",
@@ -70,7 +70,7 @@
           "moving": false,
           "printable": false,
           "est_mass_kg": 9.7856,
-          "description": "Ribbed lightweight changing deck pan (860x460 mm nominal pad envelope)"
+          "description": "Ribbed lightweight changing deck pan (860x460 mm nominal pad envelope, aluminum_6061)"
         },
         {
           "name": "beam_bottom_cross_left",
@@ -219,38 +219,38 @@
         {
           "name": "lower_bay_drip_tray",
           "subsystem": "chassis",
-          "material": "aluminum_6061",
+          "material": "petg",
           "moving": false,
           "printable": false,
-          "est_mass_kg": 3.7436,
-          "description": "Removable 2 mm sheet-aluminum lower service drip pan seated on bottom beams"
+          "est_mass_kg": 1.7609,
+          "description": "Removable 2 mm washdown PETG lower service drip pan seated on bottom beams"
         },
         {
           "name": "panel_rear_cladding",
           "subsystem": "chassis",
-          "material": "aluminum_6061",
+          "material": "petg",
           "moving": false,
           "printable": false,
-          "est_mass_kg": 4.9885,
-          "description": "2 mm sheet-aluminum rear washdown enclosure panel"
+          "est_mass_kg": 2.3464,
+          "description": "2 mm washdown PETG nursery rear enclosure panel"
         },
         {
           "name": "panel_side_left",
           "subsystem": "chassis",
-          "material": "aluminum_6061",
+          "material": "petg",
           "moving": false,
           "printable": false,
-          "est_mass_kg": 2.2585,
-          "description": "2 mm sheet-aluminum side enclosure panel (left)"
+          "est_mass_kg": 1.0623,
+          "description": "2 mm washdown PETG nursery side enclosure panel (left)"
         },
         {
           "name": "panel_side_right",
           "subsystem": "chassis",
-          "material": "aluminum_6061",
+          "material": "petg",
           "moving": false,
           "printable": false,
-          "est_mass_kg": 2.2585,
-          "description": "2 mm sheet-aluminum side enclosure panel (right)"
+          "est_mass_kg": 1.0623,
+          "description": "2 mm washdown PETG nursery side enclosure panel (right)"
         },
         {
           "name": "post_left_front",
@@ -918,8 +918,8 @@
       ]
     },
     "cots_hardware_and_drive": {
-      "part_count": 32,
-      "est_mass_kg": 13.217,
+      "part_count": 38,
+      "est_mass_kg": 13.697,
       "parts": [
         {
           "name": "bed_thigh_tilt_pivot_shaft",
@@ -929,6 +929,60 @@
           "printable": false,
           "est_mass_kg": 0.2133,
           "description": "10 mm stainless pivot shaft for under-thigh tilt bolster"
+        },
+        {
+          "name": "transport_wheel_bracket_left",
+          "subsystem": "chassis",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0814,
+          "description": "Lower rear tilt-and-roll nursery transport wheel mounting plate (left)"
+        },
+        {
+          "name": "transport_wheel_bracket_right",
+          "subsystem": "chassis",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0814,
+          "description": "Lower rear tilt-and-roll nursery transport wheel mounting plate (right)"
+        },
+        {
+          "name": "transport_wheel_left",
+          "subsystem": "chassis",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.023,
+          "description": "Recessed rear tilt-and-roll nursery transport wheel (left, 2.5 mm floor clearance at rest)"
+        },
+        {
+          "name": "transport_wheel_right",
+          "subsystem": "chassis",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.023,
+          "description": "Recessed rear tilt-and-roll nursery transport wheel (right, 2.5 mm floor clearance at rest)"
+        },
+        {
+          "name": "wall_antitip_bracket_left",
+          "subsystem": "chassis",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1356,
+          "description": "Rear ASTM-F2057-style home nursery wall anti-tip tether bracket (left)"
+        },
+        {
+          "name": "wall_antitip_bracket_right",
+          "subsystem": "chassis",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1356,
+          "description": "Rear ASTM-F2057-style home nursery wall anti-tip tether bracket (right)"
         },
         {
           "name": "under_mag_follower_spring",

@@ -875,18 +875,18 @@
         "printable_part_count": 26,
         "stowed_footprint_mm": [
           1020.0,
-          846.6,
-          1066.0
+          744.2,
+          1090.2
         ],
         "deployed_footprint_mm": [
           1020.0,
-          846.6,
-          1066.0
+          744.2,
+          1090.2
         ],
-        "stowed_footprint_area_m2": 0.864,
-        "deployed_footprint_area_m2": 0.864,
-        "total_estimated_mass_kg": 41.577,
-        "moving_mass_kg": 2.446,
+        "stowed_footprint_area_m2": 0.759,
+        "deployed_footprint_area_m2": 0.759,
+        "total_estimated_mass_kg": 41.171,
+        "moving_mass_kg": 2.44,
         "moving_mass_in_occupant_zone_kg": 0.0,
         "min_moving_clearance_mm": 2.3,
         "min_head_keepout_clearance_mm": 20.0,
@@ -900,18 +900,18 @@
         "printable_part_count": 28,
         "stowed_footprint_mm": [
           1020.0,
-          846.6,
-          1066.0
+          744.2,
+          1090.2
         ],
         "deployed_footprint_mm": [
           1020.0,
-          846.6,
-          1066.0
+          744.2,
+          1090.2
         ],
-        "stowed_footprint_area_m2": 0.864,
-        "deployed_footprint_area_m2": 0.864,
-        "total_estimated_mass_kg": 41.592,
-        "moving_mass_kg": 2.446,
+        "stowed_footprint_area_m2": 0.759,
+        "deployed_footprint_area_m2": 0.759,
+        "total_estimated_mass_kg": 41.193,
+        "moving_mass_kg": 2.44,
         "moving_mass_in_occupant_zone_kg": 0.0,
         "min_moving_clearance_mm": 2.3,
         "min_head_keepout_clearance_mm": 20.0,
@@ -1198,21 +1198,21 @@
         "cad_validation_status": "pass",
         "active_dof": 5,
         "manual_dof": 0,
-        "bom_part_count": 145,
+        "bom_part_count": 151,
         "printable_part_count": 41,
         "stowed_footprint_mm": [
           1301.0,
-          641.0,
+          679.5,
           968.0
         ],
         "deployed_footprint_mm": [
           1301.0,
-          641.0,
+          679.5,
           968.0
         ],
-        "stowed_footprint_area_m2": 0.834,
-        "deployed_footprint_area_m2": 0.834,
-        "total_estimated_mass_kg": 72.471,
+        "stowed_footprint_area_m2": 0.884,
+        "deployed_footprint_area_m2": 0.884,
+        "total_estimated_mass_kg": 65.934,
         "moving_mass_kg": 12.42,
         "moving_mass_in_occupant_zone_kg": 0.0,
         "min_moving_clearance_mm": 2.4,
@@ -1223,21 +1223,21 @@
         "cad_validation_status": "pass",
         "active_dof": 4,
         "manual_dof": 0,
-        "bom_part_count": 145,
+        "bom_part_count": 151,
         "printable_part_count": 41,
         "stowed_footprint_mm": [
           1301.0,
-          641.0,
+          679.5,
           968.0
         ],
         "deployed_footprint_mm": [
           1301.0,
-          641.0,
+          679.5,
           968.0
         ],
-        "stowed_footprint_area_m2": 0.834,
-        "deployed_footprint_area_m2": 0.834,
-        "total_estimated_mass_kg": 72.457,
+        "stowed_footprint_area_m2": 0.884,
+        "deployed_footprint_area_m2": 0.884,
+        "total_estimated_mass_kg": 65.92,
         "moving_mass_kg": 12.416,
         "moving_mass_in_occupant_zone_kg": 0.0,
         "min_moving_clearance_mm": 2.4,
@@ -1525,21 +1525,21 @@
         "cad_validation_status": "pass",
         "active_dof": 0,
         "manual_dof": 3,
-        "bom_part_count": 81,
+        "bom_part_count": 85,
         "printable_part_count": 26,
         "stowed_footprint_mm": [
           1029.0,
-          526.7,
+          527.6,
           336.0
         ],
         "deployed_footprint_mm": [
           1029.0,
-          526.7,
+          527.6,
           336.0
         ],
-        "stowed_footprint_area_m2": 0.542,
-        "deployed_footprint_area_m2": 0.542,
-        "total_estimated_mass_kg": 26.644,
+        "stowed_footprint_area_m2": 0.543,
+        "deployed_footprint_area_m2": 0.543,
+        "total_estimated_mass_kg": 19.721,
         "moving_mass_kg": 1.476,
         "moving_mass_in_occupant_zone_kg": 0.0,
         "min_moving_clearance_mm": 4.89,
@@ -1550,21 +1550,21 @@
         "cad_validation_status": "pass",
         "active_dof": 0,
         "manual_dof": 3,
-        "bom_part_count": 81,
+        "bom_part_count": 85,
         "printable_part_count": 24,
         "stowed_footprint_mm": [
           1029.0,
-          526.7,
+          527.6,
           336.0
         ],
         "deployed_footprint_mm": [
           1029.0,
-          526.7,
+          527.6,
           336.0
         ],
-        "stowed_footprint_area_m2": 0.542,
-        "deployed_footprint_area_m2": 0.542,
-        "total_estimated_mass_kg": 26.64,
+        "stowed_footprint_area_m2": 0.543,
+        "deployed_footprint_area_m2": 0.543,
+        "total_estimated_mass_kg": 19.717,
         "moving_mass_kg": 1.472,
         "moving_mass_in_occupant_zone_kg": 0.0,
         "min_moving_clearance_mm": 4.89,
@@ -1623,11 +1623,144 @@
       "protective_hardware_all_unmeasured": true
     }
   ],
+  "humanoid_analytical_snapshot": {
+    "schema": "diaper-changing-machines/humanoid-analytical-reference/1",
+    "schema_version": 1,
+    "snapshot_date_utc": "2026-12-15",
+    "reference_only": true,
+    "measured_in_this_repo": false,
+    "cross_repo_sha_coupled": false,
+    "status_boundary": {
+      "simulation_only": true,
+      "physical_operation_authorized": false,
+      "manufacturing_release": false,
+      "human_review_required": true,
+      "ordinary_task_benchmarks_accepted_as_proof": false
+    },
+    "provenance_note": "Dated read-only textual snapshot of sibling hobby repository humanoid-robotics (docs/anthro-01-model-audit.md, robots/anthro-01/model/anthro01_physics.xml, robots/anthro-01/archetypes.json, robots/anthro-01/subsystem-evidence.json, tools/anthro/laundry_handling_qp.py, tools/anthro/safety_harness_rig.py, and robots/pocket-pal/profile.json). Zero runtime imports, zero cross-repo SHA pins, and zero caregiving physics rollouts.",
+    "anthro_01": {
+      "model_engine": "MuJoCo 4.1.0",
+      "total_mass_kg": 84.265,
+      "body_count": 104,
+      "positive_mass_bodies": 96,
+      "joint_count": 123,
+      "dof_count": 128,
+      "muscle_actuator_count": 416,
+      "spatial_tendon_count": 424,
+      "equality_constraint_count": 51,
+      "sensor_count": 110,
+      "arm_segment_masses_kg": {
+        "humerus": 1.998,
+        "ulna": 1.105,
+        "radius": 0.234,
+        "hand_carpal_metacarpal_est": 0.5
+      },
+      "torso_mass_kg": 18.619,
+      "pelvis_mass_kg": 10.96,
+      "head_mass_kg": 2.126,
+      "standing_envelope_mm": [
+        600.0,
+        450.0,
+        1700.0
+      ],
+      "reach_envelope_mm": [
+        900.0,
+        850.0,
+        1700.0
+      ],
+      "battery_pack_wh_range": [
+        1200,
+        2400
+      ],
+      "payload_class_kg_range": [
+        6.0,
+        28.0
+      ],
+      "caregiving_profile_present": false,
+      "unresolved_blocking_gates": 15,
+      "blocking_gate_range": "BG-001..BG-015",
+      "protective_functions": {
+        "e_stop_latency": "unmeasured",
+        "safe_torque_off_passive_limp": "unmeasured",
+        "stopping_distance_and_time": "unmeasured",
+        "thermal_current_cutoffs": "unmeasured"
+      },
+      "textile_folding_lesson": "In humanoid-robotics Milestone 22 (laundry_handling_qp.py), folding a dry 0.18 kg 6x6 flexcomp cloth sheet with bare floating-base Anthro-01 hands relied on a passive 3D-printable 3-wing hinged folding board (0 motors) while still suspending the 84.26 kg biped under an overhead 3.60 m fall-arrest tether (SafetyHarnessRig, 0.28 m slack, 0.60 m pelvis arrest height) with elastomer_rubber non-marking soles."
+    },
+    "pocket_pal": {
+      "stage": "digital_concept",
+      "scope": "inert_farm_and_lab_totes_only",
+      "caregiving_profile_present": false,
+      "whole_body_simulation": "missing",
+      "balance_and_contact": "missing",
+      "measured_stopping": "missing",
+      "protective_functions": "missing",
+      "manufacturing_release": "missing"
+    }
+  },
+  "humanoid_failure_mode_matrix": [
+    {
+      "axis": "Actuation & DOF Complexity",
+      "automated_home_track": "2\u20135 active DOF (M11: 5->4, M12: 4->3, M13: 3->2, M05: 4->3, M02/M06: 4\u20135->3\u20134)",
+      "zero_electronics_home_track": "0 active DOF, 0 motors, 3 manual mechanical DOF (M14, M08)",
+      "humanoid_bare_ref": "Anthro-01 class: 123 joints / 128 DOF / 416 actuators (Pocket Pal: concept only, no whole-body sim)",
+      "humanoid_plus_m14_ref": "Same 128-DOF biped + M14 3-DOF passive cradle (eliminates finger tabbing, retains full humanoid drivetrain)"
+    },
+    {
+      "axis": "Overhead Moving Mass Over Occupant",
+      "automated_home_track": "0.000 kg on M11 (under-bed); 0.43\u20130.71 kg on M06/M02/M05; 1.69 kg on M12",
+      "zero_electronics_home_track": "0.000 kg (M14 and M08 have zero powered overhead links)",
+      "humanoid_bare_ref": "~7.68 kg bilateral arms suspended over pad + 18.62 kg torso & 84.27 kg standing biped beside table",
+      "humanoid_plus_m14_ref": "Still ~7.68 kg overhead humanoid arms (M14 adds 0.000 kg overhead; 19.72 kg static tabletop cradle)"
+    },
+    {
+      "axis": "Power-Loss Failure Mode",
+      "automated_home_track": "Passive geometric retraction: M11 drops downward (gravity+spring); M12 vents <5 kPa bladder; M13 swings to rear counterweight detent; M05/M02/M06 spring-retract upward",
+      "zero_electronics_home_track": "Inherently unpowered; springs return gently to open rest (0 failure states from outage)",
+      "humanoid_bare_ref": "Loss of active bipedal balance or overhead arm droop/brake-lock; requires ceiling fall-arrest tether (3.60 m SafetyHarnessRig in sim) or unmeasured STO brakes",
+      "humanoid_plus_m14_ref": "M14 cradle stays passively safe, but standing humanoid arms/torso still lack passive away-retraction"
+    },
+    {
+      "axis": "Home Tip, Bump & Balance Envelope",
+      "automated_home_track": "Static 4-foot pedestal (M11 65.9 kg + rear wall anti-tip brackets) or stud-anchored French cleat (M05); zero bipedal falling hazard",
+      "zero_electronics_home_track": "Low-CoG tabletop cradle with dresser-edge clamps (M14 19.7 kg) or 4-leg birch table (M08); zero active balance control",
+      "humanoid_bare_ref": "84.27 kg inverted pendulum; Milestone 22 domestic sim used overhead fall-arrest tether + elastomer floor protection",
+      "humanoid_plus_m14_ref": "Bipedal balance envelope unchanged beside the nursery dresser"
+    },
+    {
+      "axis": "Soft Textile / Diaper Handling Strategy",
+      "automated_home_track": "Continuous ratcheted wipe-web cassette + indexed diaper registration guides (saves 1.17 active DOF on average vs. standard tabbed)",
+      "zero_electronics_home_track": "Foot-treadle Bowden wipe-web ratchet + <=8.5 N spring wrap-wings (M14) or hand-crank belt + gravity magazine (M08)",
+      "humanoid_bare_ref": "Requires closed-loop tactile slip control on wet wipes & adhesive tabs; even dry cloth folding in Anthro-01 needed a passive 3-wing board",
+      "humanoid_plus_m14_ref": "Parallels Anthro-01 Milestone 22 folding board: M14 parallel-jaw handles turn fine tabbing into gross wing-flips, showing the passive fixture does the hard work"
+    },
+    {
+      "axis": "Bio-Soil Washdown & Sanitization",
+      "automated_home_track": "Seamless contoured elastomer beds + slide-out washdown cassettes & sealed waste pails (M11/M12/M13 high)",
+      "zero_electronics_home_track": "Sink/dishwasher-removable wipe cassette, seamless pad, and sealed slide waste drawer (high)",
+      "humanoid_bare_ref": "Low: exposed multi-DOF finger joints, tendons, and hand coverings complicate wet bio-soil decontamination",
+      "humanoid_plus_m14_ref": "Medium: M14 contains bio-soil in washdown cradle/drawer, reducing hand contamination vs. bare humanoid"
+    },
+    {
+      "axis": "Household Doorway, Storage & Power",
+      "automated_home_track": "Fits standard 760 mm doorways (M11 641 mm, M05 151 mm wall-stowed, M02 462 mm, M06 359 mm); 12 V battery (M02/M06) or single 120 V household outlet",
+      "zero_electronics_home_track": "Zero power (0 W); M14 (19.7 kg) is single-person tabletop carryable; M08 fits 760 mm interior doorway",
+      "humanoid_bare_ref": "Walks through doorways when powered, but requires 1200\u20132400 Wh charging dock, separate changing table, and unobstructed room clearance",
+      "humanoid_plus_m14_ref": "Requires humanoid charging/standing space PLUS tabletop M14 cradle on nursery dresser"
+    },
+    {
+      "axis": "Unmeasured Physical Qualification Burden",
+      "automated_home_track": "6 protective functions currently unmeasured on hardware, but bounded by passive mechanical breakaways (8\u201312 N), <5 kPa caps, and fixed workspace limits",
+      "zero_electronics_home_track": "Smallest qualification surface: zero electrical/firmware/motor faults; mechanical pinch, spring cap (<=8.5 N), and material hygiene still require bench measurement",
+      "humanoid_bare_ref": "Highest qualification surface: Anthro-01 carries 15 unresolved gates (BG-001..BG-015) and 4 unmeasured whole-body safety functions",
+      "humanoid_plus_m14_ref": "Inherits full humanoid whole-body safety qualification burden plus M14 interface validation"
+    }
+  ],
   "humanoid_reference_rows": [
     {
       "reference_id": "bare_humanoid",
       "code": "REF-H1",
-      "display_name": "Bare Humanoid (Descriptive General-Purpose Reference)",
+      "display_name": "Bare Humanoid (Analytical Read-Only Reference \u2014 Anthro-01 / Pocket Pal Class)",
       "short_name": "Bare Humanoid",
       "reference_only": true,
       "measured_in_this_repo": false,
@@ -1639,12 +1772,13 @@
         "human_review_required": true,
         "ordinary_task_benchmarks_accepted_as_proof": false
       },
-      "active_dof_description": "~28-44+ actuated joints (up to ~123 anatomical joints / 44 hand-wrist DOF in high-DOF endoskeleton concepts)",
+      "cited_snapshot_date_utc": "2026-12-15",
+      "active_dof_description": "Anthro-01 class: 123 joints / 128 DOF / 416 Hill actuators (Pocket Pal: concept only, 0 whole-body sim)",
       "manual_dof_description": "0 (autonomous/teleoperated)",
-      "moving_mass_in_occupant_zone_description": "~8-15+ kg bilateral arms/wrists suspended over changing pad (+ ~60-85 kg bipedal body beside table)",
-      "stowed_footprint_description": "~600x450x1700 mm standing envelope (plus separate changing table)",
-      "deployed_footprint_description": "~900x850x1700 mm standing + reach envelope over separate table",
-      "bom_part_count_description": "Very high (hundreds to thousands of actuators, sensors, bearings, hands)",
+      "moving_mass_in_occupant_zone_description": "~7.68 kg bilateral arms suspended over pad (+ 84.27 kg bipedal body / 18.62 kg torso beside table)",
+      "stowed_footprint_description": "600x450x1700 mm standing envelope (plus separate changing table)",
+      "deployed_footprint_description": "900x850x1700 mm standing + reach envelope over separate table",
+      "bom_part_count_description": "Anthro-01 model: 104 bodies / 416 muscles / 110 sensors (no physical BOM; BG-001..BG-015 unresolved)",
       "peak_simulated_phantom_contact_force_n": null,
       "power_loss_retraction_direction": "uncontrolled_limp_collapse_or_brake_lock_over_pad_no_passive_retraction",
       "washdown_and_cassette_modularity": {
@@ -1652,7 +1786,7 @@
         "removable_wipe_web_cassette": false,
         "seamless_washdown_bed": false,
         "removable_sealed_waste_unit": false,
-        "notes": "Exposed multi-DOF fingers/wrists and loose individual wipe/diaper grasping create severe bio-soil washdown and sealing challenges."
+        "notes": "No caregiving or wet bio-soil profile exists in humanoid-robotics; exposed multi-DOF fingers/tendons and loose individual wipes create severe washdown and sealing challenges."
       },
       "gauntlet_scope": "descriptive_reference_only",
       "gauntlet_pass_rate": "n/a (not simulated in this repo)",
@@ -1660,21 +1794,21 @@
         "electronics_required": true,
         "fabrication_complexity": "very_high",
         "key_open_hardware_components": [
-          "General-purpose bipedal chassis and dexterous dual 5-finger hands (conceptual reference only)"
+          "Anthro-01 class bipedal architecture (84.27 kg, 1200-2400 Wh pack; analytical reference only)"
         ],
         "unmeasured_hardware_dependencies": [
           "Closed-loop tactile grasp & slip control on compliant wet wipes/tabs",
-          "Whole-body standing balance under infant-wiggle disturbances",
-          "Hardware-certified safe-torque-off preventing overhead arm drop",
+          "Whole-body standing balance without 3.60 m overhead SafetyHarnessRig fall-arrest tether",
+          "All 4 Anthro-01 protective functions & 15 blocking gates (BG-001..BG-015) unmeasured/unresolved",
           "Sealed washdown hand coverings compatible with fine manipulation"
         ]
       },
-      "notes": "Strictly descriptive baseline representing a general-purpose humanoid working at a plain changing table. Zero cross-repo SHA coupling and zero diaper-changing physics rollouts in this repository."
+      "notes": "Strictly analytical read-only baseline grounded in humanoid-robotics (Anthro-01 audit + Pocket Pal profile). Zero cross-repo SHA coupling, zero runtime imports, and zero diaper-changing physics rollouts in this repository."
     },
     {
       "reference_id": "humanoid_plus_m14_fixture",
       "code": "REF-H2",
-      "display_name": "Humanoid + M14 Cassette Fixture (Descriptive Hybrid Reference)",
+      "display_name": "Humanoid + M14 Cassette Fixture (Analytical Read-Only Hybrid Reference)",
       "short_name": "Humanoid + M14 Fixture",
       "reference_only": true,
       "measured_in_this_repo": false,
@@ -1686,12 +1820,13 @@
         "human_review_required": true,
         "ordinary_task_benchmarks_accepted_as_proof": false
       },
-      "active_dof_description": "Same humanoid (~28-44+ active DOF) + M14 passive cradle (0 active / 3 manual DOF); fixture collapses fine finger tabbing into gross wing-folds",
+      "cited_snapshot_date_utc": "2026-12-15",
+      "active_dof_description": "Same Anthro-01 class (128 DOF / 416 actuators) + M14 passive cradle (0 active / 3 manual DOF); mirrors M22 passive laundry folding board",
       "manual_dof_description": "3 passive fixture DOF on M14 (wrap wings, foot treadle wipe-web, slide waste drawer)",
-      "moving_mass_in_occupant_zone_description": "Retains ~8-15+ kg overhead humanoid arms (M14 adds 0.0 kg overhead moving mass; 26.64 kg static tabletop cradle)",
-      "stowed_footprint_description": "Humanoid (~600x450x1700 mm) + M14 tabletop cradle (1029x527x336 mm)",
-      "deployed_footprint_description": "Humanoid working envelope + M14 tabletop cradle (1029x527x336 mm)",
-      "bom_part_count_description": "Humanoid BOM + 81 M14 mechanical fixture solids",
+      "moving_mass_in_occupant_zone_description": "Retains ~7.68 kg overhead humanoid arms (M14 adds 0.0 kg overhead moving mass; 19.72 kg static tabletop cradle)",
+      "stowed_footprint_description": "Humanoid (600x450x1700 mm) + M14 tabletop cradle (1029x528x336 mm)",
+      "deployed_footprint_description": "Humanoid reach envelope + M14 tabletop cradle (1029x528x336 mm)",
+      "bom_part_count_description": "Anthro-01 class model + 85 M14 mechanical fixture solids",
       "peak_simulated_phantom_contact_force_n": null,
       "power_loss_retraction_direction": "m14_cradle_passively_safe_but_humanoid_arms_still_lack_passive_retraction",
       "washdown_and_cassette_modularity": {
@@ -1699,7 +1834,7 @@
         "removable_wipe_web_cassette": true,
         "seamless_washdown_bed": true,
         "removable_sealed_waste_unit": true,
-        "notes": "Co-designed M14 fixture adds washdown cradle, continuous wipe-web cassette, and sealed waste drawer, reducing hand contamination vs. bare humanoid, though humanoid arms/hands remain overhead."
+        "notes": "Co-designed M14 fixture adds washdown cradle, continuous wipe-web cassette, and sealed waste drawer, parallel to Anthro-01 Milestone 22's passive 3-wing laundry folding board, though humanoid arms remain overhead."
       },
       "gauntlet_scope": "descriptive_reference_only",
       "gauntlet_pass_rate": "n/a for humanoid (M14 fixture alone passed 3/3 phantom sizes / 18/18 scenarios)",
@@ -1707,15 +1842,15 @@
         "electronics_required": true,
         "fabrication_complexity": "very_high",
         "key_open_hardware_components": [
-          "General-purpose humanoid reference + M14 zero-electronics tabletop cradle with parallel-jaw handles"
+          "Anthro-01 class humanoid reference + M14 zero-electronics tabletop cradle with parallel-jaw handles"
         ],
         "unmeasured_hardware_dependencies": [
-          "Humanoid grasp alignment with M14 parallel-jaw handles and foot-treadle actuation",
+          "Humanoid grasp alignment with M14 22 mm parallel-jaw handles and foot-treadle actuation",
           "Hardware-certified humanoid safe-torque-off preventing arm collapse over M14 cradle",
-          "Full physical human-robot interaction safety proof (unmeasured)"
+          "Anthro-01 BG-001..BG-015 unresolved & full physical HRI safety proof unmeasured"
         ]
       },
-      "notes": "Strictly descriptive hybrid reference illustrating how pairing a humanoid with the co-designed M14 passive fixture removes loose-wipe grasping and simplifies tab folding, while still leaving overhead arm mass and high system DOF compared with purpose-built non-humanoids (M11, M12, M13, M08, M14)."
+      "notes": "Strictly analytical read-only hybrid reference showing how pairing a humanoid with the co-designed M14 passive fixture mirrors Anthro-01 Milestone 22's passive folding board, simplifying tab folding and wipe dispensing while still leaving overhead arm mass and bipedal balance overhead vs. purpose-built non-humanoids."
     }
   ]
 }

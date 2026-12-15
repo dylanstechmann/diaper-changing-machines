@@ -372,7 +372,12 @@ class StdlibLedgerAndBenchmarkTests(unittest.TestCase):
     def test_stdlib_cli_check_commands_succeed_with_stock_python3(self):
         env = dict(os.environ)
         env["PYTHONPATH"] = str(SRC)
-        for mod in ("diaper_machines.ledger", "diaper_machines.sub_bom", "diaper_machines.benchmark.compare"):
+        for mod in (
+            "diaper_machines.ledger",
+            "diaper_machines.sub_bom",
+            "diaper_machines.home_fit",
+            "diaper_machines.benchmark.compare",
+        ):
             proc = subprocess.run(
                 [sys.executable, "-m", mod, "--check"],
                 cwd=ROOT,

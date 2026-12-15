@@ -597,11 +597,11 @@ class M08SemiAutoMechanicalBuilder:
         parts.append(
             PartNode(
                 name=grip_n,
-                shape=cylinder_along(48.0, 11.0, axis="y"),
-                location=make_location((gx, crank_arm_y - 29.2, gz)),
+                shape=cylinder_along(36.0, 11.0, axis="y"),
+                location=make_location((gx, crank_arm_y - 23.2, gz)),
                 category="printable-study",
                 material="petg",
-                description="Ergonomic rotating manual hand-crank grip",
+                description="Compact ergonomic rotating manual hand-crank grip (tucked within 760 mm doorway depth)",
                 moving=True,
                 color=(0.18, 0.62, 0.62),
                 subsystem="conveyor_ratchet",
@@ -623,35 +623,35 @@ class M08SemiAutoMechanicalBuilder:
         contacts.extend(wipe_contacts)
         contacts.append(ContactRule("table_wipe_cassette_housing", top_n, "mating"))
 
-        # --- 4. Rear-Side Gravity Pre-Spread Diaper Magazine (100% Clear of Newborn-to-Toddler Head Keep-Out!) ---
-        # Mounted behind rear containment rail on a structural birch shelf bolted to rear apron & tabletop
+        # --- 4. Tucked Rear Gravity Pre-Spread Diaper Magazine (<= 745 mm Total Depth -> Fits 760 mm Interior Doorway!) ---
+        # Flush rear deck extension shelf (y in [290.2, 376.2], z in [H - top_t, H]) letting magazine overlap unused rear deck behind rail (y=237)
         mag_shelf_n = "gravity_mag_rear_shelf"
         parts.append(
             PartNode(
                 name=mag_shelf_n,
-                shape=cq.Workplane("XY").box(212.0, 200.0, 18.0).val(),
-                location=make_location((110.0, ly + apron_t / 2.0 + 100.4, H - top_t - 9.2)),
+                shape=cq.Workplane("XY").box(212.0, 86.0, top_t).val(),
+                location=make_location((110.0, W / 2.0 + 43.2, H - top_t / 2.0)),
                 category="fabricated-study",
                 material="birch_ply",
-                description="Rear cantilevered supply shelf keeping head end completely open for toddler_p95",
+                description="Compact flush rear supply extension keeping total Y-depth <= 750 mm for standard 760 mm home doorways",
                 color=(0.76, 0.66, 0.52),
                 subsystem="diaper_magazine_and_cradle",
             )
         )
         contacts.append(ContactRule(mag_shelf_n, top_n, "mating"))
-        contacts.append(ContactRule(mag_shelf_n, "apron_long_rear", "mating"))
 
         mag_parts, mag_contacts = build_diaper_magazine(
             prefix="gravity_mag",
-            origin=make_location((110.0, W / 2.0 + 94.0, H - top_t)),
+            origin=make_location((110.0, W / 2.0 + 18.0, H + 0.2)),
             stack_width_x_mm=184.0,
-            stack_depth_y_mm=160.0,
+            stack_depth_y_mm=132.0,
             stack_height_z_mm=210.0,
             diaper_mode=p.diaper_mode,
             moving=False,
         )
         parts.extend(mag_parts)
         contacts.extend(mag_contacts)
+        contacts.append(ContactRule("gravity_mag_magazine_housing", top_n, "mating"))
         contacts.append(ContactRule("gravity_mag_magazine_housing", mag_shelf_n, "mating"))
 
         # --- 5. Foot-Pedal 4-Bar Linkage + Physical Pushrod/Bell-Crank + Soft Under-Thigh Tilt Bolster ---

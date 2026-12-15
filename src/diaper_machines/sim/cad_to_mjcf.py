@@ -71,7 +71,7 @@ from diaper_machines.core.registry import get_builder, list_machine_ids
 
 SEAM_OVERLAP_M = 0.0015  # 1.5 mm overlap between adjacent decomposed convex slabs
 MAX_HULL_VERTICES = 64
-_STALE_REV_GRACE_S = 15.0
+_STALE_REV_GRACE_S = 45.0
 
 _ASSET_DIR_LOCKS_GUARD = threading.Lock()
 _ASSET_DIR_LOCKS: dict[Path, threading.Lock] = {}
@@ -3437,6 +3437,8 @@ def _compile_machine_mjcf_staged(
         final_meshes_root = asset_dir / "meshes"
         final_meshes_root.mkdir(parents=True, exist_ok=True)
         os.replace(meshes_dir, final_meshes_root / rev_id)
+        # Stamp publish time (not staging creation time) so concurrent readers get the full grace window
+        os.utime(final_meshes_root / rev_id, None)
         os.replace(staging_xml_path, xml_path)
         os.replace(staging_manifest_path, asset_dir / "compile_manifest.json")
         if overwrite:

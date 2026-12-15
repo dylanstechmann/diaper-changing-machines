@@ -15,17 +15,17 @@
     "ordinary_task_benchmarks_accepted_as_proof": false
   },
   "cad_bom_totals": {
-    "part_count": 81,
+    "part_count": 85,
     "printable_part_count": 26,
-    "cots_modeled_part_count": 24,
+    "cots_modeled_part_count": 26,
     "fabricated_part_count": 18,
-    "soft_consumable_part_count": 13,
-    "total_estimated_mass_kg": 26.643
+    "soft_consumable_part_count": 15,
+    "total_estimated_mass_kg": 19.72
   },
   "groups": {
     "fabricated_structural": {
       "part_count": 18,
-      "est_mass_kg": 20.273,
+      "est_mass_kg": 13.171,
       "parts": [
         {
           "name": "bed_drain_rim_foot",
@@ -66,11 +66,11 @@
         {
           "name": "bed_structural_deck",
           "subsystem": "bed_and_bolsters",
-          "material": "aluminum_6061",
+          "material": "birch_ply",
           "moving": false,
           "printable": false,
-          "est_mass_kg": 9.493,
-          "description": "Ribbed lightweight changing deck pan (820x460 mm nominal pad envelope)"
+          "est_mass_kg": 2.3908,
+          "description": "Ribbed lightweight changing deck pan (820x460 mm nominal pad envelope, birch_ply)"
         },
         {
           "name": "wrap_cradle_support_bar",
@@ -432,8 +432,8 @@
       ]
     },
     "cots_hardware_and_drive": {
-      "part_count": 24,
-      "est_mass_kg": 2.053,
+      "part_count": 26,
+      "est_mass_kg": 2.227,
       "parts": [
         {
           "name": "wrap_wing_torsion_spring_front",
@@ -598,6 +598,24 @@
           "description": "Slide-out waste drawer lateral alignment guide rail (right)"
         },
         {
+          "name": "dresser_edge_clamp_left",
+          "subsystem": "tabletop_chassis",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.087,
+          "description": "Rear home dresser-edge anti-slide retention C-clamp bracket (left, 18-38 mm lip)"
+        },
+        {
+          "name": "dresser_edge_clamp_right",
+          "subsystem": "tabletop_chassis",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.087,
+          "description": "Rear home dresser-edge anti-slide retention C-clamp bracket (right, 18-38 mm lip)"
+        },
+        {
           "name": "tabletop_foot_collar_left_front",
           "subsystem": "tabletop_chassis",
           "material": "steel",
@@ -654,8 +672,8 @@
       ]
     },
     "soft_contact_and_consumables": {
-      "part_count": 13,
-      "est_mass_kg": 1.789,
+      "part_count": 15,
+      "est_mass_kg": 1.795,
       "parts": [
         {
           "name": "bed_aperture_soft_collar",
@@ -719,6 +737,24 @@
           "printable": false,
           "est_mass_kg": 0.1924,
           "description": "Foot-actuated wipe-web ratchet treadle pedal (zero electronics)"
+        },
+        {
+          "name": "dresser_clamp_pad_left",
+          "subsystem": "tabletop_chassis",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0026,
+          "description": "Non-marring silicone dresser-edge anti-slide bumper pad (left)"
+        },
+        {
+          "name": "dresser_clamp_pad_right",
+          "subsystem": "tabletop_chassis",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0026,
+          "description": "Non-marring silicone dresser-edge anti-slide bumper pad (right)"
         },
         {
           "name": "tabletop_pad_left_front",

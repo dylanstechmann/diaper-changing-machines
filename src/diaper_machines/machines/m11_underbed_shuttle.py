@@ -371,7 +371,7 @@ class M11UnderbedShuttleBuilder:
             contacts.append(ContactRule(bsn, "beam_top_cross_left", "mating"))
             contacts.append(ContactRule(bsn, "beam_top_cross_right", "mating"))
 
-        # Exterior 2 mm washdown sheet-aluminum rear & side cladding panels seated flush (0.2 mm) onto outer frame faces
+        # Exterior 2 mm washdown PETG nursery rear & side cladding panels seated flush (0.2 mm) onto outer frame faces
         panel_t = 2.0
         panel_h = h - foot_h - 2.0 * f - 8.0
         panel_z = foot_h + f + panel_h / 2.0 + 4.0
@@ -382,9 +382,9 @@ class M11UnderbedShuttleBuilder:
                 shape=cq.Workplane("XY").box(w - 2.0 * f - 4.0, panel_t, panel_h).val(),
                 location=make_location((0.0, py + f / 2.0 + panel_t / 2.0 + 0.2, panel_z)),
                 category="fabricated-study",
-                material="aluminum_6061",
-                description="2 mm sheet-aluminum rear washdown enclosure panel",
-                color=(0.86, 0.89, 0.92),
+                material="petg",
+                description="2 mm washdown PETG nursery rear enclosure panel",
+                color=(0.88, 0.91, 0.94),
                 subsystem="chassis",
             )
         )
@@ -400,9 +400,9 @@ class M11UnderbedShuttleBuilder:
                     shape=cq.Workplane("XY").box(panel_t, d - 2.0 * f - 4.0, panel_h).val(),
                     location=make_location((sx * (px + f / 2.0 + panel_t / 2.0 + 0.2), 0.0, panel_z)),
                     category="fabricated-study",
-                    material="aluminum_6061",
-                    description=f"2 mm sheet-aluminum side enclosure panel ({side})",
-                    color=(0.86, 0.89, 0.92),
+                    material="petg",
+                    description=f"2 mm washdown PETG nursery side enclosure panel ({side})",
+                    color=(0.88, 0.91, 0.94),
                     subsystem="chassis",
                 )
             )
@@ -410,6 +410,52 @@ class M11UnderbedShuttleBuilder:
             contacts.append(ContactRule(sname, f"beam_rail_cross_{side}", "mating"))
             contacts.append(ContactRule(sname, f"post_{side}_front", "mating"))
             contacts.append(ContactRule(sname, f"post_{side}_rear", "mating"))
+
+            # ASTM-F2057-style rear wall anti-tip tether bracket bolted to upper rear corner post
+            at_n = f"wall_antitip_bracket_{side}"
+            parts.append(
+                PartNode(
+                    name=at_n,
+                    shape=cq.Workplane("XY").box(30.0, 12.0, 48.0).val(),
+                    location=make_location((sx * px, d / 2.0 + 6.2, h - 55.0)),
+                    category="cots-hardware",
+                    material="steel",
+                    description=f"Rear ASTM-F2057-style home nursery wall anti-tip tether bracket ({side})",
+                    color=(0.40, 0.44, 0.50),
+                    subsystem="chassis",
+                )
+            )
+            contacts.append(ContactRule(at_n, f"post_{side}_rear", "mating"))
+
+            # Recessed rear tilt-and-roll nursery transport wheel (2.5 mm off floor when level so anti-slip feet carry static load)
+            wb_n = f"transport_wheel_bracket_{side}"
+            parts.append(
+                PartNode(
+                    name=wb_n,
+                    shape=cq.Workplane("XY").box(24.0, 12.0, 36.0).val(),
+                    location=make_location((sx * px, d / 2.0 + 6.2, foot_h + 20.0)),
+                    category="cots-hardware",
+                    material="steel",
+                    description=f"Lower rear tilt-and-roll nursery transport wheel mounting plate ({side})",
+                    color=(0.44, 0.48, 0.54),
+                    subsystem="chassis",
+                )
+            )
+            tw_n = f"transport_wheel_{side}"
+            parts.append(
+                PartNode(
+                    name=tw_n,
+                    shape=cylinder_along(16.0, 18.0, axis="x"),
+                    location=make_location((sx * px, d / 2.0 + 31.0, 20.5)),
+                    category="cots-hardware",
+                    material="pom_acetal",
+                    description=f"Recessed rear tilt-and-roll nursery transport wheel ({side}, 2.5 mm floor clearance at rest)",
+                    color=(0.24, 0.27, 0.30),
+                    subsystem="chassis",
+                )
+            )
+            contacts.append(ContactRule(wb_n, f"post_{side}_rear", "mating"))
+            contacts.append(ContactRule(tw_n, wb_n, "mating"))
 
         # Lower service drip pan seated directly atop bottom longitudinal frame beams (Z = 51.2..53.2)
         base_tray_n = "lower_bay_drip_tray"
@@ -419,9 +465,9 @@ class M11UnderbedShuttleBuilder:
                 shape=rounded_plate(w - 2.0 * f - 2.0, d - 2.0 * f + 24.0, 2.0, corner_r_mm=8.0),
                 location=make_location((0.0, 0.0, foot_h + f + 1.2)),
                 category="fabricated-study",
-                material="aluminum_6061",
-                description="Removable 2 mm sheet-aluminum lower service drip pan seated on bottom beams",
-                color=(0.74, 0.78, 0.82),
+                material="petg",
+                description="Removable 2 mm washdown PETG lower service drip pan seated on bottom beams",
+                color=(0.76, 0.80, 0.84),
                 subsystem="chassis",
             )
         )

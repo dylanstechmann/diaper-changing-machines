@@ -188,6 +188,10 @@ class M14AssistCassetteBuilder:
                 "single_stroke_wing_release": (params.diaper_mode == "indexed_cassette"),
                 "deterministic_registration_pins": (params.diaper_mode == "indexed_cassette"),
             },
+            "home_ergonomics": {
+                "dresser_edge_retention_clamps_mm": [18.0, 38.0],
+                "single_person_carryable_target_kg": 23.0,
+            },
             "power_loss_retraction_direction": "inherently_unpowered_zero_electronics_tabletop_cradle",
             "failures": failures,
         }
@@ -255,6 +259,38 @@ class M14AssistCassetteBuilder:
             for sy_n in ("front", "rear"):
                 contacts.append(ContactRule(base_n, f"tabletop_pad_{sx_n}_{sy_n}", "mating"))
 
+        # Twin rear dresser-edge anti-slide retention C-clamp brackets + silicone lip pads (18-38 mm home dresser lip)
+        for side, sx in (("left", -1.0), ("right", 1.0)):
+            cl_n = f"dresser_edge_clamp_{side}"
+            parts.append(
+                PartNode(
+                    name=cl_n,
+                    shape=cq.Workplane("XY").box(36.0, 14.0, 22.0).val(),
+                    location=make_location((sx * 260.0, W / 2.0 + 7.2, 11.0)),
+                    category="cots-hardware",
+                    material="steel",
+                    description=f"Rear home dresser-edge anti-slide retention C-clamp bracket ({side}, 18-38 mm lip)",
+                    color=(0.42, 0.46, 0.52),
+                    subsystem="tabletop_chassis",
+                )
+            )
+            cp_n = f"dresser_clamp_pad_{side}"
+            parts.append(
+                PartNode(
+                    name=cp_n,
+                    shape=cq.Workplane("XY").box(30.0, 8.0, 9.6).val(),
+                    location=make_location((sx * 260.0, W / 2.0 - 4.0, 4.9)),
+                    category="elastomer-study",
+                    material="silicone_shore30a",
+                    description=f"Non-marring silicone dresser-edge anti-slide bumper pad ({side})",
+                    color=(0.24, 0.27, 0.30),
+                    subsystem="tabletop_chassis",
+                )
+            )
+            contacts.append(ContactRule(cl_n, base_n, "mating"))
+            contacts.append(ContactRule(cp_n, base_n, "mating"))
+            contacts.append(ContactRule(cp_n, cl_n, "mating"))
+
         # Left, right, and rear structural enclosure walls (front center stays open for slide-out waste drawer!)
         for side, sx in (("left", -1.0), ("right", 1.0)):
             wn = f"cradle_end_wall_{side}"
@@ -318,6 +354,7 @@ class M14AssistCassetteBuilder:
             origin=make_location((0.0, 0.0, H)),
             pad_length_mm=p.pad_length_mm,
             pad_width_mm=p.pad_width_mm,
+            deck_material="birch_ply",
             include_perineal_aperture=True,
             aperture_center_x_mm=ap_x,
             aperture_length_mm=160.0,
