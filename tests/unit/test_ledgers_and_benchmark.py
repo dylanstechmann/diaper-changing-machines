@@ -376,6 +376,7 @@ class StdlibLedgerAndBenchmarkTests(unittest.TestCase):
             "diaper_machines.ledger",
             "diaper_machines.sub_bom",
             "diaper_machines.home_fit",
+            "diaper_machines.bench_pack",
             "diaper_machines.benchmark.compare",
         ):
             proc = subprocess.run(

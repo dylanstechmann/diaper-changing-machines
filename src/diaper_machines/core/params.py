@@ -203,6 +203,7 @@ class PartNode:
     subsystem: str = "frame"
     printable: bool = False
     dxf_profile_2d: list[tuple[float, float]] | None = None
+    dxf_cutouts_2d: list[list[tuple[float, float]]] | None = None
     dxf_holes_2d: list[tuple[float, float, float]] | None = None
     dxf_name: str | None = None
     mass_override_kg: float | None = None

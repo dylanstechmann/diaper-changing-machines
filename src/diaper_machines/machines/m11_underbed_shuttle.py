@@ -376,16 +376,27 @@ class M11UnderbedShuttleBuilder:
         panel_h = h - foot_h - 2.0 * f - 8.0
         panel_z = foot_h + f + panel_h / 2.0 + 4.0
         rear_panel_n = "panel_rear_cladding"
+        rp_w = w - 2.0 * f - 4.0
         parts.append(
             PartNode(
                 name=rear_panel_n,
-                shape=cq.Workplane("XY").box(w - 2.0 * f - 4.0, panel_t, panel_h).val(),
+                shape=cq.Workplane("XY").box(rp_w, panel_t, panel_h).val(),
                 location=make_location((0.0, py + f / 2.0 + panel_t / 2.0 + 0.2, panel_z)),
                 category="fabricated-study",
                 material="petg",
                 description="2 mm washdown PETG nursery rear enclosure panel",
                 color=(0.88, 0.91, 0.94),
                 subsystem="chassis",
+                dxf_profile_2d=[(-rp_w / 2.0, -panel_h / 2.0), (rp_w / 2.0, -panel_h / 2.0), (rp_w / 2.0, panel_h / 2.0), (-rp_w / 2.0, panel_h / 2.0)],
+                dxf_holes_2d=[
+                    (-rp_w / 2.0 + 18.0, -panel_h / 2.0 + 18.0, 5.5),
+                    (rp_w / 2.0 - 18.0, -panel_h / 2.0 + 18.0, 5.5),
+                    (rp_w / 2.0 - 18.0, panel_h / 2.0 - 18.0, 5.5),
+                    (-rp_w / 2.0 + 18.0, panel_h / 2.0 - 18.0, 5.5),
+                    (0.0, -panel_h / 2.0 + 18.0, 5.5),
+                    (0.0, panel_h / 2.0 - 18.0, 5.5),
+                ],
+                dxf_name="m11_panel_rear_cladding",
             )
         )
         contacts.append(ContactRule(rear_panel_n, "beam_mid_long_rear", "mating"))
@@ -394,16 +405,25 @@ class M11UnderbedShuttleBuilder:
 
         for side, sx in (("left", -1.0), ("right", 1.0)):
             sname = f"panel_side_{side}"
+            sp_w = d - 2.0 * f - 4.0
             parts.append(
                 PartNode(
                     name=sname,
-                    shape=cq.Workplane("XY").box(panel_t, d - 2.0 * f - 4.0, panel_h).val(),
+                    shape=cq.Workplane("XY").box(panel_t, sp_w, panel_h).val(),
                     location=make_location((sx * (px + f / 2.0 + panel_t / 2.0 + 0.2), 0.0, panel_z)),
                     category="fabricated-study",
                     material="petg",
                     description=f"2 mm washdown PETG nursery side enclosure panel ({side})",
                     color=(0.88, 0.91, 0.94),
                     subsystem="chassis",
+                    dxf_profile_2d=[(-sp_w / 2.0, -panel_h / 2.0), (sp_w / 2.0, -panel_h / 2.0), (sp_w / 2.0, panel_h / 2.0), (-sp_w / 2.0, panel_h / 2.0)],
+                    dxf_holes_2d=[
+                        (-sp_w / 2.0 + 18.0, -panel_h / 2.0 + 18.0, 5.5),
+                        (sp_w / 2.0 - 18.0, -panel_h / 2.0 + 18.0, 5.5),
+                        (sp_w / 2.0 - 18.0, panel_h / 2.0 - 18.0, 5.5),
+                        (-sp_w / 2.0 + 18.0, panel_h / 2.0 - 18.0, 5.5),
+                    ],
+                    dxf_name=f"m11_panel_side_{side}",
                 )
             )
             contacts.append(ContactRule(sname, f"beam_mid_cross_{side}", "mating"))
@@ -459,16 +479,25 @@ class M11UnderbedShuttleBuilder:
 
         # Lower service drip pan seated directly atop bottom longitudinal frame beams (Z = 51.2..53.2)
         base_tray_n = "lower_bay_drip_tray"
+        dt_w, dt_d = w - 2.0 * f - 2.0, d - 2.0 * f + 24.0
         parts.append(
             PartNode(
                 name=base_tray_n,
-                shape=rounded_plate(w - 2.0 * f - 2.0, d - 2.0 * f + 24.0, 2.0, corner_r_mm=8.0),
+                shape=rounded_plate(dt_w, dt_d, 2.0, corner_r_mm=8.0),
                 location=make_location((0.0, 0.0, foot_h + f + 1.2)),
                 category="fabricated-study",
                 material="petg",
                 description="Removable 2 mm washdown PETG lower service drip pan seated on bottom beams",
                 color=(0.76, 0.80, 0.84),
                 subsystem="chassis",
+                dxf_profile_2d=[(-dt_w / 2.0, -dt_d / 2.0), (dt_w / 2.0, -dt_d / 2.0), (dt_w / 2.0, dt_d / 2.0), (-dt_w / 2.0, dt_d / 2.0)],
+                dxf_holes_2d=[
+                    (-dt_w / 2.0 + 24.0, -dt_d / 2.0 + 24.0, 6.5),
+                    (dt_w / 2.0 - 24.0, -dt_d / 2.0 + 24.0, 6.5),
+                    (dt_w / 2.0 - 24.0, dt_d / 2.0 - 24.0, 6.5),
+                    (-dt_w / 2.0 + 24.0, dt_d / 2.0 - 24.0, 6.5),
+                ],
+                dxf_name="m11_lower_bay_drip_tray",
             )
         )
         contacts.append(ContactRule(base_tray_n, "beam_bottom_long_front", "mating"))
@@ -574,6 +603,19 @@ class M11UnderbedShuttleBuilder:
                     description=f"Bored under-aperture vertical lift actuator housing ({side})",
                     color=(0.34, 0.40, 0.48),
                     subsystem="underbed_elevator",
+                    dxf_profile_2d=[(-72.0, -28.0), (72.0, -28.0), (72.0, 28.0), (-72.0, 28.0)],
+                    dxf_holes_2d=[
+                        (0.0, 0.0, 28.0),       # NEMA-17 pilot bore + leadscrew pass-through
+                        (-15.5, -15.5, 3.4),    # NEMA-17 M3 31 mm square pattern
+                        (15.5, -15.5, 3.4),
+                        (15.5, 15.5, 3.4),
+                        (-15.5, 15.5, 3.4),
+                        (-55.0, -14.0, 6.5),    # M6 mount into elevator_mount_beam_left/right
+                        (-55.0, 14.0, 6.5),
+                        (55.0, -14.0, 6.5),
+                        (55.0, 14.0, 6.5),
+                    ],
+                    dxf_name=f"m11_elevator_base_pedestal_{side}",
                 )
             )
             contacts.append(ContactRule(elev_ped_n, "elevator_mount_beam_left", "mating"))
@@ -682,6 +724,13 @@ class M11UnderbedShuttleBuilder:
                 moving=True,
                 color=(0.24, 0.56, 0.78),
                 subsystem="underbed_elevator",
+                dxf_profile_2d=[(-72.0, -152.0), (72.0, -152.0), (72.0, 152.0), (-72.0, 152.0)],
+                dxf_cutouts_2d=[[(-59.0, -89.0), (59.0, -89.0), (59.0, 89.0), (-59.0, 89.0)]],
+                dxf_holes_2d=[
+                    (-14.0, -130.0, 4.5), (14.0, -130.0, 4.5), (0.0, -116.0, 4.5), (0.0, -144.0, 4.5),
+                    (-14.0, 130.0, 4.5), (14.0, 130.0, 4.5), (0.0, 116.0, 4.5), (0.0, 144.0, 4.5),
+                ],
+                dxf_name="m11_elevator_lift_platen",
             )
         )
         contacts.append(ContactRule(platen_n, "elev_force_limiter_front_upper_flange", "mating"))
@@ -776,6 +825,15 @@ class M11UnderbedShuttleBuilder:
                 description="Shuttle NEMA-23 drive motor mounting bracket bolted to left rail crossbeam",
                 color=(0.42, 0.48, 0.56),
                 subsystem="underbed_shuttle",
+                dxf_profile_2d=[(-28.0, -27.0), (28.0, -27.0), (28.0, 27.0), (-28.0, 27.0)],
+                dxf_holes_2d=[
+                    (0.0, 0.0, 31.0),
+                    (-23.57, -23.57, 5.5),
+                    (23.57, -23.57, 5.5),
+                    (23.57, 23.57, 5.5),
+                    (-23.57, 23.57, 5.5),
+                ],
+                dxf_name="m11_shuttle_drive_motor_bracket",
             )
         )
         contacts.append(ContactRule(drv_brk_n, "beam_rail_cross_left", "mating"))
@@ -822,6 +880,15 @@ class M11UnderbedShuttleBuilder:
                 description="Shuttle return belt idler tension bracket bolted to right rail crossbeam",
                 color=(0.42, 0.48, 0.56),
                 subsystem="underbed_shuttle",
+                dxf_profile_2d=[(-25.0, -25.0), (25.0, -25.0), (25.0, 25.0), (-25.0, 25.0)],
+                dxf_holes_2d=[
+                    (0.0, 0.0, 8.4),
+                    (-18.0, -18.0, 5.5),
+                    (18.0, -18.0, 5.5),
+                    (18.0, 18.0, 5.5),
+                    (-18.0, 18.0, 5.5),
+                ],
+                dxf_name="m11_shuttle_idler_bracket",
             )
         )
         contacts.append(ContactRule(idl_brk_n, "beam_rail_cross_right", "mating"))
@@ -950,6 +1017,10 @@ class M11UnderbedShuttleBuilder:
                 moving=True,
                 color=(0.42, 0.50, 0.58),
                 subsystem="peel_and_waste_bagger",
+                dxf_profile_2d=[(-86.0, -194.0), (86.0, -194.0), (86.0, 194.0), (-86.0, 194.0)],
+                dxf_cutouts_2d=[[(-64.0, -64.0), (64.0, -64.0), (64.0, 64.0), (-64.0, 64.0)]],
+                dxf_holes_2d=[(-68.0, -172.0, 5.5), (68.0, -172.0, 5.5), (68.0, 172.0, 5.5), (-68.0, 172.0, 5.5)],
+                dxf_name="m11_cass_a_carrier_frame",
             )
         )
         ca_parts, ca_contacts = build_peel_and_waste_bagger(
@@ -980,6 +1051,12 @@ class M11UnderbedShuttleBuilder:
                 moving=True,
                 color=(0.42, 0.50, 0.58),
                 subsystem="wash_dry_manifold",
+                dxf_profile_2d=[(-88.0, -194.0), (88.0, -194.0), (88.0, 194.0), (-88.0, 194.0)],
+                dxf_holes_2d=[
+                    (-68.0, -172.0, 5.5), (68.0, -172.0, 5.5), (68.0, 172.0, 5.5), (-68.0, 172.0, 5.5),
+                    (-36.0, -45.0, 4.5), (-36.0, 45.0, 4.5), (53.0, -45.0, 4.5), (53.0, 45.0, 4.5),
+                ],
+                dxf_name="m11_cass_b_carrier_tray",
             )
         )
         wipe_parts, wipe_contacts = build_wipe_web_cassette(
@@ -1018,6 +1095,12 @@ class M11UnderbedShuttleBuilder:
                 moving=True,
                 color=(0.42, 0.50, 0.58),
                 subsystem="diaper_magazine_and_cradle",
+                dxf_profile_2d=[(-86.0, -194.0), (86.0, -194.0), (86.0, 194.0), (-86.0, 194.0)],
+                dxf_holes_2d=[
+                    (-68.0, -172.0, 5.5), (68.0, -172.0, 5.5), (68.0, 172.0, 5.5), (-68.0, 172.0, 5.5),
+                    (-45.0, 0.0, 4.5), (45.0, 0.0, 4.5),
+                ],
+                dxf_name="m11_cass_c_carrier_tray",
             )
         )
         cc_parts, cc_contacts = build_diaper_cradle(

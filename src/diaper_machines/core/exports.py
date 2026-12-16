@@ -110,16 +110,22 @@ def render_orthographic_view(
 
 
 def export_part_dxf(part: PartNode, dxf_path: Path) -> dict[str, Any]:
-    """Export 2D cut profile (mm) using ezdxf R2010 with outer contour and hole circles."""
+    """Export 2D cut profile (mm) using ezdxf R2010 with outer contour, inner cutouts, and hole circles."""
     if not part.dxf_profile_2d or len(part.dxf_profile_2d) < 3:
         raise ValueError(f"Part {part.name!r} has no valid dxf_profile_2d")
     doc = ezdxf.new("R2010")
     doc.header["$INSUNITS"] = 4  # Millimeters
     doc.layers.add("OUTER_PROFILE", color=7)
+    doc.layers.add("INNER_CUTOUTS", color=3)
     doc.layers.add("HOLES", color=1)
     msp = doc.modelspace()
     pts = [(float(x), float(y)) for x, y in part.dxf_profile_2d]
     msp.add_lwpolyline(pts, close=True, dxfattribs={"layer": "OUTER_PROFILE"})
+    cutouts = part.dxf_cutouts_2d or []
+    for contour in cutouts:
+        if len(contour) >= 3:
+            c_pts = [(float(x), float(y)) for x, y in contour]
+            msp.add_lwpolyline(c_pts, close=True, dxfattribs={"layer": "INNER_CUTOUTS"})
     holes = part.dxf_holes_2d or []
     for hx, hy, dia in holes:
         msp.add_circle((float(hx), float(hy)), radius=float(dia) / 2.0, dxfattribs={"layer": "HOLES"})
@@ -129,6 +135,7 @@ def export_part_dxf(part: PartNode, dxf_path: Path) -> dict[str, Any]:
         "part": part.name,
         "path": str(dxf_path),
         "vertex_count": len(pts),
+        "cutout_count": len(cutouts),
         "hole_count": len(holes),
         "units": "mm",
     }

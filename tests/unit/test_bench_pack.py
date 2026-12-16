@@ -1,0 +1,88 @@
+"""Stdlib-only unit tests for the M11 bench-prototype engineering package.
+
+Must run cleanly under stock ``python3`` with zero third-party packages installed.
+"""
+
+from __future__ import annotations
+
+import copy
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SRC = ROOT / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from diaper_machines.bench_pack import (  # noqa: E402
+    BENCH_PACK_SCHEMA,
+    render_m11_bench_pack_markdown,
+    validate_m11_bench_pack,
+)
+from diaper_machines.ledger import REQUIRED_PROTECTIVE_FUNCTIONS, loads_strict_json  # noqa: E402
+from diaper_machines.schemas import REQUIRED_STATUS_BOUNDARY, SchemaValidationError  # noqa: E402
+
+
+class StdlibM11BenchPackTests(unittest.TestCase):
+    def test_zero_third_party_imports(self):
+        for forbidden_pkg in ("cadquery", "OCP", "mujoco", "pydantic", "numpy", "scipy", "trimesh", "ezdxf"):
+            self.assertNotIn(forbidden_pkg, sys.modules)
+
+    def test_checked_in_m11_bench_pack_reconciles_and_enforces_honesty(self):
+        json_path = ROOT / "machines" / "m11" / "bench-prototype-pack.json"
+        md_path = ROOT / "docs" / "M11_BENCH_PROTOTYPE.md"
+        self.assertTrue(json_path.is_file(), "Missing machines/m11/bench-prototype-pack.json")
+        self.assertTrue(md_path.is_file(), "Missing docs/M11_BENCH_PROTOTYPE.md")
+
+        data = loads_strict_json(json_path.read_text(encoding="utf-8"), source="machines/m11/bench-prototype-pack.json")
+        validate_m11_bench_pack(data, root=ROOT)
+        self.assertEqual(data["schema"], BENCH_PACK_SCHEMA)
+        self.assertEqual(data["status_boundary"], REQUIRED_STATUS_BOUNDARY)
+        self.assertEqual(md_path.read_text(encoding="utf-8"), render_m11_bench_pack_markdown(data))
+
+        # Verify all 6 critical tolerance stack-ups pass worst-case bounds
+        self.assertEqual(len(data["tolerance_stackups"]), 6)
+        for st in data["tolerance_stackups"]:
+            self.assertEqual(st["analytical_status"], "pass", f"{st['stack_id']} did not pass WC bounds")
+
+        # Verify critical backdrivable screw safety distinction
+        screws = data["structural_and_drive_calculations"]["elevator_columns_and_backdrivability"]["leadscrew_options"]
+        self.assertFalse(screws["TR8x2_single_start"]["backdrivable"])
+        self.assertTrue(screws["TR8x8_4start_pom_nut"]["backdrivable"])
+        self.assertTrue(screws["SFU1204_ballscrew_recommended"]["backdrivable"])
+
+        # Verify all 6 protective functions are mapped and remain strictly unmeasured
+        mapped = {btp["maps_to_protective_function"] for btp in data["bench_test_protocol"] if btp["maps_to_protective_function"]}
+        self.assertEqual(mapped, set(REQUIRED_PROTECTIVE_FUNCTIONS))
+        for btp in data["bench_test_protocol"]:
+            self.assertEqual(btp["hardware_status"], "unmeasured")
+            self.assertEqual(btp["bench_measurements"], [])
+
+        # Negative test 1: marking a bench test measured must fail
+        bad_meas = copy.deepcopy(data)
+        bad_meas["bench_test_protocol"][0]["hardware_status"] = "measured"
+        with self.assertRaises(SchemaValidationError):
+            validate_m11_bench_pack(bad_meas)
+
+        # Negative test 2: injecting synthetic bench measurements must fail
+        bad_list = copy.deepcopy(data)
+        bad_list["bench_test_protocol"][0]["bench_measurements"] = [{"peak_n": 9.4}]
+        with self.assertRaises(SchemaValidationError):
+            validate_m11_bench_pack(bad_list)
+
+        # Negative test 3: injecting currency string must fail
+        bad_curr = copy.deepcopy(data)
+        bad_curr["bench_test_protocol"][0]["apparatus"] = "$250 load cell"
+        with self.assertRaises(SchemaValidationError):
+            validate_m11_bench_pack(bad_curr)
+
+        # Negative test 4: flipping status boundary must fail
+        bad_sb = copy.deepcopy(data)
+        bad_sb["status_boundary"]["manufacturing_release"] = True
+        with self.assertRaises(SchemaValidationError):
+            validate_m11_bench_pack(bad_sb)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -24,7 +24,10 @@ M11 is a clean-sheet non-humanoid flagship that eliminates overhead robotics ent
 uv run --extra cad --extra geom diaper-cad validate --machine m11
 uv run --extra cad --extra geom diaper-cad sweep --machine m11
 uv run --extra cad --extra geom diaper-cad build --machine m11
+uv run --extra cad --extra geom python scripts/build_m11_bench_pack.py
 ```
+
+- **Bench-Prototype Engineering Package (Tolerance Stack-Ups, Structural/Fastener Loads, Exploded Drawings, 18 Multi-Layer DXFs & Unmeasured `BTP-01`–`BTP-08` Protocol):** [`docs/M11_BENCH_PROTOTYPE.md`](../../docs/M11_BENCH_PROTOTYPE.md) | [`bench-prototype-pack.json`](bench-prototype-pack.json)
 
 <!-- BEGIN SUB-BOM DOSSIER -->
 ## Sub-BOM, Hardware Schedule & Assembly Dossier

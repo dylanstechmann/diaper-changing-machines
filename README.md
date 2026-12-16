@@ -63,15 +63,17 @@ Building alongside the preserved `.blend` concepts (`M01`–`M10`) and the untou
   - Full cross-morphology comparison across all 14 machines (both diaper modes) plus two strictly analytical read-only humanoid reference rows (*Bare Humanoid* and *Humanoid + M14 Cassette Fixture*) and two-track residential Home-Fit scorecard (Automated Home vs. Zero-Electronics Aids + floating-base MuJoCo tip/slide/wall-anchor probes):
     - Cross-morphology scorecard: [`docs/NON_HUMANOID_BENCHMARK.md`](docs/NON_HUMANOID_BENCHMARK.md) (`machines/benchmark-summary.json`)
     - Residential Home-Fit scorecard: [`docs/HOME_FIT.md`](docs/HOME_FIT.md) (`machines/home-fit-summary.json`)
+    - M11 Tier A Home Champion bench-prototype engineering package (tolerance stack-ups, structural/backdrivability/fastener calcs, 6-group exploded drawings, 18 multi-layer CNC DXFs & unmeasured `BTP-01`–`BTP-08` protocol): [`docs/M11_BENCH_PROTOTYPE.md`](docs/M11_BENCH_PROTOTYPE.md) (`machines/m11/bench-prototype-pack.json`)
 
 ### Quick Verification Commands
 
 ```bash
-# 1. Zero-dependency stdlib unit tests, evidence ledgers, sub-BOMs, Home-Fit & benchmark parity (stock python3)
+# 1. Zero-dependency stdlib unit tests, evidence ledgers, sub-BOMs, Home-Fit, M11 bench pack & benchmark parity (stock python3)
 python3 -m unittest discover -s tests/unit -v
 PYTHONPATH=src python3 -m diaper_machines.ledger --check
 PYTHONPATH=src python3 -m diaper_machines.sub_bom --check
 PYTHONPATH=src python3 -m diaper_machines.home_fit --check
+PYTHONPATH=src python3 -m diaper_machines.bench_pack --check
 PYTHONPATH=src python3 -m diaper_machines.benchmark.compare --check
 
 # 2. Unified CLI (validate, dual-mode sweep, fail-closed build, benchmark check)
