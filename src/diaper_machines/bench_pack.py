@@ -889,65 +889,106 @@ def write_m11_bench_pack(root: Path | None = None) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    from diaper_machines.bench_pack_m14 import (
+        build_m14_bench_pack,
+        render_m14_bench_pack_markdown,
+        validate_m14_bench_pack,
+        write_m14_bench_pack,
+    )
+
     parser = argparse.ArgumentParser(
         prog="python3 -m diaper_machines.bench_pack",
-        description="Generate or verify M11 bench-prototype tolerance, load, and bench-test engineering package (stdlib only).",
+        description="Generate or verify M11 / M14 bench-prototype tolerance, load, and bench-test engineering packages (stdlib only).",
     )
     parser.add_argument("--root", type=Path, default=None, help="Repository root directory")
-    parser.add_argument("--generate", action="store_true", help="Write machines/m11/bench-prototype-pack.json and docs/M11_BENCH_PROTOTYPE.md")
-    parser.add_argument("--check", action="store_true", help="Verify checked-in M11 bench-prototype pack and Markdown dossier")
+    parser.add_argument(
+        "--machine",
+        default="all",
+        choices=("m11", "m14", "all"),
+        help="Target machine bench-prototype package (default: all)",
+    )
+    parser.add_argument("--generate", action="store_true", help="Write machines/<id>/bench-prototype-pack.json and docs/<CODE>_BENCH_PROTOTYPE.md")
+    parser.add_argument("--check", action="store_true", help="Verify checked-in bench-prototype pack JSON and Markdown dossier(s)")
     args = parser.parse_args(argv)
     base = args.root.resolve() if args.root is not None else _repo_root()
+    targets = ("m11", "m14") if args.machine == "all" else (args.machine,)
+
+    dispatch = {
+        "m11": (
+            "machines/m11/bench-prototype-pack.json",
+            "docs/M11_BENCH_PROTOTYPE.md",
+            build_m11_bench_pack,
+            validate_m11_bench_pack,
+            render_m11_bench_pack_markdown,
+            write_m11_bench_pack,
+        ),
+        "m14": (
+            "machines/m14/bench-prototype-pack.json",
+            "docs/M14_BENCH_PROTOTYPE.md",
+            build_m14_bench_pack,
+            validate_m14_bench_pack,
+            render_m14_bench_pack_markdown,
+            write_m14_bench_pack,
+        ),
+    }
 
     try:
         if args.generate and args.check:
             raise SchemaValidationError("Pass either --generate or --check, not both")
         if args.generate:
-            pack = write_m11_bench_pack(base)
-            print(
-                json.dumps(
-                    {
-                        "status": "generated",
-                        "machine_id": "m11",
-                        "tolerance_stackups": len(pack["tolerance_stackups"]),
-                        "dxf_plates": len(pack["dxf_plate_catalog"]),
-                        "bench_tests": len(pack["bench_test_protocol"]),
-                    },
-                    indent=2,
-                )
+            summary: dict[str, Any] = {}
+            for mid in targets:
+                _, _, _, _, _, writer = dispatch[mid]
+                pack = writer(base)
+                summary[mid] = {
+                    "tolerance_stackups": len(pack["tolerance_stackups"]),
+                    "dxf_plates": len(pack["dxf_plate_catalog"]),
+                    "bench_tests": len(pack["bench_test_protocol"]),
+                }
+            payload = (
+                {"status": "generated", "machine_id": targets[0], **summary[targets[0]]}
+                if len(targets) == 1
+                else {"status": "generated", "machines": summary}
             )
+            print(json.dumps(payload, indent=2))
             return 0
         if args.check:
-            json_path = base / "machines" / "m11" / "bench-prototype-pack.json"
-            md_path = base / "docs" / "M11_BENCH_PROTOTYPE.md"
-            if not json_path.is_file():
-                raise SchemaValidationError("Missing machines/m11/bench-prototype-pack.json")
-            if not md_path.is_file():
-                raise SchemaValidationError("Missing docs/M11_BENCH_PROTOTYPE.md")
-            existing = loads_strict_json(json_path.read_text(encoding="utf-8"), source="machines/m11/bench-prototype-pack.json")
-            validate_m11_bench_pack(existing, root=base)
-            expected_md = render_m11_bench_pack_markdown(existing)
-            actual_md = md_path.read_text(encoding="utf-8")
-            validate_no_host_paths(actual_md, source="docs/M11_BENCH_PROTOTYPE.md")
-            _check_no_currency(actual_md, "docs/M11_BENCH_PROTOTYPE.md")
-            if actual_md != expected_md:
-                raise SchemaValidationError("docs/M11_BENCH_PROTOTYPE.md is out of sync with machines/m11/bench-prototype-pack.json")
-            print(
-                json.dumps(
-                    {
-                        "status": "verified",
-                        "machine_id": "m11",
-                        "tolerance_stackups": len(existing["tolerance_stackups"]),
-                        "dxf_plates": len(existing["dxf_plate_catalog"]),
-                        "bench_tests": len(existing["bench_test_protocol"]),
-                    },
-                    indent=2,
-                )
+            summary = {}
+            for mid in targets:
+                json_rel, md_rel, _, validator, renderer, _ = dispatch[mid]
+                json_path = base / json_rel
+                md_path = base / md_rel
+                if not json_path.is_file():
+                    raise SchemaValidationError(f"Missing {json_rel}")
+                if not md_path.is_file():
+                    raise SchemaValidationError(f"Missing {md_rel}")
+                existing = loads_strict_json(json_path.read_text(encoding="utf-8"), source=json_rel)
+                validator(existing, root=base)
+                expected_md = renderer(existing)
+                actual_md = md_path.read_text(encoding="utf-8")
+                validate_no_host_paths(actual_md, source=md_rel)
+                _check_no_currency(actual_md, md_rel)
+                if actual_md != expected_md:
+                    raise SchemaValidationError(f"{md_rel} is out of sync with {json_rel}")
+                summary[mid] = {
+                    "tolerance_stackups": len(existing["tolerance_stackups"]),
+                    "dxf_plates": len(existing["dxf_plate_catalog"]),
+                    "bench_tests": len(existing["bench_test_protocol"]),
+                }
+            payload = (
+                {"status": "verified", "machine_id": targets[0], **summary[targets[0]]}
+                if len(targets) == 1
+                else {"status": "verified", "machines": summary}
             )
+            print(json.dumps(payload, indent=2))
             return 0
 
-        pack = build_m11_bench_pack(base)
-        print(json.dumps(pack, indent=2, allow_nan=False))
+        if len(targets) == 1:
+            pack = dispatch[targets[0]][2](base)
+            print(json.dumps(pack, indent=2, allow_nan=False))
+        else:
+            packs = {mid: dispatch[mid][2](base) for mid in targets}
+            print(json.dumps(packs, indent=2, allow_nan=False))
         return 0
     except (SchemaValidationError, FileNotFoundError, OSError) as exc:
         print(json.dumps({"status": "error", "error": str(exc)}, indent=2), file=sys.stderr)

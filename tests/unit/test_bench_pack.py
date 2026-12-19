@@ -20,6 +20,10 @@ from diaper_machines.bench_pack import (  # noqa: E402
     render_m11_bench_pack_markdown,
     validate_m11_bench_pack,
 )
+from diaper_machines.bench_pack_m14 import (  # noqa: E402
+    render_m14_bench_pack_markdown,
+    validate_m14_bench_pack,
+)
 from diaper_machines.ledger import REQUIRED_PROTECTIVE_FUNCTIONS, loads_strict_json  # noqa: E402
 from diaper_machines.schemas import REQUIRED_STATUS_BOUNDARY, SchemaValidationError  # noqa: E402
 
@@ -82,6 +86,66 @@ class StdlibM11BenchPackTests(unittest.TestCase):
         bad_sb["status_boundary"]["manufacturing_release"] = True
         with self.assertRaises(SchemaValidationError):
             validate_m11_bench_pack(bad_sb)
+
+    def test_checked_in_m14_bench_pack_reconciles_and_enforces_honesty(self):
+        json_path = ROOT / "machines" / "m14" / "bench-prototype-pack.json"
+        md_path = ROOT / "docs" / "M14_BENCH_PROTOTYPE.md"
+        self.assertTrue(json_path.is_file(), "Missing machines/m14/bench-prototype-pack.json")
+        self.assertTrue(md_path.is_file(), "Missing docs/M14_BENCH_PROTOTYPE.md")
+
+        data = loads_strict_json(json_path.read_text(encoding="utf-8"), source="machines/m14/bench-prototype-pack.json")
+        validate_m14_bench_pack(data, root=ROOT)
+        self.assertEqual(data["schema"], BENCH_PACK_SCHEMA)
+        self.assertEqual(data["machine_id"], "m14")
+        self.assertEqual(data["status_boundary"], REQUIRED_STATUS_BOUNDARY)
+        self.assertEqual(md_path.read_text(encoding="utf-8"), render_m14_bench_pack_markdown(data))
+
+        # Verify all 6 critical tolerance stack-ups pass worst-case bounds
+        self.assertEqual(len(data["tolerance_stackups"]), 6)
+        for st in data["tolerance_stackups"]:
+            self.assertEqual(st["analytical_status"], "pass", f"M14 {st['stack_id']} did not pass WC bounds")
+
+        # Verify critical wrap-wing torsion spring safety distinction (<= 12 N cap)
+        springs = data["structural_and_drive_calculations"]["wrap_wing_torsion_spring_sizing"]["spring_options"]
+        self.assertFalse(springs["SS302_d2.2mm_D13mm_4.0coils_uncalibrated"]["within_12n_tactile_cap"])
+        self.assertTrue(springs["SS302_d1.8mm_D13mm_5.5coils_recommended"]["within_12n_tactile_cap"])
+        self.assertTrue(springs["SS302_d1.6mm_D13mm_4.5coils_low_force"]["within_12n_tactile_cap"])
+
+        # Verify all 6 protective functions are mapped and remain strictly unmeasured
+        mapped = {btp["maps_to_protective_function"] for btp in data["bench_test_protocol"] if btp["maps_to_protective_function"]}
+        self.assertEqual(mapped, set(REQUIRED_PROTECTIVE_FUNCTIONS))
+        for btp in data["bench_test_protocol"]:
+            self.assertEqual(btp["hardware_status"], "unmeasured")
+            self.assertEqual(btp["bench_measurements"], [])
+
+        # Negative test 1: marking a bench test measured must fail
+        bad_meas = copy.deepcopy(data)
+        bad_meas["bench_test_protocol"][0]["hardware_status"] = "measured"
+        with self.assertRaises(SchemaValidationError):
+            validate_m14_bench_pack(bad_meas)
+
+        # Negative test 2: injecting synthetic bench measurements must fail
+        bad_list = copy.deepcopy(data)
+        bad_list["bench_test_protocol"][0]["bench_measurements"] = [{"peak_n": 7.3}]
+        with self.assertRaises(SchemaValidationError):
+            validate_m14_bench_pack(bad_list)
+
+        # Negative test 3: injecting currency string must fail
+        bad_curr = copy.deepcopy(data)
+        bad_curr["bench_test_protocol"][0]["apparatus"] = "$120 force gauge"
+        with self.assertRaises(SchemaValidationError):
+            validate_m14_bench_pack(bad_curr)
+
+        # Negative test 4: flipping clamp hardware status or manufacturing_release must fail
+        bad_clp = copy.deepcopy(data)
+        bad_clp["structural_and_drive_calculations"]["dresser_edge_retention_clamps"]["hardware_status"] = "verified"
+        with self.assertRaises(SchemaValidationError):
+            validate_m14_bench_pack(bad_clp)
+
+        bad_sb = copy.deepcopy(data)
+        bad_sb["status_boundary"]["manufacturing_release"] = True
+        with self.assertRaises(SchemaValidationError):
+            validate_m14_bench_pack(bad_sb)
 
 
 if __name__ == "__main__":

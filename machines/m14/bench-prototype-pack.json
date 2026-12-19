@@ -1,0 +1,780 @@
+{
+  "schema": "diaper-changing-machines/bench-prototype-pack/1",
+  "schema_version": 1,
+  "machine_id": "m14",
+  "code": "M14",
+  "display_name": "M14 Co-Designed Mechanical Assist Cassette Cradle (Zero-Electronics)",
+  "home_fit_tier": "Tier A",
+  "home_track": "zero_electronics_home",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "provenance": {
+    "project_framing": "personal_hobby_and_learning_ai_assisted_concept_study",
+    "analysis_origin": "agent_run_analytical_and_cad_study_pending_owner_review",
+    "source_config": "configs/m14.json",
+    "source_profile": "machines/m14/profile.json",
+    "source_sub_bom": "machines/m14/sub-bom.json",
+    "source_evidence": "machines/m14/subsystem-evidence.json"
+  },
+  "reconciled_bom_snapshot": {
+    "total_parts": 85,
+    "fabricated_parts": 18,
+    "printable_parts": 26,
+    "printable_stl_export_count": 26,
+    "cots_modeled_parts": 26,
+    "soft_consumable_parts": 15,
+    "total_estimated_mass_kg": 19.721,
+    "overhead_moving_mass_kg": 0.0,
+    "stowed_footprint_mm": [
+      1029.0,
+      527.6,
+      336.0
+    ],
+    "doorway_pass": true,
+    "single_person_carryable": true,
+    "tip_threshold_n": 273.44
+  },
+  "subassembly_groups": [
+    {
+      "group_id": "G1",
+      "title": "Baltic Birch Box Chassis, Silicone Grip Feet & Rear Dresser C-Clamps",
+      "explode_offset_mm": [
+        0.0,
+        0.0,
+        -110.0
+      ],
+      "subsystems": [
+        "tabletop_chassis"
+      ],
+      "notes": "12 mm birch base plinth, 16 mm birch perimeter & split front cheek walls, 4 Shore 30A grip feet with stainless collars, and twin rear 18-38 mm dresser-edge anti-slide C-clamps."
+    },
+    {
+      "group_id": "G2",
+      "title": "Ribbed Birch Changing Deck, Seamless PU Foam Bed & Side Bolsters",
+      "explode_offset_mm": [
+        0.0,
+        0.0,
+        190.0
+      ],
+      "subsystems": [
+        "bed_and_bolsters"
+      ],
+      "notes": "16 mm underside-pocketed Baltic birch deck with open 176x184 mm rounded-stadium perineal aperture, POM drain curbs, seamless closed-cell PU foam mattress, soft elastomer collar, and tapered 92 mm side bolsters."
+    },
+    {
+      "group_id": "G3",
+      "title": "Spring-Capped Wrap-Wing Diaper Cradle & Ergonomic / Parallel-Jaw Handles",
+      "explode_offset_mm": [
+        40.0,
+        0.0,
+        390.0
+      ],
+      "subsystems": [
+        "diaper_magazine_and_cradle"
+      ],
+      "part_prefixes": [
+        "fixture_grip_handle_"
+      ],
+      "notes": "Under-deck 6061-T6 stiffener bar, contoured PETG saddle, compliant silicone wrap-wings, calibrated <=8.5 N torsion spring barrels, dual-mode tab clips/pins, and high-contrast 22 mm caregiver / humanoid parallel-jaw release handles."
+    },
+    {
+      "group_id": "G4",
+      "title": "Baffled Gravity Drop Chute, Tab-Peel Rockers & Twist-Seal Liner Ring",
+      "explode_offset_mm": [
+        0.0,
+        260.0,
+        20.0
+      ],
+      "part_prefixes": [
+        "cradle_chute_"
+      ],
+      "notes": "Twin aluminum hanger brackets, smooth baffled PETG drop throat, stainless-pinned POM odor-seal interlock flap, compliant silicone tab-peeler rockers, and POM continuous tubular-liner twist-seal ring."
+    },
+    {
+      "group_id": "G5",
+      "title": "Slide-Out Sealed Waste Drawer, Aluminum Guide Rails & Cam Interlock",
+      "explode_offset_mm": [
+        0.0,
+        -230.0,
+        -35.0
+      ],
+      "part_prefixes": [
+        "sealed_waste_slideout_drawer",
+        "waste_drawer_",
+        "drawer_interlock_"
+      ],
+      "notes": "Removable dishwasher-safe PETG soiled waste drawer with front ergonomic grip handle, twin 6061-T6 lateral guide rails, and bored POM keeper + steel mechanical cam interlock bolt."
+    },
+    {
+      "group_id": "G6",
+      "title": "Foot-Treadle, Bowden Conduit & 14-Tooth Wipe Cassette",
+      "explode_offset_mm": [
+        230.0,
+        0.0,
+        0.0
+      ],
+      "subsystems": [
+        "wipe_web_cassette",
+        "foot_treadle"
+      ],
+      "notes": "Foot-end 6061-T6 side tray, quick-release dishwasher-safe wipe-web cassette with 14-tooth POM one-way ratchet & drag brake, PTFE-lined Bowden conduit & bulkhead ferrules, and steel/aluminum companion foot treadle."
+    }
+  ],
+  "dxf_plate_catalog": [
+    {
+      "dxf_name": "m14_cradle_base_plinth",
+      "material": "birch_ply",
+      "thickness_mm": 12.0,
+      "process": "CNC router (Baltic birch)"
+    },
+    {
+      "dxf_name": "m14_cradle_end_wall_left",
+      "material": "birch_ply",
+      "thickness_mm": 16.0,
+      "process": "CNC router (Baltic birch)"
+    },
+    {
+      "dxf_name": "m14_cradle_end_wall_right",
+      "material": "birch_ply",
+      "thickness_mm": 16.0,
+      "process": "CNC router (Baltic birch)"
+    },
+    {
+      "dxf_name": "m14_cradle_rear_wall",
+      "material": "birch_ply",
+      "thickness_mm": 16.0,
+      "process": "CNC router (Baltic birch)"
+    },
+    {
+      "dxf_name": "m14_cradle_front_wall_left",
+      "material": "birch_ply",
+      "thickness_mm": 16.0,
+      "process": "CNC router (Baltic birch)"
+    },
+    {
+      "dxf_name": "m14_cradle_front_wall_right",
+      "material": "birch_ply",
+      "thickness_mm": 16.0,
+      "process": "CNC router (Baltic birch)"
+    },
+    {
+      "dxf_name": "m14_bed_structural_deck",
+      "material": "birch_ply",
+      "thickness_mm": 16.0,
+      "process": "CNC router (Baltic birch, inner cutout + underside pockets)"
+    },
+    {
+      "dxf_name": "m14_wrap_cradle_support_bar",
+      "material": "aluminum_6061",
+      "thickness_mm": 12.0,
+      "process": "Waterjet / CNC mill"
+    },
+    {
+      "dxf_name": "cradle_chute_peel_rocker_front",
+      "material": "silicone_shore30a",
+      "thickness_mm": 24.0,
+      "process": "Cast mold / waterjet elastomer"
+    },
+    {
+      "dxf_name": "cradle_chute_peel_rocker_rear",
+      "material": "silicone_shore30a",
+      "thickness_mm": 24.0,
+      "process": "Cast mold / waterjet elastomer"
+    },
+    {
+      "dxf_name": "m14_cradle_chute_deck_hanger_left",
+      "material": "aluminum_6061",
+      "thickness_mm": 10.0,
+      "process": "Waterjet / CNC mill"
+    },
+    {
+      "dxf_name": "m14_cradle_chute_deck_hanger_right",
+      "material": "aluminum_6061",
+      "thickness_mm": 10.0,
+      "process": "Waterjet / CNC mill"
+    },
+    {
+      "dxf_name": "m14_wipe_cassette_side_tray",
+      "material": "aluminum_6061",
+      "thickness_mm": 14.0,
+      "process": "Waterjet / CNC mill"
+    },
+    {
+      "dxf_name": "foot_wipe_ratchet_wheel",
+      "material": "pom_acetal",
+      "thickness_mm": 6.0,
+      "process": "CNC / FDM POM (14-tooth ratchet)"
+    },
+    {
+      "dxf_name": "foot_wipe_ratchet_pawl",
+      "material": "pom_acetal",
+      "thickness_mm": 6.0,
+      "process": "CNC / FDM POM (anti-reverse pawl)"
+    },
+    {
+      "dxf_name": "m14_foot_treadle_baseplate",
+      "material": "steel",
+      "thickness_mm": 12.0,
+      "process": "Laser / waterjet steel"
+    },
+    {
+      "dxf_name": "m14_foot_treadle_clevis_front",
+      "material": "steel",
+      "thickness_mm": 10.0,
+      "process": "Laser / CNC steel"
+    },
+    {
+      "dxf_name": "m14_foot_treadle_clevis_rear",
+      "material": "steel",
+      "thickness_mm": 10.0,
+      "process": "Laser / CNC steel"
+    },
+    {
+      "dxf_name": "m14_foot_treadle_pedal",
+      "material": "aluminum_6061",
+      "thickness_mm": 50.0,
+      "process": "Bandsaw / CNC 6061 bar"
+    }
+  ],
+  "tolerance_stackups": [
+    {
+      "stack_id": "TS-01",
+      "title": "Sealed Waste Drawer Lateral Running Clearance Between Guide Rails (Total X)",
+      "nominal_mm": 5.0,
+      "wc_plus_minus_mm": 1.2,
+      "rss_plus_minus_mm": 0.6745,
+      "wc_range_mm": [
+        3.8,
+        6.2
+      ],
+      "rss_range_mm": [
+        4.3255,
+        5.6745
+      ],
+      "min_acceptable_mm": 1.5,
+      "max_acceptable_mm": 8.0,
+      "analytical_status": "pass",
+      "design_mitigation": "5.00 mm nominal total running clearance (2.50 mm/side; 3.80 mm WC min) eliminates PETG warpage binding while keeping the drawer aligned beneath the drop chute.",
+      "contributors": [
+        {
+          "feature": "Aluminum rail inner clear span (2 x (109.0 - 4.5) mm)",
+          "sign": 1,
+          "nominal_mm": 209.0,
+          "tol_plus_minus_mm": 0.4,
+          "process": "CNC plinth holes + Al bar"
+        },
+        {
+          "feature": "Slide rail bar width variance (2x half-width)",
+          "sign": -1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 0.15,
+          "process": "Extruded 6061 bar"
+        },
+        {
+          "feature": "Printed PETG sealed waste drawer outer width",
+          "sign": -1,
+          "nominal_mm": 204.0,
+          "tol_plus_minus_mm": 0.5,
+          "process": "FDM PETG"
+        },
+        {
+          "feature": "Humidity/thermal dimensional swell (PETG vs. birch)",
+          "sign": -1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 0.15,
+          "process": "Environment"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-02",
+      "title": "Mechanical Drawer-Presence Interlock Cam Bolt Blocking Overlap (Engaged)",
+      "nominal_mm": 5.0,
+      "wc_plus_minus_mm": 1.45,
+      "rss_plus_minus_mm": 0.7953,
+      "wc_range_mm": [
+        3.55,
+        6.45
+      ],
+      "rss_range_mm": [
+        4.2047,
+        5.7953
+      ],
+      "min_acceptable_mm": 2.5,
+      "max_acceptable_mm": 12.0,
+      "analytical_status": "pass",
+      "design_mitigation": "Even pushed fully right against the opposite guide rail, the steel cam bolt preserves >= 3.55 mm WC blocking overlap (and retracts to 8.0 mm clear when unlatched).",
+      "contributors": [
+        {
+          "feature": "Engaged steel cam bolt tip reach past drawer nominal left wall",
+          "sign": 1,
+          "nominal_mm": 8.0,
+          "tol_plus_minus_mm": 0.3,
+          "process": "Turned pin + POM detent"
+        },
+        {
+          "feature": "POM keeper block X-mounting tolerance on front left birch wall",
+          "sign": -1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 0.4,
+          "process": "CNC birch + M5 inserts"
+        },
+        {
+          "feature": "Worst-case drawer lateral shift toward right rail (+2.5 mm half-clearance)",
+          "sign": -1,
+          "nominal_mm": 2.5,
+          "tol_plus_minus_mm": 0.6,
+          "process": "TS-01 lateral float"
+        },
+        {
+          "feature": "Cam bolt leading edge chamfer deduction",
+          "sign": -1,
+          "nominal_mm": 0.5,
+          "tol_plus_minus_mm": 0.15,
+          "process": "Machined chamfer"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-03",
+      "title": "Twist-Seal Liner Ring Underside to Waste Drawer Top Rim Vertical Clearance (Z)",
+      "nominal_mm": 3.4,
+      "wc_plus_minus_mm": 1.6,
+      "rss_plus_minus_mm": 0.8276,
+      "wc_range_mm": [
+        1.8,
+        5.0
+      ],
+      "rss_range_mm": [
+        2.5724,
+        4.2276
+      ],
+      "min_acceptable_mm": 1.0,
+      "max_acceptable_mm": 6.5,
+      "analytical_status": "pass",
+      "design_mitigation": "3.40 mm nominal vertical gap (1.80 mm WC min) guarantees snag-free drawer pull-out; add a soft silicone brush skirt on the ring underside for odor containment without drag.",
+      "contributors": [
+        {
+          "feature": "Birch enclosure side-wall clear height (deck_h - 22 mm)",
+          "sign": 1,
+          "nominal_mm": 206.0,
+          "tol_plus_minus_mm": 0.25,
+          "process": "CNC Baltic birch"
+        },
+        {
+          "feature": "Chute hanger vertical stack from deck bottom to ring underside",
+          "sign": -1,
+          "nominal_mm": 162.2,
+          "tol_plus_minus_mm": 0.55,
+          "process": "CNC Al hanger + PETG throat + POM ring"
+        },
+        {
+          "feature": "PETG waste drawer height + 0.4 mm rail glide offset",
+          "sign": -1,
+          "nominal_mm": 40.4,
+          "tol_plus_minus_mm": 0.4,
+          "process": "FDM PETG"
+        },
+        {
+          "feature": "Baltic birch base plinth sheet thickness variance",
+          "sign": -1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 0.4,
+          "process": "12 mm ply mill tol"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-04",
+      "title": "Perineal Aperture Birch Cutout to Soft Elastomer Collar Diametral Clearance",
+      "nominal_mm": 1.0,
+      "wc_plus_minus_mm": 0.75,
+      "rss_plus_minus_mm": 0.4555,
+      "wc_range_mm": [
+        0.25,
+        1.75
+      ],
+      "rss_range_mm": [
+        0.5445,
+        1.4555
+      ],
+      "min_acceptable_mm": 0.1,
+      "max_acceptable_mm": 2.2,
+      "analytical_status": "pass",
+      "design_mitigation": "Seal all CNC-routed Baltic birch aperture edges with 3 coats of waterborne marine polyurethane before seating the soft elastomer collar with a continuous food-safe silicone bead.",
+      "contributors": [
+        {
+          "feature": "CNC-routed rounded-stadium birch deck aperture length (160 + 16 mm)",
+          "sign": 1,
+          "nominal_mm": 176.0,
+          "tol_plus_minus_mm": 0.25,
+          "process": "CNC router birch"
+        },
+        {
+          "feature": "Molded PU/silicone soft aperture collar outer length (160 + 15 mm)",
+          "sign": -1,
+          "nominal_mm": 175.0,
+          "tol_plus_minus_mm": 0.35,
+          "process": "Cast elastomer/foam"
+        },
+        {
+          "feature": "Sealed-edge birch wood humidity swell allowance (waterborne PU sealed)",
+          "sign": -1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 0.15,
+          "process": "Sealed ply humidity"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-05",
+      "title": "Foot-Treadle 8 mm Stainless Hinge Pin to Clevis & Pedal Bore Radial Clearance",
+      "nominal_mm": 0.254,
+      "wc_plus_minus_mm": 0.058,
+      "rss_plus_minus_mm": 0.0506,
+      "wc_range_mm": [
+        0.196,
+        0.312
+      ],
+      "rss_range_mm": [
+        0.2034,
+        0.3046
+      ],
+      "min_acceptable_mm": 0.05,
+      "max_acceptable_mm": 0.4,
+      "analytical_status": "pass",
+      "design_mitigation": "0.254 mm nominal radial clearance (0.196..0.312 mm WC) with nylon thrust washers between pedal flanks and steel clevises prevents galling and guarantees crisp passive spring return.",
+      "contributors": [
+        {
+          "feature": "Reamed 8.50 mm aluminum pedal & steel clevis bore radius",
+          "sign": 1,
+          "nominal_mm": 4.25,
+          "tol_plus_minus_mm": 0.05,
+          "process": "CNC / drill+ream"
+        },
+        {
+          "feature": "Precision 8.00 mm h7 stainless hinge shaft radius",
+          "sign": -1,
+          "nominal_mm": 3.996,
+          "tol_plus_minus_mm": 0.008,
+          "process": "Ground h7 rod"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-06",
+      "title": "Rear Dresser-Edge Retention C-Clamp Lip Engagement Depth (18-38 mm Dresser Top)",
+      "nominal_mm": 14.0,
+      "wc_plus_minus_mm": 2.5,
+      "rss_plus_minus_mm": 1.6583,
+      "wc_range_mm": [
+        11.5,
+        16.5
+      ],
+      "rss_range_mm": [
+        12.3417,
+        15.6583
+      ],
+      "min_acceptable_mm": 9.0,
+      "max_acceptable_mm": null,
+      "analytical_status": "pass",
+      "design_mitigation": ">= 11.5 mm WC engagement overlap across 18-38 mm dresser tops; verify dresser has a solid rear overhang >= 18 mm (otherwise anchor dresser to wall per ASTM F2057 and use front-lip clamp).",
+      "contributors": [
+        {
+          "feature": "Nominal rear dresser overhang engagement under C-clamp jaw",
+          "sign": 1,
+          "nominal_mm": 16.0,
+          "tol_plus_minus_mm": 1.5,
+          "process": "Residential dresser lip"
+        },
+        {
+          "feature": "Silicone anti-marring bumper thickness compression allowance",
+          "sign": -1,
+          "nominal_mm": 2.0,
+          "tol_plus_minus_mm": 0.5,
+          "process": "Shore 30A silicone"
+        },
+        {
+          "feature": "Bracket-to-plinth rear edge assembly tolerance",
+          "sign": -1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 0.5,
+          "process": "M5 mount slots"
+        }
+      ]
+    }
+  ],
+  "structural_and_drive_calculations": {
+    "ribbed_birch_deck_and_stiffener": {
+      "deck_material": "16 mm 11-ply BB/BB Baltic birch plywood (waterborne PU sealed) + 24x12 mm 6061-T6 rib",
+      "clear_span_mm": 448.0,
+      "working_load_n": 222.62,
+      "proof_load_2_5x_n": 556.56,
+      "midspan_deflection_working_mm": 0.8666,
+      "span_to_deflection_ratio": 517.0,
+      "birch_bending_stress_proof_mpa": 6.12,
+      "birch_yield_safety_factor_at_2_5x_proof": 6.86
+    },
+    "wrap_wing_torsion_spring_sizing": {
+      "design_target_force_n": 8.5,
+      "hard_tactile_ceiling_n": 12.0,
+      "effective_wing_lever_arm_mm": 36.0,
+      "total_windup_deg": 36.0,
+      "spring_options": {
+        "SS302_d2.2mm_D13mm_4.0coils_uncalibrated": {
+          "wire_diameter_mm": 2.2,
+          "mean_coil_diameter_mm": 13.0,
+          "active_coils": 4.0,
+          "rate_nmm_per_deg": 22.362,
+          "max_torque_at_full_fold_nmm": 805.0,
+          "nominal_wing_tip_force_n": 22.36,
+          "worst_case_plus_10pct_force_n": 24.6,
+          "wire_bending_stress_mpa": 881.1,
+          "wire_yield_sf": 1.31,
+          "within_12n_tactile_cap": false,
+          "verdict": "REJECTED: produces 22.4 N nominal (24.6 N WC) at full 26 deg fold \u2014 nearly 2x the <= 12.0 N safe tactile cap!"
+        },
+        "SS302_d1.8mm_D13mm_5.5coils_recommended": {
+          "wire_diameter_mm": 1.8,
+          "mean_coil_diameter_mm": 13.0,
+          "active_coils": 5.5,
+          "rate_nmm_per_deg": 7.288,
+          "max_torque_at_full_fold_nmm": 262.4,
+          "nominal_wing_tip_force_n": 7.29,
+          "worst_case_plus_10pct_force_n": 8.02,
+          "wire_bending_stress_mpa": 510.9,
+          "wire_yield_sf": 2.25,
+          "within_12n_tactile_cap": true,
+          "verdict": "RECOMMENDED_CANDIDATE: 7.29 N nominal (8.02 N WC) stays strictly below 8.5 N design target and 12.0 N safety cap with 2.3x wire yield SF; requires BTP-01 bench verification."
+        },
+        "SS302_d1.6mm_D13mm_4.5coils_low_force": {
+          "wire_diameter_mm": 1.6,
+          "mean_coil_diameter_mm": 13.0,
+          "active_coils": 4.5,
+          "rate_nmm_per_deg": 5.561,
+          "max_torque_at_full_fold_nmm": 200.2,
+          "nominal_wing_tip_force_n": 5.56,
+          "worst_case_plus_10pct_force_n": 6.12,
+          "wire_bending_stress_mpa": 548.1,
+          "wire_yield_sf": 2.1,
+          "within_12n_tactile_cap": true,
+          "verdict": "ACCEPTED_CANDIDATE: gentle 5.56 N nominal (6.12 N WC) closure force for ultra-light tactile wrap; requires BTP-01 bench verification."
+        }
+      }
+    },
+    "foot_treadle_bowden_ratchet": {
+      "treadle_stroke_deg": 16.0,
+      "wipe_advance_per_press_mm": 38.0,
+      "roller_rotation_deg": 189.33,
+      "ratchet_teeth": 14,
+      "teeth_advanced_per_press": 7.36,
+      "required_cable_pull_mm": 26.43,
+      "recommended_cable_anchor_arm_mm": 94.7,
+      "conduit_options": {
+        "unlined_bare_steel_conduit": {
+          "assumed_mu": 0.25,
+          "capstan_multiplier_90deg": 1.481,
+          "transmission_efficiency_pct": 67.5,
+          "estimated_foot_pedal_effort_n": 21.9,
+          "verdict": "DISCOURAGED: 48% Capstan friction penalty around 90 deg elbow causes jerky wipe advance and cable wear."
+        },
+        "ptfe_lined_bicycle_brake_housing_recommended": {
+          "assumed_mu": 0.06,
+          "capstan_multiplier_90deg": 1.099,
+          "transmission_efficiency_pct": 91.0,
+          "estimated_foot_pedal_effort_n": 17.3,
+          "verdict": "RECOMMENDED_CANDIDATE: 91.0% transmission efficiency (~17.3 N gentle foot tap); verify over 1,000 presses in BTP-07."
+        }
+      }
+    },
+    "dresser_edge_retention_clamps": {
+      "unclamped_mujoco_slide_threshold_n": 130.08,
+      "unclamped_mujoco_tip_threshold_n": 273.44,
+      "finger_tight_clamp_force_per_bracket_n": 255.7,
+      "silicone_pad_contact_pressure_mpa": 1.07,
+      "hardwood_marring_threshold_mpa": 3.0,
+      "estimated_added_slide_resistance_n": 255.7,
+      "estimated_clamped_total_slide_resistance_n": 385.8,
+      "hardware_status": "unmeasured"
+    },
+    "fastener_joints": [
+      {
+        "joint_id": "FJ-01",
+        "location": "Baltic birch enclosure walls to base plinth & changing deck",
+        "fastener": "M5x20 ISO 4762 SHCS (A2-70 SS) into M5 flanged brass wood inserts + glue/dowels",
+        "qty": 24,
+        "governing_load_n": 556.6,
+        "per_bolt_working_shear_n": 46.4,
+        "tensile_stress_area_mm2": 14.2,
+        "nominal_a2_70_proof_load_n": 6390.0,
+        "analytical_safety_factor": 137.8,
+        "recommended_torque_nm": 2.8,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-02",
+        "location": "Twin rear steel dresser-edge retention C-clamp brackets (2x)",
+        "fastener": "4x M5x20 A2-70 SHCS + fender washers into plinth + 2x M8 nylon-tip hand thumbscrews",
+        "qty": 6,
+        "governing_load_n": 250.0,
+        "per_bolt_working_shear_n": 62.5,
+        "tensile_stress_area_mm2": 14.2,
+        "nominal_a2_70_proof_load_n": 6390.0,
+        "analytical_safety_factor": 102.2,
+        "recommended_torque_nm": 3.5,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-03",
+        "location": "Under-deck 6061-T6 wrap-cradle stiffener bar & drop-chute hanger brackets",
+        "fastener": "M5x16 A2-70 SS SHCS + M5 nyloc nuts / threaded inserts",
+        "qty": 12,
+        "governing_load_n": 222.6,
+        "per_bolt_working_shear_n": 37.1,
+        "tensile_stress_area_mm2": 14.2,
+        "nominal_a2_70_proof_load_n": 6390.0,
+        "analytical_safety_factor": 172.2,
+        "recommended_torque_nm": 3.5,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-04",
+        "location": "Foot-end wipe-web cassette aluminum side tray & Bowden bulkhead ferrules",
+        "fastener": "M5x20 A2-70 SS SHCS + M5 washers (into right birch end wall & deck)",
+        "qty": 8,
+        "governing_load_n": 60.0,
+        "per_bolt_working_shear_n": 15.0,
+        "tensile_stress_area_mm2": 14.2,
+        "nominal_a2_70_proof_load_n": 6390.0,
+        "analytical_safety_factor": 426.0,
+        "recommended_torque_nm": 3.2,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-05",
+        "location": "Foot-treadle steel hinge clevises to baseplate & 8 mm hinge pin clips",
+        "fastener": "4x M5x16 A2-70 SS SHCS + 2x 8 mm DIN 6799 stainless E-clips",
+        "qty": 6,
+        "governing_load_n": 150.0,
+        "per_bolt_working_shear_n": 37.5,
+        "tensile_stress_area_mm2": 14.2,
+        "nominal_a2_70_proof_load_n": 6390.0,
+        "analytical_safety_factor": 170.4,
+        "recommended_torque_nm": 4.2,
+        "hardware_status": "unmeasured"
+      }
+    ]
+  },
+  "bench_test_protocol": [
+    {
+      "test_id": "BTP-01",
+      "title": "Calibrated <= 8.5 N Wrap-Wing Torsion Spring Force Ceiling & Finger-Clearance Pinch Audit",
+      "maps_to_protective_function": "pinch_force_limit",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Calibrated 0-50 N digital force gauge + Shore 30A silicone compliance puck + 10 mm articulated finger probe mounted on cradle saddle (no human or animal subjects).",
+      "procedure": [
+        "Measure peak closing force at the 36 mm contact center of both front and rear wrap-wings across 0 to 26 deg fold angles over 500 actuation cycles.",
+        "Insert 10 mm silicone finger probe at wrap-wing hinge and micro-clamp edges during wing release.",
+        "Verify calibrated SS302 d=1.8 mm (5.5-coil) springs show zero rate drift or hinge pinch spikes."
+      ],
+      "acceptance_criteria": "Peak wrap-wing closing force <= 8.5 N nominal (<= 12.0 N hard ceiling across 500 cycles); zero rigid hinge pinch points > 10 N."
+    },
+    {
+      "test_id": "BTP-02",
+      "title": "Passive Mechanical Spring-Return Release & Zero-Snap-Back Audit",
+      "maps_to_protective_function": "power_loss_retraction",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "High-speed camera / rotary encoder + 0-50 N impact force transducer on wing home stops and foot treadle.",
+      "procedure": [
+        "Release wrap-wing handles abruptly from full 26 deg fold and release foot treadle abruptly from full 16 deg depression across 50 trials.",
+        "Confirm both mechanisms return passively to neutral rest without hanging mid-stroke or rebounding toward occupant zone."
+      ],
+      "acceptance_criteria": "100% passive return to neutral rest in <= 0.40 s; zero mid-stroke hang-up; zero upward rebound impulse > 12 N."
+    },
+    {
+      "test_id": "BTP-03",
+      "title": "Zero-Electronics / Zero-Motor Architecture & Caregiver Instant-Release Confirmation",
+      "maps_to_protective_function": "e_stop_latency",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Physical BOM inspection checklist & stopwatch/encoder release-stop check.",
+      "procedure": [
+        "Verify zero electrical motors, batteries, AC power supplies, controllers, or live wiring exist on the M14 assembly.",
+        "Confirm removing caregiver hand/foot input immediately halts all mechanical motion."
+      ],
+      "acceptance_criteria": "Confirmed 0 W / zero electrical actuators present; passive motion ceases immediately upon release."
+    },
+    {
+      "test_id": "BTP-04",
+      "title": "Zero-Heater & Zero-Pressurized-Fluid Subsystem Confirmation",
+      "maps_to_protective_function": "scald_pressure_cutoff",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Physical BOM & wipe-cassette inspection checklist.",
+      "procedure": [
+        "Verify M14 contains zero water heaters, pneumatic bladders, or pressurized spray pumps (room-temperature dry or pre-moistened continuous wipe-web only)."
+      ],
+      "acceptance_criteria": "Confirmed zero thermal or pressurized-fluid hazards present; any future warm-mist add-on requires separate scald/pressure qualification."
+    },
+    {
+      "test_id": "BTP-05",
+      "title": "UV-C Emitter Non-Applicability Confirmation",
+      "maps_to_protective_function": "uv_shutter_interlock",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Physical BOM inspection checklist.",
+      "procedure": [
+        "Verify zero UV-C lamps, LEDs, or germicidal optics exist on M14 (all sanitation relies on removable sink/dishwasher-safe wipe cassette, mattress, and waste drawer)."
+      ],
+      "acceptance_criteria": "Confirmed zero UV emitters present."
+    },
+    {
+      "test_id": "BTP-06",
+      "title": "Washdown Bio-Soil Containment, Odor-Flap Interlock, Ratchet Anti-Backfeed & Sealed-Birch Moisture Audit",
+      "maps_to_protective_function": "sanitization_barrier",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Food-safe colored viscous simulant, UV-fluorescent tracer dye, household sink wash cycle, and pin-type wood moisture meter.",
+      "procedure": [
+        "Run 10 inert-mannequin cycles using viscous tracer simulant through the baffled drop chute, hinged odor flap, twist-seal ring, and removable waste drawer.",
+        "Verify mechanical cam interlock physically blocks drawer removal while latched (>= 100 N pull) and releases cleanly when unlatched.",
+        "Inspect sealed Baltic birch aperture edges and wipe-web 14-tooth ratchet under UV blacklight for ingress or soiled-web back-feed."
+      ],
+      "acceptance_criteria": "Zero tracer seepage onto birch substrate or clean wipe supply; zero soiled-web back-feed across 14-tooth ratchet; 100% tool-free cassette and waste drawer removal; birch moisture delta <= 2%."
+    },
+    {
+      "test_id": "BTP-07",
+      "title": "Static Birch Deck Proof Load (2.5x) & 1,000-Cycle PTFE Bowden Foot-Treadle Endurance",
+      "maps_to_protective_function": null,
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Calibrated deadweights (557 N = 2.5x working load), 0.01 mm dial indicator, 0-100 N foot-pedal load cell, and 1,000-cycle counter.",
+      "procedure": [
+        "Apply 557 N distributed across the ribbed Baltic birch changing deck for 10 minutes; record mid-span deflection and post-unload permanent set.",
+        "Actuate PTFE-lined Bowden foot treadle through 1,000 full 16 deg presses; measure pedal effort and fresh wipe-web advance per press every 100 cycles."
+      ],
+      "acceptance_criteria": "Deck permanent set <= 0.15 mm; working-load deflection <= 1.0 mm; pedal effort <= 25 N; fresh wipe advance >= 35 mm/press with zero cable fraying."
+    },
+    {
+      "test_id": "BTP-08",
+      "title": "Dresser-Top Stability, C-Clamp Retention Pull & Parallel-Jaw Fixture Ergonomics Audit",
+      "maps_to_protective_function": null,
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Residential wood dresser test top (18-38 mm lip), 0-500 N push-pull force gauge, digital inclinometer, 12.5 kg inert toddler mannequin, and 22 mm parallel-jaw gripper gauge.",
+      "procedure": [
+        "Test unclamped silicone grip feet under 100 N horizontal deck-edge bump and 100 N down + 50 N front caregiver lean.",
+        "Engage twin rear steel dresser C-clamps (finger-tight ~0.45 N*m) and pull forward to 250 N static load for 60 s; inspect wood veneer for marring.",
+        "Verify both 22 mm high-contrast wing handles and front drawer handle accept repeatable gloved hand and parallel-jaw gripper grasping without collision."
+      ],
+      "acceptance_criteria": "Unclamped lean tilt < 3.0 deg; clamped dresser retention resists 250 N with < 2 mm slip and zero veneer denting; 100% unobstructed 22 mm grip clearance."
+    }
+  ]
+}

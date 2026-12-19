@@ -1,10 +1,12 @@
 """Exploded subassembly CAD drawings and fail-closed bench-prototype fabrication pack exporter.
 
-Partitions an ``M11`` ``AssemblyGraph`` cleanly into the 6 canonical functional
-subassemblies (``G1``..``G6``) with 100% part coverage, renders exploded and
-per-subassembly orthographic SVG+PNG drawings, and exports a fail-closed
-fabrication pack (STEP, multi-layer R2010 DXF, PrusaSlicer-verified STL, CSV
-cut/fastener schedules, and SHA-256 ``pack_manifest.json``).
+Supports both Tier A home bench-prototype champions (``M11`` Automated Under-Bed
+Shuttle and ``M14`` Zero-Electronics Mechanical Assist Cradle):
+- Partitions each machine's ``AssemblyGraph`` cleanly into 6 canonical functional
+  subassemblies (``G1``..``G6``) with 100% part coverage and zero duplicates.
+- Renders exploded isometric/front/side and per-subassembly orthographic SVG+PNG drawings.
+- Exports a fail-closed fabrication pack (STEP, multi-layer R2010 DXF, PrusaSlicer-
+  verified STL, CSV cut/fastener schedules, and SHA-256 ``pack_manifest.json``).
 
 Status boundary: strictly simulation-only (``simulation_only: true``,
 ``physical_operation_authorized: false``, ``manufacturing_release: false``).
@@ -16,6 +18,7 @@ import csv
 import hashlib
 import json
 import shutil
+from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -25,6 +28,7 @@ import ezdxf
 
 from diaper_machines import STATUS_BOUNDARY
 from diaper_machines.bench_pack import M11_SUBASSEMBLY_GROUPS, build_m11_bench_pack
+from diaper_machines.bench_pack_m14 import M14_SUBASSEMBLY_GROUPS, build_m14_bench_pack
 from diaper_machines.core.collisions import aabb_of_shape
 from diaper_machines.core.exports import (
     ORTHO_VIEWS,
@@ -64,40 +68,68 @@ def classify_m11_part_group(part: PartNode) -> str:
     raise ValueError(f"Unclassified M11 part {name!r} (subsystem={sub!r})")
 
 
-def partition_m11_subassemblies(graph: AssemblyGraph) -> dict[str, list[PartNode]]:
-    """Partition all M11 parts across G1..G6 and assert 100% coverage with zero duplicates."""
-    grouped: dict[str, list[PartNode]] = {g["group_id"]: [] for g in M11_SUBASSEMBLY_GROUPS}
+def classify_m14_part_group(part: PartNode) -> str:
+    """Assign every M14 PartNode deterministically to exactly one subassembly group G1..G6."""
+    name = part.name
+    sub = part.subsystem
+    if name.startswith("cradle_chute_"):
+        return "G4"
+    if name == "sealed_waste_slideout_drawer" or name.startswith(("waste_drawer_", "drawer_interlock_")):
+        return "G5"
+    if sub == "tabletop_chassis":
+        return "G1"
+    if sub == "bed_and_bolsters":
+        return "G2"
+    if sub == "diaper_magazine_and_cradle" or name.startswith("fixture_grip_handle_"):
+        return "G3"
+    if sub in ("wipe_web_cassette", "foot_treadle"):
+        return "G6"
+    raise ValueError(f"Unclassified M14 part {name!r} (subsystem={sub!r})")
+
+
+def _partition_subassemblies(
+    graph: AssemblyGraph,
+    groups_spec: tuple[dict[str, Any], ...],
+    classifier: Callable[[PartNode], str],
+    code: str,
+) -> dict[str, list[PartNode]]:
+    grouped: dict[str, list[PartNode]] = {g["group_id"]: [] for g in groups_spec}
     seen: set[str] = set()
     for part in graph.parts:
         if part.category == "keepout-reference":
             continue
         if part.name in seen:
-            raise ValueError(f"Duplicate M11 part name {part.name!r}")
+            raise ValueError(f"Duplicate {code} part name {part.name!r}")
         seen.add(part.name)
-        gid = classify_m11_part_group(part)
+        gid = classifier(part)
         grouped[gid].append(part)
     total_assigned = sum(len(v) for v in grouped.values())
     expected = sum(1 for pt in graph.parts if pt.category != "keepout-reference")
     if total_assigned != expected:
-        raise ValueError(f"Partition mismatch: assigned {total_assigned} != expected {expected}")
+        raise ValueError(f"{code} partition mismatch: assigned {total_assigned} != expected {expected}")
     for gid, plist in grouped.items():
         if not plist:
-            raise ValueError(f"Empty M11 subassembly group {gid}")
+            raise ValueError(f"Empty {code} subassembly group {gid}")
     return grouped
 
 
-def build_exploded_m11_graph(graph: AssemblyGraph, *, scale: float = 1.0) -> AssemblyGraph:
-    """Return a non-mutated exploded AssemblyGraph separating G1..G6 and fanning Cassettes A/B/C."""
-    spec_by_id = {g["group_id"]: g for g in M11_SUBASSEMBLY_GROUPS}
+def _build_exploded_graph(
+    graph: AssemblyGraph,
+    groups_spec: tuple[dict[str, Any], ...],
+    classifier: Callable[[PartNode], str],
+    *,
+    scale: float = 1.0,
+) -> AssemblyGraph:
+    spec_by_id = {g["group_id"]: g for g in groups_spec}
     exploded_parts: list[PartNode] = []
     for part in graph.parts:
         if part.category == "keepout-reference":
             continue
-        gid = classify_m11_part_group(part)
+        gid = classifier(part)
         gspec = spec_by_id[gid]
         dx, dy, dz = (float(v) * scale for v in gspec["explode_offset_mm"])
-        if gid == "G6":
-            fan = gspec.get("per_cassette_x_fan_mm", {})
+        fan = gspec.get("per_cassette_x_fan_mm", {})
+        if fan:
             for pref, fx in fan.items():
                 if part.name.startswith(f"{pref}_"):
                     dx += float(fx) * scale
@@ -133,6 +165,26 @@ def build_exploded_m11_graph(graph: AssemblyGraph, *, scale: float = 1.0) -> Ass
     )
 
 
+def partition_m11_subassemblies(graph: AssemblyGraph) -> dict[str, list[PartNode]]:
+    """Partition all M11 parts across G1..G6 and assert 100% coverage with zero duplicates."""
+    return _partition_subassemblies(graph, M11_SUBASSEMBLY_GROUPS, classify_m11_part_group, "M11")
+
+
+def build_exploded_m11_graph(graph: AssemblyGraph, *, scale: float = 1.0) -> AssemblyGraph:
+    """Return a non-mutated exploded M11 AssemblyGraph separating G1..G6 and fanning Cassettes A/B/C."""
+    return _build_exploded_graph(graph, M11_SUBASSEMBLY_GROUPS, classify_m11_part_group, scale=scale)
+
+
+def partition_m14_subassemblies(graph: AssemblyGraph) -> dict[str, list[PartNode]]:
+    """Partition all M14 parts across G1..G6 and assert 100% coverage with zero duplicates."""
+    return _partition_subassemblies(graph, M14_SUBASSEMBLY_GROUPS, classify_m14_part_group, "M14")
+
+
+def build_exploded_m14_graph(graph: AssemblyGraph, *, scale: float = 1.0) -> AssemblyGraph:
+    """Return a non-mutated exploded M14 AssemblyGraph separating G1..G6 cleanly along X, Y, and Z."""
+    return _build_exploded_graph(graph, M14_SUBASSEMBLY_GROUPS, classify_m14_part_group, scale=scale)
+
+
 def _sha256_file(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as fh:
@@ -153,29 +205,36 @@ def _verify_dxf_layers(dxf_path: Path) -> dict[str, Any]:
     return {"units": int(doc.header.get("$INSUNITS", 0)), "layer_entity_counts": layer_counts}
 
 
-def export_m11_fabrication_pack(
+def _export_bench_fabrication_pack(
     *,
+    machine_id: str,
+    code: str,
+    title_label: str,
+    subtitle_extra: str,
+    groups_spec: tuple[dict[str, Any], ...],
+    classifier: Callable[[PartNode], str],
+    bench_pack_builder: Callable[[Path], dict[str, Any]],
     root: Path | None = None,
     out_dir: Path | None = None,
     diaper_mode: str = "standard_tabbed",
     run_slicer_audit: bool = True,
     render_subassembly_views: bool = True,
 ) -> dict[str, Any]:
-    """Generate the complete fail-closed M11 bench-prototype fabrication & drawing pack."""
+    """Fail-closed fabrication & exploded drawing pack exporter shared across bench-prototype machines."""
     base = (root or project_root()).resolve()
-    target = (out_dir or (base / "builds" / "m11_bench_pack")).resolve()
+    target = (out_dir or (base / "builds" / f"{machine_id}_bench_pack")).resolve()
 
     # 1. Fail-closed CAD geometric & trajectory validation gate BEFORE writing fabrication files
-    builder, params, validation_report = inspect_machine("m11", root=base, patch={"diaper_mode": diaper_mode})
+    builder, params, validation_report = inspect_machine(machine_id, root=base, patch={"diaper_mode": diaper_mode})
     if validation_report["status"] != "pass":
-        raise RuntimeError(f"Fail-closed gate blocked M11 fabrication pack: {validation_report['failures']}")
+        raise RuntimeError(f"Fail-closed gate blocked {code} fabrication pack: {validation_report['failures']}")
 
     phases = builder.motion_cycle(params)
     nom_graph = builder.build_assembly(params, MachinePose(phase=phases[0].name, t=0.0, dof_values=dict(phases[0].start_pose)))
-    grouped = partition_m11_subassemblies(nom_graph)
-    exploded_graph = build_exploded_m11_graph(nom_graph, scale=1.0)
+    grouped = _partition_subassemblies(nom_graph, groups_spec, classifier, code)
+    exploded_graph = _build_exploded_graph(nom_graph, groups_spec, classifier, scale=1.0)
     hw_ref = load_hardware_reference(base)
-    bench_pack_data = build_m11_bench_pack(base)
+    bench_pack_data = bench_pack_builder(base)
 
     # Prepare clean output directories
     if target.exists():
@@ -191,29 +250,30 @@ def export_m11_fabrication_pack(
     # 2. Exploded assembly & per-subassembly engineering drawings (SVG + PNG)
     drawing_files: list[dict[str, Any]] = []
     exploded_compound = exploded_graph.to_compound()
+    total_solids = sum(len(v) for v in grouped.values())
     for view_name in ("isometric", "front", "side"):
-        svg_p = drawings_dir / f"m11_exploded_{view_name}.svg"
+        svg_p = drawings_dir / f"{machine_id}_exploded_{view_name}.svg"
         png_p = render_orthographic_view(
             exploded_compound,
             ORTHO_VIEWS[view_name],
             svg_p,
-            title=f"M11 Under-Bed 3-Cassette Shuttle — Exploded {view_name.title()} View (G1-G6)",
-            subtitle="SIMULATION ONLY (physical_operation_authorized=false, manufacturing_release=false) | 151 B-Rep Solids | 0.000 kg Overhead Mass",
+            title=f"{title_label} — Exploded {view_name.title()} View (G1-G6)",
+            subtitle=f"SIMULATION ONLY (physical_operation_authorized=false, manufacturing_release=false) | {total_solids} B-Rep Solids | {subtitle_extra}",
         )
         drawing_files.append(
             {
-                "name": f"m11_exploded_{view_name}",
+                "name": f"{machine_id}_exploded_{view_name}",
                 "svg": svg_p.relative_to(target).as_posix(),
                 "png": png_p.relative_to(target).as_posix(),
                 "sha256_png": _sha256_file(png_p),
             }
         )
 
-    sub_group_meta = {g["group_id"]: g for g in M11_SUBASSEMBLY_GROUPS}
+    sub_group_meta = {g["group_id"]: g for g in groups_spec}
     subassembly_summaries: list[dict[str, Any]] = []
 
     # 3. Export full assembly STEP + 6 subassembly STEPs (+ optional subassembly isometric drawings)
-    full_step = step_dir / "m11_full_assembly.step"
+    full_step = step_dir / f"{machine_id}_full_assembly.step"
     nom_graph.to_cq_assembly().export(str(full_step))
     step_files: list[dict[str, Any]] = [
         {"group_id": "FULL", "path": full_step.relative_to(target).as_posix(), "sha256": _sha256_file(full_step)}
@@ -222,29 +282,29 @@ def export_m11_fabrication_pack(
     for gid, plist in grouped.items():
         gspec = sub_group_meta[gid]
         sub_graph = AssemblyGraph(
-            machine_id="m11",
+            machine_id=machine_id,
             diaper_mode=diaper_mode,
             parts=plist,
             pose=nom_graph.pose,
         )
-        sub_step = step_dir / f"m11_{gid}_subassembly.step"
+        sub_step = step_dir / f"{machine_id}_{gid}_subassembly.step"
         sub_graph.to_cq_assembly().export(str(sub_step))
         step_files.append({"group_id": gid, "path": sub_step.relative_to(target).as_posix(), "sha256": _sha256_file(sub_step)})
 
         sub_png_rel: str | None = None
         if render_subassembly_views:
-            sub_svg = drawings_dir / f"m11_{gid}_isometric.svg"
+            sub_svg = drawings_dir / f"{machine_id}_{gid}_isometric.svg"
             sub_png = render_orthographic_view(
                 sub_graph.to_compound(),
                 ORTHO_VIEWS["isometric"],
                 sub_svg,
-                title=f"M11 Subassembly {gid}: {gspec['title']}",
+                title=f"{code} Subassembly {gid}: {gspec['title']}",
                 subtitle=f"{len(plist)} B-Rep solids | SIMULATION ONLY — NOT FOR MANUFACTURING RELEASE",
             )
             sub_png_rel = sub_png.relative_to(target).as_posix()
             drawing_files.append(
                 {
-                    "name": f"m11_{gid}_isometric",
+                    "name": f"{machine_id}_{gid}_isometric",
                     "svg": sub_svg.relative_to(target).as_posix(),
                     "png": sub_png_rel,
                     "sha256_png": _sha256_file(sub_png),
@@ -314,14 +374,14 @@ def export_m11_fabrication_pack(
         raise RuntimeError(f"Fail-closed PrusaSlicer audit failed on printable STLs: {slicer_failures}")
 
     # 6. Write CSV cut-list & fastener-schedule tables
-    cut_csv = bom_dir / "m11_cut_list.csv"
+    cut_csv = bom_dir / f"{machine_id}_cut_list.csv"
     with cut_csv.open("w", encoding="utf-8", newline="") as fh:
         w_csv = csv.writer(fh)
         w_csv.writerow(["group_id", "part_name", "category", "material", "printable", "size_x_mm", "size_y_mm", "size_z_mm", "est_mass_kg", "dxf_file", "description"])
         for part in nom_graph.parts:
             if part.category == "keepout-reference":
                 continue
-            gid = classify_m11_part_group(part)
+            gid = classifier(part)
             bb = aabb_of_shape(part.shape)
             mass_kg = (float(part.shape.Volume()) * 1e-9) * material_density_kg_m3(part.material, hw_ref)
             w_csv.writerow([
@@ -338,7 +398,7 @@ def export_m11_fabrication_pack(
                 part.description,
             ])
 
-    fastener_csv = bom_dir / "m11_fastener_schedule.csv"
+    fastener_csv = bom_dir / f"{machine_id}_fastener_schedule.csv"
     with fastener_csv.open("w", encoding="utf-8", newline="") as fh:
         w_csv = csv.writer(fh)
         w_csv.writerow(["joint_id", "location", "fastener", "qty", "governing_load_n", "per_bolt_load_n", "analytical_proof_sf", "rec_torque_nm", "hardware_status"])
@@ -356,16 +416,16 @@ def export_m11_fabrication_pack(
             ])
 
     manifest = {
-        "schema": "diaper-changing-machines/m11-fab-pack-manifest/1",
+        "schema": f"diaper-changing-machines/{machine_id}-fab-pack-manifest/1",
         "schema_version": 1,
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-        "machine_id": "m11",
+        "machine_id": machine_id,
         "diaper_mode": diaper_mode,
         "status_boundary": dict(STATUS_BOUNDARY),
         "hardware_qualification_status": "unmeasured",
         "validation_status": validation_report["status"],
         "counts": {
-            "total_parts": sum(len(v) for v in grouped.values()),
+            "total_parts": total_solids,
             "subassembly_groups": len(grouped),
             "exploded_and_subassembly_drawings": len(drawing_files),
             "step_files": len(step_files),
@@ -386,3 +446,53 @@ def export_m11_fabrication_pack(
     manifest_path = target / "pack_manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     return manifest
+
+
+def export_m11_fabrication_pack(
+    *,
+    root: Path | None = None,
+    out_dir: Path | None = None,
+    diaper_mode: str = "standard_tabbed",
+    run_slicer_audit: bool = True,
+    render_subassembly_views: bool = True,
+) -> dict[str, Any]:
+    """Generate the complete fail-closed M11 bench-prototype fabrication & drawing pack."""
+    return _export_bench_fabrication_pack(
+        machine_id="m11",
+        code="M11",
+        title_label="M11 Under-Bed 3-Cassette Shuttle",
+        subtitle_extra="0.000 kg Overhead Mass",
+        groups_spec=M11_SUBASSEMBLY_GROUPS,
+        classifier=classify_m11_part_group,
+        bench_pack_builder=build_m11_bench_pack,
+        root=root,
+        out_dir=out_dir,
+        diaper_mode=diaper_mode,
+        run_slicer_audit=run_slicer_audit,
+        render_subassembly_views=render_subassembly_views,
+    )
+
+
+def export_m14_fabrication_pack(
+    *,
+    root: Path | None = None,
+    out_dir: Path | None = None,
+    diaper_mode: str = "standard_tabbed",
+    run_slicer_audit: bool = True,
+    render_subassembly_views: bool = True,
+) -> dict[str, Any]:
+    """Generate the complete fail-closed M14 zero-electronics bench-prototype fabrication & drawing pack."""
+    return _export_bench_fabrication_pack(
+        machine_id="m14",
+        code="M14",
+        title_label="M14 Zero-Electronics Mechanical Assist Cradle",
+        subtitle_extra="0 W | 19.7 kg Carryable | 0.000 kg OH Mass",
+        groups_spec=M14_SUBASSEMBLY_GROUPS,
+        classifier=classify_m14_part_group,
+        bench_pack_builder=build_m14_bench_pack,
+        root=root,
+        out_dir=out_dir,
+        diaper_mode=diaper_mode,
+        run_slicer_audit=run_slicer_audit,
+        render_subassembly_views=render_subassembly_views,
+    )

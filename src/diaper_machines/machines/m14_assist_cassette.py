@@ -50,8 +50,31 @@ from diaper_machines.subsystems._geom import (
     extruded_polygon,
     hollow_cylinder_along,
     rounded_plate,
+    stadium_2d,
     torsion_spring_barrel,
 )
+
+
+def _rect_2d(w: float, h: float) -> list[tuple[float, float]]:
+    hw, hh = w / 2.0, h / 2.0
+    return [(-hw, -hh), (hw, -hh), (hw, hh), (-hw, hh)]
+
+
+def _rounded_rect_2d(w: float, h: float, r: float, arc_steps: int = 5) -> list[tuple[float, float]]:
+    hw, hh = w / 2.0, h / 2.0
+    rr = min(r, hw * 0.45, hh * 0.45)
+    corners = [
+        (hw - rr, -hh + rr, -math.pi / 2.0, 0.0),
+        (hw - rr, hh - rr, 0.0, math.pi / 2.0),
+        (-hw + rr, hh - rr, math.pi / 2.0, math.pi),
+        (-hw + rr, -hh + rr, math.pi, 1.5 * math.pi),
+    ]
+    pts: list[tuple[float, float]] = []
+    for cx, cy, a0, a1 in corners:
+        for i in range(arc_steps + 1):
+            ang = a0 + (a1 - a0) * (i / arc_steps)
+            pts.append((round(cx + rr * math.cos(ang), 4), round(cy + rr * math.sin(ang), 4)))
+    return pts
 
 
 class M14Params(BaseMachineParams):
@@ -243,6 +266,20 @@ class M14AssistCassetteBuilder:
                 contacts.append(ContactRule(fc_n, "cradle_base_plinth", "mating"))
 
         base_n = "cradle_base_plinth"
+        ap_x = p.aperture_center_x_mm
+        plinth_holes = [
+            (sx * (L / 2.0 - 46.0), sy * (W / 2.0 - 42.0), 6.4)
+            for sx in (-1.0, 1.0)
+            for sy in (-1.0, 1.0)
+        ] + [
+            (sx * 260.0 + ox, W / 2.0 - 14.0, 5.5)
+            for sx in (-1.0, 1.0)
+            for ox in (-10.0, 10.0)
+        ] + [
+            (ap_x + sx * 109.0, -118.6 + oy, 5.5)
+            for sx in (-1.0, 1.0)
+            for oy in (-80.0, 80.0)
+        ]
         parts.append(
             PartNode(
                 name=base_n,
@@ -253,6 +290,9 @@ class M14AssistCassetteBuilder:
                 description=f"Compact tabletop cradle baseplate ({L:.0f}x{W:.0f} mm)",
                 color=(0.86, 0.78, 0.66),
                 subsystem="tabletop_chassis",
+                dxf_profile_2d=_rounded_rect_2d(L, W, 16.0),
+                dxf_holes_2d=plinth_holes,
+                dxf_name="m14_cradle_base_plinth",
             )
         )
         for sx_n in ("left", "right"):
@@ -292,33 +332,54 @@ class M14AssistCassetteBuilder:
             contacts.append(ContactRule(cp_n, cl_n, "mating"))
 
         # Left, right, and rear structural enclosure walls (front center stays open for slide-out waste drawer!)
+        end_w_y = W - 28.0
         for side, sx in (("left", -1.0), ("right", 1.0)):
             wn = f"cradle_end_wall_{side}"
+            ew_holes = [
+                (hy, hz, 5.5)
+                for hy in (-180.0, 0.0, 180.0)
+                for hz in (-(side_h / 2.0 - 18.0), side_h / 2.0 - 18.0)
+            ]
+            if side == "right":
+                ew_holes.extend([(-48.0, side_h / 2.0 - 22.0, 5.5), (48.0, side_h / 2.0 - 22.0, 5.5)])
             parts.append(
                 PartNode(
                     name=wn,
-                    shape=cq.Workplane("XY").box(wall_t, W - 28.0, side_h).val(),
+                    shape=cq.Workplane("XY").box(wall_t, end_w_y, side_h).val(),
                     location=make_location((sx * (L / 2.0 - wall_t / 2.0 - 12.0), 0.0, foot_h + base_t + side_h / 2.0)),
                     category="fabricated-study",
                     material="birch_ply",
                     description=f"Tabletop cradle structural end wall ({side})",
                     color=(0.84, 0.76, 0.64),
                     subsystem="tabletop_chassis",
+                    dxf_profile_2d=_rect_2d(end_w_y, side_h),
+                    dxf_holes_2d=ew_holes,
+                    dxf_name=f"m14_cradle_end_wall_{side}",
                 )
             )
             contacts.append(ContactRule(wn, base_n, "mating"))
 
         rear_w_n = "cradle_rear_wall"
+        rear_w_x = L - 2.0 * wall_t - 26.0
+        cradle_x = ap_x + 158.0  # 253 mm (strictly clear of perineal aperture [15..175] and head/torso!)
+        rear_holes = [
+            (hx, hz, 5.5)
+            for hx in (-350.0, 0.0, 350.0)
+            for hz in (-(side_h / 2.0 - 18.0), side_h / 2.0 - 18.0)
+        ] + [(cradle_x, side_h / 2.0 - 10.0, 5.5)]
         parts.append(
             PartNode(
                 name=rear_w_n,
-                shape=cq.Workplane("XY").box(L - 2.0 * wall_t - 26.0, wall_t, side_h).val(),
+                shape=cq.Workplane("XY").box(rear_w_x, wall_t, side_h).val(),
                 location=make_location((0.0, W / 2.0 - wall_t / 2.0 - 10.0, foot_h + base_t + side_h / 2.0)),
                 category="fabricated-study",
                 material="birch_ply",
                 description="Tabletop cradle rear enclosure wall",
                 color=(0.84, 0.76, 0.64),
                 subsystem="tabletop_chassis",
+                dxf_profile_2d=_rect_2d(rear_w_x, side_h),
+                dxf_holes_2d=rear_holes,
+                dxf_name="m14_cradle_rear_wall",
             )
         )
         contacts.append(ContactRule(rear_w_n, base_n, "mating"))
@@ -326,23 +387,38 @@ class M14AssistCassetteBuilder:
         contacts.append(ContactRule(rear_w_n, "cradle_end_wall_right", "mating"))
 
         # Front split cheek walls framing the slide-out waste drawer opening around X = aperture_center_x_mm +- 110 mm
-        ap_x = p.aperture_center_x_mm
         left_front_x0 = -(L / 2.0 - wall_t - 13.0)
         left_front_x1 = ap_x - 114.0
         right_front_x0 = ap_x + 114.0
         right_front_x1 = L / 2.0 - wall_t - 13.0
         for side, x0, x1 in (("left", left_front_x0, left_front_x1), ("right", right_front_x0, right_front_x1)):
             fw_n = f"cradle_front_wall_{side}"
+            fw_span = x1 - x0
+            fw_holes = [
+                (hx, hz, 5.5)
+                for hx in (-(fw_span / 2.0 - 24.0), fw_span / 2.0 - 24.0)
+                for hz in (-(side_h / 2.0 - 18.0), side_h / 2.0 - 18.0)
+            ]
+            if side == "left":
+                fw_holes.extend(
+                    [
+                        (fw_span / 2.0 - 16.0, -(side_h / 2.0) + 18.0, 5.5),
+                        (fw_span / 2.0 - 16.0, -(side_h / 2.0) + 34.0, 5.5),
+                    ]
+                )
             parts.append(
                 PartNode(
                     name=fw_n,
-                    shape=cq.Workplane("XY").box(x1 - x0, wall_t, side_h).val(),
+                    shape=cq.Workplane("XY").box(fw_span, wall_t, side_h).val(),
                     location=make_location((0.5 * (x0 + x1), -(W / 2.0 - wall_t / 2.0 - 10.0), foot_h + base_t + side_h / 2.0)),
                     category="fabricated-study",
                     material="birch_ply",
                     description=f"Tabletop cradle front wall framing waste drawer bay ({side})",
                     color=(0.84, 0.76, 0.64),
                     subsystem="tabletop_chassis",
+                    dxf_profile_2d=_rect_2d(fw_span, side_h),
+                    dxf_holes_2d=fw_holes,
+                    dxf_name=f"m14_cradle_front_wall_{side}",
                 )
             )
             contacts.append(ContactRule(fw_n, base_n, "mating"))
@@ -361,6 +437,29 @@ class M14AssistCassetteBuilder:
             aperture_width_mm=168.0,
             include_thigh_tilt_bolster=False,
         )
+        # Attach multi-layer CNC birch deck DXF (OUTER_PROFILE + rounded-stadium INNER_CUTOUTS + HOLES)
+        deck_x = p.pad_length_mm + 24.0
+        deck_y = p.pad_width_mm + 24.0
+        ap_cutout_2d = [(round(x + ap_x, 4), round(y, 4)) for x, y in stadium_2d(176.0, 184.0, segments=10)]
+        deck_holes = [
+            (hx, hy, 5.5)
+            for hx in (-394.0, 0.0, 394.0)
+            for hy in (-220.0, 220.0)
+        ] + [
+            (ap_x + sx * 98.0, sy * 16.0, 5.5)
+            for sx in (-1.0, 1.0)
+            for sy in (-1.0, 1.0)
+        ] + [
+            (cradle_x, hy, 5.5)
+            for hy in (-195.0, -65.0, 65.0, 195.0)
+        ]
+        for bp in bed_parts:
+            if bp.name == "bed_structural_deck":
+                bp.dxf_profile_2d = _rounded_rect_2d(deck_x, deck_y, 14.0)
+                bp.dxf_cutouts_2d = [ap_cutout_2d]
+                bp.dxf_holes_2d = deck_holes
+                bp.dxf_name = "m14_bed_structural_deck"
+                break
         parts.extend(bed_parts)
         contacts.extend(bed_contacts)
         for wn in ("cradle_end_wall_left", "cradle_end_wall_right", "cradle_rear_wall", "cradle_front_wall_left", "cradle_front_wall_right"):
@@ -368,18 +467,21 @@ class M14AssistCassetteBuilder:
 
         # --- 3. Curved Spring-Loaded Diaper Wrap-Wings & Co-Designed Ergonomic Pull Handles ---
         wing_fold = pose.get("wing_fold_deg", 0.0)
-        cradle_x = ap_x + 158.0  # 253 mm (strictly clear of perineal aperture [15..175] and head/torso!)
         bridge_n = "wrap_cradle_support_bar"
+        bridge_len = W - 2.0 * wall_t - 26.0
         parts.append(
             PartNode(
                 name=bridge_n,
-                shape=cq.Workplane("XY").box(24.0, W - 2.0 * wall_t - 26.0, 12.0).val(),
+                shape=cq.Workplane("XY").box(24.0, bridge_len, 12.0).val(),
                 location=make_location((cradle_x, 0.0, H - 6.2)),
                 category="fabricated-study",
                 material="aluminum_6061",
                 description="Under-deck stiffening rib beneath spring-loaded diaper wrap-wing cradle",
                 color=(0.56, 0.62, 0.68),
                 subsystem="diaper_magazine_and_cradle",
+                dxf_profile_2d=_rect_2d(24.0, bridge_len),
+                dxf_holes_2d=[(0.0, hy, 5.5) for hy in (-195.0, -65.0, 65.0, 195.0)],
+                dxf_name="m14_wrap_cradle_support_bar",
             )
         )
         contacts.append(ContactRule(bridge_n, rear_w_n, "mating"))
@@ -472,6 +574,9 @@ class M14AssistCassetteBuilder:
                     description=f"Drop chute structural hanger bracket mated under aperture collar ({side})",
                     color=(0.56, 0.62, 0.68),
                     subsystem="peel_and_waste_bagger",
+                    dxf_profile_2d=_rect_2d(48.0, hng_h),
+                    dxf_holes_2d=[(hy, hz, 5.5) for hy in (-16.0, 16.0) for hz in (-(hng_h / 2.0 - 12.0), hng_h / 2.0 - 12.0)],
+                    dxf_name=f"m14_cradle_chute_deck_hanger_{side}",
                 )
             )
             contacts.append(ContactRule(hng_n, "bed_aperture_soft_collar", "mating"))
@@ -561,6 +666,9 @@ class M14AssistCassetteBuilder:
                 description="Foot-end side tray holding quick-release foot-actuated continuous wipe-web cassette",
                 color=(0.64, 0.70, 0.76),
                 subsystem="wipe_web_cassette",
+                dxf_profile_2d=_rounded_rect_2d(128.0, 152.0, 8.0),
+                dxf_holes_2d=[(14.0, -68.0, 10.4)] + [(hx, hy, 5.5) for hx in (-44.0, 44.0) for hy in (-52.0, 52.0)],
+                dxf_name="m14_wipe_cassette_side_tray",
             )
         )
         contacts.append(ContactRule(wipe_shelf_n, "cradle_end_wall_right", "mating"))
@@ -592,6 +700,9 @@ class M14AssistCassetteBuilder:
                 description="Non-slip mechanical foot-treadle actuator base (Bowden-linked to wipe-web ratchet)",
                 color=(0.28, 0.32, 0.38),
                 subsystem="foot_treadle",
+                dxf_profile_2d=_rounded_rect_2d(134.0, 88.0, 8.0),
+                dxf_holes_2d=[(-48.0, -32.0, 5.5), (-36.0, -32.0, 5.5), (-48.0, 32.0, 5.5), (-36.0, 32.0, 5.5), (52.0, -32.0, 5.5), (52.0, 32.0, 5.5)],
+                dxf_name="m14_foot_treadle_baseplate",
             )
         )
         # Clean 90-deg corner junction block at (L/2 + 68, -68, 6) tying base runner & riser conduit with ZERO overlap!
@@ -677,6 +788,9 @@ class M14AssistCassetteBuilder:
                     description=f"Foot treadle hinge clevis ({side})",
                     color=(0.36, 0.40, 0.46),
                     subsystem="foot_treadle",
+                    dxf_profile_2d=_rect_2d(22.0, 26.0),
+                    dxf_holes_2d=[(0.0, 3.0, 8.5)],
+                    dxf_name=f"m14_foot_treadle_clevis_{side}",
                 )
             )
             contacts.append(ContactRule(cn, tr_base_n, "mating"))

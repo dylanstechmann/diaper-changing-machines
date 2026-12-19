@@ -35,9 +35,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--skip-slicer", action="store_true", help="Skip headless PrusaSlicer STL verification")
     args = parser.parse_args(argv)
 
-    if bench_pack_main(["--generate"]) != 0:
+    if bench_pack_main(["--machine", "m11", "--generate"]) != 0:
         return 2
-    if bench_pack_main(["--check"]) != 0:
+    if bench_pack_main(["--machine", "m11", "--check"]) != 0:
         return 2
 
     manifest = export_m11_fabrication_pack(

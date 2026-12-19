@@ -21,7 +21,12 @@ M14 is a compact, tabletop, **zero-electronics (`0` motors, `0` sensors, `0` con
 uv run --extra cad --extra geom diaper-cad validate --machine m14
 uv run --extra cad --extra geom diaper-cad sweep --machine m14
 uv run --extra cad --extra geom diaper-cad build --machine m14
+uv run --extra cad --extra geom python scripts/build_m14_bench_pack.py
 ```
+
+## Bench-Prototype Engineering Package
+
+- Detailed tolerance stack-ups (`TS-01`–`TS-06`), Baltic birch deck / Shigley torsion-spring / PTFE Bowden-ratchet / rear dresser C-clamp / fastener calculations, zero-electronics mechanical power-flow schematic, and unmeasured hardware bench-test protocols (`BTP-01`–`BTP-08`): [`docs/M14_BENCH_PROTOTYPE.md`](../../docs/M14_BENCH_PROTOTYPE.md) | [`bench-prototype-pack.json`](bench-prototype-pack.json).
 
 <!-- BEGIN SUB-BOM DOSSIER -->
 ## Sub-BOM, Hardware Schedule & Assembly Dossier

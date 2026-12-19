@@ -10,6 +10,7 @@ on:
       - 'docs/NON_HUMANOID_BENCHMARK.md'
       - 'docs/HOME_FIT.md'
       - 'docs/M11_BENCH_PROTOTYPE.md'
+      - 'docs/M14_BENCH_PROTOTYPE.md'
       - 'src/**'
       - 'scripts/**'
       - 'tests/**'
@@ -26,6 +27,7 @@ on:
       - 'docs/NON_HUMANOID_BENCHMARK.md'
       - 'docs/HOME_FIT.md'
       - 'docs/M11_BENCH_PROTOTYPE.md'
+      - 'docs/M14_BENCH_PROTOTYPE.md'
       - 'src/**'
       - 'scripts/**'
       - 'tests/**'
@@ -48,7 +50,7 @@ jobs:
           persist-credentials: false
       - name: Run zero-dependency stdlib unit tests
         run: python3 -m unittest discover -s tests/unit -v
-      - name: Validate all 14 machine ledgers, sub-BOMs, Home-Fit, M11 bench pack, and benchmark parity (stdlib-only)
+      - name: Validate all 14 machine ledgers, sub-BOMs, Home-Fit, M11/M14 bench packs, and benchmark parity (stdlib-only)
         run: |
           PYTHONPATH=src python3 -m diaper_machines.ledger --check
           PYTHONPATH=src python3 -m diaper_machines.sub_bom --check
