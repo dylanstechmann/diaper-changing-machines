@@ -28,6 +28,7 @@ import ezdxf
 
 from diaper_machines import STATUS_BOUNDARY
 from diaper_machines.bench_pack import M11_SUBASSEMBLY_GROUPS, build_m11_bench_pack
+from diaper_machines.bench_pack_m05 import M05_SUBASSEMBLY_GROUPS, build_m05_bench_pack
 from diaper_machines.bench_pack_m14 import M14_SUBASSEMBLY_GROUPS, build_m14_bench_pack
 from diaper_machines.core.collisions import aabb_of_shape
 from diaper_machines.core.exports import (
@@ -85,6 +86,24 @@ def classify_m14_part_group(part: PartNode) -> str:
     if sub in ("wipe_web_cassette", "foot_treadle"):
         return "G6"
     raise ValueError(f"Unclassified M14 part {name!r} (subsystem={sub!r})")
+
+
+def classify_m05_part_group(part: PartNode) -> str:
+    """Assign every M05 PartNode deterministically to exactly one subassembly group G1..G6."""
+    sub = part.subsystem
+    if sub in ("wall_cabinet", "passive_safety"):
+        return "G1"
+    if sub == "murphy_hinge":
+        return "G2"
+    if sub == "murphy_table":
+        return "G3"
+    if sub == "mechanisms":
+        return "G4"
+    if sub == "diaper_magazine_and_cradle":
+        return "G5"
+    if sub in ("assist_arm", "wipe_web_cassette"):
+        return "G6"
+    raise ValueError(f"Unclassified M05 part {part.name!r} (subsystem={sub!r})")
 
 
 def _partition_subassemblies(
@@ -185,6 +204,16 @@ def build_exploded_m14_graph(graph: AssemblyGraph, *, scale: float = 1.0) -> Ass
     return _build_exploded_graph(graph, M14_SUBASSEMBLY_GROUPS, classify_m14_part_group, scale=scale)
 
 
+def partition_m05_subassemblies(graph: AssemblyGraph) -> dict[str, list[PartNode]]:
+    """Partition all M05 parts across G1..G6 and assert 100% coverage with zero duplicates."""
+    return _partition_subassemblies(graph, M05_SUBASSEMBLY_GROUPS, classify_m05_part_group, "M05")
+
+
+def build_exploded_m05_graph(graph: AssemblyGraph, *, scale: float = 1.0) -> AssemblyGraph:
+    """Return a non-mutated exploded M05 AssemblyGraph separating G1..G6 and fanning L/R gas struts."""
+    return _build_exploded_graph(graph, M05_SUBASSEMBLY_GROUPS, classify_m05_part_group, scale=scale)
+
+
 def _sha256_file(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as fh:
@@ -219,6 +248,7 @@ def _export_bench_fabrication_pack(
     diaper_mode: str = "standard_tabbed",
     run_slicer_audit: bool = True,
     render_subassembly_views: bool = True,
+    pose_selector: Callable[[list[Any]], MachinePose] | None = None,
 ) -> dict[str, Any]:
     """Fail-closed fabrication & exploded drawing pack exporter shared across bench-prototype machines."""
     base = (root or project_root()).resolve()
@@ -230,7 +260,12 @@ def _export_bench_fabrication_pack(
         raise RuntimeError(f"Fail-closed gate blocked {code} fabrication pack: {validation_report['failures']}")
 
     phases = builder.motion_cycle(params)
-    nom_graph = builder.build_assembly(params, MachinePose(phase=phases[0].name, t=0.0, dof_values=dict(phases[0].start_pose)))
+    nom_pose = (
+        pose_selector(phases)
+        if pose_selector is not None
+        else MachinePose(phase=phases[0].name, t=0.0, dof_values=dict(phases[0].start_pose))
+    )
+    nom_graph = builder.build_assembly(params, nom_pose)
     grouped = _partition_subassemblies(nom_graph, groups_spec, classifier, code)
     exploded_graph = _build_exploded_graph(nom_graph, groups_spec, classifier, scale=1.0)
     hw_ref = load_hardware_reference(base)
@@ -495,4 +530,34 @@ def export_m14_fabrication_pack(
         diaper_mode=diaper_mode,
         run_slicer_audit=run_slicer_audit,
         render_subassembly_views=render_subassembly_views,
+    )
+
+
+def export_m05_fabrication_pack(
+    *,
+    root: Path | None = None,
+    out_dir: Path | None = None,
+    diaper_mode: str = "standard_tabbed",
+    run_slicer_audit: bool = True,
+    render_subassembly_views: bool = True,
+) -> dict[str, Any]:
+    """Generate the complete fail-closed M05 wall-mount bench-prototype fabrication & drawing pack (deployed 90-deg pose)."""
+    return _export_bench_fabrication_pack(
+        machine_id="m05",
+        code="M05",
+        title_label="M05 WallMount FoldAway",
+        subtitle_extra="151 mm Stowed | French-Cleat",
+        groups_spec=M05_SUBASSEMBLY_GROUPS,
+        classifier=classify_m05_part_group,
+        bench_pack_builder=build_m05_bench_pack,
+        root=root,
+        out_dir=out_dir,
+        diaper_mode=diaper_mode,
+        run_slicer_audit=run_slicer_audit,
+        render_subassembly_views=render_subassembly_views,
+        pose_selector=lambda phases: MachinePose(
+            phase=phases[2].name,
+            t=0.0,
+            dof_values=dict(phases[2].start_pose),
+        ),
     )

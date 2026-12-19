@@ -60,6 +60,28 @@ from diaper_machines.subsystems._geom import (
 )
 
 
+def _rect_2d(w: float, h: float) -> list[tuple[float, float]]:
+    hw, hh = w / 2.0, h / 2.0
+    return [(-hw, -hh), (hw, -hh), (hw, hh), (-hw, hh)]
+
+
+def _rounded_rect_2d(w: float, h: float, r: float, arc_steps: int = 5) -> list[tuple[float, float]]:
+    hw, hh = w / 2.0, h / 2.0
+    rr = min(r, hw * 0.45, hh * 0.45)
+    corners = [
+        (hw - rr, -hh + rr, -math.pi / 2.0, 0.0),
+        (hw - rr, hh - rr, 0.0, math.pi / 2.0),
+        (-hw + rr, hh - rr, math.pi / 2.0, math.pi),
+        (-hw + rr, -hh + rr, math.pi, 1.5 * math.pi),
+    ]
+    pts: list[tuple[float, float]] = []
+    for cx, cy, a0, a1 in corners:
+        for i in range(arc_steps + 1):
+            ang = a0 + (a1 - a0) * (i / arc_steps)
+            pts.append((round(cx + rr * math.cos(ang), 4), round(cy + rr * math.sin(ang), 4)))
+    return pts
+
+
 class M05Params(BaseMachineParams):
     cabinet_width_mm: float = Field(default=1080.0, ge=920.0, le=1300.0)
     cabinet_height_mm: float = Field(default=1080.0, ge=940.0, le=1300.0)
@@ -131,41 +153,63 @@ class M05WallMountBuilder:
                     moving=True,
                     color=(0.45, 0.50, 0.56),
                     subsystem="murphy_hinge",
+                    dxf_profile_2d=kn_poly,
+                    dxf_holes_2d=[(0.0, 0.0, 14.5)],
+                    dxf_name=f"m05_murphy_hinge_knuckle_{side}",
                 )
             )
             contacts.append(ContactRule(kn, "murphy_hinge_pin", "sliding", min_clearance_mm=0.2))
 
         lid_n = "murphy_outer_lid_panel"
-        lid_poly = [(-tw / 2.0, 22.0), (tw / 2.0, 22.0), (tw / 2.0, td), (-tw / 2.0, td)]
+        lid_h = td - 22.0
+        lid_holes = [
+            (sx * (tw / 2.0 - 34.0), -lid_h / 2.0 + 18.0, 6.4) for sx in (-1.0, 1.0)
+        ] + [
+            (sx * (tw / 2.0 - 50.0), sy * (lid_h / 2.0 - 32.0), 5.5) for sx in (-1.0, 1.0) for sy in (-1.0, 1.0)
+        ]
         parts.append(
             PartNode(
                 name=lid_n,
-                shape=rounded_plate(tw, 8.0, td - 22.0, corner_r_mm=10.0),
-                location=tloc((0.0, -22.2, 22.0 + (td - 22.0) / 2.0)),
+                shape=rounded_plate(tw, 8.0, lid_h, corner_r_mm=10.0),
+                location=tloc((0.0, -22.2, 22.0 + lid_h / 2.0)),
                 category="fabricated-study",
                 material="birch_ply",
                 description="Flush lightweight composite outer cabinet lid panel of fold-down table",
                 moving=True,
                 color=(0.92, 0.94, 0.96),
                 subsystem="murphy_table",
-                dxf_profile_2d=lid_poly,
-                dxf_holes_2d=[],
+                dxf_profile_2d=_rounded_rect_2d(tw, lid_h, 10.0),
+                dxf_holes_2d=lid_holes,
                 dxf_name="m05_murphy_lid_panel",
             )
         )
 
         tdeck_n = "murphy_structural_deck"
+        deck_w = tw - 8.0
+        deck_h = td - 24.0
+        deck_holes = [
+            (sx * (tw / 2.0 - 34.0), -deck_h / 2.0 + 18.0, 6.4) for sx in (-1.0, 1.0)
+        ] + [
+            (sx * (tw / 2.0 - 34.0), -deck_h / 2.0 + 38.0, 6.4) for sx in (-1.0, 1.0)
+        ] + [
+            (sx * (deck_w / 2.0 - 18.0), p.strut_table_r_mm - (22.0 + deck_h / 2.0), 6.4) for sx in (-1.0, 1.0)
+        ] + [
+            (sx * (tw / 2.0 - 50.0), sy * (deck_h / 2.0 - 32.0), 5.5) for sx in (-1.0, 1.0) for sy in (-1.0, 1.0)
+        ]
         parts.append(
             PartNode(
                 name=tdeck_n,
-                shape=rounded_plate(tw - 8.0, 14.0, td - 24.0, corner_r_mm=8.0),
-                location=tloc((0.0, -10.8, 22.0 + (td - 24.0) / 2.0)),
+                shape=rounded_plate(deck_w, 14.0, deck_h, corner_r_mm=8.0),
+                location=tloc((0.0, -10.8, 22.0 + deck_h / 2.0)),
                 category="fabricated-study",
                 material="birch_ply",
                 description="Lightweight birch-ply structural fold-down table deck",
                 moving=True,
                 color=(0.82, 0.85, 0.88),
                 subsystem="murphy_table",
+                dxf_profile_2d=_rounded_rect_2d(deck_w, deck_h, 8.0),
+                dxf_holes_2d=deck_holes,
+                dxf_name="m05_murphy_structural_deck",
             )
         )
         contacts.append(ContactRule(lid_n, tdeck_n, "mating"))
@@ -390,6 +434,16 @@ class M05WallMountBuilder:
         # --- 1. Slim Wall-Mounted Cabinet Backplate & Vertical Rails (Y in [-156, 0]) ---
         bp_t = 18.0
         bp_n = "wall_cabinet_backplate"
+        # 16 in OC (406.4 mm) stud lag-bolt clearance holes across 2-stud (+-203.2) & 3-stud (-406.4, 0, +406.4) spans
+        bp_holes = [
+            (sx, cz_c - cz_mid, 9.0)
+            for cz_c in (1405.0, cz0 + 48.0)
+            for sx in (-406.4, -203.2, 0.0, 203.2, 406.4)
+        ] + [
+            (sx * 440.0, sz, 6.4)
+            for sx in (-1.0, 1.0)
+            for sz in (-420.0, 0.0, 420.0)
+        ]
         parts.append(
             PartNode(
                 name=bp_n,
@@ -400,30 +454,44 @@ class M05WallMountBuilder:
                 description=f"Wall-mounted birch-core structural backplate ({cw:.0f}x{ch:.0f} mm)",
                 color=(0.90, 0.92, 0.94),
                 subsystem="wall_cabinet",
+                dxf_profile_2d=_rounded_rect_2d(cw, ch, 14.0),
+                dxf_holes_2d=bp_holes,
+                dxf_name="m05_wall_cabinet_backplate",
             )
         )
 
         # Perimeter slim hollow aluminum cabinet surround channels (clean butt joints: sides stop 0.5 mm short of caps!)
         side_d = 132.0
+        side_h = ch - 45.0
         side_y = -(bp_t + side_d / 2.0 + 0.2)
+        strut_wall_y_local = (p.hinge_y_mm + p.strut_wall_y_offset_mm) - side_y
+        strut_wall_z_local = (p.hinge_z_mm + p.strut_wall_z_offset_mm) - cz_mid
         for side, sx in (("left", -1.0), ("right", 1.0)):
             sw = f"wall_cabinet_side_{side}"
             parts.append(
                 PartNode(
                     name=sw,
-                    shape=hollow_cabinet_box(22.0, side_d, ch - 45.0, wall_mm=3.5, corner_r_mm=3.0, open_face="rear", flange_mm=14.0),
+                    shape=hollow_cabinet_box(22.0, side_d, side_h, wall_mm=3.5, corner_r_mm=3.0, open_face="rear", flange_mm=14.0),
                     location=make_location((sx * (cw / 2.0 - 11.0), side_y, cz_mid)),
                     category="fabricated-study",
                     material="aluminum_6061",
                     description=f"Slim hollow aluminum cabinet side channel ({side})",
                     color=(0.82, 0.85, 0.88),
                     subsystem="wall_cabinet",
+                    dxf_profile_2d=_rect_2d(side_d, side_h),
+                    dxf_cutouts_2d=[_rect_2d(side_d - 28.0, side_h - 28.0)],
+                    dxf_holes_2d=[(strut_wall_y_local, strut_wall_z_local, 13.2)]
+                    + [(0.0, hz, 6.4) for hz in (-460.0, 0.0, 460.0)],
+                    dxf_name=f"m05_wall_cabinet_side_{side}",
                 )
             )
             contacts.append(ContactRule(sw, bp_n, "mating"))
 
         for end_n, zc in (("bottom", cz0 + 11.0), ("top", cz_top - 11.0)):
             cap = f"wall_cabinet_{end_n}_cap"
+            cap_holes = [(hx, 0.0, 6.4) for hx in (-440.0, -220.0, 220.0, 440.0)]
+            if end_n == "top":
+                cap_holes.extend([(-12.0, -110.0 - side_y, 5.5), (12.0, -110.0 - side_y, 5.5)])
             parts.append(
                 PartNode(
                     name=cap,
@@ -434,6 +502,10 @@ class M05WallMountBuilder:
                     description=f"Slim hollow aluminum cabinet {end_n} cap",
                     color=(0.82, 0.85, 0.88),
                     subsystem="wall_cabinet",
+                    dxf_profile_2d=_rect_2d(cw, side_d),
+                    dxf_cutouts_2d=[_rect_2d(cw - 28.0, side_d - 28.0)],
+                    dxf_holes_2d=cap_holes,
+                    dxf_name=f"m05_wall_cabinet_{end_n}_cap",
                 )
             )
             contacts.append(ContactRule(cap, bp_n, "mating"))
@@ -445,6 +517,9 @@ class M05WallMountBuilder:
         rail_h = ch - 60.0
         for side, sx in (("left", -1.0), ("right", 1.0)):
             rn = f"wall_vertical_rail_{side}"
+            rail_holes = [(0.0, hz, 6.4) for hz in (-420.0, p.hinge_z_mm - cz_mid, 0.0, 420.0)]
+            if side == "right":
+                rail_holes.extend([(0.0, 1015.0 - cz_mid, 5.5), (0.0, 1575.0 - cz_mid, 5.5)])
             parts.append(
                 PartNode(
                     name=rn,
@@ -455,23 +530,30 @@ class M05WallMountBuilder:
                     description=f"Vertical structural wall rail ({side})",
                     color=(0.56, 0.62, 0.68),
                     subsystem="wall_cabinet",
+                    dxf_profile_2d=_rect_2d(28.0, rail_h),
+                    dxf_holes_2d=rail_holes,
+                    dxf_name=f"m05_wall_vertical_rail_{side}",
                 )
             )
             contacts.append(ContactRule(rn, bp_n, "mating"))
 
         # Structural wall-stud French-cleat anchor rails spanning between left & right vertical wall rails
+        cleat_len = 2.0 * rail_x - 28.4
         for c_name, cz_c in (("upper", 1405.0), ("lower", cz0 + 48.0)):
             cl_n = f"wall_french_cleat_{c_name}"
             parts.append(
                 PartNode(
                     name=cl_n,
-                    shape=cq.Workplane("XY").box(2.0 * rail_x - 28.4, 12.0, 38.0).val(),
+                    shape=cq.Workplane("XY").box(cleat_len, 12.0, 38.0).val(),
                     location=make_location((0.0, -(bp_t + 6.2), cz_c)),
                     category="fabricated-study",
                     material="aluminum_6061",
                     description=f"Wall-stud French-cleat structural anchor bar ({c_name})",
                     color=(0.56, 0.62, 0.68),
                     subsystem="wall_cabinet",
+                    dxf_profile_2d=_rect_2d(cleat_len, 38.0),
+                    dxf_holes_2d=[(hx, 0.0, 9.0) for hx in (-406.4, -203.2, 0.0, 203.2, 406.4)],
+                    dxf_name=f"m05_wall_french_cleat_{c_name}",
                 )
             )
             contacts.append(ContactRule(cl_n, bp_n, "mating"))
@@ -604,6 +686,9 @@ class M05WallMountBuilder:
                     description=f"Wall-rail-anchored hinge pillow bracket ({side})",
                     color=(0.42, 0.48, 0.54),
                     subsystem="murphy_hinge",
+                    dxf_profile_2d=_rect_2d(pil_y_span, 28.0),
+                    dxf_holes_2d=[(bore_y_off, 0.0, 14.5), (pil_y_span / 2.0 - 12.0, -7.0, 6.4), (pil_y_span / 2.0 - 12.0, 7.0, 6.4)],
+                    dxf_name=f"m05_murphy_wall_hinge_pillow_{side}",
                 )
             )
             contacts.append(ContactRule(pil_n, f"wall_vertical_rail_{side}", "mating"))

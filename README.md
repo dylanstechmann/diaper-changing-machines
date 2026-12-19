@@ -65,11 +65,12 @@ Building alongside the preserved `.blend` concepts (`M01`–`M10`) and the untou
     - Residential Home-Fit scorecard: [`docs/HOME_FIT.md`](docs/HOME_FIT.md) (`machines/home-fit-summary.json`)
     - M11 Tier A Automated Home Champion bench-prototype engineering package (tolerance stack-ups, structural/backdrivability/fastener calcs, 6-group exploded drawings, 18 multi-layer CNC DXFs & unmeasured `BTP-01`–`BTP-08` protocol): [`docs/M11_BENCH_PROTOTYPE.md`](docs/M11_BENCH_PROTOTYPE.md) (`machines/m11/bench-prototype-pack.json`)
     - M14 Tier A Zero-Electronics Home Aid bench-prototype engineering package (`0 W`, `19.7 kg` birch cradle + dresser C-clamps, torsion-spring & PTFE Bowden-ratchet calcs, 6-group exploded drawings, 19 multi-layer CNC DXFs & unmeasured `BTP-01`–`BTP-08` protocol): [`docs/M14_BENCH_PROTOTYPE.md`](docs/M14_BENCH_PROTOTYPE.md) (`machines/m14/bench-prototype-pack.json`)
+    - M05 Tier A Wall-Mount Fold-Away bench-prototype engineering package (`151 mm` stowed depth, NDS wood-stud lag-bolt withdrawal/shear schedule, single gas-strut failure analysis, 6-group deployed exploded drawings, 19 multi-layer CNC DXFs & unmeasured `BTP-01`–`BTP-08` protocol): [`docs/M05_BENCH_PROTOTYPE.md`](docs/M05_BENCH_PROTOTYPE.md) (`machines/m05/bench-prototype-pack.json`)
 
 ### Quick Verification Commands
 
 ```bash
-# 1. Zero-dependency stdlib unit tests, evidence ledgers, sub-BOMs, Home-Fit, M11/M14 bench packs & benchmark parity (stock python3)
+# 1. Zero-dependency stdlib unit tests, evidence ledgers, sub-BOMs, Home-Fit, M11/M14/M05 bench packs & benchmark parity (stock python3)
 python3 -m unittest discover -s tests/unit -v
 PYTHONPATH=src python3 -m diaper_machines.ledger --check
 PYTHONPATH=src python3 -m diaper_machines.sub_bom --check

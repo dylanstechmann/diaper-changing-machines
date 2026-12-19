@@ -889,6 +889,12 @@ def write_m11_bench_pack(root: Path | None = None) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    from diaper_machines.bench_pack_m05 import (
+        build_m05_bench_pack,
+        render_m05_bench_pack_markdown,
+        validate_m05_bench_pack,
+        write_m05_bench_pack,
+    )
     from diaper_machines.bench_pack_m14 import (
         build_m14_bench_pack,
         render_m14_bench_pack_markdown,
@@ -898,20 +904,20 @@ def main(argv: list[str] | None = None) -> int:
 
     parser = argparse.ArgumentParser(
         prog="python3 -m diaper_machines.bench_pack",
-        description="Generate or verify M11 / M14 bench-prototype tolerance, load, and bench-test engineering packages (stdlib only).",
+        description="Generate or verify M11 / M14 / M05 Tier A bench-prototype engineering packages (stdlib only).",
     )
     parser.add_argument("--root", type=Path, default=None, help="Repository root directory")
     parser.add_argument(
         "--machine",
         default="all",
-        choices=("m11", "m14", "all"),
+        choices=("m11", "m14", "m05", "all"),
         help="Target machine bench-prototype package (default: all)",
     )
     parser.add_argument("--generate", action="store_true", help="Write machines/<id>/bench-prototype-pack.json and docs/<CODE>_BENCH_PROTOTYPE.md")
     parser.add_argument("--check", action="store_true", help="Verify checked-in bench-prototype pack JSON and Markdown dossier(s)")
     args = parser.parse_args(argv)
     base = args.root.resolve() if args.root is not None else _repo_root()
-    targets = ("m11", "m14") if args.machine == "all" else (args.machine,)
+    targets = ("m11", "m14", "m05") if args.machine == "all" else (args.machine,)
 
     dispatch = {
         "m11": (
@@ -929,6 +935,14 @@ def main(argv: list[str] | None = None) -> int:
             validate_m14_bench_pack,
             render_m14_bench_pack_markdown,
             write_m14_bench_pack,
+        ),
+        "m05": (
+            "machines/m05/bench-prototype-pack.json",
+            "docs/M05_BENCH_PROTOTYPE.md",
+            build_m05_bench_pack,
+            validate_m05_bench_pack,
+            render_m05_bench_pack_markdown,
+            write_m05_bench_pack,
         ),
     }
 

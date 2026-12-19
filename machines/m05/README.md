@@ -15,7 +15,12 @@
 uv run --extra cad --extra geom diaper-cad validate --machine m05
 uv run --extra cad --extra geom diaper-cad sweep --machine m05
 uv run --extra cad --extra geom diaper-cad build --machine m05
+uv run --extra cad --extra geom python scripts/build_m05_bench_pack.py
 ```
+
+## Bench-Prototype Engineering Package
+
+- Detailed tolerance stack-ups (`TS-01`–`TS-06`), NDS-2018 wood-stud French-cleat lag-bolt withdrawal/shear schedule, dual gas-strut counterbalance & single-strut rupture analysis, hardware-first STO + deployed-table interlock schematic, and unmeasured hardware bench-test protocols (`BTP-01`–`BTP-08`): [`docs/M05_BENCH_PROTOTYPE.md`](../../docs/M05_BENCH_PROTOTYPE.md) | [`bench-prototype-pack.json`](bench-prototype-pack.json).
 
 <!-- BEGIN SUB-BOM DOSSIER -->
 ## Sub-BOM, Hardware Schedule & Assembly Dossier
