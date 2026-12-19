@@ -1,0 +1,20 @@
+{
+  "diaper_mode": "standard_tabbed",
+  "phantom_size": "nominal_12m",
+  "minimum_clearance_mm": 2.0,
+  "max_trajectory_samples": 32,
+  "plinth_diameter_mm": 2240.0,
+  "turntable_diameter_mm": 1980.0,
+  "table_height_mm": 840.0,
+  "ring_height_mm": 1540.0,
+  "pad_orbit_radius_mm": 660.0,
+  "pad_length_mm": 780.0,
+  "pad_width_mm": 390.0,
+  "geneva_slots": 4,
+  "geneva_center_distance_mm": 190.0,
+  "geneva_pin_diameter_mm": 16.0,
+  "geneva_slot_clearance_mm": 0.45,
+  "geneva_crescent_clearance_mm": 0.6,
+  "station_plunge_mm": 110.0,
+  "baffle_height_mm": 340.0
+}

@@ -1,0 +1,1201 @@
+{
+  "schema": "diaper-changing-machines/machine-sub-bom/1",
+  "schema_version": 1,
+  "machine_id": "m01",
+  "code": "M01",
+  "display_name": "M01 Full Normalized 3-DOF Gantry Changer",
+  "short_name": "Gantry-Changer",
+  "archetype_label": "Overhead Gantry",
+  "diaper_mode_reference": "standard_tabbed",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "cad_bom_totals": {
+    "part_count": 124,
+    "printable_part_count": 33,
+    "cots_modeled_part_count": 29,
+    "fabricated_part_count": 48,
+    "soft_consumable_part_count": 14,
+    "total_estimated_mass_kg": 68.325
+  },
+  "groups": {
+    "fabricated_structural": {
+      "part_count": 48,
+      "est_mass_kg": 50.93,
+      "parts": [
+        {
+          "name": "bed_drain_rim_foot",
+          "subsystem": "bed_and_bolsters",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0907,
+          "description": "Sealed wipe-clean end curb (foot)"
+        },
+        {
+          "name": "bed_drain_rim_front",
+          "subsystem": "bed_and_bolsters",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1658,
+          "description": "Sealed wipe-clean perimeter curb (front)"
+        },
+        {
+          "name": "bed_drain_rim_head",
+          "subsystem": "bed_and_bolsters",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0907,
+          "description": "Sealed wipe-clean end curb (head)"
+        },
+        {
+          "name": "bed_drain_rim_rear",
+          "subsystem": "bed_and_bolsters",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1658,
+          "description": "Sealed wipe-clean perimeter curb (rear)"
+        },
+        {
+          "name": "bed_structural_deck",
+          "subsystem": "bed_and_bolsters",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 7.9734,
+          "description": "Ribbed lightweight changing deck pan (820x460 mm nominal pad envelope)"
+        },
+        {
+          "name": "base_beam_bottom_cross_left",
+          "subsystem": "cabinet_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5702,
+          "description": "Cabinet bottom cross tube (left)"
+        },
+        {
+          "name": "base_beam_bottom_cross_right",
+          "subsystem": "cabinet_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5702,
+          "description": "Cabinet bottom cross tube (right)"
+        },
+        {
+          "name": "base_beam_bottom_long_front",
+          "subsystem": "cabinet_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.0057,
+          "description": "Cabinet bottom longitudinal tube (front)"
+        },
+        {
+          "name": "base_beam_bottom_long_rear",
+          "subsystem": "cabinet_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.0057,
+          "description": "Cabinet bottom longitudinal tube (rear)"
+        },
+        {
+          "name": "base_beam_top_cross_left",
+          "subsystem": "cabinet_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5702,
+          "description": "Cabinet top cross tube (left)"
+        },
+        {
+          "name": "base_beam_top_cross_right",
+          "subsystem": "cabinet_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5702,
+          "description": "Cabinet top cross tube (right)"
+        },
+        {
+          "name": "base_beam_top_long_front",
+          "subsystem": "cabinet_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.0057,
+          "description": "Cabinet top longitudinal tube (front)"
+        },
+        {
+          "name": "base_beam_top_long_rear",
+          "subsystem": "cabinet_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.0057,
+          "description": "Cabinet top longitudinal tube (rear)"
+        },
+        {
+          "name": "base_post_left_front",
+          "subsystem": "cabinet_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8626,
+          "description": "Cabinet base post (left_front)"
+        },
+        {
+          "name": "base_post_left_rear",
+          "subsystem": "cabinet_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8626,
+          "description": "Cabinet base post (left_rear)"
+        },
+        {
+          "name": "base_post_right_front",
+          "subsystem": "cabinet_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8626,
+          "description": "Cabinet base post (right_front)"
+        },
+        {
+          "name": "base_post_right_rear",
+          "subsystem": "cabinet_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8626,
+          "description": "Cabinet base post (right_rear)"
+        },
+        {
+          "name": "cabinet_front_door_left",
+          "subsystem": "cabinet_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 4.8415,
+          "description": "Cabinet front access door (left)"
+        },
+        {
+          "name": "cabinet_front_door_right",
+          "subsystem": "cabinet_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 4.8415,
+          "description": "Cabinet front access door (right)"
+        },
+        {
+          "name": "cabinet_top_subdeck",
+          "subsystem": "cabinet_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 9.3046,
+          "description": "Pocketed lightweight cabinet structural top sub-deck anchoring bed and overhead gantry uprights"
+        },
+        {
+          "name": "side_mag_mount_bracket_front",
+          "subsystem": "cabinet_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1347,
+          "description": "Side diaper magazine cantilevered support bracket (front)"
+        },
+        {
+          "name": "side_mag_mount_bracket_rear",
+          "subsystem": "cabinet_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1347,
+          "description": "Side diaper magazine cantilevered support bracket (rear)"
+        },
+        {
+          "name": "side_mag_wall_rail",
+          "subsystem": "cabinet_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5702,
+          "description": "Left-side cabinet mounting crossbeam carrying side diaper magazine"
+        },
+        {
+          "name": "side_mag_follower_plate",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.4432,
+          "description": "Spring-biased diaper stack follower plate"
+        },
+        {
+          "name": "side_mag_magazine_housing",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.8209,
+          "description": "Pre-spread diaper magazine housing (standard_tabbed)"
+        },
+        {
+          "name": "bridge_end_plate_left",
+          "subsystem": "gantry_bridge",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.3437,
+          "description": "X-bridge end riser plate (left)"
+        },
+        {
+          "name": "bridge_end_plate_right",
+          "subsystem": "gantry_bridge",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.3437,
+          "description": "X-bridge end riser plate (right)"
+        },
+        {
+          "name": "gantry_upright_left_front",
+          "subsystem": "gantry_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.705,
+          "description": "Overhead gantry upright column (left_front)"
+        },
+        {
+          "name": "gantry_upright_left_rear",
+          "subsystem": "gantry_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.705,
+          "description": "Overhead gantry upright column (left_rear)"
+        },
+        {
+          "name": "gantry_upright_right_front",
+          "subsystem": "gantry_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.705,
+          "description": "Overhead gantry upright column (right_front)"
+        },
+        {
+          "name": "gantry_upright_right_rear",
+          "subsystem": "gantry_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.705,
+          "description": "Overhead gantry upright column (right_rear)"
+        },
+        {
+          "name": "gantry_y_tie_left",
+          "subsystem": "gantry_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.3421,
+          "description": "Gantry Y-axis side beam (left)"
+        },
+        {
+          "name": "gantry_y_tie_right",
+          "subsystem": "gantry_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.3421,
+          "description": "Gantry Y-axis side beam (right)"
+        },
+        {
+          "name": "operator_console_housing",
+          "subsystem": "gantry_frame",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.6438,
+          "description": "Caregiver operator control panel housing envelope"
+        },
+        {
+          "name": "operator_console_mount_arm",
+          "subsystem": "gantry_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0202,
+          "description": "Operator console mounting bracket bolted to right front gantry upright"
+        },
+        {
+          "name": "status_beacon_mast",
+          "subsystem": "gantry_frame",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0531,
+          "description": "Visual status indicator mast envelope (no electronics claimed)"
+        },
+        {
+          "name": "z_plunge_mast_tube",
+          "subsystem": "gantry_z_mast",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.2352,
+          "description": "Spring-retracted lightweight Z-plunge mast"
+        },
+        {
+          "name": "side_waste_floor_plinth",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.1009,
+          "description": "Floor-grounded waste pail base plinth tying cleanly to cabinet frame"
+        },
+        {
+          "name": "side_waste_frame_tie",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.121,
+          "description": "Structural floor tie bar joining waste plinth to main cabinet"
+        },
+        {
+          "name": "side_waste_sealed_waste_pail",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.9419,
+          "description": "Removable sealed soiled-diaper waste pail"
+        },
+        {
+          "name": "toolhead_carrier_plate",
+          "subsystem": "toolhead",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 1.0648,
+          "description": "Breakaway multi-function toolhead carrier (standard_tabbed)"
+        },
+        {
+          "name": "th_washdry_manifold_bridge",
+          "subsystem": "wash_dry_manifold",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1299,
+          "description": "Wash-dry manifold carrier mounting plate"
+        },
+        {
+          "name": "th_washdry_spray_saddle_front",
+          "subsystem": "wash_dry_manifold",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0025,
+          "description": "Warm-mist spray bar mounting saddle (front)"
+        },
+        {
+          "name": "th_washdry_spray_saddle_rear",
+          "subsystem": "wash_dry_manifold",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0025,
+          "description": "Warm-mist spray bar mounting saddle (rear)"
+        },
+        {
+          "name": "th_washdry_warm_mist_spray_bar",
+          "subsystem": "wash_dry_manifold",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0301,
+          "description": "Gravity-head pressure-capped warm-mist manifold bar (nominal geometry; thermal control unmeasured)"
+        },
+        {
+          "name": "th_wipe_clean_supply_spool",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0321,
+          "description": "Continuous clean non-woven wipe-web supply roll envelope"
+        },
+        {
+          "name": "th_wipe_soiled_takeup_spool",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0279,
+          "description": "Sealed soiled wipe-web take-up spool (one-way ratcheted)"
+        },
+        {
+          "name": "th_wipe_tension_drag_brake",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0011,
+          "description": "Friction drag-brake disc maintaining uniform web tension"
+        }
+      ]
+    },
+    "printable_petg_pom": {
+      "part_count": 33,
+      "est_mass_kg": 2.272,
+      "parts": [
+        {
+          "name": "side_mag_escapement_shuttle",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0666,
+          "description": "Single-unit diaper escapement feed bar"
+        },
+        {
+          "name": "side_mag_tab_retainer_finger_left",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0044,
+          "description": "Compliant friction retention lip for loose standard tabbed diapers (left)"
+        },
+        {
+          "name": "side_mag_tab_retainer_finger_right",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0044,
+          "description": "Compliant friction retention lip for loose standard tabbed diapers (right)"
+        },
+        {
+          "name": "bridge_y_truck_left",
+          "subsystem": "gantry_bridge",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.2064,
+          "description": "Moving Y-bridge linear truck (left)"
+        },
+        {
+          "name": "bridge_y_truck_right",
+          "subsystem": "gantry_bridge",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.2064,
+          "description": "Moving Y-bridge linear truck (right)"
+        },
+        {
+          "name": "x_carriage_bearing_front",
+          "subsystem": "gantry_carriage",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0505,
+          "description": "X-carriage linear bearing block (front)"
+        },
+        {
+          "name": "x_carriage_bearing_rear",
+          "subsystem": "gantry_carriage",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0505,
+          "description": "X-carriage linear bearing block (rear)"
+        },
+        {
+          "name": "gantry_y_support_left_front",
+          "subsystem": "gantry_frame",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0311,
+          "description": "Y-rail end support block (left_front)"
+        },
+        {
+          "name": "gantry_y_support_left_rear",
+          "subsystem": "gantry_frame",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0311,
+          "description": "Y-rail end support block (left_rear)"
+        },
+        {
+          "name": "gantry_y_support_right_front",
+          "subsystem": "gantry_frame",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0311,
+          "description": "Y-rail end support block (right_front)"
+        },
+        {
+          "name": "gantry_y_support_right_rear",
+          "subsystem": "gantry_frame",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0311,
+          "description": "Y-rail end support block (right_rear)"
+        },
+        {
+          "name": "tool_breakaway_lower_seat_collar",
+          "subsystem": "passive_safety",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0561,
+          "description": "Kinematic seat lower breakaway collar with tether retention boss"
+        },
+        {
+          "name": "side_waste_drop_chute_throat",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.7066,
+          "description": "Smooth baffled gravity drop chute throat"
+        },
+        {
+          "name": "side_waste_rocker_clevis_front_a",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (front_a)"
+        },
+        {
+          "name": "side_waste_rocker_clevis_front_b",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (front_b)"
+        },
+        {
+          "name": "side_waste_rocker_clevis_rear_a",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (rear_a)"
+        },
+        {
+          "name": "side_waste_rocker_clevis_rear_b",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (rear_b)"
+        },
+        {
+          "name": "side_waste_tab_peel_rocker_front",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.021,
+          "description": "Compliant side tab-peeler rocker (front, angle=0.0 deg)"
+        },
+        {
+          "name": "side_waste_tab_peel_rocker_rear",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.021,
+          "description": "Compliant side tab-peeler rocker (rear, angle=0.0 deg)"
+        },
+        {
+          "name": "side_waste_twist_seal_liner_ring",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.4529,
+          "description": "Continuous tubular-liner twist-seal cassette ring"
+        },
+        {
+          "name": "th_tab_peel_gripper_front",
+          "subsystem": "toolhead",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0282,
+          "description": "Articulated compliant tab gripper finger (front, standard_tabbed mode)"
+        },
+        {
+          "name": "th_tab_peel_gripper_rear",
+          "subsystem": "toolhead",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0282,
+          "description": "Articulated compliant tab gripper finger (rear, standard_tabbed mode)"
+        },
+        {
+          "name": "th_washdry_laminar_air_knife_duct",
+          "subsystem": "wash_dry_manifold",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.1003,
+          "description": "Baffled laminar warm air-knife drying duct with recessed exit slot"
+        },
+        {
+          "name": "th_washdry_mist_nozzle_1",
+          "subsystem": "wash_dry_manifold",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0006,
+          "description": "Recessed low-pressure mist nozzle envelope #1"
+        },
+        {
+          "name": "th_washdry_mist_nozzle_2",
+          "subsystem": "wash_dry_manifold",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0006,
+          "description": "Recessed low-pressure mist nozzle envelope #2"
+        },
+        {
+          "name": "th_washdry_mist_nozzle_3",
+          "subsystem": "wash_dry_manifold",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0006,
+          "description": "Recessed low-pressure mist nozzle envelope #3"
+        },
+        {
+          "name": "th_wipe_cassette_housing",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.1267,
+          "description": "Quick-release dishwasher-safe wipe-web cassette shell (101x106 mm)"
+        },
+        {
+          "name": "th_wipe_flexure_arm_front",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0007,
+          "description": "Bored spring-flexure compliance yoke (front)"
+        },
+        {
+          "name": "th_wipe_flexure_arm_rear",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0007,
+          "description": "Bored spring-flexure compliance yoke (rear)"
+        },
+        {
+          "name": "th_wipe_latch_front",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0013,
+          "description": "Quick-release cassette grip latch (front)"
+        },
+        {
+          "name": "th_wipe_latch_rear",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0013,
+          "description": "Quick-release cassette grip latch (rear)"
+        },
+        {
+          "name": "th_wipe_oneway_ratchet_wheel",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0016,
+          "description": "14-tooth one-way ratchet wheel preventing soiled web back-feed"
+        },
+        {
+          "name": "th_wipe_ratchet_pawl",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0004,
+          "description": "Spring-biased anti-reverse ratchet pawl engaging take-up wheel"
+        }
+      ]
+    },
+    "cots_hardware_and_drive": {
+      "part_count": 29,
+      "est_mass_kg": 13.095,
+      "parts": [
+        {
+          "name": "cabinet_lower_motor_shelf",
+          "subsystem": "cabinet_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 3.8973,
+          "description": "Ribbed lower cabinet motor mounting deck seated on bottom frame beams"
+        },
+        {
+          "name": "corexy_motor_a",
+          "subsystem": "cabinet_base",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.8595,
+          "description": "Base-mounted NEMA-23 CoreXY drive motor #1 (bolted to lower shelf)"
+        },
+        {
+          "name": "corexy_motor_a_pulley",
+          "subsystem": "cabinet_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.025,
+          "description": "Flanged GT2 CoreXY drive timing pulley #1"
+        },
+        {
+          "name": "corexy_motor_b",
+          "subsystem": "cabinet_base",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.8595,
+          "description": "Base-mounted NEMA-23 CoreXY drive motor #2 (bolted to lower shelf)"
+        },
+        {
+          "name": "corexy_motor_b_pulley",
+          "subsystem": "cabinet_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.025,
+          "description": "Flanged GT2 CoreXY drive timing pulley #2"
+        },
+        {
+          "name": "side_mag_follower_spring",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.075,
+          "description": "Magazine follower compression spring envelope"
+        },
+        {
+          "name": "bridge_x_rail_front",
+          "subsystem": "gantry_bridge",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 1.4761,
+          "description": "Hardened 16 mm X-bridge shaft (front)"
+        },
+        {
+          "name": "bridge_x_rail_rear",
+          "subsystem": "gantry_bridge",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 1.4761,
+          "description": "Hardened 16 mm X-bridge shaft (rear)"
+        },
+        {
+          "name": "x_carriage_top_plate",
+          "subsystem": "gantry_carriage",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.5655,
+          "description": "X-carriage mounting plate carrying spring-retracted Z-mast"
+        },
+        {
+          "name": "gantry_corner_idler_left_front",
+          "subsystem": "gantry_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0162,
+          "description": "Flanged GT2 CoreXY corner belt idler pulley (left_front)"
+        },
+        {
+          "name": "gantry_corner_idler_left_rear",
+          "subsystem": "gantry_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0162,
+          "description": "Flanged GT2 CoreXY corner belt idler pulley (left_rear)"
+        },
+        {
+          "name": "gantry_corner_idler_pin_left_front",
+          "subsystem": "gantry_frame",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0055,
+          "description": "CoreXY corner belt idler axle stud (left_front)"
+        },
+        {
+          "name": "gantry_corner_idler_pin_left_rear",
+          "subsystem": "gantry_frame",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0055,
+          "description": "CoreXY corner belt idler axle stud (left_rear)"
+        },
+        {
+          "name": "gantry_corner_idler_pin_right_front",
+          "subsystem": "gantry_frame",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0055,
+          "description": "CoreXY corner belt idler axle stud (right_front)"
+        },
+        {
+          "name": "gantry_corner_idler_pin_right_rear",
+          "subsystem": "gantry_frame",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0055,
+          "description": "CoreXY corner belt idler axle stud (right_rear)"
+        },
+        {
+          "name": "gantry_corner_idler_right_front",
+          "subsystem": "gantry_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0162,
+          "description": "Flanged GT2 CoreXY corner belt idler pulley (right_front)"
+        },
+        {
+          "name": "gantry_corner_idler_right_rear",
+          "subsystem": "gantry_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0162,
+          "description": "Flanged GT2 CoreXY corner belt idler pulley (right_rear)"
+        },
+        {
+          "name": "gantry_y_rail_left",
+          "subsystem": "gantry_frame",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5209,
+          "description": "Hardened Y-axis guide shaft (left)"
+        },
+        {
+          "name": "gantry_y_rail_right",
+          "subsystem": "gantry_frame",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5209,
+          "description": "Hardened Y-axis guide shaft (right)"
+        },
+        {
+          "name": "tool_breakaway_magnetic_detent_ring",
+          "subsystem": "passive_safety",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.245,
+          "description": "Calibrated magnetic breakaway coupling ring (nominal 10-12 N simulation assumption; unmeasured hardware)"
+        },
+        {
+          "name": "tool_breakaway_upper_flange",
+          "subsystem": "passive_safety",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1075,
+          "description": "Magnetic breakaway upper drive flange"
+        },
+        {
+          "name": "z_retract_hard_stop_collar",
+          "subsystem": "passive_safety",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0426,
+          "description": "Mechanical travel hard-stop collar"
+        },
+        {
+          "name": "z_retract_return_spring_env",
+          "subsystem": "passive_safety",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1326,
+          "description": "Passive power-loss return spring envelope"
+        },
+        {
+          "name": "side_waste_odor_flap_hinge_pin",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.015,
+          "description": "Stainless hinge axle pinning odor-seal flap cleanly across chute walls"
+        },
+        {
+          "name": "side_waste_odor_interlock_flap",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0722,
+          "description": "Mechanical odor-seal interlock flap (open=0.0 deg)"
+        },
+        {
+          "name": "side_waste_rocker_pin_front",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0093,
+          "description": "6 mm tab-peeler rocker pivot pin (front)"
+        },
+        {
+          "name": "side_waste_rocker_pin_rear",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0093,
+          "description": "6 mm tab-peeler rocker pivot pin (rear)"
+        },
+        {
+          "name": "th_wipe_supply_spindle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0339,
+          "description": "Supply roll spindle shaft running in bored housing journals"
+        },
+        {
+          "name": "th_wipe_takeup_spindle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0399,
+          "description": "Take-up drive shaft extending to external one-way ratchet"
+        }
+      ]
+    },
+    "soft_contact_and_consumables": {
+      "part_count": 14,
+      "est_mass_kg": 2.028,
+      "parts": [
+        {
+          "name": "bed_containment_bolster_front",
+          "subsystem": "bed_and_bolsters",
+          "material": "pu_foam",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.3254,
+          "description": "Tapered soft side containment bolster (92 mm height, front)"
+        },
+        {
+          "name": "bed_containment_bolster_rear",
+          "subsystem": "bed_and_bolsters",
+          "material": "pu_foam",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.3254,
+          "description": "Tapered soft side containment bolster (92 mm height, rear)"
+        },
+        {
+          "name": "bed_elastomer_mattress",
+          "subsystem": "bed_and_bolsters",
+          "material": "pu_foam",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.7516,
+          "description": "Unclippable seamless washdown closed-cell PU foam changing mattress"
+        },
+        {
+          "name": "foot_left_front",
+          "subsystem": "cabinet_base",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0441,
+          "description": "Leveling foot (left_front)"
+        },
+        {
+          "name": "foot_left_rear",
+          "subsystem": "cabinet_base",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0441,
+          "description": "Leveling foot (left_rear)"
+        },
+        {
+          "name": "foot_right_front",
+          "subsystem": "cabinet_base",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0441,
+          "description": "Leveling foot (right_front)"
+        },
+        {
+          "name": "foot_right_rear",
+          "subsystem": "cabinet_base",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0441,
+          "description": "Leveling foot (right_rear)"
+        },
+        {
+          "name": "z_bellows_pleat_1",
+          "subsystem": "passive_safety",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1224,
+          "description": "Pinch-guard accordion bellows pleat #1"
+        },
+        {
+          "name": "z_bellows_pleat_2",
+          "subsystem": "passive_safety",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0723,
+          "description": "Pinch-guard accordion bellows pleat #2"
+        },
+        {
+          "name": "z_bellows_pleat_3",
+          "subsystem": "passive_safety",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1224,
+          "description": "Pinch-guard accordion bellows pleat #3"
+        },
+        {
+          "name": "z_bellows_pleat_4",
+          "subsystem": "passive_safety",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0723,
+          "description": "Pinch-guard accordion bellows pleat #4"
+        },
+        {
+          "name": "z_retract_elastomer_bumper",
+          "subsystem": "passive_safety",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.009,
+          "description": "End-of-stroke compliant elastomer bumper"
+        },
+        {
+          "name": "th_wipe_compliant_silicone_roller",
+          "subsystem": "wipe_web_cassette",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0128,
+          "description": "Soft Shore-30A compliant wiping roller carrying fresh continuous web"
+        },
+        {
+          "name": "th_wipe_roller_axle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0379,
+          "description": "Compliant wiping roller core axle"
+        }
+      ]
+    }
+  },
+  "cots_fastener_schedule": [
+    {
+      "item": "M6x16 SHCS + 3030 T-nuts (frame & corner gussets)",
+      "qty_est": 48,
+      "cad_modeled": false
+    },
+    {
+      "item": "LM16UU linear ball bearings (X-bridge & Y-rails)",
+      "qty_est": 8,
+      "cad_modeled": false
+    },
+    {
+      "item": "GT2 10 mm steel-core timing belt (CoreXY drive)",
+      "qty_est": 1,
+      "cad_modeled": false
+    },
+    {
+      "item": "N52 neodymium breakaway magnet set + dowel pins (<=12 N)",
+      "qty_est": 1,
+      "cad_modeled": false
+    },
+    {
+      "item": "Stainless compression return spring (Z-mast passive lift)",
+      "qty_est": 1,
+      "cad_modeled": false
+    }
+  ],
+  "assembly_sequence": [
+    "1. Assemble 3030 aluminum cabinet base, pocketed structural deck, and flanged supply/controller enclosures.",
+    "2. Mount base-level CoreXY NEMA-23 motor brackets, corner GT2 idler pulleys, and SK16 rail shaft supports.",
+    "3. Install dual 16 mm X-bridge shafts, carriage bearing blocks, and spring-returned Z-mast with 12 N magnetic breakaway collar.",
+    "4. Seat washdown contoured PU pad, warm-mist/air-knife manifold, quick-release wipe-web cassette, and sealed waste chute."
+  ],
+  "serviceability_notes": "All motors sit in the lower cabinet away from washdown splash; wipe-web cassette and waste chute lift out tool-free."
+}

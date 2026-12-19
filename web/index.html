@@ -1,0 +1,1217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Non-Humanoid Diaper Changing Machines · Parametric CAD Gallery (M01–M14)</title>
+  <script type="module" src="./vendor/model-viewer.min.js"></script>
+  <style>
+    :root {
+      --bg: #f3f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #172738;
+      --muted: #586c80;
+      --border: #d9e2ec;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f1;
+      --accent-ink: #0b5953;
+      --ok-bg: #def4e9;
+      --ok-ink: #166534;
+      --warn-bg: #fef3c7;
+      --warn-ink: #92400e;
+      --bad-bg: #fee2e2;
+      --bad-ink: #991b1b;
+      --header-bg: #102438;
+      --focus: #0284c7;
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      font-synthesis: none;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.5; }
+    a { color: var(--accent); }
+    :focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2px; }
+
+    /* Top bar & honest status boundary banner */
+    header {
+      background: var(--header-bg);
+      color: #f8fafc;
+      padding: 18px 4%;
+      border-bottom: 1px solid #203a52;
+    }
+    .header-inner {
+      max-width: 1520px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand strong { display: block; font-size: 19px; letter-spacing: -0.3px; }
+    .brand small { display: block; color: #9ec0d9; font-size: 12px; margin-top: 2px; }
+
+    .boundary-banner {
+      background: #fffbeb;
+      border-bottom: 1px solid #f59e0b55;
+      color: #78350f;
+      padding: 10px 4%;
+      font-size: 12.5px;
+    }
+    .boundary-inner {
+      max-width: 1520px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .boundary-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .pill.warn { background: var(--warn-bg); color: var(--warn-ink); border-color: #f59e0b55; }
+    .pill.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: #16a34a44; }
+    .pill.bad { background: var(--bad-bg); color: var(--bad-ink); border-color: #dc262644; }
+    .pill.info { background: #e0f2fe; color: #075985; border-color: #0284c733; }
+    .pill.neutral { background: #edf2f7; color: #334e68; border-color: #cbd5e1; }
+
+    /* Shell layout */
+    .shell {
+      max-width: 1520px;
+      margin: 22px auto 48px;
+      padding: 0 4%;
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    /* Catalog sidebar */
+    .catalog {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      position: sticky;
+      top: 16px;
+      max-height: calc(100vh - 32px);
+      display: flex;
+      flex-direction: column;
+    }
+    .catalog-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .catalog-head h2 { margin: 0 0 10px; font-size: 14px; letter-spacing: 0.2px; }
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 9px;
+      min-block-size: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .chip[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .machine-list {
+      list-style: none;
+      margin: 0;
+      padding: 8px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .machine-btn {
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      background: var(--surface);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 3px 10px;
+      align-items: center;
+      color: var(--ink);
+    }
+    @media (hover: hover) {
+      .machine-btn:hover { background: var(--surface-alt); border-color: var(--border); }
+    }
+    .machine-btn[aria-current="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+    .m-code {
+      grid-row: span 2;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      background: #102438;
+      color: #ffffff;
+      padding: 4px 7px;
+      border-radius: 6px;
+      min-inline-size: 40px;
+      text-align: center;
+    }
+    .machine-btn[aria-current="true"] .m-code { background: var(--accent); }
+    .m-name { font-size: 13px; font-weight: 650; }
+    .m-sub { font-size: 11px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Main workspace */
+    .stage-col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(16, 36, 56, 0.04);
+    }
+    .card-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-alt);
+    }
+    .card-head h2, .card-head h3 { margin: 0; font-size: 14px; font-weight: 650; }
+    .quiet { color: var(--muted); font-size: 12px; }
+
+    .machine-header {
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-ink);
+    }
+    .machine-header h1 { margin: 4px 0 6px; font-size: 24px; letter-spacing: -0.4px; }
+    .machine-header p { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 78ch; }
+
+    /* Viewer + inspector split */
+    .viewer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Accessible Toolbar (Modern Web Guidance pattern) */
+    [role="toolbar"] {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    [role="toolbar"] [role="group"] {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      padding: 3px;
+      border-radius: 10px;
+      background: #edf3f8;
+      border: 1px solid #d9e2ec;
+    }
+    .tbtn {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      min-inline-size: 30px;
+      min-block-size: 32px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    @media (hover: hover) {
+      .tbtn:hover { background: #edf3f8; }
+    }
+    .tbtn[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+    }
+    @media (pointer: coarse) {
+      .tbtn, .chip { min-block-size: 40px; padding-inline: 14px; }
+    }
+    @media (forced-colors: active) {
+      .tbtn[aria-pressed="true"] { background: Highlight; color: HighlightText; border-color: ButtonText; }
+    }
+
+    .viewer-wrap { position: relative; background: radial-gradient(ellipse at center, #ffffff 0%, #e9f0f6 100%); }
+    model-viewer {
+      width: 100%;
+      height: 500px;
+      display: block;
+      --progress-bar-color: var(--accent);
+    }
+    #fallback-img {
+      display: none;
+      width: 100%;
+      height: 500px;
+      object-fit: contain;
+      background: #ffffff;
+    }
+    .missing-assets-hint {
+      min-height: 360px;
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+    .missing-assets-hint[hidden] { display: none; }
+    .missing-assets-hint p { margin: 0; max-width: 56ch; font-size: 13.5px; color: var(--muted); }
+    .missing-assets-hint pre {
+      margin: 6px 0 0;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #102438;
+      color: #f8fafc;
+      font-size: 12px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .view-missing {
+      padding: 24px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      background: var(--surface-alt);
+    }
+    .scrubber-bar {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: center;
+      font-size: 12px;
+    }
+    .scrubber-bar input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .dof-strip {
+      padding: 8px 16px 12px;
+      border-top: 1px dashed var(--border);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+    }
+
+    /* Inspector metrics */
+    .inspector-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 16px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .kpi {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .kpi span { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); }
+    .kpi strong { display: block; font-size: 17px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .kpi small { display: block; font-size: 11px; color: var(--muted); }
+
+    .kv-list { margin: 0; font-size: 12.5px; }
+    .kv-list div {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid #edf2f7;
+    }
+    .kv-list dt { color: var(--muted); }
+    .kv-list dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+
+    .safety-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .safety-tag {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: #edf6f5;
+      color: #115e59;
+      border: 1px solid #99d5cf;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    /* Orthographic views */
+    .views-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      padding: 14px 16px;
+    }
+    .view-btn {
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+      cursor: zoom-in;
+      text-align: left;
+      font: inherit;
+    }
+    .view-btn img {
+      width: 100%;
+      aspect-ratio: 1200 / 850;
+      object-fit: contain;
+      display: block;
+      background: #ffffff;
+    }
+    .view-cap {
+      padding: 6px 10px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: capitalize;
+      color: var(--muted);
+      background: var(--surface-alt);
+    }
+
+    /* Responsive BOM table (Modern Web Guidance container-query pattern) */
+    .bom-controls {
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .bom-controls input, .bom-controls select {
+      font: inherit;
+      font-size: 12.5px;
+      padding: 7px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .bom-controls input { flex: 1; min-width: 180px; }
+
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(460px, 65vh);
+      container-type: inline-size;
+    }
+    table.bom-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 12.5px;
+      --label-2: "Subsystem";
+      --label-3: "Category";
+      --label-4: "Material";
+      --label-5: "Flags";
+      --label-6: "Volume (mm³)";
+      --label-7: "Est. Mass (kg)";
+    }
+    table.bom-table caption {
+      text-align: left;
+      padding: 10px 16px;
+      font-size: 12px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    table.bom-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--surface-alt);
+    }
+    table.bom-table th, table.bom-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #edf2f7;
+      text-align: left;
+      white-space: nowrap;
+    }
+    table.bom-table thead th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    table.bom-table tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: var(--surface);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    table.bom-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.bom-table td.desc { white-space: normal; min-width: 220px; color: var(--muted); }
+
+    @container (width < 640px) {
+      table.bom-table, table.bom-table thead, table.bom-table tbody,
+      table.bom-table tr, table.bom-table th, table.bom-table td {
+        display: block;
+      }
+      table.bom-table thead { display: none; }
+      table.bom-table tr {
+        margin: 10px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      table.bom-table tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        background: var(--surface-alt);
+        border-bottom: 1px solid var(--border);
+      }
+      table.bom-table td { white-space: normal; text-align: left !important; }
+      table.bom-table td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 650; color: var(--muted); }
+      table.bom-table td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 650; color: var(--muted); }
+      table.bom-table td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 650; color: var(--muted); }
+      table.bom-table td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 650; color: var(--muted); }
+      table.bom-table td:nth-child(6)::before { content: var(--label-6) ": "; font-weight: 650; color: var(--muted); }
+      table.bom-table td:nth-child(7)::before { content: var(--label-7) ": "; font-weight: 650; color: var(--muted); }
+    }
+
+    dialog#lightbox {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0;
+      max-width: min(1100px, 94vw);
+      box-shadow: 0 24px 60px rgba(16, 36, 56, 0.35);
+    }
+    dialog#lightbox::backdrop { background: rgba(16, 36, 56, 0.6); }
+    .lightbox-head {
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    dialog#lightbox img { display: block; width: 100%; max-height: 82vh; object-fit: contain; background: #fff; }
+
+    .sr-status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    footer {
+      max-width: 1520px;
+      margin: 0 auto 40px;
+      padding: 0 4%;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1120px) {
+      .shell { grid-template-columns: 1fr; }
+      .catalog { position: static; max-height: none; }
+      .machine-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+      .viewer-grid { grid-template-columns: 1fr; }
+      .views-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      model-viewer, #fallback-img { height: 360px; }
+      .views-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <strong>Non-Humanoid Diaper Changing Machines · Parametric 3D Gallery</strong>
+        <small>14 Open-Source CadQuery B-Rep Concept Architectures (M01–M14) · Interactive Multi-Phase Explorer</small>
+      </div>
+      <div class="boundary-pills" id="header-stats"></div>
+    </div>
+  </header>
+
+  <div class="boundary-banner" role="note" aria-label="Simulation-only status boundary">
+    <div class="boundary-inner">
+      <span><strong>Personal hobby &amp; AI-assisted concept study:</strong> B-Rep geometry, keep-out clearances, and mechanism kinematics verified in simulation only. Not fabricated, physically tested, or approved for infant/medical use.</span>
+      <span class="boundary-pills">
+        <span class="pill warn">simulation_only: true</span>
+        <span class="pill warn">physical_operation_authorized: false</span>
+        <span class="pill warn">manufacturing_release: false</span>
+      </span>
+    </div>
+  </div>
+
+  <p id="live-status" class="sr-status" role="status" aria-live="polite"></p>
+
+  <main class="shell">
+    <aside class="catalog" aria-label="Machine catalog">
+      <div class="catalog-head">
+        <h2>Machines (<span id="catalog-count">14</span>)</h2>
+        <div class="filter-chips" role="group" aria-label="Filter machines by archetype">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="clean-sheet-non-humanoid" aria-pressed="false">Clean-Sheet</button>
+          <button type="button" class="chip" data-filter="zero-electronics-mechanical" aria-pressed="false">0-Electronics</button>
+          <button type="button" class="chip" data-filter="portable-clamshell" aria-pressed="false">Portable</button>
+          <button type="button" class="chip" data-filter="normalized-catalog" aria-pressed="false">Catalog</button>
+        </div>
+      </div>
+      <ul class="machine-list" id="machine-list"></ul>
+    </aside>
+
+    <div class="stage-col">
+      <section class="card" aria-labelledby="machine-title">
+        <div class="machine-header">
+          <div>
+            <div class="eyebrow" id="machine-eyebrow">Loading manifest…</div>
+            <h1 id="machine-title">Loading 3D Machine Gallery…</h1>
+            <p id="machine-tagline"></p>
+          </div>
+          <div class="boundary-pills" id="machine-badges"></div>
+        </div>
+      </section>
+
+      <div class="viewer-grid">
+        <section class="card" aria-label="Interactive 3D viewer">
+          <div id="viewer-toolbar" role="toolbar" focusgroup="toolbar wrap" aria-label="3D phase and display controls" aria-controls="viewer">
+            <div role="group" aria-label="Motion cycle playback">
+              <button type="button" class="tbtn" id="btn-play" aria-pressed="false">Play Cycle</button>
+              <button type="button" class="tbtn" id="btn-prev">Prev</button>
+              <button type="button" class="tbtn" id="btn-next">Next</button>
+            </div>
+            <div role="group" aria-label="Motion phases" id="phase-buttons"></div>
+            <div role="group" aria-label="Display overlays">
+              <button type="button" class="tbtn" id="btn-keepout" aria-pressed="false">Keep-Out Envelopes</button>
+              <button type="button" class="tbtn" id="btn-reset-cam">Reset View</button>
+            </div>
+          </div>
+
+          <div class="viewer-wrap">
+            <model-viewer
+              id="viewer"
+              alt="Interactive 3D CAD assembly preview"
+              camera-controls
+              touch-action="pan-y"
+              shadow-intensity="0.45"
+              environment-image="neutral"
+              camera-orbit="42deg 66deg auto"
+              interaction-prompt="none"
+            ></model-viewer>
+            <img id="fallback-img" alt="Isometric engineering fallback view">
+            <div id="missing-assets-hint" class="missing-assets-hint" role="status" hidden>
+              <strong>Local 3D GLB &amp; orthographic PNG assets not generated yet</strong>
+              <p>Binary renders under <code>web/assets/</code> are ignored by Git to keep the repository lightweight. All engineering metrics, keep-out clearances, and BOM data below remain loaded from <code>web/gallery-manifest.json</code>. Rebuild local 3D assets from the repository root with:</p>
+              <pre><code>uv run --extra cad --extra geom python scripts/build_gallery.py</code></pre>
+            </div>
+          </div>
+
+          <div class="scrubber-bar">
+            <label for="phase-slider"><strong id="phase-label">Phase 1</strong></label>
+            <input id="phase-slider" type="range" min="0" max="0" step="1" value="0" aria-label="Motion cycle phase scrubber">
+            <span class="quiet" id="viewer-bounds">Drag to orbit · Scroll to zoom</span>
+          </div>
+          <div class="dof-strip" id="dof-strip"></div>
+        </section>
+
+        <aside class="card" aria-label="Engineering inspection report">
+          <div class="card-head">
+            <h2>Engineering Metrics</h2>
+            <span class="quiet">Millimeters / kg (B-Rep volumetric)</span>
+          </div>
+          <div class="inspector-body">
+            <div class="kpi-grid">
+              <div class="kpi"><span>Envelope (X × Y × Z)</span><strong id="kpi-size">—</strong><small id="kpi-nom-size">mm</small></div>
+              <div class="kpi"><span>Estimated Mass</span><strong id="kpi-mass">—</strong><small id="kpi-overhead">overhead moving: —</small></div>
+              <div class="kpi"><span>Actuated / Manual DOF</span><strong id="kpi-dof">—</strong><small id="kpi-parts">— parts</small></div>
+              <div class="kpi"><span>Keep-Out Margin</span><strong id="kpi-keepout">—</strong><small id="kpi-conn">connectivity: —</small></div>
+            </div>
+
+            <div>
+              <h3 style="margin:0 0 6px;font-size:12.5px;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted)">Kinematic &amp; Mechanism Verification</h3>
+              <dl class="kv-list" id="kin-list"></dl>
+            </div>
+
+            <div>
+              <h3 style="margin:0 0 6px;font-size:12.5px;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted)">Occupant Keep-Out Clearances</h3>
+              <dl class="kv-list" id="keepout-list"></dl>
+            </div>
+
+            <div>
+              <h3 style="margin:0 0 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted)">Passive Safety Hardware Features</h3>
+              <div class="safety-tags" id="safety-tags"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="card" aria-label="Orthographic engineering drawings">
+        <div class="card-head">
+          <h2>Orthographic Engineering Views</h2>
+          <span class="quiet">Click any drawing to inspect full resolution</span>
+        </div>
+        <div class="views-grid" id="views-grid"></div>
+      </section>
+
+      <section class="card" aria-labelledby="bom-caption">
+        <div class="card-head">
+          <h2>Bill of Materials (Volumetric B-Rep Mass)</h2>
+          <span class="quiet" id="bom-summary-text"></span>
+        </div>
+        <div class="bom-controls">
+          <input id="bom-search" type="search" placeholder="Filter by part name, subsystem, material, or description…" aria-label="Filter BOM parts">
+          <select id="bom-filter" aria-label="Filter BOM by flag or category">
+            <option value="all">All parts</option>
+            <option value="printable">Printable study (&lt;= 250 mm)</option>
+            <option value="moving">Moving parts</option>
+            <option value="fabricated">Fabricated study</option>
+            <option value="elastomer">Elastomer study</option>
+            <option value="purchased">Purchased envelope</option>
+            <option value="stock">Stock hardware</option>
+          </select>
+        </div>
+        <div tabindex="0" role="region" aria-labelledby="bom-caption" class="table-wrapper">
+          <table class="bom-table">
+            <caption id="bom-caption">Part breakdown calculated directly from CadQuery B-Rep solid volumes and nominal material densities.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Part Name</th>
+                <th scope="col">Subsystem</th>
+                <th scope="col">Category</th>
+                <th scope="col">Material</th>
+                <th scope="col">Flags</th>
+                <th scope="col" class="num">Volume (mm³)</th>
+                <th scope="col" class="num">Est. Mass (kg)</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+            <tbody id="bom-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-head">
+      <strong id="lightbox-title">Engineering view</strong>
+      <button type="button" class="tbtn" id="lightbox-close">Close</button>
+    </div>
+    <img id="lightbox-img" alt="Enlarged orthographic CAD view">
+  </dialog>
+
+  <footer>
+    Built with open-source CadQuery 2.8, OCP, PrusaSlicer headless checks, and Apache-2.0 <code>&lt;model-viewer&gt;</code> (vendored locally in <code>web/vendor/</code>). Run locally via <code>python3 -m http.server -d web 8080</code> or publish <code>web/</code> on GitHub Pages.
+  </footer>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const state = {
+      manifest: null,
+      filter: "all",
+      machine: null,
+      phaseIdx: 0,
+      showKeepout: false,
+      playing: false,
+      timer: null,
+      failedGlbs: new Set(),
+      fallbackState: "idle", // "idle" | "loaded" | "error"
+      activeGlbRel: "",
+    };
+
+    function announce(msg) {
+      $("live-status").textContent = msg;
+    }
+
+    // Roving-tabindex fallback only when native focusgroup is unsupported.
+    // Returns a refresh() callback so dynamically recreated phase buttons stay compliant.
+    function installToolbarKeyboardFallback(bar) {
+      if ("focusGroup" in HTMLElement.prototype) return () => {};
+      const getItems = () => Array.from(bar.querySelectorAll("button"));
+      function syncTabIndex(active) {
+        const items = getItems();
+        const target = active && items.includes(active) ? active : items[0] || null;
+        items.forEach((b) => { b.tabIndex = b === target ? 0 : -1; });
+      }
+      syncTabIndex(null);
+      bar.addEventListener("focusin", ({ target }) => {
+        if (target.tagName === "BUTTON") syncTabIndex(target);
+      });
+      bar.addEventListener("keydown", (ev) => {
+        const items = getItems();
+        const idx = items.indexOf(document.activeElement);
+        if (idx < 0 || !items.length) return;
+        const rtl = getComputedStyle(bar).direction === "rtl";
+        let next = null;
+        if (ev.key === "ArrowRight") next = (idx + (rtl ? -1 : 1) + items.length) % items.length;
+        else if (ev.key === "ArrowLeft") next = (idx + (rtl ? 1 : -1) + items.length) % items.length;
+        else if (ev.key === "Home") next = 0;
+        else if (ev.key === "End") next = items.length - 1;
+        if (next !== null) {
+          ev.preventDefault();
+          syncTabIndex(items[next]);
+          items[next].focus();
+        }
+      });
+      return () => syncTabIndex(bar.contains(document.activeElement) ? document.activeElement : null);
+    }
+    let refreshToolbarTabIndex = () => {};
+
+    function stopPlayback() {
+      state.playing = false;
+      if (state.timer) { clearInterval(state.timer); state.timer = null; }
+      $("btn-play").setAttribute("aria-pressed", "false");
+      $("btn-play").textContent = "Play Cycle";
+    }
+
+    function showMissingOrFallback() {
+      const viewer = $("viewer");
+      const fb = $("fallback-img");
+      const hint = $("missing-assets-hint");
+      viewer.style.display = "none";
+      if (state.fallbackState === "loaded" && fb.naturalWidth > 0) {
+        fb.style.display = "block";
+        hint.hidden = true;
+      } else {
+        fb.style.display = "none";
+        hint.hidden = false;
+      }
+      stopPlayback();
+    }
+
+    function setPhase(idx) {
+      const m = state.machine;
+      if (!m || !m.phases.length) return;
+      state.phaseIdx = ((idx % m.phases.length) + m.phases.length) % m.phases.length;
+      const ph = m.phases[state.phaseIdx];
+      $("phase-slider").value = String(state.phaseIdx);
+      $("phase-label").textContent = state.showKeepout
+        ? `Keep-Out Overlay · ${m.assets.keepout_phase_label || ph.label}`
+        : `${state.phaseIdx + 1}/${m.phases.length} · ${ph.label}`;
+
+      document.querySelectorAll("#phase-buttons button").forEach((b, i) => {
+        b.setAttribute("aria-pressed", String(!state.showKeepout && i === state.phaseIdx));
+      });
+
+      const viewer = $("viewer");
+      const targetGlb = state.showKeepout ? m.assets.keepout_glb : ph.glb;
+      state.activeGlbRel = targetGlb;
+      viewer.alt = `${m.code} ${m.short_name} — ${state.showKeepout ? "occupant keep-out envelopes" : ph.label}`;
+
+      if (state.failedGlbs.has(targetGlb)) {
+        showMissingOrFallback();
+      } else {
+        viewer.style.display = "block";
+        $("fallback-img").style.display = "none";
+        $("missing-assets-hint").hidden = true;
+        viewer.src = "./" + targetGlb;
+      }
+
+      const activeDofs = state.showKeepout && m.assets.keepout_dof_values ? m.assets.keepout_dof_values : ph.dof_values;
+      const dofs = Object.entries(activeDofs || {});
+      $("dof-strip").replaceChildren(
+        ...dofs.map(([k, v]) => {
+          const sp = document.createElement("span");
+          sp.textContent = `${k}: ${v}`;
+          return sp;
+        })
+      );
+    }
+
+    function renderCatalog() {
+      const list = $("machine-list");
+      const machines = state.manifest.machines.filter(
+        (m) => state.filter === "all" || m.archetype === state.filter
+      );
+      $("catalog-count").textContent = String(machines.length);
+      list.replaceChildren();
+      machines.forEach((m) => {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "machine-btn";
+        btn.setAttribute("aria-current", String(state.machine && state.machine.machine_id === m.machine_id));
+        const codeEl = document.createElement("span");
+        codeEl.className = "m-code";
+        codeEl.textContent = m.code;
+        const nameEl = document.createElement("span");
+        nameEl.className = "m-name";
+        nameEl.textContent = m.short_name;
+        const subEl = document.createElement("span");
+        subEl.className = "m-sub";
+        [m.archetype_label, "·", `${m.dof.active_dof} DOF`, "·", `${m.mass_summary.part_count} parts`].forEach((t) => {
+          const sp = document.createElement("span");
+          sp.textContent = t;
+          subEl.appendChild(sp);
+        });
+        btn.append(codeEl, nameEl, subEl);
+        btn.addEventListener("click", () => selectMachine(m.machine_id));
+        li.appendChild(btn);
+        list.appendChild(li);
+      });
+    }
+
+    function renderBom() {
+      const m = state.machine;
+      if (!m) return;
+      const q = $("bom-search").value.trim().toLowerCase();
+      const mode = $("bom-filter").value;
+      const filtered = m.bom.filter((r) => {
+        if (mode === "printable" && !r.printable) return false;
+        if (mode === "moving" && !r.moving) return false;
+        if (mode === "fabricated" && r.category !== "fabricated-study") return false;
+        if (mode === "elastomer" && r.category !== "elastomer-study") return false;
+        if (mode === "purchased" && r.category !== "purchased-envelope") return false;
+        if (mode === "stock" && r.category !== "stock") return false;
+        if (!q) return true;
+        return (
+          r.name.toLowerCase().includes(q) ||
+          r.subsystem.toLowerCase().includes(q) ||
+          r.material.toLowerCase().includes(q) ||
+          r.description.toLowerCase().includes(q)
+        );
+      });
+
+      $("bom-summary-text").textContent =
+        `Showing ${filtered.length} of ${m.mass_summary.part_count} parts · ${m.mass_summary.printable_part_count} printable · Total ${m.mass_summary.total_estimated_mass_kg.toFixed(2)} kg`;
+
+      const tbody = $("bom-tbody");
+      tbody.replaceChildren();
+      filtered.forEach((r) => {
+        const tr = document.createElement("tr");
+        const flags = [r.moving ? "moving" : null, r.printable ? "printable" : null].filter(Boolean).join(", ") || "static";
+        const th = document.createElement("th");
+        th.scope = "row";
+        th.textContent = r.name;
+        tr.appendChild(th);
+        const cells = [
+          [r.subsystem, ""],
+          [r.category, ""],
+          [r.material, ""],
+          [flags, ""],
+          [r.volume_mm3.toLocaleString(), "num"],
+          [r.est_mass_kg.toFixed(4), "num"],
+          [r.description, "desc"],
+        ];
+        cells.forEach(([txt, cls]) => {
+          const td = document.createElement("td");
+          if (cls) td.className = cls;
+          td.textContent = txt;
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    function selectMachine(machineId) {
+      stopPlayback();
+      const m = state.manifest.machines.find((x) => x.machine_id === machineId) || state.manifest.machines[0];
+      state.machine = m;
+      state.showKeepout = false;
+      $("btn-keepout").setAttribute("aria-pressed", "false");
+      if (location.hash !== "#" + m.machine_id) {
+        history.replaceState(null, "", "#" + m.machine_id);
+      }
+
+      $("machine-eyebrow").textContent = `${m.code} · ${m.archetype_label} · Modes: ${m.supported_diaper_modes.join(" + ")}`;
+      $("machine-title").textContent = m.display_name;
+      $("machine-tagline").textContent = m.tagline;
+
+      const badges = $("machine-badges");
+      badges.replaceChildren();
+      const addBadge = (text, cls) => {
+        const s = document.createElement("span");
+        s.className = "pill " + cls;
+        s.textContent = text;
+        badges.appendChild(s);
+      };
+      addBadge(m.status === "pass" ? "B-Rep Geometry: PASS" : "Geometry: FAIL", m.status === "pass" ? "ok" : "bad");
+      addBadge(`Connectivity: ${m.connectivity_components} component`, m.connectivity_components === 1 ? "ok" : "bad");
+      addBadge(`Floor clips: ${m.floor_clip_count}`, m.floor_clip_count === 0 ? "ok" : "bad");
+      addBadge(`${m.dof.active_dof} active / ${m.dof.manual_dof} manual DOF`, "info");
+
+      const sz = m.bounds_mm.size_mm.map((v) => v.toFixed(0)).join(" × ");
+      const nomSz = m.nominal_bounds_mm.size_mm.map((v) => v.toFixed(0)).join(" × ");
+      $("kpi-size").textContent = sz;
+      $("kpi-nom-size").textContent = sz !== nomSz ? `stowed/start: ${nomSz} mm` : "mm overall envelope";
+      $("kpi-mass").textContent = `${m.mass_summary.total_estimated_mass_kg.toFixed(2)} kg`;
+      $("kpi-overhead").textContent = `overhead moving: ${m.mass_summary.overhead_moving_mass_kg.toFixed(2)} kg`;
+      $("kpi-dof").textContent = `${m.dof.active_dof} / ${m.dof.manual_dof}`;
+      $("kpi-parts").textContent = `${m.mass_summary.part_count} solids (${m.mass_summary.printable_part_count} printable)`;
+      $("kpi-keepout").textContent = `+${m.keepout.min_keepout_margin_mm.toFixed(1)} mm`;
+      const minGap = m.keepout.min_moving_clearance_mm;
+      $("kpi-conn").textContent = minGap !== null && minGap !== undefined
+        ? `min moving gap: ${Number(minGap).toFixed(2)} mm`
+        : "min moving gap: n/a";
+      $("viewer-bounds").textContent = `${sz} mm · Drag to orbit · Scroll to zoom`;
+
+      // Kinematic highlights
+      const kinList = $("kin-list");
+      kinList.replaceChildren();
+      m.kinematic_highlights.forEach((h) => {
+        const row = document.createElement("div");
+        const dt = document.createElement("dt");
+        dt.textContent = h.label;
+        const dd = document.createElement("dd");
+        dd.textContent = h.value;
+        row.append(dt, dd);
+        kinList.appendChild(row);
+      });
+
+      // Keep-out clearances
+      const koList = $("keepout-list");
+      koList.replaceChildren();
+      (m.keepout.worst_clearances || []).forEach((kc) => {
+        const row = document.createElement("div");
+        const ok = kc.min_clearance_mm >= kc.required_mm - 1e-3;
+        const dt = document.createElement("dt");
+        dt.textContent = kc.zone.replaceAll("_", " ");
+        const dd = document.createElement("dd");
+        dd.style.color = ok ? "var(--ok-ink)" : "var(--bad-ink)";
+        dd.textContent = `${kc.min_clearance_mm.toFixed(1)} mm (req >= ${kc.required_mm.toFixed(0)})`;
+        row.append(dt, dd);
+        koList.appendChild(row);
+      });
+
+      // Passive safety features
+      const tags = $("safety-tags");
+      tags.replaceChildren();
+      (m.passive_safety_features || []).forEach((f) => {
+        const sp = document.createElement("span");
+        sp.className = "safety-tag";
+        sp.textContent = f.replaceAll("_", " ");
+        tags.appendChild(sp);
+      });
+
+      // Phase buttons & scrubber
+      const pWrap = $("phase-buttons");
+      pWrap.replaceChildren();
+      m.phases.forEach((ph, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "tbtn";
+        b.textContent = `P${idx + 1}`;
+        b.title = ph.label;
+        b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", () => {
+          stopPlayback();
+          state.showKeepout = false;
+          $("btn-keepout").setAttribute("aria-pressed", "false");
+          setPhase(idx);
+          announce(`Switched to phase ${idx + 1}: ${ph.label}`);
+        });
+        pWrap.appendChild(b);
+      });
+      refreshToolbarTabIndex();
+      $("phase-slider").max = String(Math.max(0, m.phases.length - 1));
+      const fbImg = $("fallback-img");
+      state.fallbackState = "idle";
+      fbImg.style.display = "none";
+      fbImg.src = "./" + m.assets.views.isometric;
+
+      // Orthographic views
+      const vg = $("views-grid");
+      vg.replaceChildren();
+      ["isometric", "front", "top", "side"].forEach((vn) => {
+        if (!m.assets.views[vn]) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "view-btn";
+        const img = document.createElement("img");
+        img.src = "./" + m.assets.views[vn];
+        img.alt = `${m.code} ${vn} orthographic CAD drawing`;
+        img.loading = "lazy";
+        const cap = document.createElement("div");
+        cap.className = "view-cap";
+        cap.textContent = `${vn} view`;
+        btn.append(img, cap);
+        let assetMissing = false;
+        img.addEventListener("error", () => {
+          assetMissing = true;
+          btn.disabled = true;
+          btn.style.cursor = "default";
+          const note = document.createElement("div");
+          note.className = "view-missing";
+          note.textContent = "Run scripts/build_gallery.py to render PNGs";
+          img.replaceWith(note);
+        });
+        btn.addEventListener("click", () => {
+          if (assetMissing) return;
+          $("lightbox-title").textContent = `${m.code} ${m.short_name} — ${vn} orthographic view`;
+          $("lightbox-img").src = "./" + m.assets.views[vn];
+          $("lightbox").showModal();
+        });
+        vg.appendChild(btn);
+      });
+
+      renderCatalog();
+      renderBom();
+      setPhase(m.default_phase_index || 0);
+      announce(`Loaded ${m.code} ${m.short_name}`);
+    }
+
+    async function init() {
+      refreshToolbarTabIndex = installToolbarKeyboardFallback($("viewer-toolbar"));
+
+      document.querySelectorAll(".filter-chips button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.filter = btn.dataset.filter;
+          document.querySelectorAll(".filter-chips button").forEach((b) =>
+            b.setAttribute("aria-pressed", String(b === btn))
+          );
+          renderCatalog();
+        });
+      });
+
+      $("btn-prev").addEventListener("click", () => {
+        stopPlayback();
+        state.showKeepout = false;
+        $("btn-keepout").setAttribute("aria-pressed", "false");
+        setPhase(state.phaseIdx - 1);
+      });
+      $("btn-next").addEventListener("click", () => {
+        stopPlayback();
+        state.showKeepout = false;
+        $("btn-keepout").setAttribute("aria-pressed", "false");
+        setPhase(state.phaseIdx + 1);
+      });
+      $("btn-play").addEventListener("click", () => {
+        if (state.playing) {
+          stopPlayback();
+          announce("Motion cycle paused");
+          return;
+        }
+        state.showKeepout = false;
+        $("btn-keepout").setAttribute("aria-pressed", "false");
+        state.playing = true;
+        $("btn-play").setAttribute("aria-pressed", "true");
+        $("btn-play").textContent = "Pause Cycle";
+        state.timer = setInterval(() => setPhase(state.phaseIdx + 1), 1600);
+        announce("Playing motion cycle phases");
+      });
+      $("btn-keepout").addEventListener("click", () => {
+        stopPlayback();
+        state.showKeepout = !state.showKeepout;
+        $("btn-keepout").setAttribute("aria-pressed", String(state.showKeepout));
+        setPhase(state.phaseIdx);
+        announce(state.showKeepout ? "Showing occupant head and torso keep-out envelopes" : "Showing motion phase geometry");
+      });
+      $("btn-reset-cam").addEventListener("click", () => {
+        const v = $("viewer");
+        v.cameraOrbit = "42deg 66deg auto";
+        v.fieldOfView = "auto";
+        announce("Camera orbit reset");
+      });
+      $("phase-slider").addEventListener("input", (e) => {
+        stopPlayback();
+        state.showKeepout = false;
+        $("btn-keepout").setAttribute("aria-pressed", "false");
+        setPhase(Number(e.target.value));
+      });
+      $("bom-search").addEventListener("input", renderBom);
+      $("bom-filter").addEventListener("change", renderBom);
+      $("lightbox-close").addEventListener("click", () => $("lightbox").close());
+      $("lightbox").addEventListener("click", (e) => { if (e.target === $("lightbox")) $("lightbox").close(); });
+      $("viewer").addEventListener("load", () => {
+        if (state.activeGlbRel) state.failedGlbs.delete(state.activeGlbRel);
+        $("viewer").style.display = "block";
+        $("fallback-img").style.display = "none";
+        $("missing-assets-hint").hidden = true;
+      });
+      $("viewer").addEventListener("error", () => {
+        if (state.activeGlbRel) state.failedGlbs.add(state.activeGlbRel);
+        showMissingOrFallback();
+      });
+      $("fallback-img").addEventListener("load", () => {
+        state.fallbackState = $("fallback-img").naturalWidth > 0 ? "loaded" : "error";
+        if ($("viewer").style.display === "none") {
+          showMissingOrFallback();
+        }
+      });
+      $("fallback-img").addEventListener("error", () => {
+        state.fallbackState = "error";
+        if ($("viewer").style.display === "none") {
+          showMissingOrFallback();
+        }
+      });
+
+      try {
+        const res = await fetch("./gallery-manifest.json");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        state.manifest = await res.json();
+        const passCnt = state.manifest.machines.filter((m) => m.status === "pass").length;
+        $("header-stats").innerHTML = `
+          <span class="pill ok">${passCnt} / ${state.manifest.machine_count} Machines PASS</span>
+          <span class="pill info">Vendored Apache-2.0 &lt;model-viewer&gt;</span>
+        `;
+        const hashId = location.hash.replace(/^#/, "").toLowerCase();
+        const initial = state.manifest.machines.find((m) => m.machine_id === hashId) ? hashId : "m11";
+        selectMachine(initial);
+        window.addEventListener("hashchange", () => {
+          const nextId = location.hash.replace(/^#/, "").toLowerCase();
+          if (state.manifest.machines.some((m) => m.machine_id === nextId) && state.machine?.machine_id !== nextId) {
+            selectMachine(nextId);
+          }
+        });
+      } catch (err) {
+        $("machine-title").textContent = "Gallery manifest not found";
+        $("machine-tagline").textContent = `Run uv run --extra cad --extra geom python scripts/build_gallery.py first (${err.message}).`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

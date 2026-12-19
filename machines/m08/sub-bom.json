@@ -1,0 +1,1021 @@
+{
+  "schema": "diaper-changing-machines/machine-sub-bom/1",
+  "schema_version": 1,
+  "machine_id": "m08",
+  "code": "M08",
+  "display_name": "M08 100% Mechanical SemiAuto Budget Table",
+  "short_name": "Semi-Auto Mechanical",
+  "archetype_label": "Zero-Electronics",
+  "diaper_mode_reference": "standard_tabbed",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "cad_bom_totals": {
+    "part_count": 104,
+    "printable_part_count": 28,
+    "cots_modeled_part_count": 40,
+    "fabricated_part_count": 27,
+    "soft_consumable_part_count": 9,
+    "total_estimated_mass_kg": 41.171
+  },
+  "groups": {
+    "fabricated_structural": {
+      "part_count": 27,
+      "est_mass_kg": 31.35,
+      "parts": [
+        {
+          "name": "containment_rail_front",
+          "subsystem": "conveyor_bed",
+          "material": "birch_ply",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.2371,
+          "description": "Bored side containment rail (94 mm high, front)"
+        },
+        {
+          "name": "containment_rail_rear",
+          "subsystem": "conveyor_bed",
+          "material": "birch_ply",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.2371,
+          "description": "Bored side containment rail (94 mm high, rear)"
+        },
+        {
+          "name": "conveyor_bed_platen",
+          "subsystem": "conveyor_bed",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 3.8171,
+          "description": "Hollow flanged low-friction conveyor belt support pan"
+        },
+        {
+          "name": "manual_hand_crank_arm",
+          "subsystem": "conveyor_ratchet",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0347,
+          "description": "Manual hand crank lever arm (zero motor drive)"
+        },
+        {
+          "name": "gravity_mag_follower_plate",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.2135,
+          "description": "Spring-biased diaper stack follower plate"
+        },
+        {
+          "name": "gravity_mag_magazine_housing",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.0441,
+          "description": "Pre-spread diaper magazine housing (standard_tabbed)"
+        },
+        {
+          "name": "gravity_mag_rear_shelf",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "birch_ply",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.2975,
+          "description": "Compact flush rear supply extension keeping total Y-depth <= 750 mm for standard 760 mm home doorways"
+        },
+        {
+          "name": "linkage_ground_beam_front",
+          "subsystem": "mechanisms",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.2644,
+          "description": "Front rigid ground-link mounting beam for 4-bar foot-pedal mechanism"
+        },
+        {
+          "name": "under_waste_sealed_waste_pail",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.8704,
+          "description": "Removable sealed soiled-diaper waste pail"
+        },
+        {
+          "name": "waste_bin_lower_shelf",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "birch_ply",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.595,
+          "description": "Floor-grounded under-table waste bin base plinth"
+        },
+        {
+          "name": "waste_shelf_floor_tie",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "birch_ply",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0448,
+          "description": "Locator rail anchoring waste bin base plinth to front floor tie rail"
+        },
+        {
+          "name": "apron_cross_left",
+          "subsystem": "table_frame",
+          "material": "birch_ply",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5578,
+          "description": "Upper cross table apron (left)"
+        },
+        {
+          "name": "apron_cross_right",
+          "subsystem": "table_frame",
+          "material": "birch_ply",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5578,
+          "description": "Upper cross table apron (right)"
+        },
+        {
+          "name": "apron_long_front",
+          "subsystem": "table_frame",
+          "material": "birch_ply",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.0772,
+          "description": "Upper longitudinal table apron (front)"
+        },
+        {
+          "name": "apron_long_rear",
+          "subsystem": "table_frame",
+          "material": "birch_ply",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.0772,
+          "description": "Upper longitudinal table apron (rear)"
+        },
+        {
+          "name": "lower_frame_floor_tie_front",
+          "subsystem": "table_frame",
+          "material": "birch_ply",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1608,
+          "description": "Low-profile floor-level front tie rail anchoring pedal base and waste shelf to legs"
+        },
+        {
+          "name": "lower_stretcher_left",
+          "subsystem": "table_frame",
+          "material": "birch_ply",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.2789,
+          "description": "Lower cross stretcher (left)"
+        },
+        {
+          "name": "lower_stretcher_rear",
+          "subsystem": "table_frame",
+          "material": "birch_ply",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5386,
+          "description": "Lower rear structural stretcher"
+        },
+        {
+          "name": "lower_stretcher_right",
+          "subsystem": "table_frame",
+          "material": "birch_ply",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.2789,
+          "description": "Lower cross stretcher (right)"
+        },
+        {
+          "name": "table_leg_left_front",
+          "subsystem": "table_frame",
+          "material": "birch_ply",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.1111,
+          "description": "Hardwood table leg 44x44 mm (left_front)"
+        },
+        {
+          "name": "table_leg_left_rear",
+          "subsystem": "table_frame",
+          "material": "birch_ply",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.1111,
+          "description": "Hardwood table leg 44x44 mm (left_rear)"
+        },
+        {
+          "name": "table_leg_right_front",
+          "subsystem": "table_frame",
+          "material": "birch_ply",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.1111,
+          "description": "Hardwood table leg 44x44 mm (right_front)"
+        },
+        {
+          "name": "table_leg_right_rear",
+          "subsystem": "table_frame",
+          "material": "birch_ply",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.1111,
+          "description": "Hardwood table leg 44x44 mm (right_rear)"
+        },
+        {
+          "name": "tabletop_deck",
+          "subsystem": "table_frame",
+          "material": "birch_ply",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 9.6485,
+          "description": "Solid birch tabletop deck (1020x580x24 mm)"
+        },
+        {
+          "name": "table_wipe_clean_supply_spool",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0391,
+          "description": "Continuous clean non-woven wipe-web supply roll envelope"
+        },
+        {
+          "name": "table_wipe_soiled_takeup_spool",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0339,
+          "description": "Sealed soiled wipe-web take-up spool (one-way ratcheted)"
+        },
+        {
+          "name": "table_wipe_tension_drag_brake",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0011,
+          "description": "Friction drag-brake disc maintaining uniform web tension"
+        }
+      ]
+    },
+    "printable_petg_pom": {
+      "part_count": 28,
+      "est_mass_kg": 1.771,
+      "parts": [
+        {
+          "name": "conveyor_anti_reverse_pawl",
+          "subsystem": "conveyor_ratchet",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Spring-biased anti-reverse ratchet pawl"
+        },
+        {
+          "name": "conveyor_oneway_ratchet_wheel",
+          "subsystem": "conveyor_ratchet",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0212,
+          "description": "16-tooth one-way conveyor ratchet wheel blocking soiled liner back-feed"
+        },
+        {
+          "name": "manual_hand_crank_grip",
+          "subsystem": "conveyor_ratchet",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0174,
+          "description": "Compact ergonomic rotating manual hand-crank grip (tucked within 760 mm doorway depth)"
+        },
+        {
+          "name": "gravity_mag_escapement_shuttle",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0625,
+          "description": "Single-unit diaper escapement feed bar"
+        },
+        {
+          "name": "gravity_mag_tab_retainer_finger_left",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0044,
+          "description": "Compliant friction retention lip for loose standard tabbed diapers (left)"
+        },
+        {
+          "name": "gravity_mag_tab_retainer_finger_right",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0044,
+          "description": "Compliant friction retention lip for loose standard tabbed diapers (right)"
+        },
+        {
+          "name": "bolster_actuation_bell_crank",
+          "subsystem": "mechanisms",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0157,
+          "description": "External bell-crank lever converting 4-bar pushrod lift into bolster pelvic tilt"
+        },
+        {
+          "name": "pedal_4bar_coupler_link",
+          "subsystem": "mechanisms",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0864,
+          "description": "4-bar coupler link (L=205.0 mm, bores=8.5 mm)"
+        },
+        {
+          "name": "pedal_4bar_crank_link",
+          "subsystem": "mechanisms",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0375,
+          "description": "4-bar crank link (L=72.0 mm, bores=8.5 mm)"
+        },
+        {
+          "name": "pedal_4bar_ground_bracket_o2",
+          "subsystem": "mechanisms",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0366,
+          "description": "4-bar ground pivot clevis bracket (O2)"
+        },
+        {
+          "name": "pedal_4bar_ground_bracket_o4",
+          "subsystem": "mechanisms",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0366,
+          "description": "4-bar ground pivot clevis bracket (O4)"
+        },
+        {
+          "name": "pedal_4bar_rocker_link",
+          "subsystem": "mechanisms",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.068,
+          "description": "4-bar rocker link (L=155.0 mm, bores=8.5 mm)"
+        },
+        {
+          "name": "chute_cam_interlock_keeper_block",
+          "subsystem": "passive_safety",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0202,
+          "description": "Bored mechanical interlock keeper housing"
+        },
+        {
+          "name": "under_waste_drop_chute_throat",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.7066,
+          "description": "Smooth baffled gravity drop chute throat"
+        },
+        {
+          "name": "under_waste_rocker_clevis_front_a",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (front_a)"
+        },
+        {
+          "name": "under_waste_rocker_clevis_front_b",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (front_b)"
+        },
+        {
+          "name": "under_waste_rocker_clevis_rear_a",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (rear_a)"
+        },
+        {
+          "name": "under_waste_rocker_clevis_rear_b",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (rear_b)"
+        },
+        {
+          "name": "under_waste_tab_peel_rocker_front",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.021,
+          "description": "Compliant side tab-peeler rocker (front, angle=0.0 deg)"
+        },
+        {
+          "name": "under_waste_tab_peel_rocker_rear",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.021,
+          "description": "Compliant side tab-peeler rocker (rear, angle=0.0 deg)"
+        },
+        {
+          "name": "under_waste_twist_seal_liner_ring",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.4529,
+          "description": "Continuous tubular-liner twist-seal cassette ring"
+        },
+        {
+          "name": "table_wipe_cassette_housing",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.1408,
+          "description": "Quick-release dishwasher-safe wipe-web cassette shell (101x122 mm)"
+        },
+        {
+          "name": "table_wipe_flexure_arm_front",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0007,
+          "description": "Bored spring-flexure compliance yoke (front)"
+        },
+        {
+          "name": "table_wipe_flexure_arm_rear",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0007,
+          "description": "Bored spring-flexure compliance yoke (rear)"
+        },
+        {
+          "name": "table_wipe_latch_front",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0013,
+          "description": "Quick-release cassette grip latch (front)"
+        },
+        {
+          "name": "table_wipe_latch_rear",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0013,
+          "description": "Quick-release cassette grip latch (rear)"
+        },
+        {
+          "name": "table_wipe_oneway_ratchet_wheel",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0016,
+          "description": "14-tooth one-way ratchet wheel preventing soiled web back-feed"
+        },
+        {
+          "name": "table_wipe_ratchet_pawl",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0004,
+          "description": "Spring-biased anti-reverse ratchet pawl engaging take-up wheel"
+        }
+      ]
+    },
+    "cots_hardware_and_drive": {
+      "part_count": 40,
+      "est_mass_kg": 5.006,
+      "parts": [
+        {
+          "name": "conveyor_pawl_torsion_spring",
+          "subsystem": "conveyor_bed",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0079,
+          "description": "Coaxial torsion return spring biasing anti-reverse ratchet pawl onto teeth"
+        },
+        {
+          "name": "conveyor_roller_left_idler",
+          "subsystem": "conveyor_bed",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.5171,
+          "description": "Hollow conveyor belt roller drum (left_idler, D=28 mm)"
+        },
+        {
+          "name": "conveyor_roller_pillow_cap_left_idler_front",
+          "subsystem": "conveyor_bed",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0184,
+          "description": "Flanged bronze/steel conveyor axle bearing cap (left_idler_front)"
+        },
+        {
+          "name": "conveyor_roller_pillow_cap_left_idler_rear",
+          "subsystem": "conveyor_bed",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0184,
+          "description": "Flanged bronze/steel conveyor axle bearing cap (left_idler_rear)"
+        },
+        {
+          "name": "conveyor_roller_pillow_cap_right_drive_front",
+          "subsystem": "conveyor_bed",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0184,
+          "description": "Flanged bronze/steel conveyor axle bearing cap (right_drive_front)"
+        },
+        {
+          "name": "conveyor_roller_pillow_cap_right_drive_rear",
+          "subsystem": "conveyor_bed",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0184,
+          "description": "Flanged bronze/steel conveyor axle bearing cap (right_drive_rear)"
+        },
+        {
+          "name": "conveyor_roller_right_drive",
+          "subsystem": "conveyor_bed",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.5171,
+          "description": "Hollow conveyor belt roller drum (right_drive, D=28 mm)"
+        },
+        {
+          "name": "conveyor_shaft_left_idler",
+          "subsystem": "conveyor_bed",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.4279,
+          "description": "12 mm conveyor roller axle (left_idler)"
+        },
+        {
+          "name": "conveyor_shaft_right_drive",
+          "subsystem": "conveyor_bed",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5123,
+          "description": "12 mm conveyor roller axle (right_drive)"
+        },
+        {
+          "name": "conveyor_pawl_pivot_post",
+          "subsystem": "conveyor_ratchet",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.01,
+          "description": "4.6 mm steel pivot stud anchoring anti-reverse pawl into front containment rail"
+        },
+        {
+          "name": "gravity_mag_follower_spring",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.075,
+          "description": "Magazine follower compression spring envelope"
+        },
+        {
+          "name": "bolster_bell_crank_clevis_pin",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0031,
+          "description": "6 mm steel clevis pivot pin joining bolster bell-crank tip to pushrod upper clevis"
+        },
+        {
+          "name": "bolster_pivot_shaft",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.3487,
+          "description": "10 mm steel bolster actuation shaft journaled through both containment rails"
+        },
+        {
+          "name": "foot_pedal_anchor_riser",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0615,
+          "description": "Pedal base rear anchor riser mating with frame anchor strap"
+        },
+        {
+          "name": "foot_pedal_base_clevis_front",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0527,
+          "description": "Foot pedal floor heel clevis ear (front)"
+        },
+        {
+          "name": "foot_pedal_base_clevis_rear",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0527,
+          "description": "Foot pedal floor heel clevis ear (rear)"
+        },
+        {
+          "name": "foot_pedal_floor_pivot_base",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.6318,
+          "description": "Floor-grounded weighted heel base for mechanical foot pedal"
+        },
+        {
+          "name": "foot_pedal_frame_anchor_strap",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0914,
+          "description": "Anchor strap tying foot-pedal base cleanly to front floor tie rail"
+        },
+        {
+          "name": "foot_pedal_hinge_pin",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0355,
+          "description": "8 mm foot pedal heel hinge pin"
+        },
+        {
+          "name": "foot_pedal_pull_rod",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1131,
+          "description": "7 mm steel pull-rod threaded between machined clevis rod-ends"
+        },
+        {
+          "name": "foot_pedal_pull_rod_clevis_lower",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0199,
+          "description": "Machined forked clevis rod-end on lower end of foot-pedal pull-rod"
+        },
+        {
+          "name": "foot_pedal_pull_rod_clevis_upper",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0211,
+          "description": "Machined forked clevis rod-end on upper end of foot-pedal pull-rod at crank pin A"
+        },
+        {
+          "name": "foot_pedal_toe_clevis_lug",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0104,
+          "description": "Pedal toe clevis lug welded to hinged foot pedal pad"
+        },
+        {
+          "name": "foot_pedal_toe_clevis_pin",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0033,
+          "description": "6 mm steel clevis pivot pin coupling foot pedal toe lug to pull-rod clevis"
+        },
+        {
+          "name": "pedal_4bar_pin_a",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0089,
+          "description": "4-bar clevis pivot pin A (D=8.0 mm)"
+        },
+        {
+          "name": "pedal_4bar_pin_a_clevis_boss",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0066,
+          "description": "Crank pin A front clevis extension engaging foot-pedal pull-rod clevis"
+        },
+        {
+          "name": "pedal_4bar_pin_b",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0089,
+          "description": "4-bar clevis pivot pin B (D=8.0 mm)"
+        },
+        {
+          "name": "pedal_4bar_pin_b_clevis_boss",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0056,
+          "description": "Rocker joint B front clevis extension carrying vertical bolster pushrod"
+        },
+        {
+          "name": "pedal_4bar_pin_o2",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0215,
+          "description": "4-bar clevis pivot pin O2 (D=8.0 mm)"
+        },
+        {
+          "name": "pedal_4bar_pin_o4",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0132,
+          "description": "4-bar clevis pivot pin O4 (D=8.0 mm)"
+        },
+        {
+          "name": "rocker_pushrod_clevis_lower",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.02,
+          "description": "Machined forked clevis rod-end on lower end of bolster pushrod at rocker pin B"
+        },
+        {
+          "name": "rocker_pushrod_clevis_upper",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0215,
+          "description": "Machined forked clevis rod-end straddling bolster bell-crank tip"
+        },
+        {
+          "name": "rocker_to_bolster_pushrod",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0924,
+          "description": "7 mm steel pushrod threaded between rocker pin B and bell-crank clevis rod-ends"
+        },
+        {
+          "name": "chute_cam_interlock_cam_latch_bolt",
+          "subsystem": "passive_safety",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.032,
+          "description": "Mechanical interlock cam bolt (engaged=True)"
+        },
+        {
+          "name": "under_waste_odor_flap_hinge_pin",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.015,
+          "description": "Stainless hinge axle pinning odor-seal flap cleanly across chute walls"
+        },
+        {
+          "name": "under_waste_odor_interlock_flap",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0722,
+          "description": "Mechanical odor-seal interlock flap (open=0.0 deg)"
+        },
+        {
+          "name": "under_waste_rocker_pin_front",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0093,
+          "description": "6 mm tab-peeler rocker pivot pin (front)"
+        },
+        {
+          "name": "under_waste_rocker_pin_rear",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0093,
+          "description": "6 mm tab-peeler rocker pivot pin (rear)"
+        },
+        {
+          "name": "table_wipe_supply_spindle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.039,
+          "description": "Supply roll spindle shaft running in bored housing journals"
+        },
+        {
+          "name": "table_wipe_takeup_spindle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.045,
+          "description": "Take-up drive shaft extending to external one-way ratchet"
+        }
+      ]
+    },
+    "soft_contact_and_consumables": {
+      "part_count": 9,
+      "est_mass_kg": 3.043,
+      "parts": [
+        {
+          "name": "conveyor_wipe_clean_belt",
+          "subsystem": "conveyor_bed",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.477,
+          "description": "Washdown continuous advancing conveyor liner belt riding over rollers"
+        },
+        {
+          "name": "foot_pedal_pad",
+          "subsystem": "mechanisms",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.2717,
+          "description": "Hinged non-slip mechanical foot pedal actuating 4-bar crank pin A"
+        },
+        {
+          "name": "mechanical_thigh_tilt_bolster",
+          "subsystem": "mechanisms",
+          "material": "pu_foam",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1377,
+          "description": "Spring-limited soft under-thigh pelvic tilt bolster (replaces floating ClampPad; tilt=0.0 deg)"
+        },
+        {
+          "name": "glide_foot_left_front",
+          "subsystem": "table_frame",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0243,
+          "description": "Non-slip floor glide (left_front)"
+        },
+        {
+          "name": "glide_foot_left_rear",
+          "subsystem": "table_frame",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0243,
+          "description": "Non-slip floor glide (left_rear)"
+        },
+        {
+          "name": "glide_foot_right_front",
+          "subsystem": "table_frame",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0243,
+          "description": "Non-slip floor glide (right_front)"
+        },
+        {
+          "name": "glide_foot_right_rear",
+          "subsystem": "table_frame",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0243,
+          "description": "Non-slip floor glide (right_rear)"
+        },
+        {
+          "name": "table_wipe_compliant_silicone_roller",
+          "subsystem": "wipe_web_cassette",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0156,
+          "description": "Soft Shore-30A compliant wiping roller carrying fresh continuous web"
+        },
+        {
+          "name": "table_wipe_roller_axle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0442,
+          "description": "Compliant wiping roller core axle"
+        }
+      ]
+    }
+  },
+  "cots_fastener_schedule": [
+    {
+      "item": "M6x40 carriage bolts + locknuts (birch/aluminum table frame)",
+      "qty_est": 32,
+      "cad_modeled": false
+    },
+    {
+      "item": "Flanged bronze sleeve bushings (8x12x10 mm, 4-bar & bolster pivots)",
+      "qty_est": 10,
+      "cad_modeled": false
+    },
+    {
+      "item": "Stainless cotter/circlip retaining rings (clevis pins)",
+      "qty_est": 12,
+      "cad_modeled": false
+    },
+    {
+      "item": "Extension return springs (foot pedal & ratchet anti-reverse pawl)",
+      "qty_est": 2,
+      "cad_modeled": false
+    },
+    {
+      "item": "608-2RS shielded bearings (conveyor roller axles)",
+      "qty_est": 8,
+      "cad_modeled": false
+    }
+  ],
+  "assembly_sequence": [
+    "1. Assemble birch/aluminum table frame, floor tie rail, flanged hollow conveyor bed platen, and under-table waste bin guides.",
+    "2. Press bronze flanged bushings into 4-bar stanchions, assemble DXF Grashof 4-bar linkage, and install heel-hinged foot pedal.",
+    "3. Couple foot pedal to crank pin A and rocker pin B to bolster bell-crank via machined forked clevis rod-ends and coaxial steel pins.",
+    "4. Mount hollow conveyor rollers in pillow-block caps, fit 16-tooth POM ratchet wheel + spring-loaded pawl, wipe-web cassette, and cam chute latch."
+  ],
+  "serviceability_notes": "Zero electronics / zero motors enable complete manual spray/wipe washdown and simple hand-tool maintenance."
+}

@@ -1,0 +1,174 @@
+{
+  "schema": "diaper-changing-machines/machine-profile/1",
+  "schema_version": 1,
+  "machine_id": "m02",
+  "code": "M02",
+  "display_name": "M02 Portable Clamshell ChangePod (3-Link Telescoping Track Arm)",
+  "short_name": "ChangePod",
+  "origin_class": "normalized_blender_concept",
+  "archetype": "portable_clamshell",
+  "archetype_label": "Portable Clamshell",
+  "summary": "Portable tabletop clamshell pod with slide-out head extension leaf, twin mechanical lid stays, and 3-link telescoping rear-track wipe-web arm.",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "provenance": {
+    "project_framing": "personal_hobby_and_learning_ai_assisted_concept_study",
+    "analysis_origin": "agent_run_cad_and_mujoco_simulation_pending_owner_review",
+    "source_config": "configs/m02.json",
+    "source_builder": "src/diaper_machines/machines/m02_changepod.py",
+    "source_readme": "machines/m02/README.md",
+    "evidence_ledger": "machines/m02/subsystem-evidence.json",
+    "open_source_toolchain": [
+      "CadQuery",
+      "Open CASCADE (OCP)",
+      "Shapely",
+      "SciPy",
+      "Trimesh",
+      "Manifold3D",
+      "ezdxf",
+      "CairoSVG",
+      "PrusaSlicer",
+      "MuJoCo 4.1.0"
+    ]
+  },
+  "supported_diaper_modes": [
+    "standard_tabbed",
+    "indexed_cassette"
+  ],
+  "diaper_mode_metrics": {
+    "standard_tabbed": {
+      "cad_validation_status": "pass",
+      "active_dof": 5,
+      "manual_dof": 2,
+      "joint_count": 5,
+      "actuator_count": 3,
+      "bom_part_count": 45,
+      "printable_part_count": 15,
+      "connectivity_components": 1,
+      "floor_clip_count": 0,
+      "stowed_footprint_mm": [
+        680.0,
+        462.2,
+        232.8
+      ],
+      "deployed_footprint_mm": [
+        815.0,
+        591.1,
+        596.6
+      ],
+      "total_estimated_mass_kg": 21.655,
+      "moving_mass_kg": 10.373,
+      "moving_mass_in_occupant_zone_kg": 0.463,
+      "min_moving_clearance_mm": 2.0,
+      "min_head_keepout_clearance_mm": 19.0,
+      "min_torso_keepout_clearance_mm": 20.0
+    },
+    "indexed_cassette": {
+      "cad_validation_status": "pass",
+      "active_dof": 4,
+      "manual_dof": 2,
+      "joint_count": 5,
+      "actuator_count": 3,
+      "bom_part_count": 44,
+      "printable_part_count": 14,
+      "connectivity_components": 1,
+      "floor_clip_count": 0,
+      "stowed_footprint_mm": [
+        680.0,
+        462.2,
+        232.8
+      ],
+      "deployed_footprint_mm": [
+        815.0,
+        591.1,
+        596.6
+      ],
+      "total_estimated_mass_kg": 21.677,
+      "moving_mass_kg": 10.395,
+      "moving_mass_in_occupant_zone_kg": 0.463,
+      "min_moving_clearance_mm": 2.0,
+      "min_head_keepout_clearance_mm": 19.0,
+      "min_torso_keepout_clearance_mm": 20.0
+    }
+  },
+  "safety_architecture": {
+    "power_loss_retraction_direction": "upward_spring_retract_away_from_occupant",
+    "power_loss_retract_joints": [
+      [
+        "arm_mast_z",
+        1
+      ],
+      [
+        "arm_yaw_hinge",
+        -1
+      ]
+    ],
+    "has_magnetic_breakaway": false,
+    "magnetic_breakaway_threshold_n": null,
+    "bladder_pressure_cap_kpa": null,
+    "has_spatial_tendons": false,
+    "passive_safety_features": [
+      "compact_portable_clamshell_stowed_envelope",
+      "twin_mechanical_locking_lid_stays",
+      "full_pad_reach_3link_telescoping_wipe_arm",
+      "zero_floor_clipping_tabletop_rubber_feet"
+    ],
+    "washdown_and_cassette_modularity": {
+      "tier": "medium",
+      "removable_wipe_web_cassette": true,
+      "seamless_washdown_bed": true,
+      "removable_sealed_waste_unit": false,
+      "notes": "Wipe-clean molded shell interior and compact wipe-web cartridge; telescoping arm channel needs periodic cleaning and external waste disposal."
+    }
+  },
+  "open_hardware_assumptions": {
+    "electronics_required": true,
+    "fabrication_complexity": "medium",
+    "key_open_hardware_components": [
+      "Thermoformed/printed clamshell housing with rear hinge",
+      "Slotted aluminum head extension leaf & twin lid stays",
+      "3-link telescoping rear-track arm with compact wipe roller"
+    ],
+    "unmeasured_hardware_dependencies": [
+      "Battery/power-cut thermal and actuator back-drive behavior",
+      "Clamshell latch endurance and telescoping arm backlash",
+      "Telescoping arm stall-current force cutoff repeatability on physical bench"
+    ]
+  },
+  "simulation_summary": {
+    "mjcf_compiled": true,
+    "mjcf_bom_mass_kg": 22.1451,
+    "mjcf_compiled_mass_kg": 22.1451,
+    "mjcf_visual_geom_count": 30,
+    "mjcf_collision_geom_count": 56,
+    "mjcf_max_collision_hull_verts": 64,
+    "mjcf_motors_off_settle_status": "pass",
+    "mjcf_audit_status": "pass",
+    "osmesa_keyframe_rendered": true,
+    "gauntlet_scope": "full_gauntlet_3_phantom_sizes",
+    "gauntlet_phantom_sizes_tested": [
+      "newborn_p05",
+      "nominal_12m",
+      "toddler_p95"
+    ],
+    "gauntlet_passed_runs": 3,
+    "gauntlet_total_runs": 3,
+    "gauntlet_passed_scenarios": 18,
+    "gauntlet_total_scenarios": 18,
+    "peak_simulated_phantom_contact_force_n": 0.0,
+    "peak_simulated_phantom_shear_force_n": 0.0,
+    "peak_simulated_bolster_force_n": 0.0,
+    "peak_simulated_pinch_opposing_force_n": 0.0,
+    "peak_simulated_intrusion_obstacle_force_n": 24.041,
+    "peak_simulated_post_trip_obstacle_force_n": 0.0,
+    "min_simulated_head_clearance_mm": 26.1,
+    "min_simulated_torso_clearance_mm": 32.0,
+    "power_loss_retraction_sim_verified": true,
+    "intrusion_fault_sim_verified": true
+  }
+}

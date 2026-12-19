@@ -1,0 +1,169 @@
+{
+  "schema": "diaper-changing-machines/machine-profile/1",
+  "schema_version": 1,
+  "machine_id": "m10",
+  "code": "M10",
+  "display_name": "M10 Modular 4-Arch Linear Pallet-Transfer Conveyor Tunnel",
+  "short_name": "Conveyor Tunnel",
+  "origin_class": "normalized_blender_concept",
+  "archetype": "linear_conveyor_tunnel",
+  "archetype_label": "Linear Conveyor Tunnel",
+  "summary": "Commercial modular 4-arch linear roller-bed pallet-transfer tunnel with dynamic keep-out tracking and fail-closed mechanical safety-gate + E-stop steel pallet stop blocker.",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "provenance": {
+    "project_framing": "personal_hobby_and_learning_ai_assisted_concept_study",
+    "analysis_origin": "agent_run_cad_and_mujoco_simulation_pending_owner_review",
+    "source_config": "configs/m10.json",
+    "source_builder": "src/diaper_machines/machines/m10_conveyor_tunnel.py",
+    "source_readme": "machines/m10/README.md",
+    "evidence_ledger": "machines/m10/subsystem-evidence.json",
+    "open_source_toolchain": [
+      "CadQuery",
+      "Open CASCADE (OCP)",
+      "Shapely",
+      "SciPy",
+      "Trimesh",
+      "Manifold3D",
+      "ezdxf",
+      "CairoSVG",
+      "PrusaSlicer",
+      "MuJoCo 4.1.0"
+    ]
+  },
+  "supported_diaper_modes": [
+    "standard_tabbed",
+    "indexed_cassette"
+  ],
+  "diaper_mode_metrics": {
+    "standard_tabbed": {
+      "cad_validation_status": "pass",
+      "active_dof": 5,
+      "manual_dof": 1,
+      "joint_count": 5,
+      "actuator_count": 2,
+      "bom_part_count": 138,
+      "printable_part_count": 31,
+      "connectivity_components": 1,
+      "floor_clip_count": 0,
+      "stowed_footprint_mm": [
+        3430.0,
+        1346.4,
+        1586.2
+      ],
+      "deployed_footprint_mm": [
+        3430.0,
+        1346.4,
+        1586.2
+      ],
+      "total_estimated_mass_kg": 159.309,
+      "moving_mass_kg": 16.254,
+      "moving_mass_in_occupant_zone_kg": 7.118,
+      "min_moving_clearance_mm": 3.6,
+      "min_head_keepout_clearance_mm": 21.0,
+      "min_torso_keepout_clearance_mm": 21.0
+    },
+    "indexed_cassette": {
+      "cad_validation_status": "pass",
+      "active_dof": 4,
+      "manual_dof": 1,
+      "joint_count": 5,
+      "actuator_count": 2,
+      "bom_part_count": 137,
+      "printable_part_count": 32,
+      "connectivity_components": 1,
+      "floor_clip_count": 0,
+      "stowed_footprint_mm": [
+        3430.0,
+        1346.4,
+        1586.2
+      ],
+      "deployed_footprint_mm": [
+        3430.0,
+        1346.4,
+        1586.2
+      ],
+      "total_estimated_mass_kg": 159.592,
+      "moving_mass_kg": 16.532,
+      "moving_mass_in_occupant_zone_kg": 7.396,
+      "min_moving_clearance_mm": 3.6,
+      "min_head_keepout_clearance_mm": 21.0,
+      "min_torso_keepout_clearance_mm": 21.0
+    }
+  },
+  "safety_architecture": {
+    "power_loss_retraction_direction": "upward_spring_retract_away_from_occupant",
+    "power_loss_retract_joints": [
+      [
+        "arch3_clean_z",
+        -1
+      ]
+    ],
+    "has_magnetic_breakaway": true,
+    "magnetic_breakaway_threshold_n": 12.0,
+    "bladder_pressure_cap_kpa": null,
+    "has_spatial_tendons": false,
+    "passive_safety_features": [
+      "physical_entry_gate_and_estop_mechanical_pallet_stop_blocker",
+      "magnetic_breakaway_collars_on_all_process_arches",
+      "front_perineal_service_lane_clears_rear_head_torso_during_transit"
+    ],
+    "washdown_and_cassette_modularity": {
+      "tier": "high",
+      "removable_wipe_web_cassette": true,
+      "seamless_washdown_bed": true,
+      "removable_sealed_waste_unit": true,
+      "notes": "Removable washdown cradle pallet, dedicated per-station service arches, quick-release wipe-web cartridge, and under-arch sealed twist-bagger pail."
+    }
+  },
+  "open_hardware_assumptions": {
+    "electronics_required": true,
+    "fabrication_complexity": "very_high",
+    "key_open_hardware_components": [
+      "Modular 4-arch aluminum frame & 17-roller linear transfer bed",
+      "Indexed washdown cradle pallet + front perineal plunge heads",
+      "Mechanical safety-gate & E-stop steel pallet stop blocker"
+    ],
+    "unmeasured_hardware_dependencies": [
+      "Conveyor pinch-roller guarding and hardwired safety-relay E-stop latency",
+      "Warm-mist thermostatic mixing valve drift and arch washdown drainage",
+      "Arch-3 wash-head magnetic breakaway collar pull-off repeatability on bench"
+    ]
+  },
+  "simulation_summary": {
+    "mjcf_compiled": true,
+    "mjcf_bom_mass_kg": 159.3087,
+    "mjcf_compiled_mass_kg": 159.3088,
+    "mjcf_visual_geom_count": 64,
+    "mjcf_collision_geom_count": 160,
+    "mjcf_max_collision_hull_verts": 64,
+    "mjcf_motors_off_settle_status": "pass",
+    "mjcf_audit_status": "pass",
+    "osmesa_keyframe_rendered": true,
+    "gauntlet_scope": "full_gauntlet_3_phantom_sizes",
+    "gauntlet_phantom_sizes_tested": [
+      "newborn_p05",
+      "nominal_12m",
+      "toddler_p95"
+    ],
+    "gauntlet_passed_runs": 3,
+    "gauntlet_total_runs": 3,
+    "gauntlet_passed_scenarios": 18,
+    "gauntlet_total_scenarios": 18,
+    "peak_simulated_phantom_contact_force_n": 0.0,
+    "peak_simulated_phantom_shear_force_n": 0.0,
+    "peak_simulated_bolster_force_n": 0.0,
+    "peak_simulated_pinch_opposing_force_n": 0.0,
+    "peak_simulated_intrusion_obstacle_force_n": 35.424,
+    "peak_simulated_post_trip_obstacle_force_n": 14.166,
+    "min_simulated_head_clearance_mm": 312.27,
+    "min_simulated_torso_clearance_mm": 213.37,
+    "power_loss_retraction_sim_verified": true,
+    "intrusion_fault_sim_verified": true
+  }
+}

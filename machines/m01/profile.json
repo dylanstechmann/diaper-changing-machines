@@ -1,0 +1,173 @@
+{
+  "schema": "diaper-changing-machines/machine-profile/1",
+  "schema_version": 1,
+  "machine_id": "m01",
+  "code": "M01",
+  "display_name": "M01 Full Normalized 3-DOF Gantry Changer",
+  "short_name": "Gantry-Changer",
+  "origin_class": "normalized_blender_concept",
+  "archetype": "overhead_gantry",
+  "archetype_label": "Overhead Gantry",
+  "summary": "Normalized full-bed 3-axis Cartesian gantry with base-mounted CoreXY motors, dual 16 mm X-bridge shafts, magnetic breakaway wrist, and quick-release wipe-web cartridge.",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "provenance": {
+    "project_framing": "personal_hobby_and_learning_ai_assisted_concept_study",
+    "analysis_origin": "agent_run_cad_and_mujoco_simulation_pending_owner_review",
+    "source_config": "configs/m01.json",
+    "source_builder": "src/diaper_machines/machines/m01_gantry_full.py",
+    "source_readme": "machines/m01/README.md",
+    "evidence_ledger": "machines/m01/subsystem-evidence.json",
+    "open_source_toolchain": [
+      "CadQuery",
+      "Open CASCADE (OCP)",
+      "Shapely",
+      "SciPy",
+      "Trimesh",
+      "Manifold3D",
+      "ezdxf",
+      "CairoSVG",
+      "PrusaSlicer",
+      "MuJoCo 4.1.0"
+    ]
+  },
+  "supported_diaper_modes": [
+    "standard_tabbed",
+    "indexed_cassette"
+  ],
+  "diaper_mode_metrics": {
+    "standard_tabbed": {
+      "cad_validation_status": "pass",
+      "active_dof": 5,
+      "manual_dof": 0,
+      "joint_count": 3,
+      "actuator_count": 3,
+      "bom_part_count": 124,
+      "printable_part_count": 31,
+      "connectivity_components": 1,
+      "floor_clip_count": 0,
+      "stowed_footprint_mm": [
+        1468.5,
+        641.0,
+        1686.5
+      ],
+      "deployed_footprint_mm": [
+        1468.5,
+        641.0,
+        1686.5
+      ],
+      "total_estimated_mass_kg": 68.326,
+      "moving_mass_kg": 7.643,
+      "moving_mass_in_occupant_zone_kg": 7.643,
+      "min_moving_clearance_mm": 2.0,
+      "min_head_keepout_clearance_mm": 20.0,
+      "min_torso_keepout_clearance_mm": 20.0
+    },
+    "indexed_cassette": {
+      "cad_validation_status": "pass",
+      "active_dof": 4,
+      "manual_dof": 0,
+      "joint_count": 3,
+      "actuator_count": 3,
+      "bom_part_count": 123,
+      "printable_part_count": 32,
+      "connectivity_components": 1,
+      "floor_clip_count": 0,
+      "stowed_footprint_mm": [
+        1468.5,
+        641.0,
+        1686.5
+      ],
+      "deployed_footprint_mm": [
+        1468.5,
+        641.0,
+        1686.5
+      ],
+      "total_estimated_mass_kg": 68.418,
+      "moving_mass_kg": 7.728,
+      "moving_mass_in_occupant_zone_kg": 7.728,
+      "min_moving_clearance_mm": 2.0,
+      "min_head_keepout_clearance_mm": 20.0,
+      "min_torso_keepout_clearance_mm": 20.0
+    }
+  },
+  "safety_architecture": {
+    "power_loss_retraction_direction": "upward_spring_retract_away_from_occupant",
+    "power_loss_retract_joints": [
+      [
+        "gantry_z",
+        -1
+      ]
+    ],
+    "has_magnetic_breakaway": true,
+    "magnetic_breakaway_threshold_n": 12.0,
+    "bladder_pressure_cap_kpa": null,
+    "has_spatial_tendons": false,
+    "passive_safety_features": [
+      "base_mounted_motors_low_overhead_mass",
+      "calibrated_magnetic_breakaway_tool_collar",
+      "upward_spring_retract_z_mast_hard_stops",
+      "pinch_guard_accordion_bellows",
+      "strict_head_torso_keepout_exclusion"
+    ],
+    "washdown_and_cassette_modularity": {
+      "tier": "medium",
+      "removable_wipe_web_cassette": true,
+      "seamless_washdown_bed": true,
+      "removable_sealed_waste_unit": true,
+      "notes": "Quick-release wipe-web cartridge, contoured PU foam washdown pad, and floor-grounded sealed waste chute; overhead gantry bridge requires manual wipe-down."
+    }
+  },
+  "open_hardware_assumptions": {
+    "electronics_required": true,
+    "fabrication_complexity": "medium",
+    "key_open_hardware_components": [
+      "3030 aluminum extrusion cabinet & gantry frame",
+      "16 mm hardened steel linear shafts + POM bushings",
+      "Printable PETG toolhead carriage & wipe-web cassette",
+      "Magnetic breakaway collar + spring-return Z-mast"
+    ],
+    "unmeasured_hardware_dependencies": [
+      "Magnetic breakaway trip-force repeatability under eccentric loads",
+      "Hardware E-stop stopping latency and motor drive cut-off",
+      "Thermostatic mixing valve drift and warm air-knife thermal limits",
+      "Perception/localization accuracy (no vision algorithm claimed)"
+    ]
+  },
+  "simulation_summary": {
+    "mjcf_compiled": true,
+    "mjcf_bom_mass_kg": 68.3255,
+    "mjcf_compiled_mass_kg": 68.3255,
+    "mjcf_visual_geom_count": 62,
+    "mjcf_collision_geom_count": 146,
+    "mjcf_max_collision_hull_verts": 64,
+    "mjcf_motors_off_settle_status": "pass",
+    "mjcf_audit_status": "pass",
+    "osmesa_keyframe_rendered": true,
+    "gauntlet_scope": "full_gauntlet_3_phantom_sizes",
+    "gauntlet_phantom_sizes_tested": [
+      "newborn_p05",
+      "nominal_12m",
+      "toddler_p95"
+    ],
+    "gauntlet_passed_runs": 3,
+    "gauntlet_total_runs": 3,
+    "gauntlet_passed_scenarios": 18,
+    "gauntlet_total_scenarios": 18,
+    "peak_simulated_phantom_contact_force_n": 0.0,
+    "peak_simulated_phantom_shear_force_n": 0.0,
+    "peak_simulated_bolster_force_n": 0.0,
+    "peak_simulated_pinch_opposing_force_n": 0.0,
+    "peak_simulated_intrusion_obstacle_force_n": 17.791,
+    "peak_simulated_post_trip_obstacle_force_n": 4.056,
+    "min_simulated_head_clearance_mm": 370.52,
+    "min_simulated_torso_clearance_mm": 264.01,
+    "power_loss_retraction_sim_verified": true,
+    "intrusion_fault_sim_verified": true
+  }
+}

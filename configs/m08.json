@@ -1,0 +1,22 @@
+{
+  "diaper_mode": "standard_tabbed",
+  "phantom_size": "nominal_12m",
+  "minimum_clearance_mm": 2.0,
+  "max_trajectory_samples": 36,
+  "table_length_mm": 1020.0,
+  "table_width_mm": 580.0,
+  "table_height_mm": 880.0,
+  "leg_size_mm": 44.0,
+  "belt_length_mm": 720.0,
+  "belt_width_mm": 390.0,
+  "roller_diameter_mm": 28.0,
+  "l1_ground_mm": 240.0,
+  "l2_crank_mm": 72.0,
+  "l3_coupler_mm": 205.0,
+  "l4_rocker_mm": 155.0,
+  "pedal_theta2_start_deg": 40.0,
+  "pedal_theta2_end_deg": 95.0,
+  "min_transmission_angle_deg": 40.0,
+  "thigh_tilt_max_deg": 18.0,
+  "crank_advance_deg": 120.0
+}

@@ -1,0 +1,111 @@
+name: Non-Humanoid Machines CAD, Ledger & MuJoCo Sim CI
+
+on:
+  pull_request:
+    paths:
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - 'configs/**'
+      - 'machines/**'
+      - 'docs/NON_HUMANOID_BENCHMARK.md'
+      - 'docs/HOME_FIT.md'
+      - 'docs/M11_BENCH_PROTOTYPE.md'
+      - 'docs/M14_BENCH_PROTOTYPE.md'
+      - 'docs/M05_BENCH_PROTOTYPE.md'
+      - 'src/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'web/index.html'
+      - 'web/gallery-manifest.json'
+      - '.github/workflows/machines-cad-sim.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - 'configs/**'
+      - 'machines/**'
+      - 'docs/NON_HUMANOID_BENCHMARK.md'
+      - 'docs/HOME_FIT.md'
+      - 'docs/M11_BENCH_PROTOTYPE.md'
+      - 'docs/M14_BENCH_PROTOTYPE.md'
+      - 'docs/M05_BENCH_PROTOTYPE.md'
+      - 'src/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'web/index.html'
+      - 'web/gallery-manifest.json'
+      - '.github/workflows/machines-cad-sim.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stdlib-unit-and-ledgers:
+    name: Stdlib Unit Tests, Evidence Ledgers & Benchmark Check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run zero-dependency stdlib unit tests
+        run: python3 -m unittest discover -s tests/unit -v
+      - name: Validate all 14 machine ledgers, sub-BOMs, Home-Fit, M11/M14/M05 bench packs, and benchmark parity (stdlib-only)
+        run: |
+          PYTHONPATH=src python3 -m diaper_machines.ledger --check
+          PYTHONPATH=src python3 -m diaper_machines.sub_bom --check
+          PYTHONPATH=src python3 -m diaper_machines.home_fit --check
+          PYTHONPATH=src python3 -m diaper_machines.bench_pack --check
+          PYTHONPATH=src python3 -m diaper_machines.benchmark.compare --check
+      - name: Run secrets-guard scan across tracked files
+        run: python3 .claude/skills/secrets-guard/scripts/scan_secrets.py --worktree
+
+  cad-geometry-and-mechanisms:
+    name: Parametric CAD, Mechanisms & Export-Gating Tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install native OpenGL, Cairo, and PrusaSlicer runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libgl1 libglu1-mesa libxrender1 libxi6 libcairo2 prusa-slicer
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Sync Python 3.12 CAD + geometry environment
+        run: uv sync --frozen --python 3.12 --extra cad --extra geom --extra dev
+      - name: Run CAD, mechanism synthesis, CLI, MCP, and fail-closed export tests
+        run: uv run --no-sync pytest tests/cad -v
+      - name: Verify diaper-cad benchmark --check CLI subcommand
+        run: uv run --no-sync diaper-cad benchmark --check
+
+  mujoco-sim-audit-and-gauntlets:
+    name: MuJoCo 4.1.0 Compilation, Audit, Studio & Fail-Safe Gauntlets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      MUJOCO_GL: osmesa
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install headless OSMesa, OpenGL, and Cairo runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libosmesa6 libgl1 libglu1-mesa libxrender1 libxi6 libcairo2
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Sync Python 3.12 CAD + geometry + MuJoCo environment
+        run: uv sync --frozen --python 3.12 --extra cad --extra geom --extra sim --extra dev
+      - name: Run MuJoCo compilation, atomic concurrency, audit, Studio, and 14-machine gauntlets
+        run: uv run --no-sync pytest tests/sim -v

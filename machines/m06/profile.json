@@ -1,0 +1,174 @@
+{
+  "schema": "diaper-changing-machines/machine-profile/1",
+  "schema_version": 1,
+  "machine_id": "m06",
+  "code": "M06",
+  "display_name": "M06 Portable Carry-On TravelSuitcase Changer",
+  "short_name": "TravelSuitcase",
+  "origin_class": "normalized_blender_concept",
+  "archetype": "portable_clamshell",
+  "archetype_label": "Portable Clamshell",
+  "summary": "IATA carry-on hard-shell suitcase (538 x 359 x 213 mm stowed) with four two-stage folding/telescoping legs, diagonal mechanical locking struts, slotted bed wings, and rear-channel assist arm.",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "provenance": {
+    "project_framing": "personal_hobby_and_learning_ai_assisted_concept_study",
+    "analysis_origin": "agent_run_cad_and_mujoco_simulation_pending_owner_review",
+    "source_config": "configs/m06.json",
+    "source_builder": "src/diaper_machines/machines/m06_travel_suitcase.py",
+    "source_readme": "machines/m06/README.md",
+    "evidence_ledger": "machines/m06/subsystem-evidence.json",
+    "open_source_toolchain": [
+      "CadQuery",
+      "Open CASCADE (OCP)",
+      "Shapely",
+      "SciPy",
+      "Trimesh",
+      "Manifold3D",
+      "ezdxf",
+      "CairoSVG",
+      "PrusaSlicer",
+      "MuJoCo 4.1.0"
+    ]
+  },
+  "supported_diaper_modes": [
+    "standard_tabbed",
+    "indexed_cassette"
+  ],
+  "diaper_mode_metrics": {
+    "standard_tabbed": {
+      "cad_validation_status": "pass",
+      "active_dof": 4,
+      "manual_dof": 3,
+      "joint_count": 4,
+      "actuator_count": 2,
+      "bom_part_count": 59,
+      "printable_part_count": 11,
+      "connectivity_components": 1,
+      "floor_clip_count": 0,
+      "stowed_footprint_mm": [
+        555.4,
+        359.4,
+        213.7
+      ],
+      "deployed_footprint_mm": [
+        790.0,
+        459.3,
+        1141.4
+      ],
+      "total_estimated_mass_kg": 12.216,
+      "moving_mass_kg": 12.216,
+      "moving_mass_in_occupant_zone_kg": 0.433,
+      "min_moving_clearance_mm": 2.1,
+      "min_head_keepout_clearance_mm": 19.0,
+      "min_torso_keepout_clearance_mm": 20.0
+    },
+    "indexed_cassette": {
+      "cad_validation_status": "pass",
+      "active_dof": 3,
+      "manual_dof": 3,
+      "joint_count": 4,
+      "actuator_count": 2,
+      "bom_part_count": 58,
+      "printable_part_count": 10,
+      "connectivity_components": 1,
+      "floor_clip_count": 0,
+      "stowed_footprint_mm": [
+        555.4,
+        359.4,
+        213.7
+      ],
+      "deployed_footprint_mm": [
+        790.0,
+        459.3,
+        1141.4
+      ],
+      "total_estimated_mass_kg": 12.235,
+      "moving_mass_kg": 12.235,
+      "moving_mass_in_occupant_zone_kg": 0.433,
+      "min_moving_clearance_mm": 2.1,
+      "min_head_keepout_clearance_mm": 19.0,
+      "min_torso_keepout_clearance_mm": 20.0
+    }
+  },
+  "safety_architecture": {
+    "power_loss_retraction_direction": "upward_spring_retract_away_from_occupant",
+    "power_loss_retract_joints": [
+      [
+        "arm_mast_z",
+        1
+      ],
+      [
+        "arm_yaw_hinge",
+        -1
+      ]
+    ],
+    "has_magnetic_breakaway": false,
+    "magnetic_breakaway_threshold_n": null,
+    "bladder_pressure_cap_kpa": null,
+    "has_spatial_tendons": false,
+    "passive_safety_features": [
+      "iata_carryon_stowed_envelope_le_560x360x230mm",
+      "zero_floor_clip_telescoping_legs_with_mechanical_locking_struts",
+      "twin_mechanical_clamshell_lid_stays",
+      "compact_low_mass_foldout_wipe_arm"
+    ],
+    "washdown_and_cassette_modularity": {
+      "tier": "medium",
+      "removable_wipe_web_cassette": true,
+      "seamless_washdown_bed": true,
+      "removable_sealed_waste_unit": false,
+      "notes": "Wipe-clean folding bed wings and compact wipe-web cartridge; external travel waste disposal bag required."
+    }
+  },
+  "open_hardware_assumptions": {
+    "electronics_required": true,
+    "fabrication_complexity": "medium",
+    "key_open_hardware_components": [
+      "Carry-on hard shell with exterior rear hinge & snap latches",
+      "Four 2-stage telescoping aluminum legs + diagonal locking struts",
+      "Slotted head/foot extension wings & corner rear-channel wipe arm"
+    ],
+    "unmeasured_hardware_dependencies": [
+      "Tipping stability and leg locking-strut load test under toddler wiggle",
+      "12V battery thermal protection and fold-arm stall force limit",
+      "Portable arm fold-hinge wear and stall-force cutoff repeatability on bench"
+    ]
+  },
+  "simulation_summary": {
+    "mjcf_compiled": true,
+    "mjcf_bom_mass_kg": 13.714,
+    "mjcf_compiled_mass_kg": 13.714,
+    "mjcf_visual_geom_count": 28,
+    "mjcf_collision_geom_count": 59,
+    "mjcf_max_collision_hull_verts": 64,
+    "mjcf_motors_off_settle_status": "pass",
+    "mjcf_audit_status": "pass",
+    "osmesa_keyframe_rendered": true,
+    "gauntlet_scope": "full_gauntlet_3_phantom_sizes",
+    "gauntlet_phantom_sizes_tested": [
+      "newborn_p05",
+      "nominal_12m",
+      "toddler_p95"
+    ],
+    "gauntlet_passed_runs": 3,
+    "gauntlet_total_runs": 3,
+    "gauntlet_passed_scenarios": 18,
+    "gauntlet_total_scenarios": 18,
+    "peak_simulated_phantom_contact_force_n": 0.0,
+    "peak_simulated_phantom_shear_force_n": 0.0,
+    "peak_simulated_bolster_force_n": 0.0,
+    "peak_simulated_pinch_opposing_force_n": 0.0,
+    "peak_simulated_intrusion_obstacle_force_n": 23.3,
+    "peak_simulated_post_trip_obstacle_force_n": 0.0,
+    "min_simulated_head_clearance_mm": 16.75,
+    "min_simulated_torso_clearance_mm": 34.55,
+    "power_loss_retraction_sim_verified": true,
+    "intrusion_fault_sim_verified": true
+  }
+}

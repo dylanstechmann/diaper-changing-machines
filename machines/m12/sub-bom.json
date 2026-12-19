@@ -1,0 +1,859 @@
+{
+  "schema": "diaper-changing-machines/machine-sub-bom/1",
+  "schema_version": 1,
+  "machine_id": "m12",
+  "code": "M12",
+  "display_name": "M12 Soft-Pneumatic Bladder Lifter + Base-Driven 5-Bar Parallel Frame",
+  "short_name": "Pneumatic Parallel Frame",
+  "archetype_label": "Soft-Pneumatic + 5-Bar",
+  "diaper_mode_reference": "standard_tabbed",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "cad_bom_totals": {
+    "part_count": 86,
+    "printable_part_count": 19,
+    "cots_modeled_part_count": 24,
+    "fabricated_part_count": 29,
+    "soft_consumable_part_count": 14,
+    "total_estimated_mass_kg": 49.691
+  },
+  "groups": {
+    "fabricated_structural": {
+      "part_count": 29,
+      "est_mass_kg": 37.606,
+      "parts": [
+        {
+          "name": "bed_drain_rim_foot",
+          "subsystem": "bed_and_bolsters",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0907,
+          "description": "Sealed wipe-clean end curb (foot)"
+        },
+        {
+          "name": "bed_drain_rim_front",
+          "subsystem": "bed_and_bolsters",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1698,
+          "description": "Sealed wipe-clean perimeter curb (front)"
+        },
+        {
+          "name": "bed_drain_rim_head",
+          "subsystem": "bed_and_bolsters",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0907,
+          "description": "Sealed wipe-clean end curb (head)"
+        },
+        {
+          "name": "bed_drain_rim_rear",
+          "subsystem": "bed_and_bolsters",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1698,
+          "description": "Sealed wipe-clean perimeter curb (rear)"
+        },
+        {
+          "name": "bed_structural_deck",
+          "subsystem": "bed_and_bolsters",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 8.1248,
+          "description": "Ribbed lightweight changing deck pan (840x460 mm nominal pad envelope)"
+        },
+        {
+          "name": "beam_bottom_cross_left",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.6117,
+          "description": "Pedestal bottom cross tube (left)"
+        },
+        {
+          "name": "beam_bottom_cross_right",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.6117,
+          "description": "Pedestal bottom cross tube (right)"
+        },
+        {
+          "name": "beam_bottom_long_front",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.0264,
+          "description": "Pedestal bottom longitudinal tube (front)"
+        },
+        {
+          "name": "beam_bottom_long_rear",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.0264,
+          "description": "Pedestal bottom longitudinal tube (rear)"
+        },
+        {
+          "name": "beam_top_cross_left",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.6117,
+          "description": "Pedestal top cross tube (left)"
+        },
+        {
+          "name": "beam_top_cross_right",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.6117,
+          "description": "Pedestal top cross tube (right)"
+        },
+        {
+          "name": "beam_top_long_front",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.0264,
+          "description": "Pedestal top longitudinal tube (front)"
+        },
+        {
+          "name": "beam_top_long_rear",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.0264,
+          "description": "Pedestal top longitudinal tube (rear)"
+        },
+        {
+          "name": "cabinet_top_subdeck",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 9.9147,
+          "description": "Pocketed lightweight pedestal top deck carrying bed, bladders, and rear 5-bar tower"
+        },
+        {
+          "name": "lower_actuator_shelf",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 4.1758,
+          "description": "Ribbed lower cabinet base plate anchoring motors, blower, and <5 kPa relief manifold"
+        },
+        {
+          "name": "post_left_front",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8626,
+          "description": "Pedestal corner post (left_front)"
+        },
+        {
+          "name": "post_left_rear",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8626,
+          "description": "Pedestal corner post (left_rear)"
+        },
+        {
+          "name": "post_right_front",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8626,
+          "description": "Pedestal corner post (right_front)"
+        },
+        {
+          "name": "post_right_rear",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8626,
+          "description": "Pedestal corner post (right_rear)"
+        },
+        {
+          "name": "m12_mag_follower_plate",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.3805,
+          "description": "Spring-biased diaper stack follower plate"
+        },
+        {
+          "name": "m12_mag_magazine_housing",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.4454,
+          "description": "Pre-spread diaper magazine housing (standard_tabbed)"
+        },
+        {
+          "name": "five_bar_distal_left",
+          "subsystem": "parallel_frame",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0765,
+          "description": "Lightweight 5-bar distal link (left, L=265 mm)"
+        },
+        {
+          "name": "five_bar_distal_right",
+          "subsystem": "parallel_frame",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0765,
+          "description": "Lightweight 5-bar distal link (right, L=265 mm)"
+        },
+        {
+          "name": "five_bar_proximal_left",
+          "subsystem": "parallel_frame",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0998,
+          "description": "Base-driven 5-bar proximal link (left, L=215 mm)"
+        },
+        {
+          "name": "five_bar_proximal_right",
+          "subsystem": "parallel_frame",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0998,
+          "description": "Base-driven 5-bar proximal link (right, L=215 mm)"
+        },
+        {
+          "name": "parallel_rear_tower_post_left",
+          "subsystem": "parallel_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.3584,
+          "description": "Rear 5-bar parallel vertical drive mast (left)"
+        },
+        {
+          "name": "parallel_rear_tower_post_right",
+          "subsystem": "parallel_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.3584,
+          "description": "Rear 5-bar parallel vertical drive mast (right)"
+        },
+        {
+          "name": "parallel_rear_tower_tie_beam",
+          "subsystem": "parallel_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.2447,
+          "description": "Rear 5-bar parallel structural tie bridge between drive masts"
+        },
+        {
+          "name": "m12_waste_sealed_waste_pail",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.7273,
+          "description": "Removable sealed soiled-diaper waste pail"
+        }
+      ]
+    },
+    "printable_petg_pom": {
+      "part_count": 19,
+      "est_mass_kg": 1.4,
+      "parts": [
+        {
+          "name": "m12_mag_escapement_shuttle",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0629,
+          "description": "Single-unit diaper escapement feed bar"
+        },
+        {
+          "name": "m12_mag_tab_retainer_finger_left",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0044,
+          "description": "Compliant friction retention lip for loose standard tabbed diapers (left)"
+        },
+        {
+          "name": "m12_mag_tab_retainer_finger_right",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0044,
+          "description": "Compliant friction retention lip for loose standard tabbed diapers (right)"
+        },
+        {
+          "name": "m12_waste_drop_chute_throat",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.7066,
+          "description": "Smooth baffled gravity drop chute throat"
+        },
+        {
+          "name": "m12_waste_rocker_clevis_front_a",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (front_a)"
+        },
+        {
+          "name": "m12_waste_rocker_clevis_front_b",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (front_b)"
+        },
+        {
+          "name": "m12_waste_rocker_clevis_rear_a",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (rear_a)"
+        },
+        {
+          "name": "m12_waste_rocker_clevis_rear_b",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (rear_b)"
+        },
+        {
+          "name": "m12_waste_tab_peel_rocker_front",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.021,
+          "description": "Compliant side tab-peeler rocker (front, angle=0.0 deg)"
+        },
+        {
+          "name": "m12_waste_tab_peel_rocker_rear",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.021,
+          "description": "Compliant side tab-peeler rocker (rear, angle=0.0 deg)"
+        },
+        {
+          "name": "m12_waste_twist_seal_liner_ring",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.4529,
+          "description": "Continuous tubular-liner twist-seal cassette ring"
+        },
+        {
+          "name": "relief_valve_calibrated_spring_cap",
+          "subsystem": "pneumatic_bladders",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0687,
+          "description": "Calibrated mechanical dead-weight / spring relief valve body with hex cap and vent port (<5 kPa)"
+        },
+        {
+          "name": "ultralight_breakaway_lower",
+          "subsystem": "ultra_light_head",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0032,
+          "description": "Ultra-lightweight POM magnetic breakaway lower seat collar"
+        },
+        {
+          "name": "ultralight_breakaway_upper",
+          "subsystem": "ultra_light_head",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0039,
+          "description": "Ultra-lightweight POM magnetic breakaway upper wrist collar"
+        },
+        {
+          "name": "ultralight_std_peel_finger_a",
+          "subsystem": "ultra_light_head",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0012,
+          "description": "Ultra-light compliant standard-tab peeler finger (a)"
+        },
+        {
+          "name": "ultralight_std_peel_finger_b",
+          "subsystem": "ultra_light_head",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0012,
+          "description": "Ultra-light compliant standard-tab peeler finger (b)"
+        },
+        {
+          "name": "ultralight_wipe_supply_spool",
+          "subsystem": "ultra_light_head",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0054,
+          "description": "Ultra-light hollow POM wipe-web supply micro-spool"
+        },
+        {
+          "name": "ultralight_wipe_takeup_spool",
+          "subsystem": "ultra_light_head",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0054,
+          "description": "Ultra-light hollow POM wipe-web takeup micro-spool"
+        },
+        {
+          "name": "ultralight_wipe_web_tray",
+          "subsystem": "ultra_light_head",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0282,
+          "description": "Thin-wall PETG ultra-light continuous wipe-web cartridge tray"
+        }
+      ]
+    },
+    "cots_hardware_and_drive": {
+      "part_count": 24,
+      "est_mass_kg": 8.434,
+      "parts": [
+        {
+          "name": "m12_mag_follower_spring",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.075,
+          "description": "Magazine follower compression spring envelope"
+        },
+        {
+          "name": "base_5bar_motor_left",
+          "subsystem": "parallel_drive_base",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.9671,
+          "description": "Base-mounted NEMA-23 5-bar parallel drive motor (left, anchored on lower shelf)"
+        },
+        {
+          "name": "base_5bar_motor_pulley_left",
+          "subsystem": "parallel_drive_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0354,
+          "description": "Flanged base drive timing pulley on NEMA-23 shaft (left)"
+        },
+        {
+          "name": "base_5bar_motor_pulley_right",
+          "subsystem": "parallel_drive_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0354,
+          "description": "Flanged base drive timing pulley on NEMA-23 shaft (right)"
+        },
+        {
+          "name": "base_5bar_motor_right",
+          "subsystem": "parallel_drive_base",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.9671,
+          "description": "Base-mounted NEMA-23 5-bar parallel drive motor (right, anchored on lower shelf)"
+        },
+        {
+          "name": "five_bar_elbow_pin_left",
+          "subsystem": "parallel_frame",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0118,
+          "description": "8 mm 5-bar elbow pivot pin (left)"
+        },
+        {
+          "name": "five_bar_elbow_pin_right",
+          "subsystem": "parallel_frame",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0182,
+          "description": "8 mm 5-bar elbow pivot pin (right)"
+        },
+        {
+          "name": "five_bar_tendon_cable_left",
+          "subsystem": "parallel_frame",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0155,
+          "description": "Tensioned remote tendon drive cable routing actuation from base (left)"
+        },
+        {
+          "name": "five_bar_tendon_cable_right",
+          "subsystem": "parallel_frame",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0155,
+          "description": "Tensioned remote tendon drive cable routing actuation from base (right)"
+        },
+        {
+          "name": "five_bar_wrist_hub_pin",
+          "subsystem": "parallel_frame",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0182,
+          "description": "5-bar common wrist pin with passive upward spring-return travel"
+        },
+        {
+          "name": "parallel_base_torque_shaft_left",
+          "subsystem": "parallel_frame",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.3237,
+          "description": "12 mm vertical drive shaft coupling base motor to 5-bar proximal arm (left)"
+        },
+        {
+          "name": "parallel_base_torque_shaft_right",
+          "subsystem": "parallel_frame",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.3237,
+          "description": "12 mm vertical drive shaft coupling base motor to 5-bar proximal arm (right)"
+        },
+        {
+          "name": "parallel_shoulder_bearing_housing_left",
+          "subsystem": "parallel_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0289,
+          "description": "Flanged shoulder bearing housing seated atop rear drive mast (left)"
+        },
+        {
+          "name": "parallel_shoulder_bearing_housing_right",
+          "subsystem": "parallel_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0289,
+          "description": "Flanged shoulder bearing housing seated atop rear drive mast (right)"
+        },
+        {
+          "name": "head_retract_hard_stop_collar",
+          "subsystem": "passive_safety",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0179,
+          "description": "Mechanical travel hard-stop collar"
+        },
+        {
+          "name": "head_retract_return_spring_env",
+          "subsystem": "passive_safety",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0442,
+          "description": "Passive power-loss return spring envelope"
+        },
+        {
+          "name": "m12_waste_odor_flap_hinge_pin",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.015,
+          "description": "Stainless hinge axle pinning odor-seal flap cleanly across chute walls"
+        },
+        {
+          "name": "m12_waste_odor_interlock_flap",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0722,
+          "description": "Mechanical odor-seal interlock flap (open=0.0 deg)"
+        },
+        {
+          "name": "m12_waste_rocker_pin_front",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0093,
+          "description": "6 mm tab-peeler rocker pivot pin (front)"
+        },
+        {
+          "name": "m12_waste_rocker_pin_rear",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0093,
+          "description": "6 mm tab-peeler rocker pivot pin (rear)"
+        },
+        {
+          "name": "mechanical_5kpa_relief_valve",
+          "subsystem": "pneumatic_bladders",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.5846,
+          "description": "Physical mechanical pressure-relief manifold capped at <= 4.5 kPa (unmeasured hardware)"
+        },
+        {
+          "name": "pneumatic_low_pressure_blower",
+          "subsystem": "pneumatic_bladders",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.7977,
+          "description": "Low-pressure centrifugal air blower envelope for soft silicone hip-lift bladders"
+        },
+        {
+          "name": "pneumatic_manifold_quick_connect",
+          "subsystem": "pneumatic_bladders",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0152,
+          "description": "Quick-disconnect pneumatic riser manifold coupler collar"
+        },
+        {
+          "name": "ultralight_breakaway_magnet_ring",
+          "subsystem": "ultra_light_head",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0046,
+          "description": "Calibrated micro magnetic breakaway ring (nominal 8 N assumption; unmeasured hardware)"
+        }
+      ]
+    },
+    "soft_contact_and_consumables": {
+      "part_count": 14,
+      "est_mass_kg": 2.251,
+      "parts": [
+        {
+          "name": "bed_containment_bolster_front",
+          "subsystem": "bed_and_bolsters",
+          "material": "pu_foam",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.3335,
+          "description": "Tapered soft side containment bolster (92 mm height, front)"
+        },
+        {
+          "name": "bed_containment_bolster_rear",
+          "subsystem": "bed_and_bolsters",
+          "material": "pu_foam",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.3335,
+          "description": "Tapered soft side containment bolster (92 mm height, rear)"
+        },
+        {
+          "name": "bed_elastomer_mattress",
+          "subsystem": "bed_and_bolsters",
+          "material": "pu_foam",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.7701,
+          "description": "Unclippable seamless washdown closed-cell PU foam changing mattress"
+        },
+        {
+          "name": "foot_left_front",
+          "subsystem": "chassis",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0441,
+          "description": "Anti-slip leveling foot (left_front)"
+        },
+        {
+          "name": "foot_left_rear",
+          "subsystem": "chassis",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0441,
+          "description": "Anti-slip leveling foot (left_rear)"
+        },
+        {
+          "name": "foot_right_front",
+          "subsystem": "chassis",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0441,
+          "description": "Anti-slip leveling foot (right_front)"
+        },
+        {
+          "name": "foot_right_rear",
+          "subsystem": "chassis",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0441,
+          "description": "Anti-slip leveling foot (right_rear)"
+        },
+        {
+          "name": "head_retract_elastomer_bumper",
+          "subsystem": "passive_safety",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0033,
+          "description": "End-of-stroke compliant elastomer bumper"
+        },
+        {
+          "name": "pneumatic_bladder_riser_tube",
+          "subsystem": "pneumatic_bladders",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1428,
+          "description": "Low-pressure pneumatic feed manifold tube rising to soft bladder chambers"
+        },
+        {
+          "name": "soft_pneumatic_hip_bladder_1",
+          "subsystem": "pneumatic_bladders",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1572,
+          "description": "Soft zero-rigid-joint silicone hip-lift bladder chamber #1 (lift=12.0 mm, <= 4.5 kPa)"
+        },
+        {
+          "name": "soft_pneumatic_hip_bladder_2",
+          "subsystem": "pneumatic_bladders",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1572,
+          "description": "Soft zero-rigid-joint silicone hip-lift bladder chamber #2 (lift=12.0 mm, <= 4.5 kPa)"
+        },
+        {
+          "name": "soft_pneumatic_hip_bladder_3",
+          "subsystem": "pneumatic_bladders",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1572,
+          "description": "Soft zero-rigid-joint silicone hip-lift bladder chamber #3 (lift=12.0 mm, <= 4.5 kPa)"
+        },
+        {
+          "name": "ultralight_foam_shroud",
+          "subsystem": "ultra_light_head",
+          "material": "pu_foam",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0141,
+          "description": "Soft closed-cell PU foam protective shroud encasing ultra-light head"
+        },
+        {
+          "name": "ultralight_silicone_wipe_roller",
+          "subsystem": "ultra_light_head",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0057,
+          "description": "Ultra-light hollow Shore-30A compliant wiping roller"
+        }
+      ]
+    }
+  },
+  "cots_fastener_schedule": [
+    {
+      "item": "M6x20 SHCS + frame gussets (chassis & rear actuator tower)",
+      "qty_est": 44,
+      "cad_modeled": false
+    },
+    {
+      "item": "608-2RS flanged bearings (5-bar shoulder, elbow & wrist joints)",
+      "qty_est": 10,
+      "cad_modeled": false
+    },
+    {
+      "item": "Stainless clevis pins + circlips (5-bar parallel clevis joints)",
+      "qty_est": 6,
+      "cad_modeled": false
+    },
+    {
+      "item": "12V centrifugal low-pressure blower + <=5.0 kPa brass relief valve",
+      "qty_est": 1,
+      "cad_modeled": false
+    },
+    {
+      "item": "Silicone tubing + barbed quick-disconnect manifold fittings",
+      "qty_est": 3,
+      "cad_modeled": false
+    }
+  ],
+  "assembly_sequence": [
+    "1. Assemble chassis frame, hollow rear actuator/blower pedestal, and pocketed structural bed deck.",
+    "2. Mount low-pressure blower scroll, mechanical <=5 kPa pressure-relief valve body, and 3-chamber Shore-30A silicone hip-lift bladders.",
+    "3. Install rear base-mounted NEMA shoulder motor brackets, flanged shaft couplers, and DXF 5-bar parallel links with clevis pins.",
+    "4. Attach ultra-light (<150 g B-Rep) foam-shrouded 8 N magnetic breakaway head, wipe-web cassette, and sealed under-bed waste bin."
+  ],
+  "serviceability_notes": "All motors sit behind the rear structural wall; silicone bladder pad wipes clean seamlessly and vents passively on power cut."
+}

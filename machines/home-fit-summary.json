@@ -1,0 +1,1364 @@
+{
+  "schema": "diaper-changing-machines/home-fit/1",
+  "schema_version": 1,
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "provenance": {
+    "project_framing": "personal_hobby_and_learning_ai_assisted_concept_study",
+    "cross_repo_sha_coupled": false,
+    "humanoid_snapshot_date_utc": "2026-12-15"
+  },
+  "gate_thresholds": {
+    "doorway_min_dim_limit_mm": 760.0,
+    "doorway_mid_dim_limit_mm": 1980.0,
+    "nursery_compact_area_m2": 0.5,
+    "nursery_standard_area_m2": 1.0,
+    "mass_tier_one_hand_kg": 15.0,
+    "mass_tier_single_person_kg": 23.0,
+    "mass_tier_two_person_kg": 55.0,
+    "mass_tier_rollable_furniture_kg": 80.0,
+    "overhead_mass_home_cap_kg": 0.75,
+    "home_bump_stability_min_n": 100.0,
+    "edge_lean_max_tilt_deg": 3.0
+  },
+  "track_summary": {
+    "tier_a_automated_home": [
+      "M02",
+      "M05",
+      "M11"
+    ],
+    "tier_a_zero_electronics_home": [
+      "M08",
+      "M14"
+    ],
+    "tier_b_conditional_home": [
+      "M01",
+      "M03",
+      "M06",
+      "M12"
+    ],
+    "tier_c_not_home_class": [
+      "M04",
+      "M07",
+      "M09",
+      "M10",
+      "M13"
+    ],
+    "doorway_pass_count": 9,
+    "single_person_carryable_count": 3,
+    "home_stability_tested_count": 11
+  },
+  "humanoid_analytical_snapshot": {
+    "schema": "diaper-changing-machines/humanoid-analytical-reference/1",
+    "schema_version": 1,
+    "snapshot_date_utc": "2026-12-15",
+    "reference_only": true,
+    "measured_in_this_repo": false,
+    "cross_repo_sha_coupled": false,
+    "status_boundary": {
+      "simulation_only": true,
+      "physical_operation_authorized": false,
+      "manufacturing_release": false,
+      "human_review_required": true,
+      "ordinary_task_benchmarks_accepted_as_proof": false
+    },
+    "provenance_note": "Dated read-only textual snapshot of sibling hobby repository humanoid-robotics (docs/anthro-01-model-audit.md, robots/anthro-01/model/anthro01_physics.xml, robots/anthro-01/archetypes.json, robots/anthro-01/subsystem-evidence.json, tools/anthro/laundry_handling_qp.py, tools/anthro/safety_harness_rig.py, and robots/pocket-pal/profile.json). Zero runtime imports, zero cross-repo SHA pins, and zero caregiving physics rollouts.",
+    "anthro_01": {
+      "model_engine": "MuJoCo 4.1.0",
+      "total_mass_kg": 84.265,
+      "body_count": 104,
+      "positive_mass_bodies": 96,
+      "joint_count": 123,
+      "dof_count": 128,
+      "muscle_actuator_count": 416,
+      "spatial_tendon_count": 424,
+      "equality_constraint_count": 51,
+      "sensor_count": 110,
+      "arm_segment_masses_kg": {
+        "humerus": 1.998,
+        "ulna": 1.105,
+        "radius": 0.234,
+        "hand_carpal_metacarpal_est": 0.5
+      },
+      "torso_mass_kg": 18.619,
+      "pelvis_mass_kg": 10.96,
+      "head_mass_kg": 2.126,
+      "standing_envelope_mm": [
+        600.0,
+        450.0,
+        1700.0
+      ],
+      "reach_envelope_mm": [
+        900.0,
+        850.0,
+        1700.0
+      ],
+      "battery_pack_wh_range": [
+        1200,
+        2400
+      ],
+      "payload_class_kg_range": [
+        6.0,
+        28.0
+      ],
+      "caregiving_profile_present": false,
+      "unresolved_blocking_gates": 15,
+      "blocking_gate_range": "BG-001..BG-015",
+      "protective_functions": {
+        "e_stop_latency": "unmeasured",
+        "safe_torque_off_passive_limp": "unmeasured",
+        "stopping_distance_and_time": "unmeasured",
+        "thermal_current_cutoffs": "unmeasured"
+      },
+      "textile_folding_lesson": "In humanoid-robotics Milestone 22 (laundry_handling_qp.py), folding a dry 0.18 kg 6x6 flexcomp cloth sheet with bare floating-base Anthro-01 hands relied on a passive 3D-printable 3-wing hinged folding board (0 motors) while still suspending the 84.26 kg biped under an overhead 3.60 m fall-arrest tether (SafetyHarnessRig, 0.28 m slack, 0.60 m pelvis arrest height) with elastomer_rubber non-marking soles."
+    },
+    "pocket_pal": {
+      "stage": "digital_concept",
+      "scope": "inert_farm_and_lab_totes_only",
+      "caregiving_profile_present": false,
+      "whole_body_simulation": "missing",
+      "balance_and_contact": "missing",
+      "measured_stopping": "missing",
+      "protective_functions": "missing",
+      "manufacturing_release": "missing"
+    }
+  },
+  "machines": [
+    {
+      "machine_id": "m01",
+      "code": "M01",
+      "short_name": "Gantry-Changer",
+      "archetype_label": "Overhead Gantry",
+      "home_track": "automated_home",
+      "home_tier": "Tier B",
+      "failed_tier_a_gates": [
+        "overhead_moving_mass_gt_0.75kg"
+      ],
+      "gates": {
+        "doorway_pass": true,
+        "stowed_min_dim_mm": 641.0,
+        "stowed_mid_dim_mm": 1468.5,
+        "stowed_footprint_mm": [
+          1468.5,
+          641.0,
+          1686.5
+        ],
+        "deployed_footprint_mm": [
+          1468.5,
+          641.0,
+          1686.5
+        ],
+        "deployed_area_m2": 0.941,
+        "area_tier": "standard_nursery_dresser_le_1.00m2",
+        "total_mass_kg": 68.326,
+        "mass_tier": "rollable_nursery_furniture_le_80kg",
+        "single_person_carryable": false,
+        "power_class": "standard_120v_household_outlet",
+        "household_power_ok": true,
+        "overhead_moving_mass_kg": 7.643,
+        "overhead_mass_pass": false,
+        "washdown_tier": "medium",
+        "removable_wipe_web_cassette": true,
+        "seamless_washdown_bed": true,
+        "removable_sealed_waste_unit": true,
+        "stability_pass": true,
+        "stability_summary": "tip=277 N, smooth_slide=292 N"
+      },
+      "operation": {
+        "active_dof_standard": 5,
+        "active_dof_indexed": 4,
+        "manual_dof": 0,
+        "hands_free_automation": true,
+        "electronics_required": true,
+        "power_loss_retraction": "upward_spring_retract_away_from_occupant",
+        "home_anchoring_feature": "gravity_anti_slip_feet"
+      },
+      "sub_bom_counts": {
+        "total_parts": 124,
+        "printable_parts": 33,
+        "soft_consumable_parts": 14
+      },
+      "home_stability_sim": {
+        "machine_id": "m01",
+        "stability_scope": "floating_base_home_sim",
+        "phantom_size": "toddler_p95",
+        "finite": true,
+        "loaded_total_mass_kg": 81.41,
+        "loaded_com_z_m": 0.7396,
+        "push_height_z_m": 0.9,
+        "support_span_x_m": 0.0,
+        "support_span_y_m": 0.0,
+        "analytic_smooth_slide_n": 319.45,
+        "analytic_min_tip_n": 177.47,
+        "slide_threshold_n": 291.8,
+        "weakest_slide_direction": "-X_rear",
+        "tip_threshold_n": 277.34,
+        "weakest_tip_direction": "+X_front",
+        "max_tilt_at_100n_bump_deg": 0.0,
+        "edge_lean_max_tilt_deg": 0.0,
+        "edge_lean_max_slide_mm": 0.0,
+        "edge_lean_pass": true,
+        "per_direction_slide_n": {
+          "+X_front": 362.11,
+          "-X_rear": 291.8,
+          "+Y_foot": 319.92,
+          "-Y_head": 319.92
+        },
+        "per_direction_tip_n": {
+          "+X_front": 277.34,
+          "-X_rear": 335.94,
+          "+Y_foot": 500.0,
+          "-Y_head": 500.0
+        }
+      }
+    },
+    {
+      "machine_id": "m02",
+      "code": "M02",
+      "short_name": "ChangePod",
+      "archetype_label": "Portable Clamshell",
+      "home_track": "automated_home",
+      "home_tier": "Tier A",
+      "failed_tier_a_gates": [],
+      "gates": {
+        "doorway_pass": true,
+        "stowed_min_dim_mm": 232.8,
+        "stowed_mid_dim_mm": 462.2,
+        "stowed_footprint_mm": [
+          680.0,
+          462.2,
+          232.8
+        ],
+        "deployed_footprint_mm": [
+          815.0,
+          591.1,
+          596.6
+        ],
+        "deployed_area_m2": 0.482,
+        "area_tier": "compact_tabletop_le_0.50m2",
+        "total_mass_kg": 21.655,
+        "mass_tier": "single_person_carry_le_23kg",
+        "single_person_carryable": true,
+        "power_class": "battery_12v_or_120v_outlet",
+        "household_power_ok": true,
+        "overhead_moving_mass_kg": 0.463,
+        "overhead_mass_pass": true,
+        "washdown_tier": "medium",
+        "removable_wipe_web_cassette": true,
+        "seamless_washdown_bed": true,
+        "removable_sealed_waste_unit": false,
+        "stability_pass": true,
+        "stability_summary": "tip=230 N, smooth_slide=120 N"
+      },
+      "operation": {
+        "active_dof_standard": 5,
+        "active_dof_indexed": 4,
+        "manual_dof": 2,
+        "hands_free_automation": false,
+        "electronics_required": true,
+        "power_loss_retraction": "upward_spring_retract_away_from_occupant",
+        "home_anchoring_feature": "gravity_anti_slip_feet"
+      },
+      "sub_bom_counts": {
+        "total_parts": 45,
+        "printable_parts": 15,
+        "soft_consumable_parts": 8
+      },
+      "home_stability_sim": {
+        "machine_id": "m02",
+        "stability_scope": "floating_base_home_sim",
+        "phantom_size": "toddler_p95",
+        "finite": true,
+        "loaded_total_mass_kg": 35.23,
+        "loaded_com_z_m": 0.1939,
+        "push_height_z_m": 0.18,
+        "support_span_x_m": 0.0,
+        "support_span_y_m": 0.0,
+        "analytic_smooth_slide_n": 138.24,
+        "analytic_min_tip_n": 384.01,
+        "slide_threshold_n": 119.53,
+        "weakest_slide_direction": "-X_rear",
+        "tip_threshold_n": 230.47,
+        "weakest_tip_direction": "-X_rear",
+        "max_tilt_at_100n_bump_deg": 0.001,
+        "edge_lean_max_tilt_deg": 0.0,
+        "edge_lean_max_slide_mm": 0.0,
+        "edge_lean_pass": true,
+        "per_direction_slide_n": {
+          "+X_front": 126.56,
+          "-X_rear": 119.53,
+          "+Y_foot": 130.08,
+          "-Y_head": 130.08
+        },
+        "per_direction_tip_n": {
+          "+X_front": 492.19,
+          "-X_rear": 230.47,
+          "+Y_foot": 500.0,
+          "-Y_head": 492.19
+        }
+      }
+    },
+    {
+      "machine_id": "m03",
+      "code": "M03",
+      "short_name": "RoboNanny Bench",
+      "archetype_label": "Dual Bench Arms",
+      "home_track": "automated_home",
+      "home_tier": "Tier B",
+      "failed_tier_a_gates": [
+        "overhead_moving_mass_gt_0.75kg",
+        "washdown_tier_low"
+      ],
+      "gates": {
+        "doorway_pass": true,
+        "stowed_min_dim_mm": 681.0,
+        "stowed_mid_dim_mm": 1224.0,
+        "stowed_footprint_mm": [
+          1224.0,
+          681.0,
+          1540.2
+        ],
+        "deployed_footprint_mm": [
+          1224.0,
+          681.0,
+          1540.2
+        ],
+        "deployed_area_m2": 0.834,
+        "area_tier": "standard_nursery_dresser_le_1.00m2",
+        "total_mass_kg": 56.493,
+        "mass_tier": "rollable_nursery_furniture_le_80kg",
+        "single_person_carryable": false,
+        "power_class": "standard_120v_household_outlet",
+        "household_power_ok": true,
+        "overhead_moving_mass_kg": 1.331,
+        "overhead_mass_pass": false,
+        "washdown_tier": "low",
+        "removable_wipe_web_cassette": true,
+        "seamless_washdown_bed": true,
+        "removable_sealed_waste_unit": true,
+        "stability_pass": true,
+        "stability_summary": "tip=273 N, smooth_slide=274 N"
+      },
+      "operation": {
+        "active_dof_standard": 10,
+        "active_dof_indexed": 8,
+        "manual_dof": 0,
+        "hands_free_automation": true,
+        "electronics_required": true,
+        "power_loss_retraction": "upward_spring_retract_away_from_occupant",
+        "home_anchoring_feature": "gravity_anti_slip_feet"
+      },
+      "sub_bom_counts": {
+        "total_parts": 90,
+        "printable_parts": 22,
+        "soft_consumable_parts": 7
+      },
+      "home_stability_sim": {
+        "machine_id": "m03",
+        "stability_scope": "floating_base_home_sim",
+        "phantom_size": "toddler_p95",
+        "finite": true,
+        "loaded_total_mass_kg": 69.578,
+        "loaded_com_z_m": 0.7513,
+        "push_height_z_m": 0.9,
+        "support_span_x_m": 0.0,
+        "support_span_y_m": 0.0,
+        "analytic_smooth_slide_n": 273.02,
+        "analytic_min_tip_n": 151.68,
+        "slide_threshold_n": 274.22,
+        "weakest_slide_direction": "+Y_foot",
+        "tip_threshold_n": 273.44,
+        "weakest_tip_direction": "+X_front",
+        "max_tilt_at_100n_bump_deg": 0.0,
+        "edge_lean_max_tilt_deg": 0.0,
+        "edge_lean_max_slide_mm": 0.0,
+        "edge_lean_pass": true,
+        "per_direction_slide_n": {
+          "+X_front": 344.53,
+          "-X_rear": 351.56,
+          "+Y_foot": 274.22,
+          "-Y_head": 274.22
+        },
+        "per_direction_tip_n": {
+          "+X_front": 273.44,
+          "-X_rear": 281.25,
+          "+Y_foot": 441.41,
+          "-Y_head": 500.0
+        }
+      }
+    },
+    {
+      "machine_id": "m04",
+      "code": "M04",
+      "short_name": "Diaper Carousel",
+      "archetype_label": "Geneva Rotary Indexer",
+      "home_track": "commercial_facility",
+      "home_tier": "Tier C",
+      "failed_tier_a_gates": [
+        "commercial_facility_architecture",
+        "doorway_width_gt_760mm",
+        "deployed_area_gt_1.00m2",
+        "requires_commercial_power",
+        "overhead_moving_mass_gt_0.75kg",
+        "bump_tip_stability_below_100n_or_not_home_class"
+      ],
+      "gates": {
+        "doorway_pass": false,
+        "stowed_min_dim_mm": 1584.0,
+        "stowed_mid_dim_mm": 2240.0,
+        "stowed_footprint_mm": [
+          2479.4,
+          2240.0,
+          1584.0
+        ],
+        "deployed_footprint_mm": [
+          2479.4,
+          2240.0,
+          1584.0
+        ],
+        "deployed_area_m2": 5.554,
+        "area_tier": "oversized_or_commercial_gt_1.00m2",
+        "total_mass_kg": 399.945,
+        "mass_tier": "commercial_freight_gt_80kg",
+        "single_person_carryable": false,
+        "power_class": "commercial_multi_bay_mains",
+        "household_power_ok": false,
+        "overhead_moving_mass_kg": 50.804,
+        "overhead_mass_pass": false,
+        "washdown_tier": "high",
+        "removable_wipe_web_cassette": true,
+        "seamless_washdown_bed": true,
+        "removable_sealed_waste_unit": true,
+        "stability_pass": false,
+        "stability_summary": "not_home_class"
+      },
+      "operation": {
+        "active_dof_standard": 5,
+        "active_dof_indexed": 4,
+        "manual_dof": 0,
+        "hands_free_automation": true,
+        "electronics_required": true,
+        "power_loss_retraction": "upward_spring_retract_away_from_occupant",
+        "home_anchoring_feature": "gravity_anti_slip_feet"
+      },
+      "sub_bom_counts": {
+        "total_parts": 131,
+        "printable_parts": 35,
+        "soft_consumable_parts": 15
+      },
+      "home_stability_sim": {
+        "machine_id": "m04",
+        "stability_scope": "not_home_class",
+        "phantom_size": null,
+        "finite": true,
+        "slide_threshold_n": null,
+        "tip_threshold_n": null,
+        "weakest_tip_direction": null,
+        "edge_lean_max_tilt_deg": null,
+        "edge_lean_pass": null,
+        "notes": "Commercial multi-bay/carousel/tunnel architecture outside residential home-stability scope."
+      }
+    },
+    {
+      "machine_id": "m05",
+      "code": "M05",
+      "short_name": "WallMount Foldaway",
+      "archetype_label": "Wall-Mount Foldaway",
+      "home_track": "automated_home",
+      "home_tier": "Tier A",
+      "failed_tier_a_gates": [],
+      "gates": {
+        "doorway_pass": true,
+        "stowed_min_dim_mm": 151.0,
+        "stowed_mid_dim_mm": 1080.0,
+        "stowed_footprint_mm": [
+          1080.0,
+          151.0,
+          1080.0
+        ],
+        "deployed_footprint_mm": [
+          1080.0,
+          642.0,
+          1080.0
+        ],
+        "deployed_area_m2": 0.693,
+        "area_tier": "standard_nursery_dresser_le_1.00m2",
+        "total_mass_kg": 44.431,
+        "mass_tier": "two_person_room_carry_le_55kg",
+        "single_person_carryable": false,
+        "power_class": "standard_120v_household_outlet",
+        "household_power_ok": true,
+        "overhead_moving_mass_kg": 0.713,
+        "overhead_mass_pass": true,
+        "washdown_tier": "medium",
+        "removable_wipe_web_cassette": true,
+        "seamless_washdown_bed": true,
+        "removable_sealed_waste_unit": false,
+        "stability_pass": true,
+        "stability_summary": "wall_stud_anchored (662 N shear, 233 N/bolt pull-out)"
+      },
+      "operation": {
+        "active_dof_standard": 4,
+        "active_dof_indexed": 3,
+        "manual_dof": 1,
+        "hands_free_automation": true,
+        "electronics_required": true,
+        "power_loss_retraction": "upward_spring_retract_away_from_occupant",
+        "home_anchoring_feature": "wall_stud_french_cleat_rails"
+      },
+      "sub_bom_counts": {
+        "total_parts": 69,
+        "printable_parts": 16,
+        "soft_consumable_parts": 5
+      },
+      "home_stability_sim": {
+        "machine_id": "m05",
+        "stability_scope": "wall_stud_french_cleat_sim",
+        "phantom_size": "toddler_p95",
+        "finite": true,
+        "loaded_total_mass_kg": 57.299,
+        "cleat_vertical_spacing_m": 0.817,
+        "total_vertical_shear_n": 662.1,
+        "analytic_vertical_shear_n": 662.1,
+        "shear_equilibrium_error_pct": 0.0,
+        "overturning_moment_nm": 359.73,
+        "upper_cleat_pullout_n": 465.31,
+        "per_upper_lag_bolt_pullout_n": 232.65,
+        "per_bolt_vertical_shear_n": 165.52,
+        "edge_lean_max_tilt_deg": 0.002,
+        "edge_lean_pass": true,
+        "slide_threshold_n": null,
+        "tip_threshold_n": null,
+        "weakest_tip_direction": "wall_stud_anchored",
+        "notes": "Wall-mounted Murphy cabinet suspended off floor on static wall-stud weld in MuJoCo under toddler_p95 + 100 N down / 50 N outward front-edge caregiver lean. Lag-bolt pull-out assumes 4 bolts across 2 studs (16 in OC); physical wall fastener strength remains unmeasured on hardware."
+      }
+    },
+    {
+      "machine_id": "m06",
+      "code": "M06",
+      "short_name": "TravelSuitcase",
+      "archetype_label": "Portable Clamshell",
+      "home_track": "automated_home",
+      "home_tier": "Tier B",
+      "failed_tier_a_gates": [
+        "bump_tip_stability_below_100n_or_not_home_class"
+      ],
+      "gates": {
+        "doorway_pass": true,
+        "stowed_min_dim_mm": 213.7,
+        "stowed_mid_dim_mm": 359.4,
+        "stowed_footprint_mm": [
+          555.4,
+          359.4,
+          213.7
+        ],
+        "deployed_footprint_mm": [
+          790.0,
+          459.3,
+          1141.4
+        ],
+        "deployed_area_m2": 0.363,
+        "area_tier": "compact_tabletop_le_0.50m2",
+        "total_mass_kg": 12.216,
+        "mass_tier": "one_hand_portable_le_15kg",
+        "single_person_carryable": true,
+        "power_class": "battery_12v_or_120v_outlet",
+        "household_power_ok": true,
+        "overhead_moving_mass_kg": 0.433,
+        "overhead_mass_pass": true,
+        "washdown_tier": "medium",
+        "removable_wipe_web_cassette": true,
+        "seamless_washdown_bed": true,
+        "removable_sealed_waste_unit": false,
+        "stability_pass": false,
+        "stability_summary": "tip=47 N, smooth_slide=84 N"
+      },
+      "operation": {
+        "active_dof_standard": 4,
+        "active_dof_indexed": 3,
+        "manual_dof": 3,
+        "hands_free_automation": false,
+        "electronics_required": true,
+        "power_loss_retraction": "upward_spring_retract_away_from_occupant",
+        "home_anchoring_feature": "gravity_anti_slip_feet"
+      },
+      "sub_bom_counts": {
+        "total_parts": 59,
+        "printable_parts": 11,
+        "soft_consumable_parts": 11
+      },
+      "home_stability_sim": {
+        "machine_id": "m06",
+        "stability_scope": "floating_base_home_sim",
+        "phantom_size": "toddler_p95",
+        "finite": true,
+        "loaded_total_mass_kg": 26.799,
+        "loaded_com_z_m": 0.812,
+        "push_height_z_m": 0.788,
+        "support_span_x_m": 0.0,
+        "support_span_y_m": 0.0,
+        "analytic_smooth_slide_n": 105.16,
+        "analytic_min_tip_n": 66.75,
+        "slide_threshold_n": 84.38,
+        "weakest_slide_direction": "-X_rear",
+        "tip_threshold_n": 46.88,
+        "weakest_tip_direction": "-X_rear",
+        "max_tilt_at_100n_bump_deg": 18.983,
+        "edge_lean_max_tilt_deg": 0.004,
+        "edge_lean_max_slide_mm": 0.01,
+        "edge_lean_pass": true,
+        "per_direction_slide_n": {
+          "+X_front": 105.47,
+          "-X_rear": 84.38,
+          "+Y_foot": 84.38,
+          "-Y_head": 84.38
+        },
+        "per_direction_tip_n": {
+          "+X_front": 62.5,
+          "-X_rear": 46.88,
+          "+Y_foot": 97.66,
+          "-Y_head": 78.12
+        }
+      }
+    },
+    {
+      "machine_id": "m07",
+      "code": "M07",
+      "short_name": "MultiBay Station",
+      "archetype_label": "Multi-Bay Facility",
+      "home_track": "commercial_facility",
+      "home_tier": "Tier C",
+      "failed_tier_a_gates": [
+        "commercial_facility_architecture",
+        "doorway_width_gt_760mm",
+        "deployed_area_gt_1.00m2",
+        "requires_commercial_power",
+        "overhead_moving_mass_gt_0.75kg",
+        "bump_tip_stability_below_100n_or_not_home_class"
+      ],
+      "gates": {
+        "doorway_pass": false,
+        "stowed_min_dim_mm": 940.0,
+        "stowed_mid_dim_mm": 1716.4,
+        "stowed_footprint_mm": [
+          3080.4,
+          940.0,
+          1716.4
+        ],
+        "deployed_footprint_mm": [
+          3080.4,
+          940.0,
+          1716.4
+        ],
+        "deployed_area_m2": 2.896,
+        "area_tier": "oversized_or_commercial_gt_1.00m2",
+        "total_mass_kg": 167.76,
+        "mass_tier": "commercial_freight_gt_80kg",
+        "single_person_carryable": false,
+        "power_class": "commercial_multi_bay_mains",
+        "household_power_ok": false,
+        "overhead_moving_mass_kg": 6.859,
+        "overhead_mass_pass": false,
+        "washdown_tier": "high",
+        "removable_wipe_web_cassette": true,
+        "seamless_washdown_bed": true,
+        "removable_sealed_waste_unit": true,
+        "stability_pass": false,
+        "stability_summary": "not_home_class"
+      },
+      "operation": {
+        "active_dof_standard": 4,
+        "active_dof_indexed": 3,
+        "manual_dof": 4,
+        "hands_free_automation": false,
+        "electronics_required": true,
+        "power_loss_retraction": "upward_spring_retract_away_from_occupant",
+        "home_anchoring_feature": "gravity_anti_slip_feet"
+      },
+      "sub_bom_counts": {
+        "total_parts": 122,
+        "printable_parts": 27,
+        "soft_consumable_parts": 15
+      },
+      "home_stability_sim": {
+        "machine_id": "m07",
+        "stability_scope": "not_home_class",
+        "phantom_size": null,
+        "finite": true,
+        "slide_threshold_n": null,
+        "tip_threshold_n": null,
+        "weakest_tip_direction": null,
+        "edge_lean_max_tilt_deg": null,
+        "edge_lean_pass": null,
+        "notes": "Commercial multi-bay/carousel/tunnel architecture outside residential home-stability scope."
+      }
+    },
+    {
+      "machine_id": "m08",
+      "code": "M08",
+      "short_name": "Semi-Auto Mechanical",
+      "archetype_label": "Zero-Electronics",
+      "home_track": "zero_electronics_home",
+      "home_tier": "Tier A",
+      "failed_tier_a_gates": [],
+      "gates": {
+        "doorway_pass": true,
+        "stowed_min_dim_mm": 744.2,
+        "stowed_mid_dim_mm": 1020.0,
+        "stowed_footprint_mm": [
+          1020.0,
+          744.2,
+          1090.2
+        ],
+        "deployed_footprint_mm": [
+          1020.0,
+          744.2,
+          1090.2
+        ],
+        "deployed_area_m2": 0.759,
+        "area_tier": "standard_nursery_dresser_le_1.00m2",
+        "total_mass_kg": 41.171,
+        "mass_tier": "two_person_room_carry_le_55kg",
+        "single_person_carryable": false,
+        "power_class": "none_zero_electronics",
+        "household_power_ok": true,
+        "overhead_moving_mass_kg": 0.0,
+        "overhead_mass_pass": true,
+        "washdown_tier": "high",
+        "removable_wipe_web_cassette": true,
+        "seamless_washdown_bed": true,
+        "removable_sealed_waste_unit": true,
+        "stability_pass": true,
+        "stability_summary": "tip=184 N, smooth_slide=186 N"
+      },
+      "operation": {
+        "active_dof_standard": 0,
+        "active_dof_indexed": 0,
+        "manual_dof": 3,
+        "hands_free_automation": false,
+        "electronics_required": false,
+        "power_loss_retraction": "passive_mechanical_spring_return_zero_motors",
+        "home_anchoring_feature": "gravity_anti_slip_feet"
+      },
+      "sub_bom_counts": {
+        "total_parts": 104,
+        "printable_parts": 28,
+        "soft_consumable_parts": 9
+      },
+      "home_stability_sim": {
+        "machine_id": "m08",
+        "stability_scope": "floating_base_home_sim",
+        "phantom_size": "toddler_p95",
+        "finite": true,
+        "loaded_total_mass_kg": 54.256,
+        "loaded_com_z_m": 0.7435,
+        "push_height_z_m": 0.917,
+        "support_span_x_m": 0.058,
+        "support_span_y_m": 0.128,
+        "analytic_smooth_slide_n": 212.9,
+        "analytic_min_tip_n": 23.22,
+        "slide_threshold_n": 186.33,
+        "weakest_slide_direction": "+X_front",
+        "tip_threshold_n": 183.59,
+        "weakest_tip_direction": "-X_rear",
+        "max_tilt_at_100n_bump_deg": 0.0,
+        "edge_lean_max_tilt_deg": 0.0,
+        "edge_lean_max_slide_mm": 0.0,
+        "edge_lean_pass": true,
+        "per_direction_slide_n": {
+          "+X_front": 186.33,
+          "-X_rear": 235.55,
+          "+Y_foot": 214.45,
+          "-Y_head": 214.45
+        },
+        "per_direction_tip_n": {
+          "+X_front": 222.66,
+          "-X_rear": 183.59,
+          "+Y_foot": 316.41,
+          "-Y_head": 289.06
+        }
+      }
+    },
+    {
+      "machine_id": "m09",
+      "code": "M09",
+      "short_name": "NeoPod Continuum",
+      "archetype_label": "Continuum Pod",
+      "home_track": "automated_home",
+      "home_tier": "Tier C",
+      "failed_tier_a_gates": [
+        "doorway_width_gt_760mm",
+        "deployed_area_gt_1.00m2",
+        "overhead_moving_mass_gt_0.75kg"
+      ],
+      "gates": {
+        "doorway_pass": false,
+        "stowed_min_dim_mm": 1068.0,
+        "stowed_mid_dim_mm": 1174.7,
+        "stowed_footprint_mm": [
+          1068.0,
+          1174.7,
+          1657.7
+        ],
+        "deployed_footprint_mm": [
+          1068.0,
+          1174.7,
+          1657.7
+        ],
+        "deployed_area_m2": 1.255,
+        "area_tier": "oversized_or_commercial_gt_1.00m2",
+        "total_mass_kg": 78.022,
+        "mass_tier": "rollable_nursery_furniture_le_80kg",
+        "single_person_carryable": false,
+        "power_class": "standard_120v_household_outlet",
+        "household_power_ok": true,
+        "overhead_moving_mass_kg": 11.975,
+        "overhead_mass_pass": false,
+        "washdown_tier": "medium",
+        "removable_wipe_web_cassette": true,
+        "seamless_washdown_bed": true,
+        "removable_sealed_waste_unit": true,
+        "stability_pass": true,
+        "stability_summary": "tip=500 N, smooth_slide=341 N"
+      },
+      "operation": {
+        "active_dof_standard": 6,
+        "active_dof_indexed": 4,
+        "manual_dof": 1,
+        "hands_free_automation": true,
+        "electronics_required": true,
+        "power_loss_retraction": "upward_canopy_gas_strut_and_outward_continuum_relax",
+        "home_anchoring_feature": "gravity_anti_slip_feet"
+      },
+      "sub_bom_counts": {
+        "total_parts": 113,
+        "printable_parts": 22,
+        "soft_consumable_parts": 13
+      },
+      "home_stability_sim": {
+        "machine_id": "m09",
+        "stability_scope": "floating_base_home_sim",
+        "phantom_size": "toddler_p95",
+        "finite": true,
+        "loaded_total_mass_kg": 91.107,
+        "loaded_com_z_m": 0.6304,
+        "push_height_z_m": 0.813,
+        "support_span_x_m": 0.0,
+        "support_span_y_m": 0.0,
+        "analytic_smooth_slide_n": 357.5,
+        "analytic_min_tip_n": 219.97,
+        "slide_threshold_n": 341.02,
+        "weakest_slide_direction": "-X_rear",
+        "tip_threshold_n": 500.0,
+        "weakest_tip_direction": "+X_front",
+        "max_tilt_at_100n_bump_deg": 0.0,
+        "edge_lean_max_tilt_deg": 0.0,
+        "edge_lean_max_slide_mm": 0.0,
+        "edge_lean_pass": true,
+        "per_direction_slide_n": {
+          "+X_front": 348.05,
+          "-X_rear": 341.02,
+          "+Y_foot": 355.08,
+          "-Y_head": 351.56
+        },
+        "per_direction_tip_n": {
+          "+X_front": 500.0,
+          "-X_rear": 500.0,
+          "+Y_foot": 500.0,
+          "-Y_head": 500.0
+        }
+      }
+    },
+    {
+      "machine_id": "m10",
+      "code": "M10",
+      "short_name": "Conveyor Tunnel",
+      "archetype_label": "Linear Conveyor Tunnel",
+      "home_track": "commercial_facility",
+      "home_tier": "Tier C",
+      "failed_tier_a_gates": [
+        "commercial_facility_architecture",
+        "doorway_width_gt_760mm",
+        "deployed_area_gt_1.00m2",
+        "requires_commercial_power",
+        "overhead_moving_mass_gt_0.75kg",
+        "bump_tip_stability_below_100n_or_not_home_class"
+      ],
+      "gates": {
+        "doorway_pass": false,
+        "stowed_min_dim_mm": 1346.4,
+        "stowed_mid_dim_mm": 1586.2,
+        "stowed_footprint_mm": [
+          3430.0,
+          1346.4,
+          1586.2
+        ],
+        "deployed_footprint_mm": [
+          3430.0,
+          1346.4,
+          1586.2
+        ],
+        "deployed_area_m2": 4.618,
+        "area_tier": "oversized_or_commercial_gt_1.00m2",
+        "total_mass_kg": 159.309,
+        "mass_tier": "commercial_freight_gt_80kg",
+        "single_person_carryable": false,
+        "power_class": "commercial_multi_bay_mains",
+        "household_power_ok": false,
+        "overhead_moving_mass_kg": 7.118,
+        "overhead_mass_pass": false,
+        "washdown_tier": "high",
+        "removable_wipe_web_cassette": true,
+        "seamless_washdown_bed": true,
+        "removable_sealed_waste_unit": true,
+        "stability_pass": false,
+        "stability_summary": "not_home_class"
+      },
+      "operation": {
+        "active_dof_standard": 5,
+        "active_dof_indexed": 4,
+        "manual_dof": 1,
+        "hands_free_automation": true,
+        "electronics_required": true,
+        "power_loss_retraction": "upward_spring_retract_away_from_occupant",
+        "home_anchoring_feature": "gravity_anti_slip_feet"
+      },
+      "sub_bom_counts": {
+        "total_parts": 138,
+        "printable_parts": 33,
+        "soft_consumable_parts": 11
+      },
+      "home_stability_sim": {
+        "machine_id": "m10",
+        "stability_scope": "not_home_class",
+        "phantom_size": null,
+        "finite": true,
+        "slide_threshold_n": null,
+        "tip_threshold_n": null,
+        "weakest_tip_direction": null,
+        "edge_lean_max_tilt_deg": null,
+        "edge_lean_pass": null,
+        "notes": "Commercial multi-bay/carousel/tunnel architecture outside residential home-stability scope."
+      }
+    },
+    {
+      "machine_id": "m11",
+      "code": "M11",
+      "short_name": "Under-Bed 3-Cassette Shuttle",
+      "archetype_label": "Clean-Sheet Flagship",
+      "home_track": "automated_home",
+      "home_tier": "Tier A",
+      "failed_tier_a_gates": [],
+      "gates": {
+        "doorway_pass": true,
+        "stowed_min_dim_mm": 679.5,
+        "stowed_mid_dim_mm": 968.0,
+        "stowed_footprint_mm": [
+          1301.0,
+          679.5,
+          968.0
+        ],
+        "deployed_footprint_mm": [
+          1301.0,
+          679.5,
+          968.0
+        ],
+        "deployed_area_m2": 0.884,
+        "area_tier": "standard_nursery_dresser_le_1.00m2",
+        "total_mass_kg": 65.934,
+        "mass_tier": "rollable_nursery_furniture_le_80kg",
+        "single_person_carryable": false,
+        "power_class": "standard_120v_household_outlet",
+        "household_power_ok": true,
+        "overhead_moving_mass_kg": 0.0,
+        "overhead_mass_pass": true,
+        "washdown_tier": "high",
+        "removable_wipe_web_cassette": true,
+        "seamless_washdown_bed": true,
+        "removable_sealed_waste_unit": true,
+        "stability_pass": true,
+        "stability_summary": "tip=277 N, smooth_slide=281 N (+ wall anti-tip brackets)"
+      },
+      "operation": {
+        "active_dof_standard": 5,
+        "active_dof_indexed": 4,
+        "manual_dof": 0,
+        "hands_free_automation": true,
+        "electronics_required": true,
+        "power_loss_retraction": "downward_away_from_occupant",
+        "home_anchoring_feature": "rear_astm_f2057_wall_antitip_brackets_and_tilt_wheels"
+      },
+      "sub_bom_counts": {
+        "total_parts": 151,
+        "printable_parts": 43,
+        "soft_consumable_parts": 15
+      },
+      "home_stability_sim": {
+        "machine_id": "m11",
+        "stability_scope": "floating_base_home_sim",
+        "phantom_size": "toddler_p95",
+        "finite": true,
+        "loaded_total_mass_kg": 79.019,
+        "loaded_com_z_m": 0.6021,
+        "push_height_z_m": 0.9,
+        "support_span_x_m": 0.0,
+        "support_span_y_m": 0.0,
+        "analytic_smooth_slide_n": 310.07,
+        "analytic_min_tip_n": 172.26,
+        "slide_threshold_n": 281.25,
+        "weakest_slide_direction": "+X_front",
+        "tip_threshold_n": 277.34,
+        "weakest_tip_direction": "-X_rear",
+        "max_tilt_at_100n_bump_deg": 0.0,
+        "edge_lean_max_tilt_deg": 0.0,
+        "edge_lean_max_slide_mm": 0.0,
+        "edge_lean_pass": true,
+        "per_direction_slide_n": {
+          "+X_front": 281.25,
+          "-X_rear": 330.47,
+          "+Y_foot": 312.89,
+          "-Y_head": 312.89
+        },
+        "per_direction_tip_n": {
+          "+X_front": 304.69,
+          "-X_rear": 277.34,
+          "+Y_foot": 500.0,
+          "-Y_head": 500.0
+        }
+      }
+    },
+    {
+      "machine_id": "m12",
+      "code": "M12",
+      "short_name": "Pneumatic Parallel Frame",
+      "archetype_label": "Soft-Pneumatic + 5-Bar",
+      "home_track": "automated_home",
+      "home_tier": "Tier B",
+      "failed_tier_a_gates": [
+        "overhead_moving_mass_gt_0.75kg"
+      ],
+      "gates": {
+        "doorway_pass": true,
+        "stowed_min_dim_mm": 681.0,
+        "stowed_mid_dim_mm": 1081.0,
+        "stowed_footprint_mm": [
+          1081.0,
+          681.0,
+          1256.4
+        ],
+        "deployed_footprint_mm": [
+          1081.0,
+          681.0,
+          1256.4
+        ],
+        "deployed_area_m2": 0.736,
+        "area_tier": "standard_nursery_dresser_le_1.00m2",
+        "total_mass_kg": 49.692,
+        "mass_tier": "two_person_room_carry_le_55kg",
+        "single_person_carryable": false,
+        "power_class": "standard_120v_household_outlet",
+        "household_power_ok": true,
+        "overhead_moving_mass_kg": 1.689,
+        "overhead_mass_pass": false,
+        "washdown_tier": "high",
+        "removable_wipe_web_cassette": true,
+        "seamless_washdown_bed": true,
+        "removable_sealed_waste_unit": true,
+        "stability_pass": true,
+        "stability_summary": "tip=230 N, smooth_slide=218 N"
+      },
+      "operation": {
+        "active_dof_standard": 4,
+        "active_dof_indexed": 3,
+        "manual_dof": 0,
+        "hands_free_automation": true,
+        "electronics_required": true,
+        "power_loss_retraction": "upward_spring_and_gravity_deflate_away_from_occupant",
+        "home_anchoring_feature": "gravity_anti_slip_feet"
+      },
+      "sub_bom_counts": {
+        "total_parts": 86,
+        "printable_parts": 19,
+        "soft_consumable_parts": 14
+      },
+      "home_stability_sim": {
+        "machine_id": "m12",
+        "stability_scope": "floating_base_home_sim",
+        "phantom_size": "toddler_p95",
+        "finite": true,
+        "loaded_total_mass_kg": 62.777,
+        "loaded_com_z_m": 0.6259,
+        "push_height_z_m": 0.9,
+        "support_span_x_m": 0.0,
+        "support_span_y_m": 0.0,
+        "analytic_smooth_slide_n": 246.34,
+        "analytic_min_tip_n": 136.85,
+        "slide_threshold_n": 217.97,
+        "weakest_slide_direction": "-X_rear",
+        "tip_threshold_n": 230.47,
+        "weakest_tip_direction": "-X_rear",
+        "max_tilt_at_100n_bump_deg": 0.0,
+        "edge_lean_max_tilt_deg": 0.0,
+        "edge_lean_max_slide_mm": 0.0,
+        "edge_lean_pass": true,
+        "per_direction_slide_n": {
+          "+X_front": 221.48,
+          "-X_rear": 217.97,
+          "+Y_foot": 249.61,
+          "-Y_head": 249.61
+        },
+        "per_direction_tip_n": {
+          "+X_front": 261.72,
+          "-X_rear": 230.47,
+          "+Y_foot": 382.81,
+          "-Y_head": 394.53
+        }
+      }
+    },
+    {
+      "machine_id": "m13",
+      "code": "M13",
+      "short_name": "Counterbalanced C-Arm",
+      "archetype_label": "2-DOF Orbital C-Arm",
+      "home_track": "automated_home",
+      "home_tier": "Tier C",
+      "failed_tier_a_gates": [
+        "doorway_width_gt_760mm",
+        "overhead_moving_mass_gt_0.75kg"
+      ],
+      "gates": {
+        "doorway_pass": false,
+        "stowed_min_dim_mm": 933.8,
+        "stowed_mid_dim_mm": 1041.0,
+        "stowed_footprint_mm": [
+          1041.0,
+          933.8,
+          1300.2
+        ],
+        "deployed_footprint_mm": [
+          1041.0,
+          933.8,
+          1300.2
+        ],
+        "deployed_area_m2": 0.972,
+        "area_tier": "standard_nursery_dresser_le_1.00m2",
+        "total_mass_kg": 67.301,
+        "mass_tier": "rollable_nursery_furniture_le_80kg",
+        "single_person_carryable": false,
+        "power_class": "standard_120v_household_outlet",
+        "household_power_ok": true,
+        "overhead_moving_mass_kg": 4.446,
+        "overhead_mass_pass": false,
+        "washdown_tier": "high",
+        "removable_wipe_web_cassette": true,
+        "seamless_washdown_bed": true,
+        "removable_sealed_waste_unit": true,
+        "stability_pass": true,
+        "stability_summary": "tip=402 N, smooth_slide=278 N"
+      },
+      "operation": {
+        "active_dof_standard": 3,
+        "active_dof_indexed": 2,
+        "manual_dof": 0,
+        "hands_free_automation": true,
+        "electronics_required": true,
+        "power_loss_retraction": "rear_counterweight_detent_away_from_occupant",
+        "home_anchoring_feature": "gravity_anti_slip_feet"
+      },
+      "sub_bom_counts": {
+        "total_parts": 96,
+        "printable_parts": 26,
+        "soft_consumable_parts": 11
+      },
+      "home_stability_sim": {
+        "machine_id": "m13",
+        "stability_scope": "floating_base_home_sim",
+        "phantom_size": "toddler_p95",
+        "finite": true,
+        "loaded_total_mass_kg": 80.386,
+        "loaded_com_z_m": 0.6005,
+        "push_height_z_m": 0.9,
+        "support_span_x_m": 0.0,
+        "support_span_y_m": 0.0,
+        "analytic_smooth_slide_n": 315.43,
+        "analytic_min_tip_n": 175.24,
+        "slide_threshold_n": 277.73,
+        "weakest_slide_direction": "+Y_foot",
+        "tip_threshold_n": 402.34,
+        "weakest_tip_direction": "-X_rear",
+        "max_tilt_at_100n_bump_deg": 0.0,
+        "edge_lean_max_tilt_deg": 0.0,
+        "edge_lean_max_slide_mm": 0.0,
+        "edge_lean_pass": true,
+        "per_direction_slide_n": {
+          "+X_front": 309.38,
+          "-X_rear": 305.86,
+          "+Y_foot": 277.73,
+          "-Y_head": 295.31
+        },
+        "per_direction_tip_n": {
+          "+X_front": 433.59,
+          "-X_rear": 402.34,
+          "+Y_foot": 437.5,
+          "-Y_head": 500.0
+        }
+      }
+    },
+    {
+      "machine_id": "m14",
+      "code": "M14",
+      "short_name": "Mechanical Assist Cradle",
+      "archetype_label": "Zero-Electronics",
+      "home_track": "zero_electronics_home",
+      "home_tier": "Tier A",
+      "failed_tier_a_gates": [],
+      "gates": {
+        "doorway_pass": true,
+        "stowed_min_dim_mm": 336.0,
+        "stowed_mid_dim_mm": 527.6,
+        "stowed_footprint_mm": [
+          1029.0,
+          527.6,
+          336.0
+        ],
+        "deployed_footprint_mm": [
+          1029.0,
+          527.6,
+          336.0
+        ],
+        "deployed_area_m2": 0.543,
+        "area_tier": "standard_nursery_dresser_le_1.00m2",
+        "total_mass_kg": 19.721,
+        "mass_tier": "single_person_carry_le_23kg",
+        "single_person_carryable": true,
+        "power_class": "none_zero_electronics",
+        "household_power_ok": true,
+        "overhead_moving_mass_kg": 0.0,
+        "overhead_mass_pass": true,
+        "washdown_tier": "high",
+        "removable_wipe_web_cassette": true,
+        "seamless_washdown_bed": true,
+        "removable_sealed_waste_unit": true,
+        "stability_pass": true,
+        "stability_summary": "tip=273 N, smooth_slide=130 N (+ dresser C-clamps)"
+      },
+      "operation": {
+        "active_dof_standard": 0,
+        "active_dof_indexed": 0,
+        "manual_dof": 3,
+        "hands_free_automation": false,
+        "electronics_required": false,
+        "power_loss_retraction": "passive_mechanical_spring_return_zero_motors",
+        "home_anchoring_feature": "rear_dresser_edge_retention_c_clamps"
+      },
+      "sub_bom_counts": {
+        "total_parts": 85,
+        "printable_parts": 26,
+        "soft_consumable_parts": 15
+      },
+      "home_stability_sim": {
+        "machine_id": "m14",
+        "stability_scope": "floating_base_home_sim",
+        "phantom_size": "toddler_p95",
+        "finite": true,
+        "loaded_total_mass_kg": 32.806,
+        "loaded_com_z_m": 0.2142,
+        "push_height_z_m": 0.268,
+        "support_span_x_m": 0.224,
+        "support_span_y_m": 0.589,
+        "analytic_smooth_slide_n": 128.73,
+        "analytic_min_tip_n": 48.03,
+        "slide_threshold_n": 130.08,
+        "weakest_slide_direction": "+X_front",
+        "tip_threshold_n": 273.44,
+        "weakest_tip_direction": "+X_front",
+        "max_tilt_at_100n_bump_deg": 0.0,
+        "edge_lean_max_tilt_deg": 0.0,
+        "edge_lean_max_slide_mm": 0.0,
+        "edge_lean_pass": true,
+        "per_direction_slide_n": {
+          "+X_front": 130.08,
+          "-X_rear": 130.08,
+          "+Y_foot": 130.08,
+          "-Y_head": 130.08
+        },
+        "per_direction_tip_n": {
+          "+X_front": 273.44,
+          "-X_rear": 328.12,
+          "+Y_foot": 500.0,
+          "-Y_head": 500.0
+        }
+      }
+    }
+  ],
+  "humanoid_reference_rows": [
+    {
+      "reference_id": "bare_humanoid",
+      "code": "REF-H1",
+      "short_name": "Bare Humanoid (Anthro-01 / Pocket Pal Class)",
+      "home_track": "humanoid_reference",
+      "home_tier": "Tier C",
+      "reference_only": true,
+      "measured_in_this_repo": false,
+      "cross_repo_sha_coupled": false,
+      "status_boundary": {
+        "simulation_only": true,
+        "physical_operation_authorized": false,
+        "manufacturing_release": false,
+        "human_review_required": true,
+        "ordinary_task_benchmarks_accepted_as_proof": false
+      },
+      "failed_tier_a_gates": [
+        "overhead_moving_mass_gt_0.75kg",
+        "washdown_tier_low",
+        "no_caregiving_profile_or_home_stability_proof",
+        "15_unresolved_blocking_gates_BG001_BG015"
+      ],
+      "summary_metrics": {
+        "total_mass_kg": 84.265,
+        "overhead_arm_pair_mass_kg": 7.68,
+        "active_dof": 128,
+        "actuators": 416,
+        "power_class": "battery_1200_2400wh_charging_dock",
+        "washdown_tier": "low",
+        "stability_note": "Inverted-pendulum bipedal balance; Milestone 22 dry textile sim required overhead 3.60 m SafetyHarnessRig fall-arrest tether."
+      }
+    },
+    {
+      "reference_id": "humanoid_plus_m14_fixture",
+      "code": "REF-H2",
+      "short_name": "Humanoid + M14 Passive Cradle Fixture",
+      "home_track": "humanoid_reference",
+      "home_tier": "Tier C",
+      "reference_only": true,
+      "measured_in_this_repo": false,
+      "cross_repo_sha_coupled": false,
+      "status_boundary": {
+        "simulation_only": true,
+        "physical_operation_authorized": false,
+        "manufacturing_release": false,
+        "human_review_required": true,
+        "ordinary_task_benchmarks_accepted_as_proof": false
+      },
+      "failed_tier_a_gates": [
+        "overhead_moving_mass_gt_0.75kg",
+        "no_caregiving_profile_or_home_stability_proof",
+        "15_unresolved_blocking_gates_BG001_BG015"
+      ],
+      "summary_metrics": {
+        "total_mass_kg": 103.986,
+        "overhead_arm_pair_mass_kg": 7.68,
+        "active_dof": 128,
+        "actuators": 416,
+        "power_class": "humanoid_dock_plus_zero_power_m14 (19.72 kg)",
+        "washdown_tier": "medium",
+        "stability_note": "M14 cradle passes home bump/lean checks (tip 273 N + dresser clamps), but bipedal humanoid beside dresser still lacks passive safe retraction."
+      }
+    }
+  ]
+}
