@@ -47,24 +47,24 @@
       "manual_dof": 3,
       "joint_count": 4,
       "actuator_count": 2,
-      "bom_part_count": 59,
+      "bom_part_count": 75,
       "printable_part_count": 11,
       "connectivity_components": 1,
       "floor_clip_count": 0,
       "stowed_footprint_mm": [
         555.4,
         359.4,
-        213.7
+        217.4
       ],
       "deployed_footprint_mm": [
-        790.0,
-        459.3,
-        1141.4
+        793.7,
+        784.4,
+        1126.6
       ],
-      "total_estimated_mass_kg": 12.216,
-      "moving_mass_kg": 12.216,
+      "total_estimated_mass_kg": 12.436,
+      "moving_mass_kg": 12.436,
       "moving_mass_in_occupant_zone_kg": 0.433,
-      "min_moving_clearance_mm": 2.1,
+      "min_moving_clearance_mm": 2.21,
       "min_head_keepout_clearance_mm": 19.0,
       "min_torso_keepout_clearance_mm": 20.0
     },
@@ -74,24 +74,24 @@
       "manual_dof": 3,
       "joint_count": 4,
       "actuator_count": 2,
-      "bom_part_count": 58,
+      "bom_part_count": 74,
       "printable_part_count": 10,
       "connectivity_components": 1,
       "floor_clip_count": 0,
       "stowed_footprint_mm": [
         555.4,
         359.4,
-        213.7
+        217.4
       ],
       "deployed_footprint_mm": [
-        790.0,
-        459.3,
-        1141.4
+        793.7,
+        784.4,
+        1126.6
       ],
-      "total_estimated_mass_kg": 12.235,
-      "moving_mass_kg": 12.235,
+      "total_estimated_mass_kg": 12.454,
+      "moving_mass_kg": 12.454,
       "moving_mass_in_occupant_zone_kg": 0.433,
-      "min_moving_clearance_mm": 2.1,
+      "min_moving_clearance_mm": 2.21,
       "min_head_keepout_clearance_mm": 19.0,
       "min_torso_keepout_clearance_mm": 20.0
     }
@@ -114,7 +114,7 @@
     "has_spatial_tendons": false,
     "passive_safety_features": [
       "iata_carryon_stowed_envelope_le_560x360x230mm",
-      "zero_floor_clip_telescoping_legs_with_mechanical_locking_struts",
+      "splayed_telescoping_legs_with_foldout_y_stabilizer_outriggers",
       "twin_mechanical_clamshell_lid_stays",
       "compact_low_mass_foldout_wipe_arm"
     ],
@@ -142,10 +142,10 @@
   },
   "simulation_summary": {
     "mjcf_compiled": true,
-    "mjcf_bom_mass_kg": 13.714,
-    "mjcf_compiled_mass_kg": 13.714,
-    "mjcf_visual_geom_count": 28,
-    "mjcf_collision_geom_count": 59,
+    "mjcf_bom_mass_kg": 13.9553,
+    "mjcf_compiled_mass_kg": 13.9553,
+    "mjcf_visual_geom_count": 29,
+    "mjcf_collision_geom_count": 75,
     "mjcf_max_collision_hull_verts": 64,
     "mjcf_motors_off_settle_status": "pass",
     "mjcf_audit_status": "pass",
@@ -164,7 +164,7 @@
     "peak_simulated_phantom_shear_force_n": 0.0,
     "peak_simulated_bolster_force_n": 0.0,
     "peak_simulated_pinch_opposing_force_n": 0.0,
-    "peak_simulated_intrusion_obstacle_force_n": 23.3,
+    "peak_simulated_intrusion_obstacle_force_n": 22.963,
     "peak_simulated_post_trip_obstacle_force_n": 0.0,
     "min_simulated_head_clearance_mm": 16.75,
     "min_simulated_torso_clearance_mm": 34.55,

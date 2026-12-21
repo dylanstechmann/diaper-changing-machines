@@ -105,9 +105,11 @@ class StdlibHomeFitAndHumanoidReferenceTests(unittest.TestCase):
         self.assertEqual(by_id["m05"]["home_stability_sim"]["stability_scope"], "wall_stud_french_cleat_sim")
         self.assertLessEqual(by_id["m05"]["home_stability_sim"]["shear_equilibrium_error_pct"], 2.0)
 
-        # 5. M06 narrow folding stance honestly flagged below 100 N tip threshold (Tier B)
-        self.assertEqual(by_id["m06"]["home_tier"], "Tier B")
-        self.assertLess(by_id["m06"]["home_stability_sim"]["tip_threshold_n"], 100.0)
+        # 5. M06 splayed legs + fold-out telescoping outriggers lift tip margin >= 100 N into Tier A while keeping <= 15 kg IATA carry-on
+        self.assertEqual(by_id["m06"]["home_tier"], "Tier A")
+        self.assertGreaterEqual(by_id["m06"]["home_stability_sim"]["tip_threshold_n"], 100.0)
+        self.assertLessEqual(by_id["m06"]["gates"]["total_mass_kg"], 15.0)
+        self.assertTrue(by_id["m06"]["gates"]["doorway_pass"])
 
         # 6. Commercial machines stay Tier C / not_home_class
         for cid in ("m04", "m07", "m10"):

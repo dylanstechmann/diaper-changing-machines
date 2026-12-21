@@ -67,6 +67,7 @@ COMMERCIAL_MACHINE_IDS: frozenset[str] = frozenset({"m04", "m07", "m10"})
 BATTERY_CAPABLE_IDS: frozenset[str] = frozenset({"m02", "m06"})
 ANTITIP_OR_CLAMP_EQUIPPED_IDS: dict[str, str] = {
     "m05": "wall_stud_french_cleat_rails",
+    "m06": "splayed_legs_and_foldout_telescoping_outriggers",
     "m11": "rear_astm_f2057_wall_antitip_brackets_and_tilt_wheels",
     "m14": "rear_dresser_edge_retention_c_clamps",
 }
@@ -150,6 +151,8 @@ def _evaluate_stability_pass(mid: str, stab: dict[str, Any]) -> tuple[bool, str]
             note = f"tip={tip_n:.0f} N, smooth_slide={slide_n:.0f} N (+ dresser C-clamps)"
         elif mid == "m11":
             note = f"tip={tip_n:.0f} N, smooth_slide={slide_n:.0f} N (+ wall anti-tip brackets)"
+        elif mid == "m06":
+            note = f"tip={tip_n:.0f} N, smooth_slide={slide_n:.0f} N (+ splayed legs & fold-out outriggers)"
         else:
             note = f"tip={tip_n:.0f} N, smooth_slide={slide_n:.0f} N"
         return passes, note
@@ -530,7 +533,7 @@ def render_home_fit_markdown(summary: dict[str, Any]) -> str:
         "## 2. Published Home-Fit Gate Rules (Zero Hidden Weights)",
         "",
         f"- **Tier A (Home-Ready Candidate — Simulation Only):** Doorway PASS (`d_min <= {th['doorway_min_dim_limit_mm']:.0f} mm`), deployed area `<= {th['nursery_standard_area_m2']:.2f} m^2`, household power compatible, overhead moving mass `<= {th['overhead_mass_home_cap_kg']:.2f} kg`, washdown `medium/high`, and dynamic MuJoCo bump/tip stability PASS (`tip >= {th['home_bump_stability_min_n']:.0f} N` and caregiver edge-lean tilt `< {th['edge_lean_max_tilt_deg']:.1f} deg`, or wall-stud anchored).",
-        "- **Tier B (Conditional Home Fit):** Passes doorway and household power, but carries one or more explicit trade-offs (e.g., overhead moving mass `> 0.75 kg`, low folding-leg bump tip margin `< 100 N` on `M06`, or `low` washdown modularity on `M03`).",
+        "- **Tier B (Conditional Home Fit):** Passes doorway and household power, but carries one or more explicit trade-offs (e.g., overhead moving mass `> 0.75 kg` on `M01`/`M03`/`M12`, or `low` washdown modularity on `M03`).",
         "- **Tier C (Not Home-Class):** Fails `760 mm` doorway, requires commercial multi-bay installation (`M04`, `M07`, `M10`), or is an unbuilt/unqualified humanoid concept (`REF-H1`, `REF-H2`).",
         "",
         "## 3. Track 1 — Automated Powered Home Changers (Ranked by Tier, Overhead Mass & Footprint)",
@@ -635,7 +638,7 @@ def render_home_fit_markdown(summary: dict[str, Any]) -> str:
             f"3. **Best Portable Powered Tabletop Option (`M02`, {m02['home_tier']}):** **`{m02['gates']['total_mass_kg']:.2f} kg`** single-person carryable clamshell (`{m02['gates']['deployed_area_m2']:.2f} m^2`, `12 V` battery bay, `{m02['gates']['overhead_moving_mass_kg']:.3f} kg` overhead arm mass, `{m02['home_stability_sim']['tip_threshold_n']:.0f} N` tip threshold).",
             f"4. **Best Zero-Electronics Tabletop Aid & Humanoid Benchmark Fixture (`M14`, {m14['home_tier']}):** **`{m14['gates']['total_mass_kg']:.2f} kg`** single-person carryable tabletop cradle with `0` motors, `{m14['gates']['overhead_moving_mass_kg']:.3f} kg` overhead mass, `<= 8.5 N` spring wrap-wings, foot-treadle Bowden wipe-web ratchet, `{m14['home_stability_sim']['tip_threshold_n']:.0f} N` tip threshold, and twin rear dresser-edge anti-slide clamps.",
             f"5. **Best Zero-Electronics Standalone Changing Table (`M08`, {m08['home_tier']}):** Purely mechanical wooden table with `{m08['gates']['stowed_min_dim_mm']:.1f} mm <= 760 mm` doorway clearance, `{m08['gates']['overhead_moving_mass_kg']:.3f} kg` overhead mass, `{m08['home_stability_sim']['tip_threshold_n']:.0f} N` tip threshold, Grashof 4-bar pedal bolster, and 16-tooth ratchet belt.",
-            f"6. **Why `M06` (`TravelSuitcase`) Ranks {m06['home_tier']} for Everyday Home Use:** Despite excelling as a `{m06['gates']['total_mass_kg']:.2f} kg` IATA carry-on, our floating-base MuJoCo probe revealed its tall narrow folding stance tips at **`{m06['home_stability_sim']['tip_threshold_n']:.1f} N`** under lateral deck-edge bump — making it ideal for travel with supervision, whereas `M02`, `M14`, `M05`, `M08`, and `M11` offer far higher stability margins at home.",
+            f"6. **Best Ultra-Portable IATA Carry-On Automated Option (`M06`, {m06['home_tier']}):** Stows inside `{m06['gates']['stowed_footprint_mm'][0]:.1f} x {m06['gates']['stowed_footprint_mm'][1]:.1f} x {m06['gates']['stowed_footprint_mm'][2]:.1f} mm` (`<= 560 x 360 x 230 mm` IATA carry-on) at **`{m06['gates']['total_mass_kg']:.2f} kg`** (`<= 15 kg` one-hand carry) and deploys `-14 deg` splayed legs with fold-out telescoping Y-stabilizer outriggers (`{m06['gates']['deployed_area_m2']:.2f} m^2`) lifting its MuJoCo tip threshold from `46.9 N` to **`{m06['home_stability_sim']['tip_threshold_n']:.1f} N`** (`{m06['home_stability_sim']['weakest_tip_direction']}`).",
             "",
             "## 7. Verification Command",
             "",

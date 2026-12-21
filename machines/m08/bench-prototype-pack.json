@@ -1,0 +1,745 @@
+{
+  "schema": "diaper-changing-machines/bench-prototype-pack/1",
+  "schema_version": 1,
+  "machine_id": "m08",
+  "code": "M08",
+  "display_name": "M08 100% Mechanical SemiAuto Budget Table",
+  "home_fit_tier": "Tier A",
+  "home_track": "zero_electronics_home",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "provenance": {
+    "project_framing": "personal_hobby_and_learning_ai_assisted_concept_study",
+    "analysis_origin": "agent_run_analytical_and_cad_study_pending_owner_review",
+    "source_config": "configs/m08.json",
+    "source_profile": "machines/m08/profile.json",
+    "source_sub_bom": "machines/m08/sub-bom.json",
+    "source_evidence": "machines/m08/subsystem-evidence.json"
+  },
+  "reconciled_bom_snapshot": {
+    "total_parts": 104,
+    "fabricated_parts": 27,
+    "printable_parts": 28,
+    "printable_stl_export_count": 26,
+    "cots_modeled_parts": 40,
+    "soft_consumable_parts": 9,
+    "total_estimated_mass_kg": 41.171,
+    "overhead_moving_mass_kg": 0.0,
+    "motors_count": 0,
+    "electronics_required": false,
+    "stowed_footprint_mm": [
+      1020.0,
+      744.2,
+      1090.2
+    ],
+    "deployed_footprint_mm": [
+      1020.0,
+      744.2,
+      1090.2
+    ],
+    "doorway_pass": true,
+    "mujoco_tip_threshold_n": 183.59,
+    "mujoco_slide_threshold_n": 186.33
+  },
+  "subassembly_groups": [
+    {
+      "group_id": "G1",
+      "title": "Birch Hardwood Table Frame, Aprons, Stretchers & Solid Deck",
+      "explode_offset_mm": [
+        0.0,
+        0.0,
+        -140.0
+      ],
+      "subsystems": [
+        "table_frame"
+      ],
+      "notes": "44x44 mm birch legs, 4 non-slip silicone floor glides, upper aprons, 3 lower stretchers, front floor anchor tie rail, and 1020x580x24 mm Baltic birch tabletop deck."
+    },
+    {
+      "group_id": "G2",
+      "title": "Bored Containment Rails, Flanged Conveyor Platen, Rollers & Belt",
+      "explode_offset_mm": [
+        0.0,
+        0.0,
+        180.0
+      ],
+      "subsystems": [
+        "conveyor_bed"
+      ],
+      "notes": "Twin bored 94 mm birch containment rails, hollow flanged 6061-T6 belt platen, 28 mm hollow aluminum idler/drive rollers, 12 mm steel axles, bronze pillow caps, and silicone liner belt."
+    },
+    {
+      "group_id": "G3",
+      "title": "16-Tooth One-Way Conveyor Ratchet, Anti-Reverse Pawl & Hand Crank",
+      "explode_offset_mm": [
+        220.0,
+        -150.0,
+        120.0
+      ],
+      "subsystems": [
+        "conveyor_ratchet"
+      ],
+      "notes": "CNC POM-C 16-tooth ratchet wheel, spring-biased anti-reverse pawl blocking soiled liner back-feed, steel pivot stud, 66 mm aluminum crank arm, and tucked rotating grip."
+    },
+    {
+      "group_id": "G4",
+      "title": "Grashof 4-Bar Foot-Pedal Linkage, Clevis Pushrods & Soft Thigh Bolster",
+      "explode_offset_mm": [
+        0.0,
+        -260.0,
+        -20.0
+      ],
+      "subsystems": [
+        "mechanisms"
+      ],
+      "notes": "Front 6061-T6 ground beam, DXF Grashof 4-bar crank/coupler/rocker links, heel-hinged foot pedal, machined forked clevis pull-rod & force-limited pushrod, bell-crank, and soft PU thigh-tilt bolster."
+    },
+    {
+      "group_id": "G5",
+      "title": "Tucked Rear Gravity Diaper Magazine & Tabletop Wipe-Web Cassette",
+      "explode_offset_mm": [
+        0.0,
+        220.0,
+        200.0
+      ],
+      "per_cassette_x_fan_mm": {
+        "table_wipe": 170.0,
+        "gravity_mag": -60.0
+      },
+      "subsystems": [
+        "diaper_magazine_and_cradle",
+        "wipe_web_cassette"
+      ],
+      "notes": "Flush rear birch supply shelf & gravity pre-spread diaper magazine (fanned -60 mm X) plus removable tabletop 14-tooth ratcheted wipe-web roller cassette (fanned +170 mm X)."
+    },
+    {
+      "group_id": "G6",
+      "title": "Under-Table Sealed Waste Pail, Peel Rockers & Cam Chute Interlock",
+      "explode_offset_mm": [
+        -420.0,
+        0.0,
+        -140.0
+      ],
+      "subsystems": [
+        "peel_and_waste_bagger",
+        "passive_safety"
+      ],
+      "notes": "Floor-grounded birch waste bin plinth, locator floor tie, drop-chute throat with odor flap & tab-peel rockers, twist-seal pail, and fail-closed mechanical cam chute interlock."
+    }
+  ],
+  "dxf_plate_catalog": [
+    {
+      "dxf_name": "m08_tabletop_deck",
+      "material": "birch_ply",
+      "thickness_mm": 24.0,
+      "process": "CNC router (1020x580 mm Baltic birch deck + leg/rail holes)"
+    },
+    {
+      "dxf_name": "m08_containment_rail_front",
+      "material": "birch_ply",
+      "thickness_mm": 24.0,
+      "process": "CNC router (bored roller & bolster axle holes)"
+    },
+    {
+      "dxf_name": "m08_containment_rail_rear",
+      "material": "birch_ply",
+      "thickness_mm": 24.0,
+      "process": "CNC router (bored roller & bolster axle holes)"
+    },
+    {
+      "dxf_name": "m08_conveyor_bed_platen_blank",
+      "material": "aluminum_6061",
+      "thickness_mm": 4.0,
+      "process": "Laser / waterjet sheet + brake (inner cavity cutout + flange holes)"
+    },
+    {
+      "dxf_name": "m08_gravity_mag_rear_shelf",
+      "material": "birch_ply",
+      "thickness_mm": 24.0,
+      "process": "CNC router (212x86 mm tucked rear supply shelf)"
+    },
+    {
+      "dxf_name": "m08_linkage_ground_beam",
+      "material": "aluminum_6061",
+      "thickness_mm": 26.0,
+      "process": "CNC mill / drill bar (O2 & O4 4-bar ground bracket holes)"
+    },
+    {
+      "dxf_name": "m08_foot_pedal_pad",
+      "material": "aluminum_6061",
+      "thickness_mm": 14.0,
+      "process": "Waterjet / CNC mill (hinge & toe-lug bores)"
+    },
+    {
+      "dxf_name": "m08_foot_pedal_floor_base",
+      "material": "steel",
+      "thickness_mm": 14.0,
+      "process": "Laser / waterjet steel heel plinth (clevis & anchor holes)"
+    },
+    {
+      "dxf_name": "pedal_4bar_crank_link",
+      "material": "aluminum_6061",
+      "thickness_mm": 8.0,
+      "process": "Waterjet / CNC mill (L2=72 mm Grashof crank)"
+    },
+    {
+      "dxf_name": "pedal_4bar_coupler_link",
+      "material": "aluminum_6061",
+      "thickness_mm": 8.0,
+      "process": "Waterjet / CNC mill (L3=205 mm Grashof coupler)"
+    },
+    {
+      "dxf_name": "pedal_4bar_rocker_link",
+      "material": "aluminum_6061",
+      "thickness_mm": 8.0,
+      "process": "Waterjet / CNC mill (L4=155 mm Grashof rocker)"
+    },
+    {
+      "dxf_name": "m08_bolster_bell_crank",
+      "material": "aluminum_6061",
+      "thickness_mm": 6.0,
+      "process": "Waterjet / CNC mill (52 mm bolster actuation lever)"
+    },
+    {
+      "dxf_name": "m08_hand_crank_arm",
+      "material": "aluminum_6061",
+      "thickness_mm": 10.0,
+      "process": "Waterjet / CNC mill (66 mm manual crank lever)"
+    },
+    {
+      "dxf_name": "m08_conveyor_ratchet_wheel",
+      "material": "pom_acetal",
+      "thickness_mm": 10.0,
+      "process": "CNC mill POM-C Delrin (16-tooth one-way ratchet wheel)"
+    },
+    {
+      "dxf_name": "m08_conveyor_pawl",
+      "material": "pom_acetal",
+      "thickness_mm": 9.0,
+      "process": "CNC mill POM-C Delrin (anti-reverse pawl)"
+    },
+    {
+      "dxf_name": "table_wipe_ratchet_wheel",
+      "material": "pom_acetal",
+      "thickness_mm": 6.0,
+      "process": "CNC / FDM POM (tabletop wipe-web 14-tooth ratchet)"
+    },
+    {
+      "dxf_name": "table_wipe_ratchet_pawl",
+      "material": "pom_acetal",
+      "thickness_mm": 6.0,
+      "process": "CNC / FDM POM (tabletop wipe-web pawl)"
+    },
+    {
+      "dxf_name": "under_waste_peel_rocker_front",
+      "material": "silicone_shore30a",
+      "thickness_mm": 10.0,
+      "process": "Waterjet / molded soft peel rocker (front)"
+    },
+    {
+      "dxf_name": "under_waste_peel_rocker_rear",
+      "material": "silicone_shore30a",
+      "thickness_mm": 10.0,
+      "process": "Waterjet / molded soft peel rocker (rear)"
+    }
+  ],
+  "tolerance_stackups": [
+    {
+      "stack_id": "TS-01",
+      "title": "Standard 760 mm Residential Interior Doorway Depth Clearance Reserve",
+      "nominal_mm": 15.8,
+      "wc_plus_minus_mm": 3.2,
+      "rss_plus_minus_mm": 1.7944,
+      "wc_range_mm": [
+        12.6,
+        19.0
+      ],
+      "rss_range_mm": [
+        14.0056,
+        17.5944
+      ],
+      "min_acceptable_mm": 8.0,
+      "max_acceptable_mm": null,
+      "analytical_status": "pass",
+      "design_mitigation": "15.8 mm nominal doorway clearance (12.6 mm WC min); crank handle also detaches via a single M6 thumbscrew if navigating older 28-in doorways.",
+      "contributors": [
+        {
+          "feature": "Standard 30-in interior doorway clear jamb width",
+          "sign": 1,
+          "nominal_mm": 760.0,
+          "tol_plus_minus_mm": 1.5,
+          "process": "Residential framing"
+        },
+        {
+          "feature": "Solid birch tabletop deck Y-width",
+          "sign": -1,
+          "nominal_mm": 580.0,
+          "tol_plus_minus_mm": 0.6,
+          "process": "CNC Baltic birch"
+        },
+        {
+          "feature": "Tucked rear gravity diaper magazine shelf projection",
+          "sign": -1,
+          "nominal_mm": 86.2,
+          "tol_plus_minus_mm": 0.5,
+          "process": "CNC birch shelf"
+        },
+        {
+          "feature": "Front manual hand-crank grip projection (when rotated vertical)",
+          "sign": -1,
+          "nominal_mm": 78.0,
+          "tol_plus_minus_mm": 0.6,
+          "process": "Crank + grip stack"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-02",
+      "title": "Grashof 4-Bar 8.0 mm Stainless Pivot Pin to Reamed Aluminum Link Bore Radial Clearance",
+      "nominal_mm": 0.2522,
+      "wc_plus_minus_mm": 0.0545,
+      "rss_plus_minus_mm": 0.0502,
+      "wc_range_mm": [
+        0.1977,
+        0.3067
+      ],
+      "rss_range_mm": [
+        0.202,
+        0.3024
+      ],
+      "min_acceptable_mm": 0.05,
+      "max_acceptable_mm": 0.45,
+      "analytical_status": "pass",
+      "design_mitigation": "0.252 mm nominal radial clearance (0.198..0.307 mm WC), or ream links to 12.00 H7 for press-fit 8x12x8 mm oilite bronze flanged bushings to eliminate galling over 10,000 pedal cycles.",
+      "contributors": [
+        {
+          "feature": "Reamed 8.50 mm aluminum dogbone link bore radius",
+          "sign": 1,
+          "nominal_mm": 4.25,
+          "tol_plus_minus_mm": 0.05,
+          "process": "Waterjet + ream"
+        },
+        {
+          "feature": "Precision 8.00 mm h6 stainless clevis pin radius (7.9955 / 2)",
+          "sign": -1,
+          "nominal_mm": 3.9978,
+          "tol_plus_minus_mm": 0.0045,
+          "process": "Ground h6 SS pin"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-03",
+      "title": "Pushrod Upper Machined Forked Clevis Slot Axial Clearance Over 6.0 mm Bell-Crank",
+      "nominal_mm": 0.8,
+      "wc_plus_minus_mm": 0.3,
+      "rss_plus_minus_mm": 0.2121,
+      "wc_range_mm": [
+        0.5,
+        1.1
+      ],
+      "rss_range_mm": [
+        0.5879,
+        1.0121
+      ],
+      "min_acceptable_mm": 0.25,
+      "max_acceptable_mm": 1.5,
+      "analytical_status": "pass",
+      "design_mitigation": "0.80 mm nominal axial clearance (0.50..1.10 mm WC) prevents binding across the 0-18 deg bolster arc; pair with two 0.2 mm PTFE thrust shims for quiet zero-rattle operation.",
+      "contributors": [
+        {
+          "feature": "Machined steel clevis yoke internal slot width",
+          "sign": 1,
+          "nominal_mm": 6.8,
+          "tol_plus_minus_mm": 0.15,
+          "process": "CNC slot mill"
+        },
+        {
+          "feature": "6061-T6 bolster actuation bell-crank plate thickness",
+          "sign": -1,
+          "nominal_mm": 6.0,
+          "tol_plus_minus_mm": 0.15,
+          "process": "6 mm Al plate stock"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-04",
+      "title": "Conveyor 12.0 mm Steel Drive Axle to Flanged Pillow-Cap Bore Radial Clearance",
+      "nominal_mm": 0.2528,
+      "wc_plus_minus_mm": 0.0655,
+      "rss_plus_minus_mm": 0.0603,
+      "wc_range_mm": [
+        0.1873,
+        0.3183
+      ],
+      "rss_range_mm": [
+        0.1925,
+        0.3131
+      ],
+      "min_acceptable_mm": 0.05,
+      "max_acceptable_mm": 0.45,
+      "analytical_status": "pass",
+      "design_mitigation": "0.253 mm nominal radial clearance (0.187..0.318 mm WC), or pocket containment rails for COTS 6001-2RS shielded ball bearings for feather-light hand cranking.",
+      "contributors": [
+        {
+          "feature": "Flanged pillow-cap bronze/steel bore radius (12.50 / 2)",
+          "sign": 1,
+          "nominal_mm": 6.25,
+          "tol_plus_minus_mm": 0.06,
+          "process": "Turned COTS cap"
+        },
+        {
+          "feature": "12.00 mm h6 conveyor roller axle radius (11.9945 / 2)",
+          "sign": -1,
+          "nominal_mm": 5.9972,
+          "tol_plus_minus_mm": 0.0055,
+          "process": "Ground h6 SS rod"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-05",
+      "title": "16-Tooth Conveyor Ratchet Wheel & Anti-Reverse Pawl Radial Tooth Engagement Depth",
+      "nominal_mm": 4.0,
+      "wc_plus_minus_mm": 0.85,
+      "rss_plus_minus_mm": 0.4975,
+      "wc_range_mm": [
+        3.15,
+        4.85
+      ],
+      "rss_range_mm": [
+        3.5025,
+        4.4975
+      ],
+      "min_acceptable_mm": 2.2,
+      "max_acceptable_mm": 5.4,
+      "analytical_status": "pass",
+      "design_mitigation": "4.00 mm nominal engagement (3.15..4.85 mm WC >= 2.20 mm) guarantees positive anti-backfeed lock without pawl root bottoming; coaxial torsion spring maintains continuous tooth contact.",
+      "contributors": [
+        {
+          "feature": "Nominal ratchet tooth radial engagement depth (5.5 mm full tooth)",
+          "sign": 1,
+          "nominal_mm": 4.0,
+          "tol_plus_minus_mm": 0.25,
+          "process": "CNC POM-C profile"
+        },
+        {
+          "feature": "Pawl pivot stud position tolerance in front birch containment rail",
+          "sign": -1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 0.35,
+          "process": "CNC drilled birch"
+        },
+        {
+          "feature": "Drive shaft axle radial runout & bearing play",
+          "sign": -1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 0.25,
+          "process": "Axle/pillow stack"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-06",
+      "title": "Mechanical Cam Waste-Chute Interlock Bolt Retracted Clear Throat Margin",
+      "nominal_mm": 13.2,
+      "wc_plus_minus_mm": 1.0,
+      "rss_plus_minus_mm": 0.5874,
+      "wc_range_mm": [
+        12.2,
+        14.2
+      ],
+      "rss_range_mm": [
+        12.6126,
+        13.7874
+      ],
+      "min_acceptable_mm": 10.0,
+      "max_acceptable_mm": null,
+      "analytical_status": "pass",
+      "design_mitigation": "13.20 mm nominal retracted clearance (12.20 mm WC min) cleanly unblocks the odor flap during active change while physically locking the chute shut at rest.",
+      "contributors": [
+        {
+          "feature": "Cam interlock latch bolt total pull stroke (-141.6 to -128.0 mm)",
+          "sign": 1,
+          "nominal_mm": 13.6,
+          "tol_plus_minus_mm": 0.4,
+          "process": "Cam lobe profile"
+        },
+        {
+          "feature": "Engaged bolt abutment clearance to chute throat wall",
+          "sign": -1,
+          "nominal_mm": 0.4,
+          "tol_plus_minus_mm": 0.25,
+          "process": "Keeper mount jig"
+        },
+        {
+          "feature": "PETG chute wall thickness / mount flatness tolerance",
+          "sign": -1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 0.35,
+          "process": "FDM PETG chute"
+        }
+      ]
+    }
+  ],
+  "structural_and_drive_calculations": {
+    "four_bar_and_stomp_limiter": {
+      "grashof_s_plus_l_mm": 312.0,
+      "grashof_p_plus_q_mm": 360.0,
+      "grashof_margin_mm": 48.0,
+      "is_grashof_crank_rocker": true,
+      "transmission_angle_range_deg": [
+        62.1,
+        89.77
+      ],
+      "normal_foot_effort_n": 28.0,
+      "stomp_abuse_foot_force_n": 200.0,
+      "overall_peak_force_ratio": 0.56,
+      "bolster_cap_limit_n": 25.0,
+      "hardware_status": "unmeasured",
+      "pushrod_options": {
+        "rigid_unbuffered_steel_pushrod": {
+          "normal_bolster_force_n": 15.7,
+          "stomp_200n_bolster_force_n": 112.0,
+          "within_25n_bolster_cap": false,
+          "verdict": "REJECTED \u2014 transmits 112.0 N upward bolster force under a 200 N caregiver foot stomp (> 25 N soft-bolster ceiling)"
+        },
+        "inline_spring_cartridge_25n_cap_recommended": {
+          "cartridge_preload_n": 18.0,
+          "cartridge_rate_n_per_mm": 1.2,
+          "compliance_stroke_mm": 5.5,
+          "normal_bolster_force_n": 15.7,
+          "stomp_200n_bolster_force_n": 21.3,
+          "within_25n_bolster_cap": true,
+          "verdict": "RECOMMENDED \u2014 in-line pushrod spring cartridge + positive 18 deg mechanical hard-stop caps bolster load at 21.3 N even under 200 N stomp"
+        }
+      }
+    },
+    "ratchet_wheel_lewis_stress": {
+      "teeth": 16,
+      "root_radius_mm": 20.5,
+      "outer_radius_mm": 26.0,
+      "face_width_mm": 10.0,
+      "crank_lever_mm": 66.0,
+      "working_crank_torque_nm": 2.64,
+      "abuse_crank_torque_nm": 6.6,
+      "working_tooth_tangential_n": 128.8,
+      "abuse_tooth_tangential_n": 322.0,
+      "working_root_bending_mpa": 11.69,
+      "abuse_root_bending_mpa": 29.21,
+      "hardware_status": "unmeasured",
+      "material_options": {
+        "FDM_PLA_rejected": {
+          "effective_bending_strength_mpa": 22.0,
+          "working_sf_40n_crank": 1.88,
+          "abuse_sf_100n_crank": 0.75,
+          "suitable_for_endurance": false,
+          "verdict": "REJECTED \u2014 brittle shear and creep under sustained pawl detent load (abuse SF < 1.0x)"
+        },
+        "FDM_PETG_bench_mockup_only": {
+          "effective_bending_strength_mpa": 32.0,
+          "working_sf_40n_crank": 2.74,
+          "abuse_sf_100n_crank": 1.1,
+          "suitable_for_endurance": false,
+          "verdict": "CONDITIONAL \u2014 adequate for dry kinematics mockup (2.7x working), marginal 1.1x under 100 N stall abuse"
+        },
+        "CNC_machined_POM_C_Delrin_recommended": {
+          "effective_bending_strength_mpa": 65.0,
+          "working_sf_40n_crank": 5.56,
+          "abuse_sf_100n_crank": 2.23,
+          "suitable_for_endurance": true,
+          "verdict": "RECOMMENDED \u2014 isotropic low-friction acetal delivers 5.6x working and 2.2x 100 N abuse tooth-root bending margin"
+        }
+      }
+    },
+    "birch_table_structure": {
+      "deck_dimensions_mm": [
+        1020.0,
+        580.0,
+        24.0
+      ],
+      "clear_span_mm": 896.0,
+      "working_live_load_n": 222.6,
+      "proof_live_load_2_5x_n": 556.6,
+      "conservative_midspan_deflection_mm": 0.5256,
+      "deck_bending_sf_at_2_5x_proof": 20.1,
+      "leg_cross_section_mm": [
+        44.0,
+        44.0
+      ],
+      "leg_euler_buckling_load_n": 41111.9,
+      "leg_buckling_sf_at_2_5x_proof": 171.2,
+      "mujoco_slide_threshold_n": 186.33,
+      "mujoco_tip_threshold_n": 183.59,
+      "weakest_tip_direction": "-X_rear",
+      "optional_astm_f2057_wall_strap_recommended": true,
+      "hardware_status": "unmeasured"
+    },
+    "fastener_joints": [
+      {
+        "joint_id": "FJ-01",
+        "location": "Upper birch aprons & lower stretchers to 44x44 mm hardwood legs (corner racking)",
+        "fastener": "M6x45 ISO 4762 A2-70 + M6 steel barrel cross-dowels + glue blocks",
+        "qty": 16,
+        "governing_load_n": 459.0,
+        "per_bolt_working_shear_n": 22.9,
+        "analytical_safety_factor": 22.0,
+        "recommended_torque_nm": 5.5,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-02",
+        "location": "Front 6061-T6 4-bar linkage ground beam & O2/O4 brackets to front legs",
+        "fastener": "M6x40 A2-70 carriage bolts + flanged nyloc nuts",
+        "qty": 8,
+        "governing_load_n": 245.8,
+        "per_bolt_working_shear_n": 8.6,
+        "analytical_safety_factor": 38.0,
+        "recommended_torque_nm": 6.0,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-03",
+        "location": "Solid birch tabletop deck & tucked rear magazine shelf to aprons",
+        "fastener": "M6x35 A2-70 + figure-8 steel tabletop clips / threaded birch inserts",
+        "qty": 12,
+        "governing_load_n": 556.6,
+        "per_bolt_working_shear_n": 18.6,
+        "analytical_safety_factor": 34.0,
+        "recommended_torque_nm": 5.0,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-04",
+        "location": "Bored side containment rails & flanged conveyor platen to tabletop deck",
+        "fastener": "M6x40 A2-70 + fender washers + locknuts",
+        "qty": 12,
+        "governing_load_n": 350.0,
+        "per_bolt_working_shear_n": 29.2,
+        "analytical_safety_factor": 40.0,
+        "recommended_torque_nm": 5.5,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-05",
+        "location": "4-bar clevis pins, forked rod-ends, pedal heel base & pawl stud retention",
+        "fastener": "8 mm / 6 mm 304 SS clevis pins + DIN 471 circlips + M6 base anchors",
+        "qty": 14,
+        "governing_load_n": 245.8,
+        "per_bolt_working_shear_n": 17.2,
+        "analytical_safety_factor": 31.0,
+        "recommended_torque_nm": 4.5,
+        "hardware_status": "unmeasured"
+      }
+    ]
+  },
+  "bench_test_protocol": [
+    {
+      "test_id": "BTP-01",
+      "title": "Foot-Pedal 4-Bar Stomp Force-Limiter & Soft Thigh-Bolster Pinch Audit",
+      "maps_to_protective_function": "pinch_force_limit",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "0-250 N calibrated foot-pedal force cell, 0-50 N bolster contact load cell under inert 12.5 kg mannequin thighs, and 4 mm finger probe.",
+      "procedure": [
+        "Depress foot pedal smoothly (28 N) and with abrupt 200 N stomp abuse across 20 cycles while logging bolster contact force.",
+        "Probe all 4-bar dogbone links, forked clevis yokes, and bolster heel relief gaps with a 4 mm finger-pinch gauge."
+      ],
+      "acceptance_criteria": "In-line pushrod spring cartridge caps bolster normal load <= 25 N even under 200 N foot stomp; 18 deg positive travel stop holds zero overshoot; zero pinch traps near bed zone."
+    },
+    {
+      "test_id": "BTP-02",
+      "title": "Zero-Power Inherent Safe Rest & Bolster Return-Spring Descent Verification",
+      "maps_to_protective_function": "power_loss_retraction",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Inclinometer on thigh-tilt bolster, stopwatch, and physical inspection checklist.",
+      "procedure": [
+        "Verify zero electrical motors, batteries, or mains connections exist on M08.",
+        "Release foot pedal from full 18 deg lift under empty and 12.5 kg mannequin loads; verify smooth passive spring return to 0 deg rest."
+      ],
+      "acceptance_criteria": "Bolster settles gently to 0 deg rest on pedal release without snap-back; zero powered hazard energy exists."
+    },
+    {
+      "test_id": "BTP-03",
+      "title": "Caregiver Immediate Manual Release (Zero-Electronics E-Stop Equivalent)",
+      "maps_to_protective_function": "e_stop_latency",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Inert mannequin and manual release timing check.",
+      "procedure": [
+        "Lift caregiver foot from pedal and release manual hand crank mid-stroke; confirm immediate cessation of all conveyor and bolster motion."
+      ],
+      "acceptance_criteria": "Motion halts immediately upon hand/foot release with zero stored motorized runaway energy; anti-reverse pawl holds liner stationary."
+    },
+    {
+      "test_id": "BTP-04",
+      "title": "Zero-Pressurized Fluid / Zero-Heater Non-Applicability Verification",
+      "maps_to_protective_function": "scald_pressure_cutoff",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Physical BOM & inspection checklist.",
+      "procedure": [
+        "Confirm zero heaters, pressurized water tanks, pumps, or spray nozzles exist on M08."
+      ],
+      "acceptance_criteria": "Confirmed zero scald or pressurized fluid hazard paths exist."
+    },
+    {
+      "test_id": "BTP-05",
+      "title": "UV-C Emitter Non-Applicability Verification",
+      "maps_to_protective_function": "uv_shutter_interlock",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Physical BOM & inspection checklist.",
+      "procedure": [
+        "Confirm zero UV-C emitters, lamps, or electrical drivers exist on M08."
+      ],
+      "acceptance_criteria": "Confirmed zero UV-C emitters installed."
+    },
+    {
+      "test_id": "BTP-06",
+      "title": "One-Way Conveyor Anti-Backfeed, Wipe-Web Cassette & Cam Chute Interlock Washdown Audit",
+      "maps_to_protective_function": "sanitization_barrier",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Food-safe viscous UV tracer simulant, blacklight lamp, disinfectant spray/wipes, and torque wrench on hand crank.",
+      "procedure": [
+        "Apply reverse torque up to 2.6 N*m on manual crank and confirm 16-tooth POM ratchet + pawl block soiled liner back-feed completely.",
+        "Verify cam waste-chute interlock locks odor flap shut when disengaged and that tabletop wipe-web cassette + silicone liner clean cleanly with zero electronics splash hazard."
+      ],
+      "acceptance_criteria": "Zero reverse belt creep under 2.6 N*m back-torque; cam bolt physically blocks odor flap when latched; full spray/wipe cleanability with zero tracer trapped in seams."
+    },
+    {
+      "test_id": "BTP-07",
+      "title": "16-Tooth POM Ratchet & Grashof 4-Bar 5,000-Cycle Mechanical Endurance Rig",
+      "maps_to_protective_function": null,
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Bench crank/pedal cycle counter, 100 N abuse torque wrench, and optical tooth-profile micrometer.",
+      "procedure": [
+        "Cycle CNC POM-C 16-tooth ratchet + torsion-sprung pawl and bronze-bushed 4-bar linkage through 5,000 simulated changes.",
+        "Apply 6.6 N*m (100 N hand-crank abuse) static reverse stall proof torque and inspect tooth roots and clevis pins."
+      ],
+      "acceptance_criteria": "Zero tooth cracking, shear, or pawl skip under 6.6 N*m proof torque; radial pin wear <= 0.15 mm after 5,000 cycles."
+    },
+    {
+      "test_id": "BTP-08",
+      "title": "Birch Table 2.5x Static Proof Load (557 N), Doorway Fit (744 mm) & Lateral Bump Stability Check",
+      "maps_to_protective_function": null,
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Calibrated 557 N deadweights, 0.01 mm dial indicator, 760 mm doorway template frame, and 0-250 N lateral push gauge on hardwood & high-grip floor.",
+      "procedure": [
+        "Pass assembled M08 through 760 mm doorway frame to confirm tucked 744.2 mm depth clearance.",
+        "Apply 557 N (2.5x toddler + lean live load) for 15 minutes and verify deck sag; pull laterally at deck height with 12.5 kg mannequin to verify tip margin >= 150 N."
+      ],
+      "acceptance_criteria": "Clean passage through 760 mm doorway; deck elastic deflection <= 1.0 mm and permanent set <= 0.15 mm; zero apron joint racking or tip below 150 N."
+    }
+  ]
+}

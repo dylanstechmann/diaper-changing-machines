@@ -12,6 +12,8 @@ on:
       - 'docs/M11_BENCH_PROTOTYPE.md'
       - 'docs/M14_BENCH_PROTOTYPE.md'
       - 'docs/M05_BENCH_PROTOTYPE.md'
+      - 'docs/M02_BENCH_PROTOTYPE.md'
+      - 'docs/M08_BENCH_PROTOTYPE.md'
       - 'src/**'
       - 'scripts/**'
       - 'tests/**'
@@ -30,6 +32,8 @@ on:
       - 'docs/M11_BENCH_PROTOTYPE.md'
       - 'docs/M14_BENCH_PROTOTYPE.md'
       - 'docs/M05_BENCH_PROTOTYPE.md'
+      - 'docs/M02_BENCH_PROTOTYPE.md'
+      - 'docs/M08_BENCH_PROTOTYPE.md'
       - 'src/**'
       - 'scripts/**'
       - 'tests/**'
@@ -52,7 +56,7 @@ jobs:
           persist-credentials: false
       - name: Run zero-dependency stdlib unit tests
         run: python3 -m unittest discover -s tests/unit -v
-      - name: Validate all 14 machine ledgers, sub-BOMs, Home-Fit, M11/M14/M05 bench packs, and benchmark parity (stdlib-only)
+      - name: Validate all 14 machine ledgers, sub-BOMs, Home-Fit, M11/M14/M05/M02/M08 bench packs, and benchmark parity (stdlib-only)
         run: |
           PYTHONPATH=src python3 -m diaper_machines.ledger --check
           PYTHONPATH=src python3 -m diaper_machines.sub_bom --check
@@ -76,7 +80,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             libgl1 libglu1-mesa libxrender1 libxi6 libcairo2 prusa-slicer
       - name: Install uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
       - name: Sync Python 3.12 CAD + geometry environment
@@ -102,7 +106,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             libosmesa6 libgl1 libglu1-mesa libxrender1 libxi6 libcairo2
       - name: Install uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
       - name: Sync Python 3.12 CAD + geometry + MuJoCo environment

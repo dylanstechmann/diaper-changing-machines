@@ -59,6 +59,28 @@ from diaper_machines.subsystems._geom import (
 )
 
 
+def _rect_2d(w: float, h: float) -> list[tuple[float, float]]:
+    hw, hh = w / 2.0, h / 2.0
+    return [(-hw, -hh), (hw, -hh), (hw, hh), (-hw, hh)]
+
+
+def _rounded_rect_2d(w: float, h: float, r: float, arc_steps: int = 5) -> list[tuple[float, float]]:
+    hw, hh = w / 2.0, h / 2.0
+    rr = min(r, hw * 0.45, hh * 0.45)
+    corners = [
+        (hw - rr, -hh + rr, -math.pi / 2.0, 0.0),
+        (hw - rr, hh - rr, 0.0, math.pi / 2.0),
+        (-hw + rr, hh - rr, math.pi / 2.0, math.pi),
+        (-hw + rr, -hh + rr, math.pi, 1.5 * math.pi),
+    ]
+    pts: list[tuple[float, float]] = []
+    for cx, cy, a0, a1 in corners:
+        for i in range(arc_steps + 1):
+            ang = a0 + (a1 - a0) * (i / arc_steps)
+            pts.append((round(cx + rr * math.cos(ang), 4), round(cy + rr * math.sin(ang), 4)))
+    return pts
+
+
 class M08Params(BaseMachineParams):
     table_length_mm: float = Field(default=1020.0, ge=880.0, le=1280.0)
     table_width_mm: float = Field(default=580.0, ge=500.0, le=700.0)
@@ -320,17 +342,28 @@ class M08SemiAutoMechanicalBuilder:
 
         # Side linkage mounting beam connecting front legs at Z = 430 mm (holds 4-bar ground pivots O2 & O4!)
         link_rail_z = 430.0
+        link_rail_len = 2.0 * lx - leg
         link_rail_n = "linkage_ground_beam_front"
         parts.append(
             PartNode(
                 name=link_rail_n,
-                shape=cq.Workplane("XY").box(2.0 * lx - leg, 26.0, 36.0).val(),
+                shape=cq.Workplane("XY").box(link_rail_len, 26.0, 36.0).val(),
                 location=make_location((0.0, -ly, link_rail_z)),
                 category="fabricated-study",
                 material="aluminum_6061",
                 description="Front rigid ground-link mounting beam for 4-bar foot-pedal mechanism",
                 color=(0.54, 0.60, 0.66),
                 subsystem="mechanisms",
+                dxf_profile_2d=_rect_2d(link_rail_len, 36.0),
+                dxf_holes_2d=[
+                    (-35.0, -10.0, 6.4),
+                    (-35.0, 10.0, 6.4),
+                    (-35.0 + p.l1_ground_mm, -10.0, 6.4),
+                    (-35.0 + p.l1_ground_mm, 10.0, 6.4),
+                    (-(link_rail_len / 2.0 - 18.0), 0.0, 6.4),
+                    (link_rail_len / 2.0 - 18.0, 0.0, 6.4),
+                ],
+                dxf_name="m08_linkage_ground_beam",
             )
         )
         contacts.append(ContactRule(link_rail_n, "table_leg_left_front", "mating"))
@@ -338,6 +371,7 @@ class M08SemiAutoMechanicalBuilder:
 
         # Solid tabletop deck (Z = H - top_t .. H)
         top_n = "tabletop_deck"
+        rail_y_preview = p.belt_width_mm / 2.0 + 30.0
         parts.append(
             PartNode(
                 name=top_n,
@@ -348,6 +382,13 @@ class M08SemiAutoMechanicalBuilder:
                 description=f"Solid birch tabletop deck ({L:.0f}x{W:.0f}x{top_t:.0f} mm)",
                 color=(0.86, 0.76, 0.62),
                 subsystem="table_frame",
+                dxf_profile_2d=_rounded_rect_2d(L, W, 14.0),
+                dxf_holes_2d=[
+                    (sx * lx, sy * ly, 6.6) for sx in (-1.0, 1.0) for sy in (-1.0, 1.0)
+                ] + [
+                    (sx * 320.0, sy * rail_y_preview, 6.4) for sx in (-1.0, 0.0, 1.0) for sy in (-1.0, 1.0)
+                ],
+                dxf_name="m08_tabletop_deck",
             )
         )
         for ln in ("table_leg_left_front", "table_leg_left_rear", "table_leg_right_front", "table_leg_right_rear"):
@@ -389,6 +430,9 @@ class M08SemiAutoMechanicalBuilder:
                     description=f"Bored side containment rail ({rail_h:.0f} mm high, {side})",
                     color=(0.84, 0.74, 0.60),
                     subsystem="conveyor_bed",
+                    dxf_profile_2d=rail_poly_xz,
+                    dxf_holes_2d=rail_holes_xz,
+                    dxf_name=f"m08_containment_rail_{side}",
                 )
             )
             contacts.append(ContactRule(gr, top_n, "mating"))
@@ -396,11 +440,12 @@ class M08SemiAutoMechanicalBuilder:
         # Hollow flanged conveyor bed support pan nestled between rollers + top belt run tangent over rollers
         platen_n = "conveyor_bed_platen"
         platen_h = 2.0 * roller_r - 0.5
+        platen_l = p.belt_length_mm - 2.0 * roller_r - 8.0
         parts.append(
             PartNode(
                 name=platen_n,
                 shape=hollow_cabinet_box(
-                    p.belt_length_mm - 2.0 * roller_r - 8.0,
+                    platen_l,
                     p.belt_width_mm,
                     platen_h,
                     wall_mm=4.0,
@@ -414,6 +459,14 @@ class M08SemiAutoMechanicalBuilder:
                 description="Hollow flanged low-friction conveyor belt support pan",
                 color=(0.70, 0.74, 0.78),
                 subsystem="conveyor_bed",
+                dxf_profile_2d=_rounded_rect_2d(platen_l, p.belt_width_mm, 4.0),
+                dxf_cutouts_2d=[_rect_2d(platen_l - 44.0, p.belt_width_mm - 44.0)],
+                dxf_holes_2d=[
+                    (sx * (platen_l / 2.0 - 11.0), sy * (p.belt_width_mm / 2.0 - 11.0), 5.5)
+                    for sx in (-1.0, 0.0, 1.0)
+                    for sy in (-1.0, 1.0)
+                ],
+                dxf_name="m08_conveyor_bed_platen_blank",
             )
         )
         contacts.append(ContactRule(platen_n, top_n, "mating"))
@@ -636,6 +689,9 @@ class M08SemiAutoMechanicalBuilder:
                 description="Compact flush rear supply extension keeping total Y-depth <= 750 mm for standard 760 mm home doorways",
                 color=(0.76, 0.66, 0.52),
                 subsystem="diaper_magazine_and_cradle",
+                dxf_profile_2d=_rect_2d(212.0, 86.0),
+                dxf_holes_2d=[(-84.0, -24.0, 6.4), (84.0, -24.0, 6.4), (-84.0, 24.0, 6.4), (84.0, 24.0, 6.4)],
+                dxf_name="m08_gravity_mag_rear_shelf",
             )
         )
         contacts.append(ContactRule(mag_shelf_n, top_n, "mating"))
@@ -710,6 +766,16 @@ class M08SemiAutoMechanicalBuilder:
                 description="Floor-grounded weighted heel base for mechanical foot pedal",
                 color=(0.24, 0.27, 0.30),
                 subsystem="mechanisms",
+                dxf_profile_2d=_rounded_rect_2d(156.0, 96.0, 8.0),
+                dxf_holes_2d=[
+                    (-48.0, -36.0, 6.4),
+                    (-48.0, 36.0, 6.4),
+                    (0.0, 41.0, 6.4),
+                    (20.0, 41.0, 6.4),
+                    (-20.0, 41.0, 6.4),
+                    (58.0, 0.0, 6.4),
+                ],
+                dxf_name="m08_foot_pedal_floor_base",
             )
         )
         # Floor anchor tie connecting pedal heel base cleanly to lower_frame_floor_tie_front
@@ -791,6 +857,9 @@ class M08SemiAutoMechanicalBuilder:
                 moving=True,
                 color=(0.34, 0.40, 0.48),
                 subsystem="mechanisms",
+                dxf_profile_2d=pedal_poly,
+                dxf_holes_2d=[(0.0, 0.0, 8.5), (96.0, 0.0, 6.4)],
+                dxf_name="m08_foot_pedal_pad",
             )
         )
         contacts.append(ContactRule(pedal_n, pedal_pin_n, "sliding", min_clearance_mm=0.2))

@@ -2524,7 +2524,7 @@ def _build_kinematic_plan(machine_id: str, params: BaseMachineParams, builder: A
 
     if mid == "m06":
         pose = MachinePose(phase="compile_deployed", t=0.0, dof_values=dict(phases[2].end_pose))
-        z_tray = float(builder._tray_base_z(p, 0.0, 1.0))
+        z_tray = float(builder._tray_base_z(p, -float(p.leg_splay_x_deg), 1.0))
         wall = 8.0
         turret_x = float(p.shell_length_mm) / 2.0 - 44.0
         turret_y = float(p.shell_width_mm) / 2.0 - 38.0

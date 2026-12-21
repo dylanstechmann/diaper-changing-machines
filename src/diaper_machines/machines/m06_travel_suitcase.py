@@ -68,6 +68,24 @@ def _m06_lid_shell_solid(L: float, W: float, h_lid: float, wall: float) -> cq.Sh
     return cq.Workplane("XY").add(outer).cut(inner).val()
 
 
+@lru_cache(maxsize=8)
+def _m06_outrigger_clevis_solid(sy: float, out_piv_y: float) -> cq.Shape:
+    """Cached lower-leg outrigger pivot clevis arm + cylindrical hinge trunnion."""
+    arm_w = out_piv_y - 7.4
+    oclev_arm = (
+        cq.Workplane("XY")
+        .transformed(offset=(0.0, sy * (7.4 + arm_w / 2.0), 2.0))
+        .box(14.0, arm_w, 6.0)
+    )
+    oclev_trun = (
+        cq.Workplane("YZ")
+        .center(sy * out_piv_y, 0.0)
+        .circle(5.4)
+        .extrude(7.0, both=True)
+    )
+    return oclev_arm.union(oclev_trun).val()
+
+
 class M06Params(BaseMachineParams):
     shell_length_mm: float = Field(default=538.0, ge=460.0, le=920.0)
     shell_width_mm: float = Field(default=342.0, ge=300.0, le=620.0)
@@ -78,6 +96,8 @@ class M06Params(BaseMachineParams):
     max_stowed_width_mm: float = Field(default=360.0, ge=320.0, le=450.0)
     max_stowed_height_mm: float = Field(default=230.0, ge=180.0, le=280.0)
     deployed_leg_height_mm: float = Field(default=680.0, ge=540.0, le=780.0)
+    leg_splay_x_deg: float = Field(default=14.0, ge=0.0, le=20.0)
+    outrigger_reach_mm: float = Field(default=255.0, ge=150.0, le=300.0)
     bed_wing_extension_mm: float = Field(default=155.0, ge=100.0, le=210.0)
     lid_open_angle_deg: float = Field(default=95.0, ge=85.0, le=110.0)
     arm_link1_mm: float = Field(default=155.0, ge=110.0, le=210.0)
@@ -110,69 +130,71 @@ class M06TravelSuitcaseBuilder:
         lid = params.lid_open_angle_deg
         wext = params.bed_wing_extension_mm
         rise = params.arm_deploy_rise_mm
+        splay = -params.leg_splay_x_deg
         return [
             MotionPhase(
                 name="unfold_legs",
-                start_pose={"leg_fold_deg": 90.0, "leg_ext_frac": 0.0, "lid_deg": 0.0, "wing_ext_mm": 0.0, "arm_rise_mm": 0.0, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
-                end_pose={"leg_fold_deg": 0.0, "leg_ext_frac": 0.0, "lid_deg": 0.0, "wing_ext_mm": 0.0, "arm_rise_mm": 0.0, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
-                description="Swing collapsed telescoping legs vertically down from carry-on underside channels",
+                start_pose={"leg_fold_deg": 90.0, "leg_ext_frac": 0.0, "outrigger_frac": 0.0, "lid_deg": 0.0, "wing_ext_mm": 0.0, "arm_rise_mm": 0.0, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
+                end_pose={"leg_fold_deg": splay, "leg_ext_frac": 0.0, "outrigger_frac": 0.0, "lid_deg": 0.0, "wing_ext_mm": 0.0, "arm_rise_mm": 0.0, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
+                description="Swing collapsed telescoping legs down and out to splayed stance from carry-on underside channels",
             ),
             MotionPhase(
                 name="extend_legs_open_lid",
-                start_pose={"leg_fold_deg": 0.0, "leg_ext_frac": 0.0, "lid_deg": 0.0, "wing_ext_mm": 0.0, "arm_rise_mm": 0.0, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
-                end_pose={"leg_fold_deg": 0.0, "leg_ext_frac": 1.0, "lid_deg": lid, "wing_ext_mm": wext, "arm_rise_mm": 0.0, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
-                description="Extend telescoping legs with locking struts, latch clamshell lid at 95 deg, and slide bed wings out",
+                start_pose={"leg_fold_deg": splay, "leg_ext_frac": 0.0, "outrigger_frac": 0.0, "lid_deg": 0.0, "wing_ext_mm": 0.0, "arm_rise_mm": 0.0, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
+                end_pose={"leg_fold_deg": splay, "leg_ext_frac": 1.0, "outrigger_frac": 1.0, "lid_deg": lid, "wing_ext_mm": wext, "arm_rise_mm": 0.0, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
+                description="Extend splayed telescoping legs & fold-out Y-stabilizer outriggers, latch lid at 95 deg, and slide bed wings out",
             ),
             MotionPhase(
                 name="rise_assist_arm",
-                start_pose={"leg_fold_deg": 0.0, "leg_ext_frac": 1.0, "lid_deg": lid, "wing_ext_mm": wext, "arm_rise_mm": 0.0, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
-                end_pose={"leg_fold_deg": 0.0, "leg_ext_frac": 1.0, "lid_deg": lid, "wing_ext_mm": wext, "arm_rise_mm": rise, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
+                start_pose={"leg_fold_deg": splay, "leg_ext_frac": 1.0, "outrigger_frac": 1.0, "lid_deg": lid, "wing_ext_mm": wext, "arm_rise_mm": 0.0, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
+                end_pose={"leg_fold_deg": splay, "leg_ext_frac": 1.0, "outrigger_frac": 1.0, "lid_deg": lid, "wing_ext_mm": wext, "arm_rise_mm": rise, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
                 description="Elevate corner telescoping wipe-web arm straight up above occupant keep-out ceiling",
             ),
             MotionPhase(
                 name="sweep_perineal_clean",
-                start_pose={"leg_fold_deg": 0.0, "leg_ext_frac": 1.0, "lid_deg": lid, "wing_ext_mm": wext, "arm_rise_mm": rise, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
-                end_pose={"leg_fold_deg": 0.0, "leg_ext_frac": 1.0, "lid_deg": lid, "wing_ext_mm": wext, "arm_rise_mm": rise, "arm_yaw_deg": 66.0, "arm_elbow_deg": 24.0},
+                start_pose={"leg_fold_deg": splay, "leg_ext_frac": 1.0, "outrigger_frac": 1.0, "lid_deg": lid, "wing_ext_mm": wext, "arm_rise_mm": rise, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
+                end_pose={"leg_fold_deg": splay, "leg_ext_frac": 1.0, "outrigger_frac": 1.0, "lid_deg": lid, "wing_ext_mm": wext, "arm_rise_mm": rise, "arm_yaw_deg": 66.0, "arm_elbow_deg": 24.0},
                 description="Swing fold-out wipe-web arm across perineal zone strictly clear of head/torso",
             ),
             MotionPhase(
                 name="fold_arm_down",
-                start_pose={"leg_fold_deg": 0.0, "leg_ext_frac": 1.0, "lid_deg": lid, "wing_ext_mm": wext, "arm_rise_mm": rise, "arm_yaw_deg": 66.0, "arm_elbow_deg": 24.0},
-                end_pose={"leg_fold_deg": 0.0, "leg_ext_frac": 1.0, "lid_deg": lid, "wing_ext_mm": wext, "arm_rise_mm": rise, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
+                start_pose={"leg_fold_deg": splay, "leg_ext_frac": 1.0, "outrigger_frac": 1.0, "lid_deg": lid, "wing_ext_mm": wext, "arm_rise_mm": rise, "arm_yaw_deg": 66.0, "arm_elbow_deg": 24.0},
+                end_pose={"leg_fold_deg": splay, "leg_ext_frac": 1.0, "outrigger_frac": 1.0, "lid_deg": lid, "wing_ext_mm": wext, "arm_rise_mm": rise, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
                 description="Swing assist arm cleanly back to rear park alignment before lowering",
             ),
             MotionPhase(
                 name="lower_arm_retract_wings",
-                start_pose={"leg_fold_deg": 0.0, "leg_ext_frac": 1.0, "lid_deg": lid, "wing_ext_mm": wext, "arm_rise_mm": rise, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
-                end_pose={"leg_fold_deg": 0.0, "leg_ext_frac": 1.0, "lid_deg": lid, "wing_ext_mm": 0.0, "arm_rise_mm": 0.0, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
+                start_pose={"leg_fold_deg": splay, "leg_ext_frac": 1.0, "outrigger_frac": 1.0, "lid_deg": lid, "wing_ext_mm": wext, "arm_rise_mm": rise, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
+                end_pose={"leg_fold_deg": splay, "leg_ext_frac": 1.0, "outrigger_frac": 1.0, "lid_deg": lid, "wing_ext_mm": 0.0, "arm_rise_mm": 0.0, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
                 description="Lower assist arm cleanly into rear suitcase recess and retract wings before closing lid",
             ),
             MotionPhase(
                 name="close_lid_collapse_legs",
-                start_pose={"leg_fold_deg": 0.0, "leg_ext_frac": 1.0, "lid_deg": lid, "wing_ext_mm": 0.0, "arm_rise_mm": 0.0, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
-                end_pose={"leg_fold_deg": 0.0, "leg_ext_frac": 0.0, "lid_deg": 0.0, "wing_ext_mm": 0.0, "arm_rise_mm": 0.0, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
-                description="Close clamshell lid over stowed arm and collapse telescoping leg shafts",
+                start_pose={"leg_fold_deg": splay, "leg_ext_frac": 1.0, "outrigger_frac": 1.0, "lid_deg": lid, "wing_ext_mm": 0.0, "arm_rise_mm": 0.0, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
+                end_pose={"leg_fold_deg": splay, "leg_ext_frac": 0.0, "outrigger_frac": 0.0, "lid_deg": 0.0, "wing_ext_mm": 0.0, "arm_rise_mm": 0.0, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
+                description="Close clamshell lid over stowed arm and collapse telescoping leg shafts & stabilizer outriggers",
             ),
             MotionPhase(
                 name="fold_legs_stow",
-                start_pose={"leg_fold_deg": 0.0, "leg_ext_frac": 0.0, "lid_deg": 0.0, "wing_ext_mm": 0.0, "arm_rise_mm": 0.0, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
-                end_pose={"leg_fold_deg": 90.0, "leg_ext_frac": 0.0, "lid_deg": 0.0, "wing_ext_mm": 0.0, "arm_rise_mm": 0.0, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
-                description="Fold collapsed legs flat beneath suitcase to compact IATA carry-on envelope",
+                start_pose={"leg_fold_deg": splay, "leg_ext_frac": 0.0, "outrigger_frac": 0.0, "lid_deg": 0.0, "wing_ext_mm": 0.0, "arm_rise_mm": 0.0, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
+                end_pose={"leg_fold_deg": 90.0, "leg_ext_frac": 0.0, "outrigger_frac": 0.0, "lid_deg": 0.0, "wing_ext_mm": 0.0, "arm_rise_mm": 0.0, "arm_yaw_deg": 0.0, "arm_elbow_deg": 0.0},
+                description="Fold collapsed legs & stowed outriggers flat beneath suitcase to compact IATA carry-on envelope",
             ),
         ]
 
     def _tray_base_z(self, p: M06Params, leg_fold_deg: float, leg_ext_frac: float) -> float:
-        """Exact lower-shell underside Z guaranteeing zero floor clipping (zmin >= 0) across all poses."""
+        """Exact lower-shell underside Z guaranteeing zero floor clipping (zmin >= 0) across all splayed/stowed poses."""
         leg_len = 178.0 + (p.deployed_leg_height_mm - 28.0 - 178.0) * leg_ext_frac
-        leg_drop = leg_len * math.cos(math.radians(leg_fold_deg))
-        # Cylindrical pivot sits at z_tray - 14.5; foot extends 12 mm below leg end (or 12 mm radius when horizontal)
-        return max(29.0, leg_drop + 27.0)
+        rad = math.radians(leg_fold_deg)
+        # Cylindrical pivot sits at z_tray - 16.5; tilted cylindrical foot R=12 mm drops to (leg_len + 10.2)*cos + 12*|sin|
+        foot_bottom_drop = (leg_len + 10.2) * max(0.0, math.cos(rad)) + 12.0 * abs(math.sin(rad))
+        return max(33.5, foot_bottom_drop + 16.8)
 
     def keepout_zones(self, params: BaseMachineParams, *, deployed: bool = True) -> list[KeepOutZone]:
         assert isinstance(params, M06Params)
         if not deployed:
             return []
-        z_tray = self._tray_base_z(params, 0.0, 1.0)
+        z_tray = self._tray_base_z(params, -params.leg_splay_x_deg, 1.0)
         pad_top_z = z_tray + params.lower_shell_height_mm - 12.0 + 11.0
         bed_origin = make_location((0.0, -34.0, pad_top_z - 40.0))
         zones, _ = build_phantom_keepouts(
@@ -212,16 +234,34 @@ class M06TravelSuitcaseBuilder:
         if bb_d[2] < -0.5:
             failures.append({"check": "m06_deployed_floor_clip", "zmin_mm": round(bb_d[2], 3)})
 
-        # Exact deployed diagonal leg-locking strut angle computed from actual 3D anchor geometry (fold_deg=0)
-        z_tray_dep = self._tray_base_z(params, 0.0, 1.0)
-        piv_z_dep = z_tray_dep - 14.5
+        # Exact deployed diagonal leg-locking strut angle computed from actual 3D splayed leg geometry
+        z_tray_dep = self._tray_base_z(params, -params.leg_splay_x_deg, 1.0)
+        piv_z_dep = z_tray_dep - 16.5
         strut_r = 3.2
-        dx_est, dz_est = 126.0, (piv_z_dep - 140.0) - (z_tray_dep - 3.6)
+        rad_splay = math.radians(-params.leg_splay_x_deg)
+        leg_x = params.shell_length_mm / 2.0 - 44.0
+        p2x_dep = leg_x - 140.0 * math.sin(rad_splay)
+        p2z_dep = piv_z_dep - 140.0 * math.cos(rad_splay)
+        p1x_dep = leg_x - 126.0
+        dx_est, dz_est = p2x_dep - p1x_dep, p2z_dep - (z_tray_dep - 5.6)
         ang_est = math.atan2(dx_est, dz_est)
         p1z_dep = z_tray_dep - 0.5 - strut_r * abs(math.sin(ang_est))
-        strut_angle_deg = math.degrees(math.atan2(126.0, abs((piv_z_dep - 140.0) - p1z_dep)))
+        strut_angle_deg = math.degrees(math.atan2(abs(p2x_dep - p1x_dep), abs(p2z_dep - p1z_dep)))
         if strut_angle_deg < 25.0:
             failures.append({"check": "m06_leg_strut_lock_angle", "angle_deg": round(strut_angle_deg, 2), "min_deg": 25.0})
+
+        # Verify deployed splayed + outrigger foot stance widens base well beyond narrow shell width
+        leg_len_dep = params.deployed_leg_height_mm - 28.0
+        deployed_foot_span_x = 2.0 * (leg_x + (leg_len_dep + 5.2) * math.sin(math.radians(params.leg_splay_x_deg)))
+        deployed_foot_span_y = 2.0 * ((params.shell_width_mm / 2.0 - 42.0) + params.outrigger_reach_mm)
+        if deployed_foot_span_x < 650.0 or deployed_foot_span_y < 680.0:
+            failures.append(
+                {
+                    "check": "m06_deployed_outrigger_stance",
+                    "deployed_foot_span_x_mm": round(deployed_foot_span_x, 1),
+                    "deployed_foot_span_y_mm": round(deployed_foot_span_y, 1),
+                }
+            )
 
         turret_x = params.shell_length_mm / 2.0 - 44.0
         turret_y = params.shell_width_mm / 2.0 - 38.0
@@ -250,6 +290,7 @@ class M06TravelSuitcaseBuilder:
             "deployed_size_mm": [round(bb_d[3] - bb_d[0], 2), round(bb_d[4] - bb_d[1], 2), round(bb_d[5] - bb_d[2], 2)],
             "deployed_zmin_mm": round(bb_d[2], 3),
             "leg_locking_strut_angle_deg": round(strut_angle_deg, 2),
+            "deployed_foot_span_xy_mm": [round(deployed_foot_span_x, 1), round(deployed_foot_span_y, 1)],
             "deployed_arm_tip_xy_mm": [round(ee_x, 2), round(ee_y, 2)],
             "power_loss_retraction_direction": "mechanical_leg_and_lid_stay_locks_with_lightweight_arm_brake",
             "failures": failures,
@@ -266,8 +307,9 @@ class M06TravelSuitcaseBuilder:
         h_lid = p.lid_shell_height_mm
         wall = 8.0
 
-        fold_deg = max(0.0, min(90.0, pose.get("leg_fold_deg", 90.0)))
+        fold_deg = max(-25.0, min(90.0, pose.get("leg_fold_deg", 90.0)))
         ext_frac = max(0.0, min(1.0, pose.get("leg_ext_frac", 0.0)))
+        outrigger_frac = max(0.0, min(1.0, pose.get("outrigger_frac", ext_frac)))
         lid_deg = pose.get("lid_deg", 0.0)
         wing_ext = pose.get("wing_ext_mm", 0.0)
         arm_rise = pose.get("arm_rise_mm", 0.0)
@@ -388,18 +430,23 @@ class M06TravelSuitcaseBuilder:
             )
             contacts.append(ContactRule(whl_n, lower_n, "mating"))
 
-        # --- 2. Four Two-Stage Folding + Telescoping Legs + Diagonal Locking Struts (Zero Floor Clip!) ---
+        # --- 2. Four Splayed Two-Stage Folding + Telescoping Legs + Fold-Out Y-Stabilizer Outriggers ---
         leg_x = L / 2.0 - 44.0
         leg_y = W / 2.0 - 42.0
-        piv_z = z_tray - 14.5
+        piv_z = z_tray - 16.5
+        out_piv_y = 27.0
+        out_sleeve_len = 128.0
+        out_rod_len = 120.0
+        out_foot_r = 14.1
+        out_slide_max = max(10.0, p.outrigger_reach_mm - out_piv_y - (5.9 + out_sleeve_len + 8.0))
         for sx_n, sx in (("left", -1.0), ("right", 1.0)):
             for sy_n, sy in (("front", -1.0), ("rear", 1.0)):
                 pad_m_n = f"leg_pivot_pad_{sx_n}_{sy_n}"
                 parts.append(
                     PartNode(
                         name=pad_m_n,
-                        shape=box_solid(18.0, 24.0, 3.6),
-                        location=make_location((sx * leg_x, sy * leg_y, z_tray - 2.0)),
+                        shape=box_solid(18.0, 24.0, 5.6),
+                        location=make_location((sx * leg_x, sy * leg_y, z_tray - 3.0)),
                         category="fabricated-study",
                         material="aluminum_6061",
                         description=f"Under-chassis folding leg mounting boss ({sx_n}_{sy_n})",
@@ -426,12 +473,12 @@ class M06TravelSuitcaseBuilder:
                 contacts.append(ContactRule(piv_n, pad_m_n, "mating"))
                 contacts.append(ContactRule(piv_n, lower_n, "mating"))
 
-                # Left legs fold inward (+X via -fold_deg around Y), right legs fold inward (-X via +fold_deg around Y)
+                # Left legs fold inward (+X via -fold_deg around Y) and splay outward (-X via +splay); right legs mirror
                 rot_y = sx * fold_deg
                 leg_origin = make_location((sx * leg_x, sy * leg_y, piv_z), rot_axis=(0.0, 1.0, 0.0), rot_deg=rot_y)
 
                 # Upper outer telescoping tube starts cleanly 11.2 mm from cylindrical trunnion (constant 0.7 mm gap at ALL angles!)
-                up_len = 154.0
+                up_len = 148.0
                 up_n = f"leg_upper_tube_{sx_n}_{sy_n}"
                 parts.append(
                     PartNode(
@@ -498,6 +545,88 @@ class M06TravelSuitcaseBuilder:
                     )
                 )
                 contacts.append(ContactRule(foot_n, in_n, "mating"))
+
+                # 2-Stage Fold-Out Telescoping Y-Stabilizer Outrigger (tucks 100% inside IATA carry-on shadow when stowed;
+                # deploys horizontally along +-Y to +-384 mm coplanar with main foot when deployed!)
+                out_z_local = -(leg_total_len - 1.5)
+                oclev_n = f"leg_outrigger_clevis_{sx_n}_{sy_n}"
+                oclev_shape = _m06_outrigger_clevis_solid(sy, out_piv_y)
+                parts.append(
+                    PartNode(
+                        name=oclev_n,
+                        shape=oclev_shape,
+                        location=compose_locations(leg_origin, make_location((0.0, 0.0, out_z_local))),
+                        category="fabricated-study",
+                        material="aluminum_6061",
+                        description=f"Lower leg fold-out stabilizer outrigger pivot clevis ({sx_n}_{sy_n})",
+                        moving=True,
+                        color=(0.45, 0.50, 0.56),
+                        subsystem="telescoping_legs",
+                    )
+                )
+                contacts.append(ContactRule(oclev_n, in_n, "mating"))
+                contacts.append(ContactRule(oclev_n, foot_n, "mating"))
+
+                out_rot_x = -sy * 90.0 * outrigger_frac
+                out_origin = compose_locations(
+                    leg_origin,
+                    make_location((0.0, sy * out_piv_y, out_z_local), rot_axis=(1.0, 0.0, 0.0), rot_deg=out_rot_x),
+                )
+                osleeve_n = f"leg_outrigger_sleeve_{sx_n}_{sy_n}"
+                parts.append(
+                    PartNode(
+                        name=osleeve_n,
+                        shape=hollow_cylinder_along(out_sleeve_len, 6.2, 4.4, axis="z"),
+                        location=compose_locations(out_origin, make_location((0.0, 0.0, 5.9 + out_sleeve_len / 2.0))),
+                        category="stock",
+                        material="aluminum_6061",
+                        description=f"Fold-out stabilizer outrigger outer telescoping sleeve ({sx_n}_{sy_n})",
+                        moving=True,
+                        color=(0.56, 0.62, 0.68),
+                        subsystem="telescoping_legs",
+                    )
+                )
+                contacts.append(ContactRule(osleeve_n, oclev_n, "mating"))
+
+                out_slide = out_slide_max * outrigger_frac
+                orod_n = f"leg_outrigger_rod_{sx_n}_{sy_n}"
+                parts.append(
+                    PartNode(
+                        name=orod_n,
+                        shape=cylinder_along(out_rod_len, 4.0, axis="z"),
+                        location=compose_locations(
+                            out_origin,
+                            make_location((0.0, 0.0, 5.9 + out_sleeve_len + out_slide - out_rod_len / 2.0)),
+                        ),
+                        category="stock",
+                        material="aluminum_6061",
+                        description=f"Fold-out stabilizer outrigger inner telescoping rod ({sx_n}_{sy_n})",
+                        moving=True,
+                        color=(0.74, 0.78, 0.82),
+                        subsystem="telescoping_legs",
+                    )
+                )
+                contacts.append(ContactRule(orod_n, osleeve_n, "sliding", min_clearance_mm=0.25))
+
+                ofoot_n = f"leg_outrigger_foot_{sx_n}_{sy_n}"
+                parts.append(
+                    PartNode(
+                        name=ofoot_n,
+                        shape=cylinder_along(16.0, out_foot_r, axis="z"),
+                        location=compose_locations(
+                            out_origin,
+                            make_location((0.0, 0.0, 5.9 + out_sleeve_len + out_slide + 8.2)),
+                        ),
+                        category="elastomer-study",
+                        material="silicone_shore30a",
+                        description=f"Wide-stance outrigger non-slip silicone floor foot ({sx_n}_{sy_n})",
+                        moving=True,
+                        color=(0.24, 0.27, 0.30),
+                        subsystem="telescoping_legs",
+                    )
+                )
+                contacts.append(ContactRule(ofoot_n, orod_n, "mating"))
+                contacts.append(ContactRule(ofoot_n, osleeve_n, "mating"))
 
                 # Diagonal mechanical locking strut cleanly offset in Y (-18 mm inward) with exact analytic flush clearance!
                 rad_f = math.radians(rot_y)
@@ -885,7 +1014,7 @@ class M06TravelSuitcaseBuilder:
             )
             contacts.append(ContactRule(sp_n, head_n, "mating"))
 
-        is_deployed = (fold_deg <= 1.0) and (ext_frac >= 0.99) and (lid_deg >= 85.0) and (wing_ext >= p.bed_wing_extension_mm - 5.0)
+        is_deployed = (fold_deg <= -p.leg_splay_x_deg + 1.0) and (ext_frac >= 0.99) and (lid_deg >= 85.0) and (wing_ext >= p.bed_wing_extension_mm - 5.0)
         return AssemblyGraph(
             machine_id=self.machine_id,
             diaper_mode=p.diaper_mode,
@@ -926,7 +1055,7 @@ class M06TravelSuitcaseBuilder:
             ],
             passive_safety_features=[
                 "iata_carryon_stowed_envelope_le_560x360x230mm",
-                "zero_floor_clip_telescoping_legs_with_mechanical_locking_struts",
+                "splayed_telescoping_legs_with_foldout_y_stabilizer_outriggers",
                 "twin_mechanical_clamshell_lid_stays",
                 "compact_low_mass_foldout_wipe_arm",
             ],

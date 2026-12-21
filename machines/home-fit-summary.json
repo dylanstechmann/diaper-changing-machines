@@ -30,6 +30,7 @@
     "tier_a_automated_home": [
       "M02",
       "M05",
+      "M06",
       "M11"
     ],
     "tier_a_zero_electronics_home": [
@@ -39,7 +40,6 @@
     "tier_b_conditional_home": [
       "M01",
       "M03",
-      "M06",
       "M12"
     ],
     "tier_c_not_home_class": [
@@ -544,27 +544,25 @@
       "short_name": "TravelSuitcase",
       "archetype_label": "Portable Clamshell",
       "home_track": "automated_home",
-      "home_tier": "Tier B",
-      "failed_tier_a_gates": [
-        "bump_tip_stability_below_100n_or_not_home_class"
-      ],
+      "home_tier": "Tier A",
+      "failed_tier_a_gates": [],
       "gates": {
         "doorway_pass": true,
-        "stowed_min_dim_mm": 213.7,
+        "stowed_min_dim_mm": 217.4,
         "stowed_mid_dim_mm": 359.4,
         "stowed_footprint_mm": [
           555.4,
           359.4,
-          213.7
+          217.4
         ],
         "deployed_footprint_mm": [
-          790.0,
-          459.3,
-          1141.4
+          793.7,
+          784.4,
+          1126.6
         ],
-        "deployed_area_m2": 0.363,
-        "area_tier": "compact_tabletop_le_0.50m2",
-        "total_mass_kg": 12.216,
+        "deployed_area_m2": 0.623,
+        "area_tier": "standard_nursery_dresser_le_1.00m2",
+        "total_mass_kg": 12.436,
         "mass_tier": "one_hand_portable_le_15kg",
         "single_person_carryable": true,
         "power_class": "battery_12v_or_120v_outlet",
@@ -575,8 +573,8 @@
         "removable_wipe_web_cassette": true,
         "seamless_washdown_bed": true,
         "removable_sealed_waste_unit": false,
-        "stability_pass": false,
-        "stability_summary": "tip=47 N, smooth_slide=84 N"
+        "stability_pass": true,
+        "stability_summary": "tip=129 N, smooth_slide=95 N (+ splayed legs & fold-out outriggers)"
       },
       "operation": {
         "active_dof_standard": 4,
@@ -585,44 +583,44 @@
         "hands_free_automation": false,
         "electronics_required": true,
         "power_loss_retraction": "upward_spring_retract_away_from_occupant",
-        "home_anchoring_feature": "gravity_anti_slip_feet"
+        "home_anchoring_feature": "splayed_legs_and_foldout_telescoping_outriggers"
       },
       "sub_bom_counts": {
-        "total_parts": 59,
+        "total_parts": 75,
         "printable_parts": 11,
-        "soft_consumable_parts": 11
+        "soft_consumable_parts": 15
       },
       "home_stability_sim": {
         "machine_id": "m06",
         "stability_scope": "floating_base_home_sim",
         "phantom_size": "toddler_p95",
         "finite": true,
-        "loaded_total_mass_kg": 26.799,
-        "loaded_com_z_m": 0.812,
-        "push_height_z_m": 0.788,
+        "loaded_total_mass_kg": 27.04,
+        "loaded_com_z_m": 0.791,
+        "push_height_z_m": 0.773,
         "support_span_x_m": 0.0,
         "support_span_y_m": 0.0,
-        "analytic_smooth_slide_n": 105.16,
-        "analytic_min_tip_n": 66.75,
-        "slide_threshold_n": 84.38,
-        "weakest_slide_direction": "-X_rear",
-        "tip_threshold_n": 46.88,
-        "weakest_tip_direction": "-X_rear",
-        "max_tilt_at_100n_bump_deg": 18.983,
-        "edge_lean_max_tilt_deg": 0.004,
-        "edge_lean_max_slide_mm": 0.01,
+        "analytic_smooth_slide_n": 106.11,
+        "analytic_min_tip_n": 68.64,
+        "slide_threshold_n": 94.92,
+        "weakest_slide_direction": "+X_front",
+        "tip_threshold_n": 128.91,
+        "weakest_tip_direction": "-Y_head",
+        "max_tilt_at_100n_bump_deg": 0.039,
+        "edge_lean_max_tilt_deg": 0.014,
+        "edge_lean_max_slide_mm": 0.03,
         "edge_lean_pass": true,
         "per_direction_slide_n": {
-          "+X_front": 105.47,
-          "-X_rear": 84.38,
-          "+Y_foot": 84.38,
-          "-Y_head": 84.38
+          "+X_front": 94.92,
+          "-X_rear": 98.44,
+          "+Y_foot": 105.47,
+          "-Y_head": 101.95
         },
         "per_direction_tip_n": {
-          "+X_front": 62.5,
-          "-X_rear": 46.88,
-          "+Y_foot": 97.66,
-          "-Y_head": 78.12
+          "+X_front": 152.34,
+          "-X_rear": 132.81,
+          "+Y_foot": 152.34,
+          "-Y_head": 128.91
         }
       }
     },

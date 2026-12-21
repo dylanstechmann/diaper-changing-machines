@@ -25,12 +25,15 @@ def test_m14_and_m11_pass_floating_base_home_stability_and_edge_lean():
         assert res["tip_threshold_n"] >= 0.85 * res["slide_threshold_n"]
 
 
-def test_m06_narrow_folding_stance_reports_honest_low_tip_threshold():
+def test_m06_splayed_legs_and_foldout_outriggers_pass_tier_a_tip_stability():
     res = run_floating_base_stability_probe("m06", phantom_size="toddler_p95", root=ROOT)
     assert res["finite"] is True
     assert res["stability_scope"] == "floating_base_home_sim"
-    # Tall narrow folding carry-on stance genuinely tips below 100 N lateral bump
-    assert 20.0 <= res["tip_threshold_n"] < 100.0
+    assert res["edge_lean_pass"] is True
+    assert res["edge_lean_max_tilt_deg"] < 3.0
+    # Wave 11 splayed legs + fold-out telescoping Y-outriggers lift all 4 directions above 100 N Tier A gate
+    assert res["tip_threshold_n"] >= 100.0
+    assert all(val >= 100.0 for val in res["per_direction_tip_n"].values())
 
 
 def test_m05_wall_stud_french_cleat_probe_matches_static_vertical_equilibrium():

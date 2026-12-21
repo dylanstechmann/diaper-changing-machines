@@ -653,24 +653,24 @@
         "cad_validation_status": "pass",
         "active_dof": 4,
         "manual_dof": 3,
-        "bom_part_count": 59,
+        "bom_part_count": 75,
         "printable_part_count": 11,
         "stowed_footprint_mm": [
           555.4,
           359.4,
-          213.7
+          217.4
         ],
         "deployed_footprint_mm": [
-          790.0,
-          459.3,
-          1141.4
+          793.7,
+          784.4,
+          1126.6
         ],
         "stowed_footprint_area_m2": 0.2,
-        "deployed_footprint_area_m2": 0.363,
-        "total_estimated_mass_kg": 12.216,
-        "moving_mass_kg": 12.216,
+        "deployed_footprint_area_m2": 0.623,
+        "total_estimated_mass_kg": 12.436,
+        "moving_mass_kg": 12.436,
         "moving_mass_in_occupant_zone_kg": 0.433,
-        "min_moving_clearance_mm": 2.1,
+        "min_moving_clearance_mm": 2.21,
         "min_head_keepout_clearance_mm": 19.0,
         "min_torso_keepout_clearance_mm": 20.0
       },
@@ -678,24 +678,24 @@
         "cad_validation_status": "pass",
         "active_dof": 3,
         "manual_dof": 3,
-        "bom_part_count": 58,
+        "bom_part_count": 74,
         "printable_part_count": 10,
         "stowed_footprint_mm": [
           555.4,
           359.4,
-          213.7
+          217.4
         ],
         "deployed_footprint_mm": [
-          790.0,
-          459.3,
-          1141.4
+          793.7,
+          784.4,
+          1126.6
         ],
         "stowed_footprint_area_m2": 0.2,
-        "deployed_footprint_area_m2": 0.363,
-        "total_estimated_mass_kg": 12.235,
-        "moving_mass_kg": 12.235,
+        "deployed_footprint_area_m2": 0.623,
+        "total_estimated_mass_kg": 12.454,
+        "moving_mass_kg": 12.454,
         "moving_mass_in_occupant_zone_kg": 0.433,
-        "min_moving_clearance_mm": 2.1,
+        "min_moving_clearance_mm": 2.21,
         "min_head_keepout_clearance_mm": 19.0,
         "min_torso_keepout_clearance_mm": 20.0,
         "active_dof_delta_vs_standard": -1,
@@ -716,7 +716,7 @@
         "peak_simulated_phantom_shear_force_n": 0.0,
         "peak_simulated_bolster_force_n": 0.0,
         "peak_simulated_pinch_opposing_force_n": 0.0,
-        "peak_simulated_intrusion_obstacle_force_n": 23.3,
+        "peak_simulated_intrusion_obstacle_force_n": 22.963,
         "peak_simulated_post_trip_obstacle_force_n": 0.0,
         "min_simulated_head_clearance_mm": 16.75,
         "min_simulated_torso_clearance_mm": 34.55,

@@ -55,6 +55,33 @@ from diaper_machines.subsystems._geom import (
 )
 
 
+def _rect_2d(w: float, h: float) -> list[tuple[float, float]]:
+    hw, hh = w / 2.0, h / 2.0
+    return [(-hw, -hh), (hw, -hh), (hw, hh), (-hw, hh)]
+
+
+def _rect_at_2d(cx: float, cy: float, w: float, h: float) -> list[tuple[float, float]]:
+    hw, hh = w / 2.0, h / 2.0
+    return [(cx - hw, cy - hh), (cx + hw, cy - hh), (cx + hw, cy + hh), (cx - hw, cy + hh)]
+
+
+def _rounded_rect_2d(w: float, h: float, r: float, arc_steps: int = 5) -> list[tuple[float, float]]:
+    hw, hh = w / 2.0, h / 2.0
+    rr = min(r, hw * 0.45, hh * 0.45)
+    corners = [
+        (hw - rr, -hh + rr, -math.pi / 2.0, 0.0),
+        (hw - rr, hh - rr, 0.0, math.pi / 2.0),
+        (-hw + rr, hh - rr, math.pi / 2.0, math.pi),
+        (-hw + rr, -hh + rr, math.pi, 1.5 * math.pi),
+    ]
+    pts: list[tuple[float, float]] = []
+    for cx, cy, a0, a1 in corners:
+        for i in range(arc_steps + 1):
+            ang = a0 + (a1 - a0) * (i / arc_steps)
+            pts.append((round(cx + rr * math.cos(ang), 4), round(cy + rr * math.sin(ang), 4)))
+    return pts
+
+
 @lru_cache(maxsize=32)
 def _m02_lower_base_solid(L: float, W: float, h_low: float, wall: float, slot_y: float, slot_w: float, slot_z: float) -> cq.Shape:
     """Cached lower ChangePod clamshell with clean left-end pass-through slot for telescoping head leaf."""
@@ -334,26 +361,41 @@ class M02ChangePodBuilder:
         # Hollow flanged support cradle riser tying changing pad solidly down to lower pod base floor
         pad_sup_n = "pod_pad_support_pedestal"
         sup_h = (pad_z - 11.2) - (foot_h + wall + 0.2)
+        sup_w_y = pad_w - 20.0
         parts.append(
             PartNode(
                 name=pad_sup_n,
-                shape=hollow_cabinet_box(180.0, pad_w - 20.0, sup_h, wall_mm=3.5, corner_r_mm=6.0, open_face="bottom", flange_mm=18.0),
+                shape=hollow_cabinet_box(180.0, sup_w_y, sup_h, wall_mm=3.5, corner_r_mm=6.0, open_face="bottom", flange_mm=18.0),
                 location=make_location((180.0, pad_cy, foot_h + wall + 0.2 + sup_h / 2.0)),
                 category="fabricated-study",
                 material="aluminum_6061",
                 description="Hollow flanged pod structural floor riser supporting changing pad",
                 color=(0.76, 0.80, 0.84),
                 subsystem="bed_and_bolsters",
+                dxf_profile_2d=_rounded_rect_2d(180.0, sup_w_y, 6.0),
+                dxf_cutouts_2d=[_rect_2d(180.0 - 36.0, sup_w_y - 36.0)],
+                dxf_holes_2d=[
+                    (sx * 81.0, sy * (sup_w_y / 2.0 - 9.0), 4.5) for sx in (-1.0, 1.0) for sy in (-1.0, 0.0, 1.0)
+                ],
+                dxf_name="m02_pad_support_pedestal_blank",
             )
         )
         contacts.append(ContactRule(pad_sup_n, lower_n, "mating"))
         contacts.append(ContactRule(pad_sup_n, pad_n, "mating"))
 
         leaf_n = "pod_head_extension_leaf"
+        leaf_w_y = pad_w - 14.0
+        leaf_pw = (260.0 - 48.0 - 12.0) / 2.0
+        leaf_ph = (leaf_w_y - 48.0 - 12.0) / 2.0
+        leaf_cutouts = [
+            _rect_at_2d(sx * (leaf_pw / 2.0 + 6.0), sy * (leaf_ph / 2.0 + 6.0), leaf_pw, leaf_ph)
+            for sx in (-1.0, 1.0)
+            for sy in (-1.0, 1.0)
+        ]
         parts.append(
             PartNode(
                 name=leaf_n,
-                shape=pocketed_plate(260.0, pad_w - 14.0, 18.0, corner_r_mm=10.0, rim_mm=24.0, skin_t_mm=4.0, n_x=2, n_y=2, rib_mm=12.0),
+                shape=pocketed_plate(260.0, leaf_w_y, 18.0, corner_r_mm=10.0, rim_mm=24.0, skin_t_mm=4.0, n_x=2, n_y=2, rib_mm=12.0),
                 location=make_location((-180.0 - head_ext, pad_cy, pad_z - 22.0)),
                 category="fabricated-study",
                 material="aluminum_6061",
@@ -361,6 +403,12 @@ class M02ChangePodBuilder:
                 moving=True,
                 color=(0.86, 0.92, 0.95),
                 subsystem="bed_and_bolsters",
+                dxf_profile_2d=_rounded_rect_2d(260.0, leaf_w_y, 10.0),
+                dxf_cutouts_2d=leaf_cutouts,
+                dxf_holes_2d=[
+                    (sx * 95.0, sy * (leaf_w_y / 2.0 - 12.0), 4.5) for sx in (-1.0, 1.0) for sy in (-1.0, 1.0)
+                ],
+                dxf_name="m02_head_extension_leaf",
             )
         )
         contacts.append(ContactRule(leaf_n, lower_n, "sliding", min_clearance_mm=0.2))
@@ -393,6 +441,9 @@ class M02ChangePodBuilder:
                     description=f"Lower shell slide-rail support web ({s_side})",
                     color=(0.72, 0.76, 0.80),
                     subsystem="pod_shell",
+                    dxf_profile_2d=_rect_2d(240.0, slide_riser_h),
+                    dxf_holes_2d=[(-96.0, 0.0, 4.5), (0.0, 0.0, 4.5), (96.0, 0.0, 4.5)],
+                    dxf_name=f"m02_head_leaf_slide_riser_{s_side}",
                 )
             )
             contacts.append(ContactRule(sl_n, sr_n, "mating"))
@@ -431,6 +482,9 @@ class M02ChangePodBuilder:
                     description=f"Rear clamshell barrel hinge strap knuckle ({kn_name})",
                     color=(0.56, 0.62, 0.68),
                     subsystem="pod_shell",
+                    dxf_profile_2d=_rect_2d(28.0, 15.0),
+                    dxf_holes_2d=[(-8.0, 0.0, 4.5), (8.0, 0.0, 4.5)],
+                    dxf_name=f"m02_hinge_knuckle_{kn_name}",
                 )
             )
             contacts.append(ContactRule(kn_n, hpin_n, "mating"))
@@ -473,10 +527,11 @@ class M02ChangePodBuilder:
             contacts.append(ContactRule(kp_n, lid_n, "mating"))
 
         tray_n = "pod_lid_supply_liner"
+        liner_l, liner_w = L - 76.0, W - 92.0
         parts.append(
             PartNode(
                 name=tray_n,
-                shape=rounded_plate(L - 76.0, W - 92.0, 8.0, corner_r_mm=10.0),
+                shape=rounded_plate(liner_l, liner_w, 8.0, corner_r_mm=10.0),
                 location=compose_locations(lid_frame, make_location((0.0, -hinge_y, h_lid - wall - 4.2))),
                 category="fabricated-study",
                 material="petg",
@@ -484,6 +539,13 @@ class M02ChangePodBuilder:
                 moving=True,
                 color=(0.90, 0.92, 0.94),
                 subsystem="pod_lid",
+                dxf_profile_2d=_rounded_rect_2d(liner_l, liner_w, 10.0),
+                dxf_holes_2d=[
+                    (sx * (liner_l / 2.0 - 22.0), sy * (liner_w / 2.0 - 20.0), 4.5)
+                    for sx in (-1.0, 0.0, 1.0)
+                    for sy in (-1.0, 1.0)
+                ],
+                dxf_name="m02_lid_supply_liner",
             )
         )
         contacts.append(ContactRule(tray_n, lid_n, "mating"))
@@ -535,6 +597,7 @@ class M02ChangePodBuilder:
             st_len = max(16.0, math.hypot(dy_st, dz_st) - 6.0)
             st_ang = math.degrees(math.atan2(-dy_st, dz_st))
             stay_n = f"pod_lid_locking_stay_{side}"
+            stay_nom_l = 165.0
             parts.append(
                 PartNode(
                     name=stay_n,
@@ -546,6 +609,9 @@ class M02ChangePodBuilder:
                     moving=True,
                     color=(0.48, 0.54, 0.60),
                     subsystem="pod_lid",
+                    dxf_profile_2d=_rounded_rect_2d(stay_nom_l, 12.0, 5.0),
+                    dxf_holes_2d=[(-(stay_nom_l / 2.0 - 8.0), 0.0, 5.2), (stay_nom_l / 2.0 - 8.0, 0.0, 5.2)],
+                    dxf_name=f"m02_lid_locking_stay_{side}",
                 )
             )
             contacts.append(ContactRule(stay_n, lower_n, "mating"))
@@ -584,6 +650,9 @@ class M02ChangePodBuilder:
                     color=(0.34, 0.40, 0.46),
                     subsystem="telescoping_arm",
                     printable=True,
+                    dxf_profile_2d=_rect_2d(34.0, 56.0),
+                    dxf_holes_2d=[(0.0, 3.8, 14.5), (-10.0, -22.0, 4.5), (10.0, -22.0, 4.5)],
+                    dxf_name=f"m02_track_end_mount_{end_n}",
                 )
             )
             contacts.append(ContactRule(sup_n, lower_n, "mating"))
@@ -601,6 +670,10 @@ class M02ChangePodBuilder:
                 description="Rear-bay shielded 12V battery & BMS controller enclosure",
                 color=(0.30, 0.36, 0.42),
                 subsystem="pod_shell",
+                dxf_profile_2d=_rounded_rect_2d(160.0, 62.0, 5.0),
+                dxf_cutouts_2d=[_rect_2d(140.0, 42.0)],
+                dxf_holes_2d=[(-75.0, -26.0, 4.5), (75.0, -26.0, 4.5), (-75.0, 26.0, 4.5), (75.0, 26.0, 4.5)],
+                dxf_name="m02_battery_enclosure_blank",
             )
         )
         contacts.append(ContactRule(batt_n, lower_n, "mating"))

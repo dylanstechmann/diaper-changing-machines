@@ -27,7 +27,7 @@ Columns report exact volumetric CadQuery B-Rep geometry and verified MuJoCo 4.1.
 | **M03** | RoboNanny Bench (Dual Bench Arms) | 10 -> 8 active / 0 manual | 1.331 | 1224x681x1540 | 90 / 88 | 0.00 / 0.00 / 14.23 | Upward (spring return) (sim verified) | Low (cassette) | 3/3 phantom sizes (18/18 scenarios) | Powered / high complexity |
 | **M04** | Diaper Carousel (Geneva Rotary Indexer) | 5 -> 4 active / 0 manual | 50.804 | 2479x2240x1584 | 131 / 128 | 0.00 / 0.00 / 48.68 | Upward (spring return) (sim verified) | High (cassette) | 3/3 phantom sizes (18/18 scenarios) | Powered / very high complexity |
 | **M05** | WallMount Foldaway (Wall-Mount Foldaway) | 4 -> 3 active / 1 manual | 0.713 | 1080x151x1080 -> 1080x642x1080 | 69 / 68 | 0.00 / 0.00 / 9.74 | Upward (spring return) (sim verified) | Medium (cassette) | 3/3 phantom sizes (18/18 scenarios) | Powered / medium complexity |
-| **M06** | TravelSuitcase (Portable Clamshell) | 4 -> 3 active / 3 manual | 0.433 | 555x359x214 -> 790x459x1141 | 59 / 58 | 0.00 / 0.00 / 23.30 | Upward (spring return) (sim verified) | Medium (cassette) | 3/3 phantom sizes (18/18 scenarios) | Powered / medium complexity |
+| **M06** | TravelSuitcase (Portable Clamshell) | 4 -> 3 active / 3 manual | 0.433 | 555x359x217 -> 794x784x1127 | 75 / 74 | 0.00 / 0.00 / 22.96 | Upward (spring return) (sim verified) | Medium (cassette) | 3/3 phantom sizes (18/18 scenarios) | Powered / medium complexity |
 | **M07** | MultiBay Station (Multi-Bay Facility) | 4 -> 3 active / 4 manual | 6.859 | 3080x940x1716 | 122 / 121 | 0.00 / 0.00 / 30.11 | Upward (spring return) (sim verified) | High (cassette) | 3/3 phantom sizes (18/18 scenarios) | Powered / high complexity |
 | **M08** | Semi-Auto Mechanical (Zero-Electronics) | 0 -> 0 active / 3 manual | 0.000 | 1020x744x1090 | 104 / 104 | 0.00 / 169.63 / 53.26 | Passive spring (0 motors) (sim verified) | High (cassette) | 3/3 phantom sizes (18/18 scenarios) | 0-electronics / low complexity |
 | **M09** | NeoPod Continuum (Continuum Pod) | 6 -> 4 active / 1 manual | 11.975 | 1068x1175x1658 | 113 / 113 | 0.00 / 0.00 / 22.20 | Outward tendon relax + gas strut (sim verified) | Medium (cassette) | 3/3 phantom sizes (18/18 scenarios) | Powered / very high complexity |
@@ -50,7 +50,7 @@ Every machine `M01`–`M14` is parametrically validated in CadQuery across both 
 | **M03** | 10 | 8 | -2 | 90 | 88 | 56.49 | 20 | PASS / PASS |
 | **M04** | 5 | 4 | -1 | 131 | 128 | 399.94 | 33 | PASS / PASS |
 | **M05** | 4 | 3 | -1 | 69 | 68 | 44.43 | 14 | PASS / PASS |
-| **M06** | 4 | 3 | -1 | 59 | 58 | 12.22 | 11 | PASS / PASS |
+| **M06** | 4 | 3 | -1 | 75 | 74 | 12.44 | 11 | PASS / PASS |
 | **M07** | 4 | 3 | -1 | 122 | 121 | 167.76 | 25 | PASS / PASS |
 | **M08** | 0 | 0 | 0 | 104 | 104 | 41.17 | 26 | PASS / PASS |
 | **M09** | 6 | 4 | -2 | 113 | 113 | 78.02 | 20 | PASS / PASS |
@@ -71,7 +71,7 @@ All 14 machines compile into `<= 64`-vertex convex collision hulls (`group="3"`)
 | **M03** | Full (3/3 sizes) | 63 | PASS / PASS | 0.00 / 0.00 | 14.23 / 5.43 | 0.00 | 466.9 / 302.7 | PASS (retracted away) | PASS (breakaway <= 12 N) |
 | **M04** | Full (3/3 sizes) | 64 | PASS / PASS | 0.00 / 0.00 | 48.68 / 21.84 | 0.00 | 442.6 / 589.4 | PASS (retracted away) | PASS (breakaway <= 12 N) |
 | **M05** | Full (3/3 sizes) | 64 | PASS / PASS | 0.00 / 0.00 | 9.74 / 0.00 | 0.00 | 256.7 / 192.9 | PASS (retracted away) | PASS (passive force cap) |
-| **M06** | Full (3/3 sizes) | 64 | PASS / PASS | 0.00 / 0.00 | 23.30 / 0.00 | 0.00 | 16.8 / 34.5 | PASS (retracted away) | PASS (passive force cap) |
+| **M06** | Full (3/3 sizes) | 64 | PASS / PASS | 0.00 / 0.00 | 22.96 / 0.00 | 0.00 | 16.8 / 34.5 | PASS (retracted away) | PASS (passive force cap) |
 | **M07** | Full (3/3 sizes) | 63 | PASS / PASS | 0.00 / 0.00 | 30.11 / 12.76 | 0.00 | 287.4 / 179.3 | PASS (retracted away) | PASS (breakaway <= 12 N) |
 | **M08** | Full (3/3 sizes) | 64 | PASS / PASS | 0.00 / 169.63 | 53.26 / 0.00 | 0.00 | 410.6 / 295.3 | PASS (retracted away) | PASS (passive force cap) |
 | **M09** | Full (3/3 sizes) | 64 | PASS / PASS | 0.00 / 0.00 | 22.20 / 0.00 | 0.00 | 243.5 / 166.8 | PASS (retracted away) | PASS (passive force cap) |

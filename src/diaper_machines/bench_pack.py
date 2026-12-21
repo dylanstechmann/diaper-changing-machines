@@ -889,11 +889,23 @@ def write_m11_bench_pack(root: Path | None = None) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    from diaper_machines.bench_pack_m02 import (
+        build_m02_bench_pack,
+        render_m02_bench_pack_markdown,
+        validate_m02_bench_pack,
+        write_m02_bench_pack,
+    )
     from diaper_machines.bench_pack_m05 import (
         build_m05_bench_pack,
         render_m05_bench_pack_markdown,
         validate_m05_bench_pack,
         write_m05_bench_pack,
+    )
+    from diaper_machines.bench_pack_m08 import (
+        build_m08_bench_pack,
+        render_m08_bench_pack_markdown,
+        validate_m08_bench_pack,
+        write_m08_bench_pack,
     )
     from diaper_machines.bench_pack_m14 import (
         build_m14_bench_pack,
@@ -904,20 +916,20 @@ def main(argv: list[str] | None = None) -> int:
 
     parser = argparse.ArgumentParser(
         prog="python3 -m diaper_machines.bench_pack",
-        description="Generate or verify M11 / M14 / M05 Tier A bench-prototype engineering packages (stdlib only).",
+        description="Generate or verify M11 / M14 / M05 / M02 / M08 Tier A bench-prototype engineering packages (stdlib only).",
     )
     parser.add_argument("--root", type=Path, default=None, help="Repository root directory")
     parser.add_argument(
         "--machine",
         default="all",
-        choices=("m11", "m14", "m05", "all"),
+        choices=("m11", "m14", "m05", "m02", "m08", "all"),
         help="Target machine bench-prototype package (default: all)",
     )
     parser.add_argument("--generate", action="store_true", help="Write machines/<id>/bench-prototype-pack.json and docs/<CODE>_BENCH_PROTOTYPE.md")
     parser.add_argument("--check", action="store_true", help="Verify checked-in bench-prototype pack JSON and Markdown dossier(s)")
     args = parser.parse_args(argv)
     base = args.root.resolve() if args.root is not None else _repo_root()
-    targets = ("m11", "m14", "m05") if args.machine == "all" else (args.machine,)
+    targets = ("m11", "m14", "m05", "m02", "m08") if args.machine == "all" else (args.machine,)
 
     dispatch = {
         "m11": (
@@ -943,6 +955,22 @@ def main(argv: list[str] | None = None) -> int:
             validate_m05_bench_pack,
             render_m05_bench_pack_markdown,
             write_m05_bench_pack,
+        ),
+        "m02": (
+            "machines/m02/bench-prototype-pack.json",
+            "docs/M02_BENCH_PROTOTYPE.md",
+            build_m02_bench_pack,
+            validate_m02_bench_pack,
+            render_m02_bench_pack_markdown,
+            write_m02_bench_pack,
+        ),
+        "m08": (
+            "machines/m08/bench-prototype-pack.json",
+            "docs/M08_BENCH_PROTOTYPE.md",
+            build_m08_bench_pack,
+            validate_m08_bench_pack,
+            render_m08_bench_pack_markdown,
+            write_m08_bench_pack,
         ),
     }
 

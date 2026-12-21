@@ -120,17 +120,17 @@ MACHINE_SUB_BOM_METADATA: dict[str, dict[str, Any]] = {
     "m06": {
         "cots_fastener_schedule": [
             {"item": "M4x10 stainless screws + locknuts (shell hinges & latches)", "qty_est": 32, "cad_modeled": False},
-            {"item": "Spring-loaded stainless detent lock pins (4 folding telescoping legs)", "qty_est": 8, "cad_modeled": False},
+            {"item": "Spring-loaded stainless detent lock pins (4 splayed telescoping legs & 4 fold-out Y-outriggers)", "qty_est": 16, "cad_modeled": False},
             {"item": "608ZZ luggage caster bearings + telescoping handle detents", "qty_est": 4, "cad_modeled": False},
             {"item": "12V LiFePO4 pack BMS + inline blade fuse (unmeasured hardware)", "qty_est": 1, "cad_modeled": False},
         ],
         "assembly_sequence": [
             "1. Fit recessed luggage caster wheels, telescoping pull handle, corner bumpers, and snap latches onto hard-shell base.",
-            "2. Mount four 2-stage folding telescoping aluminum legs with diagonal locking struts and spring detent lock pins.",
+            "2. Mount four -14 deg splayed folding telescoping aluminum legs with diagonal locking struts, lower fold-out telescoping Y-stabilizer outriggers, and spring detent lock pins.",
             "3. Install pocketed carry-on bed deck, slotted slide-out head/foot extension wings, and rear lid hinge knuckles.",
             "4. Fit corner rear-channel wipe-web assist arm with passive spring return and compact travel wipe roller.",
         ],
-        "serviceability_notes": "Folds into IATA carry-on envelope (538x359x213 mm); wipe-clean folding wings detach without tools.",
+        "serviceability_notes": "Folds into IATA carry-on envelope (<= 560x360x230 mm) with stowed outriggers tucked flush; wide splayed + outrigger deployed stance clears >= 100 N lateral bump.",
     },
     "m07": {
         "cots_fastener_schedule": [

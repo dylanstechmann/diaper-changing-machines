@@ -20,9 +20,17 @@ from diaper_machines.bench_pack import (  # noqa: E402
     render_m11_bench_pack_markdown,
     validate_m11_bench_pack,
 )
+from diaper_machines.bench_pack_m02 import (  # noqa: E402
+    render_m02_bench_pack_markdown,
+    validate_m02_bench_pack,
+)
 from diaper_machines.bench_pack_m05 import (  # noqa: E402
     render_m05_bench_pack_markdown,
     validate_m05_bench_pack,
+)
+from diaper_machines.bench_pack_m08 import (  # noqa: E402
+    render_m08_bench_pack_markdown,
+    validate_m08_bench_pack,
 )
 from diaper_machines.bench_pack_m14 import (  # noqa: E402
     render_m14_bench_pack_markdown,
@@ -206,6 +214,101 @@ class StdlibM11BenchPackTests(unittest.TestCase):
         bad_sb["status_boundary"]["physical_operation_authorized"] = True
         with self.assertRaises(SchemaValidationError):
             validate_m05_bench_pack(bad_sb)
+
+    def test_checked_in_m02_bench_pack_reconciles_and_enforces_honesty(self):
+        json_path = ROOT / "machines" / "m02" / "bench-prototype-pack.json"
+        md_path = ROOT / "docs" / "M02_BENCH_PROTOTYPE.md"
+        self.assertTrue(json_path.is_file(), "Missing machines/m02/bench-prototype-pack.json")
+        self.assertTrue(md_path.is_file(), "Missing docs/M02_BENCH_PROTOTYPE.md")
+
+        data = loads_strict_json(json_path.read_text(encoding="utf-8"), source="machines/m02/bench-prototype-pack.json")
+        validate_m02_bench_pack(data, root=ROOT)
+        self.assertEqual(data["schema"], BENCH_PACK_SCHEMA)
+        self.assertEqual(data["machine_id"], "m02")
+        self.assertEqual(data["status_boundary"], REQUIRED_STATUS_BOUNDARY)
+        self.assertEqual(md_path.read_text(encoding="utf-8"), render_m02_bench_pack_markdown(data))
+
+        self.assertEqual(len(data["tolerance_stackups"]), 6)
+        for st in data["tolerance_stackups"]:
+            self.assertEqual(st["analytical_status"], "pass", f"M02 {st['stack_id']} did not pass WC bounds")
+
+        loads = data["structural_and_drive_calculations"]
+        chem = loads["battery_pack_and_power_budget"]["chemistry_options"]
+        self.assertFalse(chem["3S_LiPo_pouch_unshielded_rejected"]["safe_for_nursery_enclosure"])
+        self.assertTrue(chem["4S2P_18650_LiFePO4_recommended"]["safe_for_nursery_enclosure"])
+        self.assertTrue(loads["head_extension_leaf_cantilever"]["positive_mechanical_detent_required"])
+        screws = loads["telescoping_arm_and_lid_stays"]["leadscrew_options"]
+        self.assertFalse(screws["TR8x2_single_start"]["backdrivable"])
+        self.assertTrue(screws["rack_and_pinion_or_SFU1204_recommended"]["backdrivable"])
+
+        mapped = {btp["maps_to_protective_function"] for btp in data["bench_test_protocol"] if btp["maps_to_protective_function"]}
+        self.assertEqual(mapped, set(REQUIRED_PROTECTIVE_FUNCTIONS))
+        for btp in data["bench_test_protocol"]:
+            self.assertEqual(btp["hardware_status"], "unmeasured")
+            self.assertEqual(btp["bench_measurements"], [])
+
+        # Negative tampering tests
+        bad_batt = copy.deepcopy(data)
+        bad_batt["structural_and_drive_calculations"]["battery_pack_and_power_budget"]["chemistry_options"]["3S_LiPo_pouch_unshielded_rejected"]["safe_for_nursery_enclosure"] = True
+        with self.assertRaises(SchemaValidationError):
+            validate_m02_bench_pack(bad_batt)
+
+        bad_meas = copy.deepcopy(data)
+        bad_meas["bench_test_protocol"][0]["hardware_status"] = "measured"
+        with self.assertRaises(SchemaValidationError):
+            validate_m02_bench_pack(bad_meas)
+
+        bad_curr = copy.deepcopy(data)
+        bad_curr["bench_test_protocol"][0]["apparatus"] = "$99 battery pack"
+        with self.assertRaises(SchemaValidationError):
+            validate_m02_bench_pack(bad_curr)
+
+    def test_checked_in_m08_bench_pack_reconciles_and_enforces_honesty(self):
+        json_path = ROOT / "machines" / "m08" / "bench-prototype-pack.json"
+        md_path = ROOT / "docs" / "M08_BENCH_PROTOTYPE.md"
+        self.assertTrue(json_path.is_file(), "Missing machines/m08/bench-prototype-pack.json")
+        self.assertTrue(md_path.is_file(), "Missing docs/M08_BENCH_PROTOTYPE.md")
+
+        data = loads_strict_json(json_path.read_text(encoding="utf-8"), source="machines/m08/bench-prototype-pack.json")
+        validate_m08_bench_pack(data, root=ROOT)
+        self.assertEqual(data["schema"], BENCH_PACK_SCHEMA)
+        self.assertEqual(data["machine_id"], "m08")
+        self.assertEqual(data["status_boundary"], REQUIRED_STATUS_BOUNDARY)
+        self.assertEqual(md_path.read_text(encoding="utf-8"), render_m08_bench_pack_markdown(data))
+
+        self.assertEqual(len(data["tolerance_stackups"]), 6)
+        for st in data["tolerance_stackups"]:
+            self.assertEqual(st["analytical_status"], "pass", f"M08 {st['stack_id']} did not pass WC bounds")
+
+        loads = data["structural_and_drive_calculations"]
+        pr = loads["four_bar_and_stomp_limiter"]["pushrod_options"]
+        self.assertFalse(pr["rigid_unbuffered_steel_pushrod"]["within_25n_bolster_cap"])
+        self.assertTrue(pr["inline_spring_cartridge_25n_cap_recommended"]["within_25n_bolster_cap"])
+        rat = loads["ratchet_wheel_lewis_stress"]["material_options"]
+        self.assertFalse(rat["FDM_PLA_rejected"]["suitable_for_endurance"])
+        self.assertTrue(rat["CNC_machined_POM_C_Delrin_recommended"]["suitable_for_endurance"])
+
+        mapped = {btp["maps_to_protective_function"] for btp in data["bench_test_protocol"] if btp["maps_to_protective_function"]}
+        self.assertEqual(mapped, set(REQUIRED_PROTECTIVE_FUNCTIONS))
+        for btp in data["bench_test_protocol"]:
+            self.assertEqual(btp["hardware_status"], "unmeasured")
+            self.assertEqual(btp["bench_measurements"], [])
+
+        # Negative tampering tests
+        bad_pr = copy.deepcopy(data)
+        bad_pr["structural_and_drive_calculations"]["four_bar_and_stomp_limiter"]["pushrod_options"]["rigid_unbuffered_steel_pushrod"]["within_25n_bolster_cap"] = True
+        with self.assertRaises(SchemaValidationError):
+            validate_m08_bench_pack(bad_pr)
+
+        bad_rat = copy.deepcopy(data)
+        bad_rat["structural_and_drive_calculations"]["ratchet_wheel_lewis_stress"]["material_options"]["FDM_PLA_rejected"]["suitable_for_endurance"] = True
+        with self.assertRaises(SchemaValidationError):
+            validate_m08_bench_pack(bad_rat)
+
+        bad_meas = copy.deepcopy(data)
+        bad_meas["bench_test_protocol"][0]["hardware_status"] = "measured"
+        with self.assertRaises(SchemaValidationError):
+            validate_m08_bench_pack(bad_meas)
 
 
 if __name__ == "__main__":

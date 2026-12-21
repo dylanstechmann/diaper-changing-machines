@@ -15,17 +15,17 @@
     "ordinary_task_benchmarks_accepted_as_proof": false
   },
   "cad_bom_totals": {
-    "part_count": 59,
+    "part_count": 75,
     "printable_part_count": 11,
-    "cots_modeled_part_count": 27,
-    "fabricated_part_count": 10,
-    "soft_consumable_part_count": 11,
-    "total_estimated_mass_kg": 12.216
+    "cots_modeled_part_count": 35,
+    "fabricated_part_count": 14,
+    "soft_consumable_part_count": 15,
+    "total_estimated_mass_kg": 12.436
   },
   "groups": {
     "fabricated_structural": {
-      "part_count": 10,
-      "est_mass_kg": 8.294,
+      "part_count": 14,
+      "est_mass_kg": 8.367,
       "parts": [
         {
           "name": "assist_arm_corner_turret",
@@ -82,12 +82,48 @@
           "description": "Carry-on hard-shell lower suitcase body (538x342x112 mm)"
         },
         {
+          "name": "leg_outrigger_sleeve_left_front",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0207,
+          "description": "Fold-out stabilizer outrigger outer telescoping sleeve (left_front)"
+        },
+        {
+          "name": "leg_outrigger_sleeve_left_rear",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0207,
+          "description": "Fold-out stabilizer outrigger outer telescoping sleeve (left_rear)"
+        },
+        {
+          "name": "leg_outrigger_sleeve_right_front",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0207,
+          "description": "Fold-out stabilizer outrigger outer telescoping sleeve (right_front)"
+        },
+        {
+          "name": "leg_outrigger_sleeve_right_rear",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0207,
+          "description": "Fold-out stabilizer outrigger outer telescoping sleeve (right_rear)"
+        },
+        {
           "name": "leg_upper_tube_left_front",
           "subsystem": "telescoping_legs",
           "material": "aluminum_6061",
           "moving": true,
           "printable": false,
-          "est_mass_kg": 0.0645,
+          "est_mass_kg": 0.062,
           "description": "Upper telescoping leg outer tube (left_front)"
         },
         {
@@ -96,7 +132,7 @@
           "material": "aluminum_6061",
           "moving": true,
           "printable": false,
-          "est_mass_kg": 0.0645,
+          "est_mass_kg": 0.062,
           "description": "Upper telescoping leg outer tube (left_rear)"
         },
         {
@@ -105,7 +141,7 @@
           "material": "aluminum_6061",
           "moving": true,
           "printable": false,
-          "est_mass_kg": 0.0645,
+          "est_mass_kg": 0.062,
           "description": "Upper telescoping leg outer tube (right_front)"
         },
         {
@@ -114,7 +150,7 @@
           "material": "aluminum_6061",
           "moving": true,
           "printable": false,
-          "est_mass_kg": 0.0645,
+          "est_mass_kg": 0.062,
           "description": "Upper telescoping leg outer tube (right_rear)"
         }
       ]
@@ -225,8 +261,8 @@
       ]
     },
     "cots_hardware_and_drive": {
-      "part_count": 27,
-      "est_mass_kg": 3.017,
+      "part_count": 35,
+      "est_mass_kg": 3.11,
       "parts": [
         {
           "name": "assist_arm_elbow_pin",
@@ -400,6 +436,78 @@
           "description": "Mechanical folding diagonal leg-locking strut (right_rear)"
         },
         {
+          "name": "leg_outrigger_clevis_left_front",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0069,
+          "description": "Lower leg fold-out stabilizer outrigger pivot clevis (left_front)"
+        },
+        {
+          "name": "leg_outrigger_clevis_left_rear",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0069,
+          "description": "Lower leg fold-out stabilizer outrigger pivot clevis (left_rear)"
+        },
+        {
+          "name": "leg_outrigger_clevis_right_front",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0069,
+          "description": "Lower leg fold-out stabilizer outrigger pivot clevis (right_front)"
+        },
+        {
+          "name": "leg_outrigger_clevis_right_rear",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0069,
+          "description": "Lower leg fold-out stabilizer outrigger pivot clevis (right_rear)"
+        },
+        {
+          "name": "leg_outrigger_rod_left_front",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0163,
+          "description": "Fold-out stabilizer outrigger inner telescoping rod (left_front)"
+        },
+        {
+          "name": "leg_outrigger_rod_left_rear",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0163,
+          "description": "Fold-out stabilizer outrigger inner telescoping rod (left_rear)"
+        },
+        {
+          "name": "leg_outrigger_rod_right_front",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0163,
+          "description": "Fold-out stabilizer outrigger inner telescoping rod (right_front)"
+        },
+        {
+          "name": "leg_outrigger_rod_right_rear",
+          "subsystem": "telescoping_legs",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0163,
+          "description": "Fold-out stabilizer outrigger inner telescoping rod (right_rear)"
+        },
+        {
           "name": "leg_pivot_clevis_left_front",
           "subsystem": "telescoping_legs",
           "material": "aluminum_6061",
@@ -474,8 +582,8 @@
       ]
     },
     "soft_contact_and_consumables": {
-      "part_count": 11,
-      "est_mass_kg": 0.749,
+      "part_count": 15,
+      "est_mass_kg": 0.803,
       "parts": [
         {
           "name": "assist_arm_wipe_roller",
@@ -505,12 +613,48 @@
           "description": "Hollow lightweight floor riser anchoring center changing pad cleanly between retracted wings"
         },
         {
+          "name": "leg_outrigger_foot_left_front",
+          "subsystem": "telescoping_legs",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0112,
+          "description": "Wide-stance outrigger non-slip silicone floor foot (left_front)"
+        },
+        {
+          "name": "leg_outrigger_foot_left_rear",
+          "subsystem": "telescoping_legs",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0112,
+          "description": "Wide-stance outrigger non-slip silicone floor foot (left_rear)"
+        },
+        {
+          "name": "leg_outrigger_foot_right_front",
+          "subsystem": "telescoping_legs",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0112,
+          "description": "Wide-stance outrigger non-slip silicone floor foot (right_front)"
+        },
+        {
+          "name": "leg_outrigger_foot_right_rear",
+          "subsystem": "telescoping_legs",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0112,
+          "description": "Wide-stance outrigger non-slip silicone floor foot (right_rear)"
+        },
+        {
           "name": "leg_pivot_pad_left_front",
           "subsystem": "telescoping_legs",
           "material": "aluminum_6061",
           "moving": true,
           "printable": false,
-          "est_mass_kg": 0.0042,
+          "est_mass_kg": 0.0065,
           "description": "Under-chassis folding leg mounting boss (left_front)"
         },
         {
@@ -519,7 +663,7 @@
           "material": "aluminum_6061",
           "moving": true,
           "printable": false,
-          "est_mass_kg": 0.0042,
+          "est_mass_kg": 0.0065,
           "description": "Under-chassis folding leg mounting boss (left_rear)"
         },
         {
@@ -528,7 +672,7 @@
           "material": "aluminum_6061",
           "moving": true,
           "printable": false,
-          "est_mass_kg": 0.0042,
+          "est_mass_kg": 0.0065,
           "description": "Under-chassis folding leg mounting boss (right_front)"
         },
         {
@@ -537,7 +681,7 @@
           "material": "aluminum_6061",
           "moving": true,
           "printable": false,
-          "est_mass_kg": 0.0042,
+          "est_mass_kg": 0.0065,
           "description": "Under-chassis folding leg mounting boss (right_rear)"
         },
         {
@@ -586,8 +730,8 @@
       "cad_modeled": false
     },
     {
-      "item": "Spring-loaded stainless detent lock pins (4 folding telescoping legs)",
-      "qty_est": 8,
+      "item": "Spring-loaded stainless detent lock pins (4 splayed telescoping legs & 4 fold-out Y-outriggers)",
+      "qty_est": 16,
       "cad_modeled": false
     },
     {
@@ -603,9 +747,9 @@
   ],
   "assembly_sequence": [
     "1. Fit recessed luggage caster wheels, telescoping pull handle, corner bumpers, and snap latches onto hard-shell base.",
-    "2. Mount four 2-stage folding telescoping aluminum legs with diagonal locking struts and spring detent lock pins.",
+    "2. Mount four -14 deg splayed folding telescoping aluminum legs with diagonal locking struts, lower fold-out telescoping Y-stabilizer outriggers, and spring detent lock pins.",
     "3. Install pocketed carry-on bed deck, slotted slide-out head/foot extension wings, and rear lid hinge knuckles.",
     "4. Fit corner rear-channel wipe-web assist arm with passive spring return and compact travel wipe roller."
   ],
-  "serviceability_notes": "Folds into IATA carry-on envelope (538x359x213 mm); wipe-clean folding wings detach without tools."
+  "serviceability_notes": "Folds into IATA carry-on envelope (<= 560x360x230 mm) with stowed outriggers tucked flush; wide splayed + outrigger deployed stance clears >= 100 N lateral bump."
 }
