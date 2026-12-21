@@ -1,0 +1,447 @@
+{
+  "schema": "diaper-changing-machines/btp-test-rig-summary/1",
+  "schema_version": 1,
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "simulation_rehearsal_only": true,
+  "hardware_status": "unmeasured",
+  "rig_cad_summary": {
+    "config_path": "configs/btp_test_rig.json",
+    "build_script": "scripts/build_btp_test_rig.py",
+    "part_count": 72,
+    "subassembly_count": 6,
+    "dxf_plate_count": 9,
+    "printable_stl_count": 18,
+    "portable_rig_mass_kg": 12.718,
+    "total_kit_mass_with_deadweights_kg": 40.728,
+    "bounds_mm": {
+      "min_mm": [
+        -340.0,
+        -405.0,
+        -0.0
+      ],
+      "max_mm": [
+        346.0,
+        353.0,
+        529.0
+      ],
+      "size_mm": [
+        686.0,
+        758.0,
+        529.0
+      ]
+    },
+    "connectivity_components": 1,
+    "floor_clip_count": 0,
+    "interference_count": 0,
+    "deck_fit_verification": {
+      "m11": {
+        "pad_width_mm": 460.0,
+        "structural_deck_width_mm": 504.0,
+        "target_zone_x_mm": 60.0,
+        "bridge_y_clearance_mm": 26.0,
+        "rail_x_travel_margin_mm": 190.0,
+        "bridge_z_clearance_mm": 350.0,
+        "clamp_jaw_range_fit": true,
+        "fit_pass": true
+      },
+      "m12": {
+        "pad_width_mm": 460.0,
+        "structural_deck_width_mm": 504.0,
+        "target_zone_x_mm": 165.0,
+        "bridge_y_clearance_mm": 26.0,
+        "rail_x_travel_margin_mm": 85.0,
+        "bridge_z_clearance_mm": 105.0,
+        "clamp_jaw_range_fit": true,
+        "fit_pass": true
+      },
+      "m14": {
+        "pad_width_mm": 460.0,
+        "structural_deck_width_mm": 500.0,
+        "target_zone_x_mm": 95.0,
+        "bridge_y_clearance_mm": 30.0,
+        "rail_x_travel_margin_mm": 155.0,
+        "bridge_z_clearance_mm": 350.0,
+        "clamp_jaw_range_fit": true,
+        "fit_pass": true
+      }
+    },
+    "subassemblies": [
+      {
+        "group_id": "R1",
+        "title": "Universal 3030/2020 Bridge & Deck Clamp Jaws",
+        "maps_to_btp": [
+          "BTP-01",
+          "BTP-02",
+          "BTP-07",
+          "BTP-08"
+        ],
+        "explode_offset_mm": [
+          0.0,
+          0.0,
+          -90.0
+        ],
+        "part_count": 30,
+        "est_mass_kg": 4.711,
+        "notes": "3030 vertical columns, 2020 twin overhead slide rails, 4 CNC 6061-T6 corner gussets, and 4 non-marring Shore-30A deck C-clamp jaws spanning M11/M12/M14."
+      },
+      {
+        "group_id": "R2",
+        "title": "Module A: BTP-01 S-Beam Pinch & Breakaway Anvil",
+        "maps_to_btp": [
+          "BTP-01"
+        ],
+        "explode_offset_mm": [
+          0.0,
+          -140.0,
+          200.0
+        ],
+        "part_count": 13,
+        "est_mass_kg": 1.544,
+        "notes": "Sliding PETG/POM bridge carriage, vertical \u00d816 mm height mast, CNC clevis plate, 0-50 N aluminum S-beam load cell, Shore-30A compliance puck, and 10 mm articulated finger probe."
+      },
+      {
+        "group_id": "R3",
+        "title": "Module B: BTP-02/03 Optical Gate & BNC Relay Box",
+        "maps_to_btp": [
+          "BTP-02",
+          "BTP-03"
+        ],
+        "explode_offset_mm": [
+          -180.0,
+          -160.0,
+          40.0
+        ],
+        "part_count": 12,
+        "est_mass_kg": 2.478,
+        "notes": "Dual slotted optical-interrupter timing tower (200 mm vertical pitch) and DIN-rail dual-channel safety relay breakout box with CNC TP1-TP6 BNC oscilloscope faceplate & test E-stop."
+      },
+      {
+        "group_id": "R4",
+        "title": "Module C: BTP-04 <5 kPa Manometer & Thermal Block",
+        "maps_to_btp": [
+          "BTP-04"
+        ],
+        "explode_offset_mm": [
+          180.0,
+          160.0,
+          60.0
+        ],
+        "part_count": 6,
+        "est_mass_kg": 0.943,
+        "notes": "CNC 6061-T6 inline test manifold block with 0-15 kPa digital manometer port, Pitot flow port, Type-K thermocouple boss, and \u00d816 mm quick-connect test barbs."
+      },
+      {
+        "group_id": "R5",
+        "title": "Module D: BTP-07/08 557 N Proof Saddle & Pull Clevis",
+        "maps_to_btp": [
+          "BTP-07",
+          "BTP-08"
+        ],
+        "explode_offset_mm": [
+          -150.0,
+          140.0,
+          -220.0
+        ],
+        "part_count": 8,
+        "est_mass_kg": 18.12,
+        "notes": "Contoured 260x220 mm CNC 6061-T6 557 N (2.5x) distributed deadweight saddle with elastomer pad, dial-indicator arms, and laser-cut steel 250 N horizontal anti-tip pull clevis."
+      },
+      {
+        "group_id": "R6",
+        "title": "Inert 12.5 kg Calibration Datum & 22 mm Grip Gauge",
+        "maps_to_btp": [
+          "BTP-06",
+          "BTP-08"
+        ],
+        "explode_offset_mm": [
+          160.0,
+          -80.0,
+          -220.0
+        ],
+        "part_count": 3,
+        "est_mass_kg": 12.932,
+        "notes": "Nonliving chamfered elastomer-clad 12.5 kg calibration test mass (toddler_p95 inertial reference) plus M14 22 mm parallel-jaw grip clearance verification gauge."
+      }
+    ],
+    "dxf_plate_catalog": [
+      {
+        "dxf_name": "btp_rig_gusset_front_left",
+        "part_name": "rig_gusset_front_left",
+        "group_id": "R1",
+        "material": "aluminum_6061",
+        "thickness_mm": 6.0,
+        "hole_count": 4,
+        "cutout_count": 0,
+        "description": "CNC 6 mm 6061-T6 corner stiffening gusset (front left, 4x M6 holes)"
+      },
+      {
+        "dxf_name": "btp_rig_gusset_front_right",
+        "part_name": "rig_gusset_front_right",
+        "group_id": "R1",
+        "material": "aluminum_6061",
+        "thickness_mm": 6.0,
+        "hole_count": 4,
+        "cutout_count": 0,
+        "description": "CNC 6 mm 6061-T6 corner stiffening gusset (front right, 4x M6 holes)"
+      },
+      {
+        "dxf_name": "btp_rig_gusset_rear_left",
+        "part_name": "rig_gusset_rear_left",
+        "group_id": "R1",
+        "material": "aluminum_6061",
+        "thickness_mm": 6.0,
+        "hole_count": 4,
+        "cutout_count": 0,
+        "description": "CNC 6 mm 6061-T6 corner stiffening gusset (rear left, 4x M6 holes)"
+      },
+      {
+        "dxf_name": "btp_rig_gusset_rear_right",
+        "part_name": "rig_gusset_rear_right",
+        "group_id": "R1",
+        "material": "aluminum_6061",
+        "thickness_mm": 6.0,
+        "hole_count": 4,
+        "cutout_count": 0,
+        "description": "CNC 6 mm 6061-T6 corner stiffening gusset (rear right, 4x M6 holes)"
+      },
+      {
+        "dxf_name": "btp_rig_loadcell_clevis_plate",
+        "part_name": "mod_a_loadcell_clevis_plate",
+        "group_id": "R2",
+        "material": "aluminum_6061",
+        "thickness_mm": 12.0,
+        "hole_count": 5,
+        "cutout_count": 0,
+        "description": "CNC 12 mm 6061-T6 S-beam load-cell upper adapter plate"
+      },
+      {
+        "dxf_name": "btp_rig_bnc_probe_faceplate",
+        "part_name": "mod_b_bnc_probe_faceplate",
+        "group_id": "R3",
+        "material": "aluminum_6061",
+        "thickness_mm": 4.0,
+        "hole_count": 11,
+        "cutout_count": 0,
+        "description": "CNC 4 mm 6061-T6 TP1-TP6 BNC oscilloscope & test E-stop faceplate (BTP-03)"
+      },
+      {
+        "dxf_name": "btp_rig_pneumatic_thermal_manifold",
+        "part_name": "mod_c_pneumatic_thermal_manifold",
+        "group_id": "R4",
+        "material": "aluminum_6061",
+        "thickness_mm": 48.0,
+        "hole_count": 6,
+        "cutout_count": 0,
+        "description": "CNC 6061-T6 BTP-04 <5 kPa manometer, Pitot & Type-K thermocouple test manifold"
+      },
+      {
+        "dxf_name": "btp_rig_proof_load_saddle_plate",
+        "part_name": "mod_d_proof_load_saddle_plate",
+        "group_id": "R5",
+        "material": "aluminum_6061",
+        "thickness_mm": 12.0,
+        "hole_count": 4,
+        "cutout_count": 2,
+        "description": "CNC 12 mm 6061-T6 557 N (2.5x) static proof-load distribution saddle (BTP-07/08)"
+      },
+      {
+        "dxf_name": "btp_rig_antitip_pull_clevis",
+        "part_name": "mod_d_antitip_pull_clevis",
+        "group_id": "R5",
+        "material": "steel",
+        "thickness_mm": 30.0,
+        "hole_count": 3,
+        "cutout_count": 0,
+        "description": "Laser-cut 10 mm steel 250 N horizontal anti-tip pull-scale clevis bracket (BTP-08)"
+      }
+    ]
+  },
+  "mujoco_virtual_rehearsals": {
+    "passed_checks": 9,
+    "total_checks": 9,
+    "simulation_rehearsal_only": true,
+    "hardware_status": "unmeasured",
+    "machines": {
+      "m11": {
+        "machine_id": "m11",
+        "code": "M11",
+        "model_xml_unmutated": true,
+        "simulation_rehearsal_only": true,
+        "hardware_status": "unmeasured",
+        "overall_rehearsal_status": "pass",
+        "rehearsals": {
+          "btp_01_pinch_breakaway": {
+            "test_id": "BTP-01",
+            "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
+            "has_magnetic_breakaway": true,
+            "sim_breakaway_tripped": true,
+            "sim_peak_anvil_contact_n": 77.169,
+            "sim_post_trip_residual_n": 0.0,
+            "sim_peak_breakaway_load_n": 77.169,
+            "rehearsal_status": "pass",
+            "simulation_rehearsal_only": true,
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          "btp_02_power_loss_retract": {
+            "test_id": "BTP-02",
+            "rig_module": "R3 (Module B Optical Retraction Gate)",
+            "expected_direction": "downward_gravity_plus_return_spring",
+            "target_max_retract_time_s": 0.5,
+            "sim_90pct_retract_time_s": 0.044,
+            "sim_post_cut_peak_contact_n": 0.0,
+            "bladder_pressure_cap_kpa": null,
+            "joint_retract_telemetry": [
+              {
+                "joint": "elevator_z",
+                "signed_retract_travel": 0.0114,
+                "sim_90pct_settle_time_s": 0.044,
+                "retracted_away": true
+              }
+            ],
+            "rehearsal_status": "pass",
+            "simulation_rehearsal_only": true,
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          "btp_07_08_proof_load_557n": {
+            "test_id": "BTP-07/BTP-08",
+            "rig_module": "R5 (Module D 557 N Proof-Load Saddle)",
+            "applied_total_vertical_load_n": 557.0,
+            "sim_max_chassis_tilt_deg": 0.0,
+            "sim_max_horizontal_slip_mm": 0.0,
+            "nan_free": true,
+            "rehearsal_status": "pass",
+            "simulation_rehearsal_only": true,
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          }
+        }
+      },
+      "m12": {
+        "machine_id": "m12",
+        "code": "M12",
+        "model_xml_unmutated": true,
+        "simulation_rehearsal_only": true,
+        "hardware_status": "unmeasured",
+        "overall_rehearsal_status": "pass",
+        "rehearsals": {
+          "btp_01_pinch_breakaway": {
+            "test_id": "BTP-01",
+            "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
+            "has_magnetic_breakaway": true,
+            "sim_breakaway_tripped": true,
+            "sim_peak_anvil_contact_n": 4.69,
+            "sim_post_trip_residual_n": 1.207,
+            "sim_peak_breakaway_load_n": 8.022,
+            "rehearsal_status": "pass",
+            "simulation_rehearsal_only": true,
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          "btp_02_power_loss_retract": {
+            "test_id": "BTP-02",
+            "rig_module": "R3 (Module B Optical Retraction Gate)",
+            "expected_direction": "upward_return_spring_plus_passive_bladder_vent",
+            "target_max_retract_time_s": 0.4,
+            "sim_90pct_retract_time_s": 0.028,
+            "sim_post_cut_peak_contact_n": 0.0,
+            "bladder_pressure_cap_kpa": 4.5,
+            "joint_retract_telemetry": [
+              {
+                "joint": "head_compliance_z",
+                "signed_retract_travel": 0.01844,
+                "sim_90pct_settle_time_s": 0.028,
+                "retracted_away": true
+              },
+              {
+                "joint": "pneumatic_bladder_lift",
+                "signed_retract_travel": 0.00912,
+                "sim_90pct_settle_time_s": 0.024,
+                "retracted_away": true
+              }
+            ],
+            "rehearsal_status": "pass",
+            "simulation_rehearsal_only": true,
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          "btp_07_08_proof_load_557n": {
+            "test_id": "BTP-07/BTP-08",
+            "rig_module": "R5 (Module D 557 N Proof-Load Saddle)",
+            "applied_total_vertical_load_n": 557.0,
+            "sim_max_chassis_tilt_deg": 0.0001,
+            "sim_max_horizontal_slip_mm": 0.0,
+            "nan_free": true,
+            "rehearsal_status": "pass",
+            "simulation_rehearsal_only": true,
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          }
+        }
+      },
+      "m14": {
+        "machine_id": "m14",
+        "code": "M14",
+        "model_xml_unmutated": true,
+        "simulation_rehearsal_only": true,
+        "hardware_status": "unmeasured",
+        "overall_rehearsal_status": "pass",
+        "rehearsals": {
+          "btp_01_pinch_breakaway": {
+            "test_id": "BTP-01",
+            "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
+            "has_magnetic_breakaway": false,
+            "sim_breakaway_tripped": false,
+            "sim_peak_anvil_contact_n": 23.576,
+            "sim_post_trip_residual_n": 0.0,
+            "sim_peak_breakaway_load_n": 0.0,
+            "rehearsal_status": "pass",
+            "simulation_rehearsal_only": true,
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          "btp_02_power_loss_retract": {
+            "test_id": "BTP-02",
+            "rig_module": "R3 (Module B Optical Retraction Gate)",
+            "expected_direction": "passive_spring_return_to_neutral_rest",
+            "target_max_retract_time_s": 0.4,
+            "sim_90pct_retract_time_s": 0.262,
+            "sim_post_cut_peak_contact_n": 0.0,
+            "bladder_pressure_cap_kpa": null,
+            "joint_retract_telemetry": [
+              {
+                "joint": "wrap_wing_front_hinge",
+                "signed_retract_travel": 0.13796,
+                "sim_90pct_settle_time_s": 0.262,
+                "retracted_away": true
+              }
+            ],
+            "rehearsal_status": "pass",
+            "simulation_rehearsal_only": true,
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          "btp_07_08_proof_load_557n": {
+            "test_id": "BTP-07/BTP-08",
+            "rig_module": "R5 (Module D 557 N Proof-Load Saddle)",
+            "applied_total_vertical_load_n": 557.0,
+            "sim_max_chassis_tilt_deg": 0.0003,
+            "sim_max_horizontal_slip_mm": 0.0,
+            "nan_free": true,
+            "rehearsal_status": "pass",
+            "simulation_rehearsal_only": true,
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          }
+        }
+      }
+    }
+  }
+}

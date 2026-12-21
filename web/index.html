@@ -518,13 +518,13 @@
       background: transparent;
       color: var(--muted);
       font-family: var(--font-sans);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
-      padding: 10px 14px;
+      padding: 10px 11px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       white-space: nowrap;
     }
     .tablist [role="tab"]:hover {
@@ -1059,6 +1059,94 @@
       color: var(--text);
     }
 
+    /* Native <details> Accordion (Modern Web Guidance: non-exclusive, smooth ::details-content) */
+    .mwg-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mwg-accordion details {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .mwg-accordion summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 13px;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+      background: var(--surface-2);
+    }
+    .mwg-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+    .mwg-accordion summary::before {
+      content: "▸";
+      display: inline-block;
+      inline-size: 1em;
+      text-align: center;
+      color: var(--accent);
+      flex: none;
+    }
+    .mwg-accordion details[open] > summary::before {
+      transform: rotate(90deg);
+    }
+    .mwg-accordion summary:hover {
+      color: var(--accent);
+    }
+    .mwg-accordion summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+    .mwg-accordion details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+    .mwg-accordion details:not([open])::details-content {
+      block-size: 0;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .mwg-accordion summary::before {
+        transition: transform 0.18s ease;
+      }
+      .mwg-accordion details::details-content {
+        transition: block-size, content-visibility, display;
+        transition-duration: 0.25s;
+        transition-timing-function: ease-in-out;
+        transition-behavior: allow-discrete;
+      }
+    }
+    .mwg-acc-body {
+      padding: 12px;
+      border-block-start: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .schematic-stage {
+      background: #fbfaf6;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      cursor: pointer;
+      padding: 0;
+      inline-size: 100%;
+      display: block;
+    }
+    .schematic-stage:hover {
+      border-color: var(--accent);
+    }
+    .schematic-stage img {
+      inline-size: 100%;
+      block-size: auto;
+      display: block;
+    }
+
     /* Light-Dismiss Modal Dialog */
     dialog#lightbox {
       max-inline-size: min(94vw, 1180px);
@@ -1176,8 +1264,12 @@
             <span class="tab-badge" id="tab-pack-badge">7/7 Tier A</span>
           </button>
           <button type="button" role="tab" id="tab-bench" aria-selected="false">
-            Portfolio &amp; Humanoid Benchmark
+            Home-Fit &amp; Humanoid
             <span class="tab-badge">14 + REF-H1/H2</span>
+          </button>
+          <button type="button" role="tab" id="tab-safety" aria-selected="false">
+            Safety Wiring &amp; Test Rig
+            <span class="tab-badge">3 SVGs · Rig</span>
           </button>
         </div>
       </div>
@@ -1284,6 +1376,11 @@
         <section role="tabpanel" id="panel-bench" aria-labelledby="tab-bench" hidden="until-found">
           <div class="panel-inner" id="bench-content"></div>
         </section>
+
+        <!-- TAB 4: ZERO-SOFTWARE SAFETY SCHEMATICS & PARAMETRIC BTP-01..08 TEST RIG -->
+        <section role="tabpanel" id="panel-safety" aria-labelledby="tab-safety" hidden="until-found">
+          <div class="panel-inner" id="safety-content"></div>
+        </section>
       </div>
     </main>
   </div>
@@ -1369,6 +1466,7 @@
       "tab-cad": document.getElementById("panel-cad"),
       "tab-pack": document.getElementById("panel-pack"),
       "tab-bench": document.getElementById("panel-bench"),
+      "tab-safety": document.getElementById("panel-safety"),
     };
 
     function selectTab(tabEl, { moveFocus = false } = {}) {
@@ -1426,6 +1524,8 @@
       phaseIndex: 0,
       showKeepout: false,
       showExploded: false,
+      safetyMachineId: "m11",
+      rigExploded: false,
       playTimer: null,
       bomSubsystem: "all",
       bomQuery: "",
@@ -1581,6 +1681,10 @@
       renderViewerStage(m);
       renderCadDetails(m);
       renderBenchPackTab(m);
+      if (["m11", "m12", "m14"].includes(mid)) {
+        state.safetyMachineId = mid;
+        renderSafetyRigTab();
+      }
       if (switchToTab) {
         const t = document.getElementById(switchToTab);
         if (t) selectTab(t);
@@ -2330,6 +2434,287 @@
       });
     }
 
+    // --- 8b. Render Tab 4: Hardware-First Safety Wiring Schematics & BTP-01..08 Bench-Test Rig ---
+    function renderSafetyRigTab() {
+      const host = document.getElementById("safety-content");
+      const swRig = state.manifest?.safety_wiring_and_test_rig;
+      if (!swRig) {
+        host.innerHTML = `<article class="card"><p>Safety wiring &amp; test-rig summary not found in gallery-manifest.json.</p></article>`;
+        return;
+      }
+      const schematics = swRig.schematics || {};
+      const ids = swRig.schematic_machine_ids || ["m11", "m12", "m14"];
+      if (!schematics[state.safetyMachineId]) state.safetyMachineId = ids[0] || "m11";
+      const nl = schematics[state.safetyMachineId];
+      const rig = swRig.test_rig || {};
+      const rehearsals = swRig.mujoco_virtual_rehearsals || {};
+      const mReh = rehearsals.machines?.[state.safetyMachineId]?.rehearsals || {};
+
+      const switcherLabels = {
+        m11: "M11 · 24 V STO + 40 °C Thermal Fuse",
+        m12: "M12 · 12 V STO + 4.5 kPa Brass Relief",
+        m14: "M14 · 0 W Mechanical Interlocks",
+      };
+
+      const rigViews = [
+        { key: "isometric", label: "Assembled BTP Rig Isometric", src: rig.assets?.views?.isometric || "" },
+        { key: "exploded_isometric", label: "Exploded Rig Isometric (R1–R6)", src: rig.assets?.views?.exploded_isometric || "" },
+        { key: "exploded_front", label: "Exploded Rig Front (R1–R6)", src: rig.assets?.views?.exploded_front || "" },
+      ];
+      const activeRigGlb = state.rigExploded ? rig.assets?.exploded_glb : rig.assets?.assembled_glb;
+
+      host.innerHTML = `
+        <div class="callout warn">
+          <strong>Zero-Software Hardware Safety Domain &amp; Parametric BTP-01..08 Bench-Test Rig · Strictly Unmeasured</strong>
+          <span>Specification: <code>${esc(swRig.doc_path)}</code> · Netlist: <code>${esc(nl.json_path)}</code> · <code>simulation_rehearsal_only: true</code> · <code>hardware_status: "unmeasured"</code> · <code>bench_measurements: []</code>.</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><span class="kpi-label">Flagship Schematics</span><span class="kpi-val">${ids.length} Vector SVGs</span><span class="kpi-note">M11, M12, M14 · 0 firmware in safety loop</span></div>
+          <div class="kpi"><span class="kpi-label">BTP Test-Rig Solids</span><span class="kpi-val">${rig.part_count ?? 72} solids</span><span class="kpi-note">${fmt(rig.portable_rig_mass_kg, 1)} kg portable rig · fits M11/M12/M14</span></div>
+          <div class="kpi"><span class="kpi-label">Rig Fabrication Files</span><span class="kpi-val">${rig.dxf_plate_count ?? 9} DXFs · ${rig.printable_stl_count ?? 18} STLs</span><span class="kpi-note">100% PrusaSlicer manifold verified</span></div>
+          <div class="kpi"><span class="kpi-label">MuJoCo Virtual Rehearsals</span><span class="kpi-val">${rehearsals.passed_checks ?? 9}/${rehearsals.total_checks ?? 9} PASS (Sim)</span><span class="kpi-note">Non-mutating MjSpec · hardware unmeasured</span></div>
+          <div class="kpi"><span class="kpi-label">Single-Fault FMEA</span><span class="kpi-val">${(nl.single_fault_fmea || []).length} scenarios (${esc(nl.code)})</span><span class="kpi-note">firmware_required: false across 100%</span></div>
+        </div>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">${esc(nl.code)} Hardware-First Safety Schematic &amp; Single-Fault FMEA</h3>
+              <p class="card-sub">Switch between M11, M12, and M14 architectures; click the crisp vector SVG schematic to zoom full screen.</p>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;" id="safety-machine-switcher" role="group" aria-label="Select flagship safety schematic">
+              ${ids.map((id) => `<button type="button" class="chip" data-sw-mid="${esc(id)}" aria-pressed="${id === state.safetyMachineId}">${esc(switcherLabels[id] || id.toUpperCase())}</button>`).join("")}
+            </div>
+          </div>
+
+          <button type="button" class="schematic-stage" id="btn-zoom-schematic" data-src="${esc(nl.svg_path)}" data-title="${esc(nl.code)} — Hardware-First Safety Schematic (Zero Firmware in Safety Loop)">
+            <img src="${esc(nl.svg_path)}" alt="${esc(nl.code)} hardware-first safety wiring schematic">
+          </button>
+
+          <div class="screen-grid" style="margin-block-start:12px;">
+            ${(nl.rejected_safety_antipatterns || []).map((rej) => `
+              <div class="screen-card rejected">
+                <div class="screen-head">
+                  <span class="screen-cat">REJECTED SAFETY ANTI-PATTERN</span>
+                  <span class="pill bad">REJECTED</span>
+                </div>
+                <div class="screen-opt">${esc(rej.pattern_id)} — ${esc(rej.description)}</div>
+                <p class="screen-verdict">${esc(rej.reason)}</p>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="mwg-accordion" style="margin-block-start:14px;" aria-label="${esc(nl.code)} safety engineering disclosures">
+            <details open>
+              <summary>${esc(nl.code)} Single-Fault FMEA Matrix (${(nl.single_fault_fmea || []).length} Zero-Firmware Hardware Scenarios)</summary>
+              <div class="mwg-acc-body">
+                <div tabindex="0" role="region" aria-labelledby="fmea-cap" class="table-wrapper">
+                  <table class="data-table">
+                    <caption id="fmea-cap">${esc(nl.code)} single-point fault analysis (firmware_required: false; hardware_status: unmeasured).</caption>
+                    <thead><tr><th>Fault ID</th><th>Single-Point Fault Mode</th><th>Hardware Mitigation (Zero Firmware)</th><th>Safe State</th><th>BTP</th><th>Status</th></tr></thead>
+                    <tbody>
+                      ${(nl.single_fault_fmea || []).map((f) => `
+                        <tr>
+                          <th scope="row">${esc(f.fault_id)}</th>
+                          <td data-label="Fault Mode"><strong>${esc(f.fault_mode)}</strong></td>
+                          <td data-label="Hardware Mitigation">${esc(f.hardware_mitigation)}</td>
+                          <td data-label="Safe State">${esc(f.safe_state)}</td>
+                          <td data-label="BTP" class="mono">${esc(f.verification_btp)}</td>
+                          <td data-label="Status"><span class="pill warn">${esc(f.hardware_status)}</span></td>
+                        </tr>
+                      `).join("")}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+            <details>
+              <summary>${esc(nl.code)} Machine-Readable Safety Netlist (${(nl.nets || []).length} Nets) &amp; TP1–TP6 Probe Schedule</summary>
+              <div class="mwg-acc-body">
+                <div class="two-col">
+                  <div tabindex="0" role="region" aria-labelledby="net-cap" class="table-wrapper">
+                    <table class="data-table">
+                      <caption id="net-cap">${esc(nl.code)} physical conductor, pneumatic, and mechanical safety nets.</caption>
+                      <thead><tr><th>Net ID</th><th>Route</th><th>Medium / Rating</th><th>Firmware Bypass?</th></tr></thead>
+                      <tbody>
+                        ${(nl.nets || []).map((n) => `
+                          <tr>
+                            <th scope="row">${esc(n.net_id)}</th>
+                            <td data-label="Route" class="mono">${esc(n.from)} → ${esc(n.to)}</td>
+                            <td data-label="Rating">${esc(n.medium)} (${esc(n.rating)})</td>
+                            <td data-label="Bypass?">${n.bypassable_by_firmware ? '<span class="pill">Non-Safety Logic</span>' : '<span class="pill ok">NO (Hard Cutoff)</span>'}</td>
+                          </tr>
+                        `).join("")}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div tabindex="0" role="region" aria-labelledby="tp-cap" class="table-wrapper">
+                    <table class="data-table">
+                      <caption id="tp-cap">${esc(nl.code)} oscilloscope, strain-DAQ, and manometer test points (TP1–TP6).</caption>
+                      <thead><tr><th>TP</th><th>Signal &amp; Instrument</th><th>Target Range (Unmeasured)</th><th>BTP</th></tr></thead>
+                      <tbody>
+                        ${(nl.test_points || []).map((tp) => `
+                          <tr>
+                            <th scope="row">${esc(tp.tp_id)}</th>
+                            <td data-label="Signal"><strong>${esc(tp.signal)}</strong><div style="font-size:11px;color:var(--muted);">${esc(tp.instrument)}</div></td>
+                            <td data-label="Target" class="mono" style="font-size:11.5px;">${esc(tp.expected_range)}</td>
+                            <td data-label="BTP" class="mono">${esc(tp.maps_to_btp)}</td>
+                          </tr>
+                        `).join("")}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="card stage-card">
+          <div class="card-head" style="padding:14px 16px 0;margin-block-end:10px;">
+            <div>
+              <h3 class="card-title">Universal Open-Source BTP-01..08 Bench-Test Qualification Rig (R1–R6)</h3>
+              <p class="card-sub">Single 3030/2020 clamp-on test bridge (530 mm clear Y span) fitting M11 (+26 mm), M12 (+26 mm), and M14 (+30 mm).</p>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn" id="btn-rig-exploded" aria-pressed="${state.rigExploded ? "true" : "false"}">Exploded 3D (R1–R6)</button>
+              <button type="button" class="btn" id="btn-rig-reset-cam">Reset View</button>
+            </div>
+          </div>
+          <div class="stage-wrap">
+            <model-viewer
+              id="rig-viewer"
+              src="${esc(activeRigGlb || "")}"
+              camera-controls
+              touch-action="pan-y"
+              shadow-intensity="0.8"
+              exposure="1.05"
+              environment-image="neutral"
+              alt="Interactive 3D parametric BTP-01..08 bench-test qualification rig">
+            </model-viewer>
+            <div class="stage-overlay-top">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="pill ok">1 Component · 0 Interferences · 0 Floor Clips</span>
+                <span class="pill accent">${rig.dxf_plate_count ?? 9} Multi-Layer DXFs · ${rig.printable_stl_count ?? 18} STLs</span>
+                ${state.rigExploded ? '<span class="pill violet">EXPLODED 3D · R1–R6</span>' : '<span class="pill">ASSEMBLED BENCH SETUP</span>'}
+              </div>
+              <div></div>
+            </div>
+            <div class="stage-fallback" id="rig-fallback" hidden>
+              <span class="pill warn">LOCAL TEST-RIG GLB NOT MATERIALIZED</span>
+              <strong>Materialize local test-rig GLBs &amp; drawings with:</strong>
+              <pre>uv run --extra cad --extra geom python scripts/build_gallery.py --test-rig-only</pre>
+            </div>
+          </div>
+          <div class="stage-bar">
+            <div class="dof-strip">
+              <span style="font-weight:600;">Rig Modules (R1–R6):</span>
+              ${(rig.subassemblies || []).map((sa) => `<span class="dof-chip">${esc(sa.group_id)}: ${esc(sa.title)} (${sa.part_count} pts)</span>`).join("")}
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">BTP-01..08 Test-Rig Drawings &amp; Multi-Machine Deck Fit</h3>
+              <p class="card-sub">Built by <code>scripts/build_btp_test_rig.py</code>; click any view to zoom full resolution.</p>
+            </div>
+          </div>
+          <div class="views-grid" id="rig-views-grid">
+            ${rigViews.map((v) => `
+              <button type="button" class="view-card" data-src="${esc(v.src)}" data-title="${esc(v.label)}">
+                <div class="view-img-box"><img src="${esc(v.src)}" alt="${esc(v.label)}" loading="lazy"></div>
+                <div class="view-cap"><span>${esc(v.label)}</span><span class="mono" style="font-size:10.5px;color:var(--muted);">Zoom</span></div>
+              </button>
+            `).join("")}
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">${esc(nl.code)} BTP-01..08 Rig Traceability &amp; MuJoCo Virtual Rehearsals</h3>
+              <p class="card-sub">Simulated digital rehearsals verify rig geometry and procedures only; physical hardware remains strictly <code>unmeasured</code>.</p>
+            </div>
+            <span class="pill warn">simulation_rehearsal_only: true · bench_measurements: []</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="trace-cap" class="table-wrapper">
+            <table class="data-table">
+              <caption id="trace-cap">${esc(nl.code)} traceability from BTP-01..08 to R1-R6 test-rig modules, TP1-TP6 probe points, and MuJoCo rehearsals.</caption>
+              <thead>
+                <tr>
+                  <th>BTP ID</th>
+                  <th>Rig Module &amp; Probe Points</th>
+                  <th>Verified Safety Nets</th>
+                  <th>MuJoCo Virtual Rehearsal (Sim Only)</th>
+                  <th>Hardware Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${(nl.btp_traceability || []).map((row) => {
+                  let rehHtml = '<span style="color:var(--muted);">Physical inspection / tracer test</span>';
+                  if (row.test_id === "BTP-01" && mReh.btp_01_pinch_breakaway) {
+                    const r1 = mReh.btp_01_pinch_breakaway;
+                    rehHtml = `<span class="pill ok">SIM PASS</span> <span class="mono" style="font-size:11px;">${r1.has_magnetic_breakaway ? `Trip=${r1.sim_breakaway_tripped}, peak ${fmt(r1.sim_peak_anvil_contact_n, 2)} N, res ${fmt(r1.sim_post_trip_residual_n, 2)} N` : `Spring peak ${fmt(r1.sim_peak_anvil_contact_n, 2)} N <= 35 N`}</span>`;
+                  } else if (row.test_id === "BTP-02" && mReh.btp_02_power_loss_retract) {
+                    const r2 = mReh.btp_02_power_loss_retract;
+                    rehHtml = `<span class="pill ok">SIM PASS</span> <span class="mono" style="font-size:11px;">t90=${fmt(r2.sim_90pct_retract_time_s, 3)} s (&lt;= ${fmt(r2.target_max_retract_time_s, 2)} s), post-cut ${fmt(r2.sim_post_cut_peak_contact_n, 2)} N</span>`;
+                  } else if ((row.test_id === "BTP-07" || row.test_id === "BTP-08") && mReh.btp_07_08_proof_load_557n) {
+                    const r3 = mReh.btp_07_08_proof_load_557n;
+                    rehHtml = `<span class="pill ok">SIM PASS</span> <span class="mono" style="font-size:11px;">557 N tilt ${fmt(r3.sim_max_chassis_tilt_deg, 3)}°, slip ${fmt(r3.sim_max_horizontal_slip_mm, 2)} mm</span>`;
+                  }
+                  return `
+                    <tr>
+                      <th scope="row">${esc(row.test_id)}</th>
+                      <td data-label="Rig Module"><strong>${esc(row.rig_module)}</strong><div class="mono" style="font-size:11px;color:var(--accent);">${row.test_points.length ? row.test_points.join(", ") : "Checklist / mechanical"}</div></td>
+                      <td data-label="Safety Nets" class="mono" style="font-size:11px;">${row.verified_nets.map((n) => esc(n)).join(", ")}</td>
+                      <td data-label="MuJoCo Rehearsal">${rehHtml}</td>
+                      <td data-label="Hardware"><span class="pill warn">${esc(row.hardware_status)}</span></td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </article>
+      `;
+
+      host.querySelectorAll("[data-sw-mid]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.safetyMachineId = btn.dataset.swMid;
+          renderSafetyRigTab();
+        });
+      });
+      const zoomSchem = document.getElementById("btn-zoom-schematic");
+      if (zoomSchem) {
+        zoomSchem.addEventListener("click", () => openLightbox(zoomSchem.dataset.src, zoomSchem.dataset.title));
+      }
+      const rigViewer = document.getElementById("rig-viewer");
+      const rigFallback = document.getElementById("rig-fallback");
+      if (rigViewer && rigFallback) {
+        rigViewer.addEventListener("error", () => { rigFallback.hidden = false; });
+        rigViewer.addEventListener("load", () => { rigFallback.hidden = true; });
+      }
+      const btnRigExp = document.getElementById("btn-rig-exploded");
+      if (btnRigExp) {
+        btnRigExp.addEventListener("click", () => {
+          state.rigExploded = !state.rigExploded;
+          renderSafetyRigTab();
+        });
+      }
+      const btnRigReset = document.getElementById("btn-rig-reset-cam");
+      if (btnRigReset && rigViewer) {
+        btnRigReset.addEventListener("click", () => {
+          if (typeof rigViewer.resetTurntableRotation === "function") rigViewer.resetTurntableRotation();
+          rigViewer.cameraOrbit = "auto auto auto";
+          rigViewer.fieldOfView = "auto";
+        });
+      }
+      wireViewCards(document.getElementById("rig-views-grid"));
+    }
+
     // --- 9. Interactive Controls Wiring ---
     document.getElementById("catalog-search").addEventListener("input", (e) => {
       state.query = e.target.value.trim().toLowerCase();
@@ -2415,6 +2800,7 @@
 
         renderFilters();
         renderBenchmarkTab();
+        renderSafetyRigTab();
 
         const hashId = (location.hash || "").replace(/^#/, "").toLowerCase();
         const hasHash = state.manifest.machines.some((m) => m.machine_id === hashId);

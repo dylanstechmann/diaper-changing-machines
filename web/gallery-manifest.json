@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-21T16:06:12.186122+00:00",
+  "generated_at_utc": "2026-12-21T18:53:38.804273+00:00",
   "status_boundary": {
     "simulation_only": true,
     "physical_operation_authorized": false,
@@ -24005,5 +24005,1827 @@
         "humanoid_plus_m14_ref": "Inherits full humanoid whole-body safety qualification burden plus M14 interface validation"
       }
     ]
+  },
+  "safety_wiring_and_test_rig": {
+    "doc_path": "docs/SAFETY_WIRING_AND_TEST_RIG.md",
+    "status_boundary": {
+      "simulation_only": true,
+      "physical_operation_authorized": false,
+      "manufacturing_release": false,
+      "human_review_required": true,
+      "ordinary_task_benchmarks_accepted_as_proof": false
+    },
+    "simulation_rehearsal_only": true,
+    "hardware_status": "unmeasured",
+    "schematic_machine_ids": [
+      "m11",
+      "m12",
+      "m14"
+    ],
+    "schematics": {
+      "m11": {
+        "machine_id": "m11",
+        "code": "M11",
+        "display_name": "M11 Seamless Contoured Cradle + Under-Bed Lift-Shuttle",
+        "architecture_class": "dual_channel_24v_sto_plus_passive_thermal",
+        "svg_path": "schematics/m11_safety_schematic.svg",
+        "json_path": "machines/m11/safety-wiring.json",
+        "hardware_status": "unmeasured",
+        "power_domains": [
+          {
+            "domain_id": "DOM-AC-IN",
+            "name": "120 V AC Residential GFCI Input",
+            "nominal_rating": "120 V AC, 15 A GFCI outlet -> 5 A slow-blow inlet fuse",
+            "safety_isolated": true,
+            "notes": "Double-insulated Class-II enclosed PSU; zero mains wiring inside changing bay."
+          },
+          {
+            "domain_id": "DOM-24V-SAFE",
+            "name": "Switched 24 V DC Hardware-STO Actuator Bus",
+            "nominal_rating": "24 V DC, 8 A fuse, cut upstream by force-guided dual-channel safety relay",
+            "safety_isolated": true,
+            "notes": "De-energizes all 3 stepper drivers in <= 25 ms independently of MCU firmware; triggers downward gravity+spring retract on SFU1204 elevators."
+          },
+          {
+            "domain_id": "DOM-THERM-PASSIVE",
+            "name": "Gravity-Head Warm Mist & Mechanical Thermal Cutoff",
+            "nominal_rating": "<= 15 kPa gravity head, <= 38 C wax TMV + 40 C series bimetallic thermal fuse",
+            "safety_isolated": true,
+            "notes": "Heater power passes through series mechanical 40 C snap-action thermal fuse independent of firmware."
+          },
+          {
+            "domain_id": "DOM-5V-LOGIC",
+            "name": "Isolated 5 V DC Non-Safety MCU Logic Rail",
+            "nominal_rating": "5 V DC, 2 A isolated buck converter (step/dir & limit switches only)",
+            "safety_isolated": false,
+            "notes": "Strictly non-safety: MCU firmware cannot override E-stop, safety relay, thermal fuse, or 10 N magnetic breakaway."
+          }
+        ],
+        "components": [
+          {
+            "id": "GFCI1",
+            "label": "120 V AC GFCI + 5 A Fuse",
+            "domain": "DOM-AC-IN",
+            "safety_role": "power_source",
+            "spec": "120 V AC residential GFCI receptacle + IEC C14 5 A fuse",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "PSU1",
+            "label": "24 V DC 10 A Class-II PSU",
+            "domain": "DOM-AC-IN",
+            "safety_role": "power_source",
+            "spec": "UL-listed enclosed 24 V DC 240 W isolated supply",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "ESTOP1",
+            "label": "Dual-NC Mushroom E-Stop",
+            "domain": "DOM-24V-SAFE",
+            "safety_role": "hardware_cutoff",
+            "spec": "2x positive-opening NC contacts (CH1 + CH2), latching twist-release",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "KSAFE1",
+            "label": "Force-Guided Safety Relay",
+            "domain": "DOM-24V-SAFE",
+            "safety_role": "hardware_cutoff",
+            "spec": "Dual-channel redundant NO force-guided contactors (PNOZ-class, STO <= 25 ms)",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "DRV_X",
+            "label": "NEMA-23 Shuttle Driver",
+            "domain": "DOM-24V-SAFE",
+            "safety_role": "actuator",
+            "spec": "24 V stepper driver for 3-cassette under-bed linear shuttle",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "DRV_Z",
+            "label": "2x NEMA-17 Elevator Drivers",
+            "domain": "DOM-24V-SAFE",
+            "safety_role": "actuator",
+            "spec": "24 V drivers on backdrivable SFU1204 ballscrews + 14 N downward return springs",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "MAG1",
+            "label": "10 N Magnetic Breakaway",
+            "domain": "DOM-24V-SAFE",
+            "safety_role": "passive_mechanical",
+            "spec": "Calibrated N52 non-shunted magnetic elevator fork decouple <= 10 N",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "THRM1",
+            "label": "40 C Bimetallic Thermal Fuse",
+            "domain": "DOM-THERM-PASSIVE",
+            "safety_role": "hardware_cutoff",
+            "spec": "Series mechanical snap-action thermal cutoff on 24 V heater rail (<= 40 C)",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "TMV1",
+            "label": "38 C Wax Thermostatic Valve",
+            "domain": "DOM-THERM-PASSIVE",
+            "safety_role": "passive_mechanical",
+            "spec": "Gravity-fed (<= 15 kPa) mechanical wax mixing valve capping mist <= 38 C",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "MCU1",
+            "label": "5 V MCU Motion Controller",
+            "domain": "DOM-5V-LOGIC",
+            "safety_role": "logic_non_safety",
+            "spec": "Isolated 5 V controller emitting optocoupled Step/Dir signals only",
+            "hardware_status": "unmeasured"
+          }
+        ],
+        "nets": [
+          {
+            "net_id": "NET-M11-AC-IN",
+            "from": "GFCI1",
+            "to": "PSU1",
+            "medium": "16 AWG L/N/PE",
+            "rating": "120 V AC / 5 A",
+            "channel": "MAINS",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M11-ESTOP-CH1",
+            "from": "PSU1",
+            "to": "KSAFE1",
+            "medium": "20 AWG via ESTOP1 NC1",
+            "rating": "24 V DC / 0.2 A",
+            "channel": "CH1",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M11-ESTOP-CH2",
+            "from": "PSU1",
+            "to": "KSAFE1",
+            "medium": "20 AWG via ESTOP1 NC2",
+            "rating": "24 V DC / 0.2 A",
+            "channel": "CH2",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M11-24V-SW",
+            "from": "KSAFE1",
+            "to": "DRV_X,DRV_Z",
+            "medium": "14 AWG switched bus (8 A fuse)",
+            "rating": "24 V DC / 8 A",
+            "channel": "STO_BUS",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M11-THERM-CUTOFF",
+            "from": "KSAFE1",
+            "to": "THRM1",
+            "medium": "18 AWG via 40 C thermal fuse",
+            "rating": "24 V DC / 3 A",
+            "channel": "THERM",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M11-GRAV-MIST",
+            "from": "TMV1",
+            "to": "Cassette B Mist Bar",
+            "medium": "6 mm food-grade silicone tube",
+            "rating": "<= 15 kPa, <= 38 C",
+            "channel": "FLUID",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M11-MECH-BREAKAWAY",
+            "from": "DRV_Z",
+            "to": "MAG1",
+            "medium": "Calibrated N52 magnetic fork",
+            "rating": "<= 10.0 N decouple",
+            "channel": "MECH",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M11-MECH-RETRACT",
+            "from": "MAG1",
+            "to": "Lower Park Stop",
+            "medium": "SFU1204 + 14 N return springs",
+            "rating": "Downward <= 0.50 s",
+            "channel": "MECH",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M11-STEP-DIR",
+            "from": "MCU1",
+            "to": "DRV_X,DRV_Z",
+            "medium": "24 AWG optocoupled signals",
+            "rating": "5 V DC logic",
+            "channel": "LOGIC",
+            "safety_critical": false,
+            "bypassable_by_firmware": true
+          }
+        ],
+        "test_points": [
+          {
+            "tp_id": "TP1",
+            "signal": "ESTOP1 CH1 NC Contact Sense",
+            "instrument": "Oscilloscope CH1 (10x probe)",
+            "expected_range": "24 V -> 0 V on press (< 2 ms)",
+            "maps_to_btp": "BTP-03"
+          },
+          {
+            "tp_id": "TP2",
+            "signal": "KSAFE1 Safety Relay Coil Drive",
+            "instrument": "Oscilloscope CH2",
+            "expected_range": "24 V -> 0 V (redundant CH1/CH2 drop)",
+            "maps_to_btp": "BTP-03"
+          },
+          {
+            "tp_id": "TP3",
+            "signal": "Switched 24 V Motor Bus (Post-STO)",
+            "instrument": "Oscilloscope CH3",
+            "expected_range": "24 V -> < 1 V in <= 25 ms",
+            "maps_to_btp": "BTP-02, BTP-03"
+          },
+          {
+            "tp_id": "TP4",
+            "signal": "Elevator Stepper Phase Shunt (0.1 Ohm)",
+            "instrument": "Oscilloscope CH4",
+            "expected_range": "< 5% current in <= 25 ms; SFU1204 freewheels",
+            "maps_to_btp": "BTP-02, BTP-03"
+          },
+          {
+            "tp_id": "TP5",
+            "signal": "R2 S-Beam Load Cell (0-50 N Bridge)",
+            "instrument": "1 kHz Strain DAQ",
+            "expected_range": "<= 10.0 N nominal breakaway (<= 12.0 N WC)",
+            "maps_to_btp": "BTP-01"
+          },
+          {
+            "tp_id": "TP6",
+            "signal": "R4 Type-K Mist Temp + 0-15 kPa Manometer",
+            "instrument": "Thermocouple + Digital Manometer",
+            "expected_range": "<= 38.0 C nom / <= 40.0 C fault; <= 15 kPa",
+            "maps_to_btp": "BTP-04"
+          }
+        ],
+        "single_fault_fmea": [
+          {
+            "fault_id": "FMEA-M11-01",
+            "fault_mode": "MCU firmware hang or stuck-HIGH stepper enable GPIO",
+            "affected_domain": "DOM-5V-LOGIC",
+            "hardware_mitigation": "ESTOP1 + KSAFE1 cut 24 V motor bus upstream; MAG1 caps upward contact <= 10 N regardless of step pulses.",
+            "firmware_required": false,
+            "safe_state": "Bus de-energized or magnetic fork decoupled; passive downward retract.",
+            "verification_btp": "BTP-01, BTP-03",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M11-02",
+            "fault_mode": "Single safety relay contact welded closed",
+            "affected_domain": "DOM-24V-SAFE",
+            "hardware_mitigation": "Dual-channel force-guided KSAFE1 opens redundant series contactor and blocks re-arm via NC monitor feedback.",
+            "firmware_required": false,
+            "safe_state": "Switched 24 V bus interrupted; restart latched off.",
+            "verification_btp": "BTP-03",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M11-03",
+            "fault_mode": "Mid-cycle AC mains loss or PSU trip",
+            "affected_domain": "DOM-AC-IN",
+            "hardware_mitigation": "Backdrivable SFU1204 ballscrews + 14 N return springs + gravity passively retract elevator downward away from bed.",
+            "firmware_required": false,
+            "safe_state": "100% downward retract into lower bay in <= 0.50 s.",
+            "verification_btp": "BTP-02",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M11-04",
+            "fault_mode": "Heater MOSFET shorted ON (stuck continuous heating)",
+            "affected_domain": "DOM-THERM-PASSIVE",
+            "hardware_mitigation": "Series 40 C mechanical bimetallic thermal fuse opens heater circuit + mechanical 38 C wax TMV blocks hot outlet.",
+            "firmware_required": false,
+            "safe_state": "Outlet temperature capped <= 40.0 C; heater power isolated.",
+            "verification_btp": "BTP-04",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M11-05",
+            "fault_mode": "Elevator stalls against workspace obstruction",
+            "affected_domain": "DOM-24V-SAFE",
+            "hardware_mitigation": "Calibrated N52 magnetic breakaway fork decouples cleanly at <= 10 N nominal before pinch injury threshold.",
+            "firmware_required": false,
+            "safe_state": "Cassette fork decoupled; residual force <= 2.0 N.",
+            "verification_btp": "BTP-01",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M11-06",
+            "fault_mode": "Fluid splash or bio-soil spill onto deck/aperture",
+            "affected_domain": "DOM-24V-SAFE",
+            "hardware_mitigation": "Sealed perimeter drain curbs, tool-free removable drip pan, and enclosed lower-bay electrical shroud isolate 24 V bay.",
+            "firmware_required": false,
+            "safe_state": "Zero ingress into rails or electronics bay (IPX4 target).",
+            "verification_btp": "BTP-06",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M11-07",
+            "fault_mode": "Caregiver bump or 250 N horizontal pull on pedestal",
+            "affected_domain": "Structural",
+            "hardware_mitigation": "Twin rear ASTM-F2057 steel wall anti-tip brackets anchored into wall studs + 277 N unanchored MuJoCo tip base.",
+            "firmware_required": false,
+            "safe_state": "Zero tip-over or stud pull-out.",
+            "verification_btp": "BTP-08",
+            "hardware_status": "unmeasured"
+          }
+        ],
+        "rejected_safety_antipatterns": [
+          {
+            "pattern_id": "REJ-M11-SW-ESTOP",
+            "description": "Routing E-stop through MCU interrupt pin only",
+            "reason": "REJECTED \u2014 frozen firmware or shorted driver FET leaves 24 V motor bus energized."
+          },
+          {
+            "pattern_id": "REJ-M11-TR8X2",
+            "description": "Self-locking TR8x2 single-start elevator leadscrew",
+            "reason": "REJECTED \u2014 cannot backdrive downward on power loss; replaced by SFU1204 ballscrew."
+          },
+          {
+            "pattern_id": "REJ-M11-PID-ONLY-HEATER",
+            "description": "Software PID thermostat without series mechanical thermal fuse",
+            "reason": "REJECTED \u2014 single shorted heater MOSFET causes scald hazard."
+          }
+        ],
+        "btp_traceability": [
+          {
+            "test_id": "BTP-01",
+            "title": "Calibrated <= 10 N Magnetic Elevator Breakaway & Opposing Pinch Force Bench Audit",
+            "maps_to_protective_function": "pinch_force_limit",
+            "rig_module": "R2 (Module A S-Beam 0-50 N Anvil)",
+            "test_points": [
+              "TP5"
+            ],
+            "verified_nets": [
+              "NET-M11-MECH-BREAKAWAY"
+            ],
+            "acceptance_criteria": "Peak breakaway force <= 10.0 N nominal (<= 12.0 N worst-case across 60 trials); post-decouple residual force <= 2.0 N; zero mechanical jamming.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-02",
+            "title": "Unpowered Downward Gravity + Return-Spring Retraction Drop Test",
+            "maps_to_protective_function": "power_loss_retraction",
+            "rig_module": "R3 (Module B Optical Retract Gate)",
+            "test_points": [
+              "TP3",
+              "TP4"
+            ],
+            "verified_nets": [
+              "NET-M11-24V-SW",
+              "NET-M11-MECH-RETRACT"
+            ],
+            "acceptance_criteria": "100% downward retraction away from changing deck in <= 0.50 s across all 3 cassettes and motor-winding fault modes; zero upward jump or mid-stroke hang-up.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-03",
+            "title": "Hardware E-Stop Dual-Channel Safety Relay De-Energization Latency",
+            "maps_to_protective_function": "e_stop_latency",
+            "rig_module": "R3 (Module B BNC Relay Probe Box)",
+            "test_points": [
+              "TP1",
+              "TP2",
+              "TP3",
+              "TP4"
+            ],
+            "verified_nets": [
+              "NET-M11-ESTOP-CH1",
+              "NET-M11-ESTOP-CH2",
+              "NET-M11-24V-SW"
+            ],
+            "acceptance_criteria": "Electrical Safe-Torque-Off <= 25 ms; full mechanical stop <= 100 ms; elevator simultaneously initiates passive downward retract (BTP-02).",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-04",
+            "title": "Gravity-Head Warm Mist Thermostatic Scald Cutoff & Air-Knife Thermal Cutoff",
+            "maps_to_protective_function": "scald_pressure_cutoff",
+            "rig_module": "R4 (Module C Thermal/Pressure Block)",
+            "test_points": [
+              "TP6"
+            ],
+            "verified_nets": [
+              "NET-M11-THERM-CUTOFF",
+              "NET-M11-GRAV-MIST"
+            ],
+            "acceptance_criteria": "Fluid and air outlet temperatures strictly <= 38.0 C nominal and <= 40.0 C under single-point heater fault (hardware thermal fuse opens); spray pressure <= 15 kPa gravity head.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-05",
+            "title": "UV-C Subsystem Non-Applicability Confirmation",
+            "maps_to_protective_function": "uv_shutter_interlock",
+            "rig_module": "Physical BOM / Wiring Audit",
+            "test_points": [],
+            "verified_nets": [
+              "NET-M11-NO-UVC"
+            ],
+            "acceptance_criteria": "Confirmed zero UV emitters present; if a future variant adds UV, dual mechanical shutter switches must be qualified separately.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-06",
+            "title": "Washdown Cassette Seal, Bio-Soil Containment & Removable Wipe-Web Audit",
+            "maps_to_protective_function": "sanitization_barrier",
+            "rig_module": "R6 (Inert Datum + Tracer Audit)",
+            "test_points": [],
+            "verified_nets": [
+              "NET-M11-IPX4-BARRIER"
+            ],
+            "acceptance_criteria": "Zero tracer ingress into drive rails or electronics bay; 100% tool-free cassette and drip-pan removal; one-way 14-tooth wipe ratchet shows zero soiled-web back-feed.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-07",
+            "title": "Static Structural Proof Load (2.5x) & Rail Deflection Verification",
+            "maps_to_protective_function": null,
+            "rig_module": "R5 (Module D 557 N Proof Saddle)",
+            "test_points": [],
+            "verified_nets": [
+              "NET-M11-FRAME-LOAD"
+            ],
+            "acceptance_criteria": "Deck permanent set <= 0.10 mm; working-load deflection <= 1.0 mm; shuttle rail deflection <= 0.80 mm; zero fastener loosening.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-08",
+            "title": "Residential Stability, Tip-Over & Wall Anti-Tip Tether Pull Test",
+            "maps_to_protective_function": null,
+            "rig_module": "R5 + R6 (250 N Pull Clevis & Datum)",
+            "test_points": [],
+            "verified_nets": [
+              "NET-M11-WALL-ANTITIP"
+            ],
+            "acceptance_criteria": "Unanchored lean tilt < 3.0 deg; anchored bracket withstands 250 N static pull with zero bracket deformation or stud pull-out; tilt-and-roll wheels stay >= 2 mm off floor when level.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          }
+        ]
+      },
+      "m12": {
+        "machine_id": "m12",
+        "code": "M12",
+        "display_name": "M12 Soft-Pneumatic Bladder Lifter + Base-Driven 5-Bar Parallel Frame",
+        "architecture_class": "dual_channel_12v_sto_plus_mechanical_relief",
+        "svg_path": "schematics/m12_safety_schematic.svg",
+        "json_path": "machines/m12/safety-wiring.json",
+        "hardware_status": "unmeasured",
+        "power_domains": [
+          {
+            "domain_id": "DOM-12V-SRC",
+            "name": "12 V DC Isolated Supply (or 4S2P LiFePO4 + 10 A Fuse + 45 C BMS)",
+            "nominal_rating": "12.0-12.8 V DC, 10 A blade fuse (zero unshielded LiPo pouches)",
+            "safety_isolated": true,
+            "notes": "Extra-low-voltage (SELV) architecture; zero AC mains inside frame."
+          },
+          {
+            "domain_id": "DOM-12V-SAFE",
+            "name": "Switched 12 V DC Hardware-STO Actuator & Blower Bus",
+            "nominal_rating": "12 V DC, 8 A fuse, cut upstream by force-guided dual-channel safety relay",
+            "safety_isolated": true,
+            "notes": "De-energizes both base NEMA-23 5-bar drivers and 12 V centrifugal blower in <= 25 ms; triggers upward 18 N spring retract on 73 g head + gravity bladder vent."
+          },
+          {
+            "domain_id": "DOM-PNEU-5KPA",
+            "name": "Inherently Low-Pressure (< 5 kPa) Mechanical Relief Pneumatic Loop",
+            "nominal_rating": "<= 6.5 kPa centrifugal blower stall -> 4.5 kPa calibrated brass relief (\u00d816 mm vent, 10.8 L/s)",
+            "safety_isolated": true,
+            "notes": "Physical brass poppet relief caps silicone bladder pressure strictly < 5.0 kPa (4.83 kPa WC) even under stuck-ON blower fault."
+          },
+          {
+            "domain_id": "DOM-5V-LOGIC",
+            "name": "Isolated 5 V DC Non-Safety MCU Logic Rail",
+            "nominal_rating": "5 V DC, 1.5 A isolated buck (5-bar Step/Dir & blower PWM only)",
+            "safety_isolated": false,
+            "notes": "Strictly non-safety: firmware cannot hold actuator bus energized or exceed 4.5 kPa mechanical relief ceiling."
+          }
+        ],
+        "components": [
+          {
+            "id": "SRC12",
+            "label": "12 V SELV PSU / 4S2P LiFePO4",
+            "domain": "DOM-12V-SRC",
+            "safety_role": "power_source",
+            "spec": "Class-II 12 V PSU or 4S2P 18650 LiFePO4 + 10 A fuse + 45 C NTC BMS",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "ESTOP1",
+            "label": "Dual-NC Mushroom E-Stop",
+            "domain": "DOM-12V-SAFE",
+            "safety_role": "hardware_cutoff",
+            "spec": "2x positive-opening NC contacts (CH1 + CH2), latching twist-release",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "KSAFE1",
+            "label": "Force-Guided Safety Relay",
+            "domain": "DOM-12V-SAFE",
+            "safety_role": "hardware_cutoff",
+            "spec": "12 V dual-channel force-guided safety relay (STO <= 25 ms)",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "DRV_5B",
+            "label": "2x Base NEMA-23 Drivers",
+            "domain": "DOM-12V-SAFE",
+            "safety_role": "actuator",
+            "spec": "Lower-shelf drivers coupled to hollow 12x8 mm 6061-T6 rear torque tubes",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "BLOW1",
+            "label": "12 V Centrifugal Blower",
+            "domain": "DOM-12V-SAFE",
+            "safety_role": "actuator",
+            "spec": "Inherently pressure-limited brushless blower (<= 6.5 kPa deadhead stall)",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "RV45",
+            "label": "4.5 kPa Brass Relief Valve",
+            "domain": "DOM-PNEU-5KPA",
+            "safety_role": "hardware_cutoff",
+            "spec": "Calibrated mechanical dead-weight/spring poppet (\u00d816 mm orifice, 10.8 L/s vent)",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "BLAD3",
+            "label": "3-Chamber Silicone Bladders",
+            "domain": "DOM-PNEU-5KPA",
+            "safety_role": "passive_mechanical",
+            "spec": "Shore-30A cast silicone bladders (0.524 L vol; >25 kPa burst target; ~0.10 s vent)",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "HEAD8N",
+            "label": "73 g 8 N Breakaway + 18 N Spring",
+            "domain": "DOM-12V-SAFE",
+            "safety_role": "passive_mechanical",
+            "spec": "PU-foam-shrouded 73 g head with 8 N N52 breakaway & +16.65 N upward retract",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "MCU1",
+            "label": "5 V MCU 5-Bar Controller",
+            "domain": "DOM-5V-LOGIC",
+            "safety_role": "logic_non_safety",
+            "spec": "Isolated 5 V controller outputting optocoupled Step/Dir + blower speed",
+            "hardware_status": "unmeasured"
+          }
+        ],
+        "nets": [
+          {
+            "net_id": "NET-M12-12V-MAIN",
+            "from": "SRC12",
+            "to": "ESTOP1",
+            "medium": "14 AWG + 10 A blade fuse",
+            "rating": "12 V DC / 10 A",
+            "channel": "DC_IN",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M12-ESTOP-CH1",
+            "from": "ESTOP1",
+            "to": "KSAFE1",
+            "medium": "20 AWG NC1 loop",
+            "rating": "12 V DC / 0.2 A",
+            "channel": "CH1",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M12-ESTOP-CH2",
+            "from": "ESTOP1",
+            "to": "KSAFE1",
+            "medium": "20 AWG NC2 loop",
+            "rating": "12 V DC / 0.2 A",
+            "channel": "CH2",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M12-12V-SW",
+            "from": "KSAFE1",
+            "to": "DRV_5B,BLOW1",
+            "medium": "14 AWG switched bus (8 A fuse)",
+            "rating": "12 V DC / 8 A",
+            "channel": "STO_BUS",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M12-BLOWER-AIR",
+            "from": "BLOW1",
+            "to": "RV45",
+            "medium": "\u00d816 mm silicone duct",
+            "rating": "<= 6.5 kPa blower stall",
+            "channel": "PNEU",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M12-PNEU-RELIEF",
+            "from": "RV45",
+            "to": "BLAD3",
+            "medium": "\u00d816 mm riser + mechanical vent",
+            "rating": "<= 4.5 kPa nom / < 5.0 kPa cap",
+            "channel": "PNEU",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M12-MECH-BREAKAWAY",
+            "from": "DRV_5B",
+            "to": "HEAD8N",
+            "medium": "Hollow 12x8 tubes + 8 N wrist",
+            "rating": "<= 8.0 N breakaway",
+            "channel": "MECH",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M12-MECH-UPRETRACT",
+            "from": "HEAD8N",
+            "to": "Upper Hard-Stop Collar",
+            "medium": "18 N upward return spring",
+            "rating": "+16.65 N upward <= 0.40 s",
+            "channel": "MECH",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M12-LOGIC-CTRL",
+            "from": "MCU1",
+            "to": "DRV_5B,BLOW1",
+            "medium": "24 AWG optocoupled Step/Dir + PWM",
+            "rating": "5 V DC logic",
+            "channel": "LOGIC",
+            "safety_critical": false,
+            "bypassable_by_firmware": true
+          }
+        ],
+        "test_points": [
+          {
+            "tp_id": "TP1",
+            "signal": "ESTOP1 CH1/CH2 NC Loop Voltage",
+            "instrument": "Oscilloscope CH1",
+            "expected_range": "12 V -> 0 V (< 2 ms)",
+            "maps_to_btp": "BTP-03"
+          },
+          {
+            "tp_id": "TP2",
+            "signal": "KSAFE1 Force-Guided Relay Coil",
+            "instrument": "Oscilloscope CH2",
+            "expected_range": "12 V -> 0 V on E-stop open",
+            "maps_to_btp": "BTP-03"
+          },
+          {
+            "tp_id": "TP3",
+            "signal": "Switched 12 V Actuator + Blower Bus",
+            "instrument": "Oscilloscope CH3",
+            "expected_range": "12 V -> < 0.5 V in <= 25 ms",
+            "maps_to_btp": "BTP-02, BTP-03"
+          },
+          {
+            "tp_id": "TP4",
+            "signal": "Blower + NEMA-23 Bus Current Shunt",
+            "instrument": "Oscilloscope CH4",
+            "expected_range": "< 5% current in <= 25 ms",
+            "maps_to_btp": "BTP-02, BTP-03"
+          },
+          {
+            "tp_id": "TP5",
+            "signal": "R2 S-Beam Load Cell (8 N Micro-Wrist)",
+            "instrument": "1 kHz Strain DAQ",
+            "expected_range": "<= 8.0 N nom (<= 10.0 N WC); residual <= 1.5 N",
+            "maps_to_btp": "BTP-01"
+          },
+          {
+            "tp_id": "TP6",
+            "signal": "R4 0-15 kPa Manometer + Type-K Outlet Air",
+            "instrument": "Digital Manometer + Thermocouple",
+            "expected_range": "<= 4.85 kPa peak under stuck-ON blower; <= 35 C",
+            "maps_to_btp": "BTP-04"
+          }
+        ],
+        "single_fault_fmea": [
+          {
+            "fault_id": "FMEA-M12-01",
+            "fault_mode": "Blower MOSFET shorted ON (100% continuous duty fault)",
+            "affected_domain": "DOM-PNEU-5KPA",
+            "hardware_mitigation": "Centrifugal blower stalls <= 6.5 kPa AND physical 4.5 kPa brass relief valve vents 10.8 L/s through \u00d816 mm orifice.",
+            "firmware_required": false,
+            "safe_state": "Bladder manifold strictly < 5.0 kPa (4.83 kPa WC); zero burst risk.",
+            "verification_btp": "BTP-04",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M12-02",
+            "fault_mode": "MCU firmware hang or runaway 5-bar step pulses",
+            "affected_domain": "DOM-5V-LOGIC",
+            "hardware_mitigation": "ESTOP1 + KSAFE1 drop 12 V bus upstream; 8 N magnetic micro-wrist decouples 73 g foam head on contact.",
+            "firmware_required": false,
+            "safe_state": "8 N decouple (0.057 J max drop energy) or STO in <= 25 ms.",
+            "verification_btp": "BTP-01, BTP-03",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M12-03",
+            "fault_mode": "Mid-cycle 12 V power loss",
+            "affected_domain": "DOM-12V-SRC",
+            "hardware_mitigation": "18 N upward return spring (+16.65 N net) retracts 73 g head to upper collar while bladders vent passively in ~0.10 s.",
+            "firmware_required": false,
+            "safe_state": "Head retracted upward <= 0.40 s; bladders ambient <= 0.50 s.",
+            "verification_btp": "BTP-02",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M12-04",
+            "fault_mode": "Single safety relay contact welded closed",
+            "affected_domain": "DOM-12V-SAFE",
+            "hardware_mitigation": "Force-guided dual-channel relay opens series contactor and inhibits restart via NC monitor feedback.",
+            "firmware_required": false,
+            "safe_state": "Actuator + blower bus cut; fault latched.",
+            "verification_btp": "BTP-03",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M12-05",
+            "fault_mode": "5-bar drive stall (5.0 N\u00b7m peak torque)",
+            "affected_domain": "DOM-12V-SAFE",
+            "hardware_mitigation": "Hollow 12x8 mm 6061-T6 torque tubes sustain 5.0 N\u00b7m with SF=8.71 shear margin while 8 N wrist limits tip contact.",
+            "firmware_required": false,
+            "safe_state": "Zero tube yield; tip contact <= 8 N.",
+            "verification_btp": "BTP-01, BTP-07",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M12-06",
+            "fault_mode": "Battery pack over-current or over-temperature (optional 4S2P LiFePO4)",
+            "affected_domain": "DOM-12V-SRC",
+            "hardware_mitigation": "Steel-can LiFePO4 chemistry + 10 A blade fuse + independent 45 C NTC BMS cutoff.",
+            "firmware_required": false,
+            "safe_state": "Pack disconnected prior to thermal rise.",
+            "verification_btp": "BTP-03, BTP-04",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M12-07",
+            "fault_mode": "Caregiver bump or 250 N horizontal pull",
+            "affected_domain": "Structural",
+            "hardware_mitigation": "Twin rear ASTM-F2057 wall anti-tip brackets anchored to wood studs + 230.5 N unanchored MuJoCo tip base.",
+            "firmware_required": false,
+            "safe_state": "Zero tip-over; doorway pass 719.5 mm <= 760 mm.",
+            "verification_btp": "BTP-08",
+            "hardware_status": "unmeasured"
+          }
+        ],
+        "rejected_safety_antipatterns": [
+          {
+            "pattern_id": "REJ-M12-COMPRESSOR",
+            "description": "200 kPa shop or diaphragm compressor with electronic regulator",
+            "reason": "REJECTED \u2014 single regulator failure delivers 4,368 N / bursts silicone bladders."
+          },
+          {
+            "pattern_id": "REJ-M12-PWM-ONLY",
+            "description": "Software-only blower PWM limit without mechanical relief valve",
+            "reason": "REJECTED \u2014 stuck-ON MOSFET over-pressurizes bladders."
+          },
+          {
+            "pattern_id": "REJ-M12-SOLID-STEEL",
+            "description": "Solid \u00d812 mm steel vertical shafts",
+            "reason": "REJECTED \u2014 adds 0.647 kg unnecessary inertia (exceeds 0.75 kg combined target); replaced by hollow 12x8 mm 6061-T6 tubes."
+          }
+        ],
+        "btp_traceability": [
+          {
+            "test_id": "BTP-01",
+            "title": "8 N Magnetic Micro-Wrist Breakaway & 5-Bar Opposing Pinch Force Characterization",
+            "maps_to_protective_function": "pinch_force_limit",
+            "rig_module": "R2 (Module A S-Beam 0-50 N Anvil)",
+            "test_points": [
+              "TP5"
+            ],
+            "verified_nets": [
+              "NET-M12-MECH-BREAKAWAY"
+            ],
+            "acceptance_criteria": "Peak breakaway force <= 8.0 N nominal (<= 10.0 N worst-case across eccentric hits); post-decouple force <= 1.5 N; zero finger pinch along exposed 5-bar elbows.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-02",
+            "title": "Power-Loss Passive Upward Head Spring Retraction & Gravity Bladder Deflation Drop Test",
+            "maps_to_protective_function": "power_loss_retraction",
+            "rig_module": "R3 (Module B Optical Retract Gate)",
+            "test_points": [
+              "TP3",
+              "TP4"
+            ],
+            "verified_nets": [
+              "NET-M12-12V-SW",
+              "NET-M12-MECH-UPRETRACT",
+              "NET-M12-PNEU-RELIEF"
+            ],
+            "acceptance_criteria": "73 g head retracts passively upward to upper hard-stop in <= 0.40 s; silicone bladders vent smoothly to <= 0.5 kPa ambient in <= 0.50 s with zero downward plunge.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-03",
+            "title": "Hardware E-Stop Dual-Channel Safety Relay & Blower Cutoff Latency",
+            "maps_to_protective_function": "e_stop_latency",
+            "rig_module": "R3 (Module B BNC Relay Probe Box)",
+            "test_points": [
+              "TP1",
+              "TP2",
+              "TP3",
+              "TP4"
+            ],
+            "verified_nets": [
+              "NET-M12-ESTOP-CH1",
+              "NET-M12-ESTOP-CH2",
+              "NET-M12-12V-SW"
+            ],
+            "acceptance_criteria": "Safe-Torque-Off <= 25 ms; full mechanical stop <= 100 ms; simultaneous upward spring retract and blower vent initiated (BTP-02).",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-04",
+            "title": "Mechanical <= 4.5 kPa Relief Valve Cracking/Reseat Hysteresis & Blocked-Line Fault Audit",
+            "maps_to_protective_function": "scald_pressure_cutoff",
+            "rig_module": "R4 (Module C <5 kPa Manometer Block)",
+            "test_points": [
+              "TP6"
+            ],
+            "verified_nets": [
+              "NET-M12-BLOWER-AIR",
+              "NET-M12-PNEU-RELIEF"
+            ],
+            "acceptance_criteria": "Peak bladder manifold pressure strictly <= 4.85 kPa (< 5.0 kPa ceiling) even under stuck-ON blower fault; outlet air temp <= 35 C; silicone bladder burst margin >= 5x (> 25 kPa).",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-05",
+            "title": "UV-C Emitter Non-Applicability Confirmation",
+            "maps_to_protective_function": "uv_shutter_interlock",
+            "rig_module": "Physical BOM / Wiring Audit",
+            "test_points": [],
+            "verified_nets": [
+              "NET-M12-NO-UVC"
+            ],
+            "acceptance_criteria": "Confirmed zero UV-C emitters installed.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-06",
+            "title": "Seamless Silicone Bladder Pad Washdown, Removable Wipe Head & Rear Mast Splash Isolation Audit",
+            "maps_to_protective_function": "sanitization_barrier",
+            "rig_module": "R6 (Inert Datum + Tracer Audit)",
+            "test_points": [],
+            "verified_nets": [
+              "NET-M12-SPLASH-BARRIER"
+            ],
+            "acceptance_criteria": "Zero tracer ingress into lower motor/blower bay or hollow rear drive masts; foam-shrouded wipe head detaches tool-free at breakaway wrist for washdown.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-07",
+            "title": "Hollow 12x8 mm 6061-T6 Torque-Tube Torsional Stiffness & 5-Bar Backlash Bench Audit",
+            "maps_to_protective_function": null,
+            "rig_module": "R1 + Torque/Dial Audit",
+            "test_points": [],
+            "verified_nets": [
+              "NET-M12-TORQUE-TUBES"
+            ],
+            "acceptance_criteria": "Zero permanent twist after 5.0 N\u00b7m proof; working twist <= 0.35 deg at 0.5 N\u00b7m; 5-bar wrist repeatability <= 1.0 mm across workspace.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-08",
+            "title": "2.5x Static Bed Proof Load (557 N), Doorway Roll-Through & 250 N Rear Wall Anti-Tip Pull Test",
+            "maps_to_protective_function": null,
+            "rig_module": "R5 + R6 (557 N Saddle & 250 N Pull)",
+            "test_points": [],
+            "verified_nets": [
+              "NET-M12-WALL-ANTITIP"
+            ],
+            "acceptance_criteria": "Clean 760 mm doorway passage; deck permanent set <= 0.10 mm; unanchored bump/lean tilt < 3.0 deg; anchored rear brackets hold 250 N for 60 s with zero pull-out.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          }
+        ]
+      },
+      "m14": {
+        "machine_id": "m14",
+        "code": "M14",
+        "display_name": "M14 Co-Designed Mechanical Assist Cassette Cradle (Zero-Electronics)",
+        "architecture_class": "zero_electronics_passive_mechanical_interlocks",
+        "svg_path": "schematics/m14_safety_schematic.svg",
+        "json_path": "machines/m14/safety-wiring.json",
+        "hardware_status": "unmeasured",
+        "power_domains": [
+          {
+            "domain_id": "DOM-ZERO-ELEC",
+            "name": "Zero-Voltage / Zero-Electronics Guarantee (0 V, 0 W)",
+            "nominal_rating": "0 V, 0 W, 0 motors, 0 heaters, 0 batteries, 0 UV emitters",
+            "safety_isolated": true,
+            "notes": "Eliminates electrocution, firmware runaway, battery thermal runaway, scald, and UV exposure failure classes by physical absence."
+          },
+          {
+            "domain_id": "DOM-MECH-WRAP",
+            "name": "Spring-Capped Manual Wrap-Wing Mechanism",
+            "nominal_rating": "SS302 torsion springs (d=1.8 mm, 5.5 coils) <= 8.5 N nom / <= 12.0 N hard cap",
+            "safety_isolated": true,
+            "notes": "Human/parallel-jaw release immediately returns wrap-wings to neutral rest in <= 0.40 s."
+          },
+          {
+            "domain_id": "DOM-MECH-WIPE",
+            "name": "Foot-Treadle PTFE Bowden & One-Way 14-Tooth Ratchet",
+            "nominal_rating": "~17.3 N foot tap (91% PTFE Bowden efficiency), 38 mm/press one-way wipe advance",
+            "safety_isolated": true,
+            "notes": "14-tooth CNC POM-C ratchet physically blocks reverse soiled-web back-feed."
+          },
+          {
+            "domain_id": "DOM-MECH-WASTE",
+            "name": "Physical Cam-Interlocked Sealed Waste Drawer & Dresser Clamps",
+            "nominal_rating": "Steel cam lock blocks drawer pull while lid unlatched; 2x rear C-clamps (18-38 mm lip)",
+            "safety_isolated": true,
+            "notes": "No wall drilling required; Shore-30A clamp pads keep veneer stress <= 1.07 MPa (< 3.0 MPa mar limit)."
+          }
+        ],
+        "components": [
+          {
+            "id": "HAND1",
+            "label": "22 mm Parallel-Jaw Handles",
+            "domain": "DOM-MECH-WRAP",
+            "safety_role": "power_source",
+            "spec": "High-contrast 22 mm caregiver/robot grasp handles",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "SPR1",
+            "label": "SS302 1.8 mm Torsion Springs",
+            "domain": "DOM-MECH-WRAP",
+            "safety_role": "hardware_cutoff",
+            "spec": "Calibrated 5.5-coil springs capping wrap force <= 8.5 N nom / <= 12.0 N WC",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "WING1",
+            "label": "Compliant Silicone Wrap-Wings",
+            "domain": "DOM-MECH-WRAP",
+            "safety_role": "passive_mechanical",
+            "spec": "Shore-30A flexible wings with passive return to neutral home stop",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "PED1",
+            "label": "16 deg Hinged Foot Treadle",
+            "domain": "DOM-MECH-WIPE",
+            "safety_role": "power_source",
+            "spec": "Spring-returned foot treadle (~17.3 N gentle press)",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "BOW1",
+            "label": "PTFE-Lined Bowden Conduit",
+            "domain": "DOM-MECH-WIPE",
+            "safety_role": "passive_mechanical",
+            "spec": "90 deg PTFE-lined cable (mu=0.06, 91.0% efficiency)",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "RAT1",
+            "label": "14-Tooth One-Way POM Ratchet",
+            "domain": "DOM-MECH-WIPE",
+            "safety_role": "hardware_cutoff",
+            "spec": "CNC POM-C ratchet + spring pawl preventing soiled wipe back-feed",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "CAM1",
+            "label": "Steel Odor-Flap Cam Interlock",
+            "domain": "DOM-MECH-WASTE",
+            "safety_role": "hardware_cutoff",
+            "spec": "Mechanical cam bolt locking waste drawer unless odor flap is sealed",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "CLMP1",
+            "label": "2x Rear Dresser C-Clamps",
+            "domain": "DOM-MECH-WASTE",
+            "safety_role": "passive_mechanical",
+            "spec": "18-38 mm lip steel clamps + Shore-30A pads (250 N retention target)",
+            "hardware_status": "unmeasured"
+          }
+        ],
+        "nets": [
+          {
+            "net_id": "NET-M14-ZERO-POWER",
+            "from": "DOM-ZERO-ELEC",
+            "to": "Entire M14 Cradle",
+            "medium": "Physical absence of electrical wiring",
+            "rating": "0 V / 0 W",
+            "channel": "ZERO_ELEC",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M14-TORSION-CAP",
+            "from": "HAND1",
+            "to": "WING1",
+            "medium": "Series SS302 1.8 mm torsion springs",
+            "rating": "<= 8.5 N nom / <= 12.0 N cap",
+            "channel": "MECH_FORCE",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M14-PASSIVE-RETURN",
+            "from": "WING1",
+            "to": "Neutral Home Stops",
+            "medium": "Unpowered spring return",
+            "rating": "<= 0.40 s passive return",
+            "channel": "MECH_RET",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M14-BOWDEN-DRIVE",
+            "from": "PED1",
+            "to": "RAT1",
+            "medium": "1.6 mm SS cable in PTFE liner",
+            "rating": "~17.3 N input (91% eff.)",
+            "channel": "MECH_WIPE",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M14-RATCHET-ONEWAY",
+            "from": "RAT1",
+            "to": "Wipe Take-Up Spool",
+            "medium": "14-tooth CNC POM-C ratchet",
+            "rating": "0 mm soiled back-feed",
+            "channel": "HYGIENE",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M14-CAM-INTERLOCK",
+            "from": "CAM1",
+            "to": "Sealed Waste Drawer",
+            "medium": "Hardened steel cam bolt",
+            "rating": "Blocks pull while unsealed",
+            "channel": "HYGIENE",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M14-DRESSER-CLAMPS",
+            "from": "CLMP1",
+            "to": "Nursery Dresser Lip",
+            "medium": "2x M8 thumbscrews + Shore-30A pads",
+            "rating": ">= 250 N retention, <= 1.07 MPa",
+            "channel": "STABILITY",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          }
+        ],
+        "test_points": [
+          {
+            "tp_id": "TP1",
+            "signal": "Zero-Electronics Continuity / BOM Audit",
+            "instrument": "Visual BOM + Multimeter Check",
+            "expected_range": "0 W / 0 electrical conductors",
+            "maps_to_btp": "BTP-03"
+          },
+          {
+            "tp_id": "TP2",
+            "signal": "Dresser C-Clamp 250 N Horizontal Pull + 22 mm Gauge",
+            "instrument": "R5 Pull Clevis + R6 22 mm Gauge",
+            "expected_range": "< 2 mm slip at 250 N; 100% grip clearance",
+            "maps_to_btp": "BTP-08"
+          },
+          {
+            "tp_id": "TP3",
+            "signal": "Wrap-Wing Passive Spring-Return Timing",
+            "instrument": "R3 Optical Retract Gate",
+            "expected_range": "<= 0.40 s to rest; <= 12 N rebound",
+            "maps_to_btp": "BTP-02"
+          },
+          {
+            "tp_id": "TP4",
+            "signal": "Bowden Foot-Treadle Effort & 557 N Deck Deflection",
+            "instrument": "R5 Proof Saddle + Dial Indicator",
+            "expected_range": "<= 25 N pedal; <= 0.15 mm perm. set",
+            "maps_to_btp": "BTP-07"
+          },
+          {
+            "tp_id": "TP5",
+            "signal": "Wrap-Wing S-Beam Force Cap & 10 mm Finger Probe",
+            "instrument": "R2 S-Beam 0-50 N Anvil + Finger Probe",
+            "expected_range": "<= 8.5 N nom (<= 12.0 N hard cap)",
+            "maps_to_btp": "BTP-01"
+          },
+          {
+            "tp_id": "TP6",
+            "signal": "UV Fluorescent Tracer & Birch Moisture Delta",
+            "instrument": "Blacklight + Pin Moisture Meter",
+            "expected_range": "0 tracer seepage; moisture delta <= 2%",
+            "maps_to_btp": "BTP-06"
+          }
+        ],
+        "single_fault_fmea": [
+          {
+            "fault_id": "FMEA-M14-01",
+            "fault_mode": "Caregiver over-pulls wrap-wing handles aggressively",
+            "affected_domain": "DOM-MECH-WRAP",
+            "hardware_mitigation": "Series SS302 1.8 mm torsion springs + mechanical travel stop cap wing closing force <= 12.0 N.",
+            "firmware_required": false,
+            "safe_state": "Force capped physically <= 12 N; immediate spring return on release.",
+            "verification_btp": "BTP-01, BTP-02",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M14-02",
+            "fault_mode": "Torsion spring fatigue fracture",
+            "affected_domain": "DOM-MECH-WRAP",
+            "hardware_mitigation": "Broken torsion spring drops wing closing force to 0 N (fail-passive open) with zero stored pinch hazard.",
+            "firmware_required": false,
+            "safe_state": "Wing goes limp open; zero closing force.",
+            "verification_btp": "BTP-01",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M14-03",
+            "fault_mode": "Bowden cable snap during foot-treadle press",
+            "affected_domain": "DOM-MECH-WIPE",
+            "hardware_mitigation": "14-tooth one-way ratchet pawl holds soiled wipe spool locked; treadle returns passively to floor stop.",
+            "firmware_required": false,
+            "safe_state": "Zero soiled-web back-feed; zero occupant-zone motion.",
+            "verification_btp": "BTP-06, BTP-07",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M14-04",
+            "fault_mode": "Attempt to pull waste drawer while odor flap is open",
+            "affected_domain": "DOM-MECH-WASTE",
+            "hardware_mitigation": "Physical steel cam interlock bolt obstructs drawer rail until top chute flap is sealed closed.",
+            "firmware_required": false,
+            "safe_state": "Drawer physically blocked; odor/soil barrier intact.",
+            "verification_btp": "BTP-06",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M14-05",
+            "fault_mode": "Caregiver leans or bumps cradle on slick nursery dresser",
+            "affected_domain": "DOM-MECH-WASTE",
+            "hardware_mitigation": "4x Shore-30A silicone feet (130.1 N unclamped slide) + 2x rear steel dresser C-clamps (+256 N retention).",
+            "firmware_required": false,
+            "safe_state": "Zero dresser slip or tip-over (< 3 deg tilt).",
+            "verification_btp": "BTP-08",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M14-06",
+            "fault_mode": "Liquid spill on Baltic birch structural deck",
+            "affected_domain": "DOM-MECH-WASTE",
+            "hardware_mitigation": "Seamless molded elastomer pad + raised perimeter curbs + food-safe polyurethane wood seal protect birch substrate.",
+            "firmware_required": false,
+            "safe_state": "Moisture delta <= 2% after washdown wipe.",
+            "verification_btp": "BTP-06",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M14-07",
+            "fault_mode": "Power outage during diaper change",
+            "affected_domain": "DOM-ZERO-ELEC",
+            "hardware_mitigation": "0 W purely mechanical design is 100% immune to grid blackouts, battery depletion, or firmware crashes.",
+            "firmware_required": false,
+            "safe_state": "Uninterrupted passive operation.",
+            "verification_btp": "BTP-03",
+            "hardware_status": "unmeasured"
+          }
+        ],
+        "rejected_safety_antipatterns": [
+          {
+            "pattern_id": "REJ-M14-SPRING-22MM",
+            "description": "Uncalibrated 2.2 mm wire torsion springs on wrap-wings",
+            "reason": "REJECTED \u2014 exceeds 12.0 N tactile closing cap; replaced by 1.8 mm / 5.5-coil SS302 springs."
+          },
+          {
+            "pattern_id": "REJ-M14-UNLINED-BOWDEN",
+            "description": "Unlined steel spiral Bowden conduit around 90 deg bend",
+            "reason": "REJECTED \u2014 Capstan friction doubles foot effort; replaced by PTFE-lined conduit (91% eff.)."
+          },
+          {
+            "pattern_id": "REJ-M14-ADD-MOTOR",
+            "description": "Adding an auxiliary DC motor without dual-channel STO",
+            "reason": "REJECTED \u2014 destroys zero-electronics safety simplicity and adds pinch/electrical fault trees."
+          }
+        ],
+        "btp_traceability": [
+          {
+            "test_id": "BTP-01",
+            "title": "Calibrated <= 8.5 N Wrap-Wing Torsion Spring Force Ceiling & Finger-Clearance Pinch Audit",
+            "maps_to_protective_function": "pinch_force_limit",
+            "rig_module": "R2 (Module A S-Beam 0-50 N Anvil + 10 mm Finger Probe)",
+            "test_points": [
+              "TP5"
+            ],
+            "verified_nets": [
+              "NET-M14-TORSION-CAP"
+            ],
+            "acceptance_criteria": "Peak wrap-wing closing force <= 8.5 N nominal (<= 12.0 N hard ceiling across 500 cycles); zero rigid hinge pinch points > 10 N.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-02",
+            "title": "Passive Mechanical Spring-Return Release & Zero-Snap-Back Audit",
+            "maps_to_protective_function": "power_loss_retraction",
+            "rig_module": "R3 (Module B Optical Retract Gate)",
+            "test_points": [
+              "TP3"
+            ],
+            "verified_nets": [
+              "NET-M14-PASSIVE-RETURN"
+            ],
+            "acceptance_criteria": "100% passive return to neutral rest in <= 0.40 s; zero mid-stroke hang-up; zero upward rebound impulse > 12 N.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-03",
+            "title": "Zero-Electronics / Zero-Motor Architecture & Caregiver Instant-Release Confirmation",
+            "maps_to_protective_function": "e_stop_latency",
+            "rig_module": "Physical Zero-Voltage Inspection + Release Audit",
+            "test_points": [
+              "TP1"
+            ],
+            "verified_nets": [
+              "NET-M14-ZERO-POWER"
+            ],
+            "acceptance_criteria": "Confirmed 0 W / zero electrical actuators present; passive motion ceases immediately upon release.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-04",
+            "title": "Zero-Heater & Zero-Pressurized-Fluid Subsystem Confirmation",
+            "maps_to_protective_function": "scald_pressure_cutoff",
+            "rig_module": "Physical Zero-Heater / Zero-Pressure Audit",
+            "test_points": [],
+            "verified_nets": [
+              "NET-M14-ZERO-THERM"
+            ],
+            "acceptance_criteria": "Confirmed zero thermal or pressurized-fluid hazards present; any future warm-mist add-on requires separate scald/pressure qualification.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-05",
+            "title": "UV-C Emitter Non-Applicability Confirmation",
+            "maps_to_protective_function": "uv_shutter_interlock",
+            "rig_module": "Physical Zero-UV Audit",
+            "test_points": [],
+            "verified_nets": [
+              "NET-M14-ZERO-UV"
+            ],
+            "acceptance_criteria": "Confirmed zero UV emitters present.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-06",
+            "title": "Washdown Bio-Soil Containment, Odor-Flap Interlock, Ratchet Anti-Backfeed & Sealed-Birch Moisture Audit",
+            "maps_to_protective_function": "sanitization_barrier",
+            "rig_module": "R6 (Inert Datum + Tracer & Moisture Audit)",
+            "test_points": [
+              "TP6"
+            ],
+            "verified_nets": [
+              "NET-M14-CAM-INTERLOCK",
+              "NET-M14-RATCHET-ONEWAY"
+            ],
+            "acceptance_criteria": "Zero tracer seepage onto birch substrate or clean wipe supply; zero soiled-web back-feed across 14-tooth ratchet; 100% tool-free cassette and waste drawer removal; birch moisture delta <= 2%.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-07",
+            "title": "Static Birch Deck Proof Load (2.5x) & 1,000-Cycle PTFE Bowden Foot-Treadle Endurance",
+            "maps_to_protective_function": null,
+            "rig_module": "R5 (Module D 557 N Proof Saddle + Treadle Force)",
+            "test_points": [
+              "TP4"
+            ],
+            "verified_nets": [
+              "NET-M14-BOWDEN-DRIVE",
+              "NET-M14-BIRCH-DECK"
+            ],
+            "acceptance_criteria": "Deck permanent set <= 0.15 mm; working-load deflection <= 1.0 mm; pedal effort <= 25 N; fresh wipe advance >= 35 mm/press with zero cable fraying.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-08",
+            "title": "Dresser-Top Stability, C-Clamp Retention Pull & Parallel-Jaw Fixture Ergonomics Audit",
+            "maps_to_protective_function": null,
+            "rig_module": "R5 + R6 (250 N Pull Clevis + 22 mm Grip Gauge)",
+            "test_points": [
+              "TP2"
+            ],
+            "verified_nets": [
+              "NET-M14-DRESSER-CLAMPS"
+            ],
+            "acceptance_criteria": "Unclamped lean tilt < 3.0 deg; clamped dresser retention resists 250 N with < 2 mm slip and zero veneer denting; 100% unobstructed 22 mm grip clearance.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          }
+        ]
+      }
+    },
+    "test_rig": {
+      "config_path": "configs/btp_test_rig.json",
+      "build_script": "scripts/build_btp_test_rig.py",
+      "part_count": 72,
+      "subassembly_count": 6,
+      "dxf_plate_count": 9,
+      "printable_stl_count": 18,
+      "portable_rig_mass_kg": 12.718,
+      "total_kit_mass_with_deadweights_kg": 40.728,
+      "bounds_mm": {
+        "min_mm": [
+          -340.0,
+          -405.0,
+          -0.0
+        ],
+        "max_mm": [
+          346.0,
+          353.0,
+          529.0
+        ],
+        "size_mm": [
+          686.0,
+          758.0,
+          529.0
+        ]
+      },
+      "connectivity_components": 1,
+      "floor_clip_count": 0,
+      "interference_count": 0,
+      "deck_fit_verification": {
+        "m11": {
+          "pad_width_mm": 460.0,
+          "structural_deck_width_mm": 504.0,
+          "target_zone_x_mm": 60.0,
+          "bridge_y_clearance_mm": 26.0,
+          "rail_x_travel_margin_mm": 190.0,
+          "bridge_z_clearance_mm": 350.0,
+          "clamp_jaw_range_fit": true,
+          "fit_pass": true
+        },
+        "m12": {
+          "pad_width_mm": 460.0,
+          "structural_deck_width_mm": 504.0,
+          "target_zone_x_mm": 165.0,
+          "bridge_y_clearance_mm": 26.0,
+          "rail_x_travel_margin_mm": 85.0,
+          "bridge_z_clearance_mm": 105.0,
+          "clamp_jaw_range_fit": true,
+          "fit_pass": true
+        },
+        "m14": {
+          "pad_width_mm": 460.0,
+          "structural_deck_width_mm": 500.0,
+          "target_zone_x_mm": 95.0,
+          "bridge_y_clearance_mm": 30.0,
+          "rail_x_travel_margin_mm": 155.0,
+          "bridge_z_clearance_mm": 350.0,
+          "clamp_jaw_range_fit": true,
+          "fit_pass": true
+        }
+      },
+      "subassemblies": [
+        {
+          "group_id": "R1",
+          "title": "Universal 3030/2020 Bridge & Deck Clamp Jaws",
+          "maps_to_btp": [
+            "BTP-01",
+            "BTP-02",
+            "BTP-07",
+            "BTP-08"
+          ],
+          "explode_offset_mm": [
+            0.0,
+            0.0,
+            -90.0
+          ],
+          "part_count": 30,
+          "est_mass_kg": 4.711,
+          "notes": "3030 vertical columns, 2020 twin overhead slide rails, 4 CNC 6061-T6 corner gussets, and 4 non-marring Shore-30A deck C-clamp jaws spanning M11/M12/M14."
+        },
+        {
+          "group_id": "R2",
+          "title": "Module A: BTP-01 S-Beam Pinch & Breakaway Anvil",
+          "maps_to_btp": [
+            "BTP-01"
+          ],
+          "explode_offset_mm": [
+            0.0,
+            -140.0,
+            200.0
+          ],
+          "part_count": 13,
+          "est_mass_kg": 1.544,
+          "notes": "Sliding PETG/POM bridge carriage, vertical \u00d816 mm height mast, CNC clevis plate, 0-50 N aluminum S-beam load cell, Shore-30A compliance puck, and 10 mm articulated finger probe."
+        },
+        {
+          "group_id": "R3",
+          "title": "Module B: BTP-02/03 Optical Gate & BNC Relay Box",
+          "maps_to_btp": [
+            "BTP-02",
+            "BTP-03"
+          ],
+          "explode_offset_mm": [
+            -180.0,
+            -160.0,
+            40.0
+          ],
+          "part_count": 12,
+          "est_mass_kg": 2.478,
+          "notes": "Dual slotted optical-interrupter timing tower (200 mm vertical pitch) and DIN-rail dual-channel safety relay breakout box with CNC TP1-TP6 BNC oscilloscope faceplate & test E-stop."
+        },
+        {
+          "group_id": "R4",
+          "title": "Module C: BTP-04 <5 kPa Manometer & Thermal Block",
+          "maps_to_btp": [
+            "BTP-04"
+          ],
+          "explode_offset_mm": [
+            180.0,
+            160.0,
+            60.0
+          ],
+          "part_count": 6,
+          "est_mass_kg": 0.943,
+          "notes": "CNC 6061-T6 inline test manifold block with 0-15 kPa digital manometer port, Pitot flow port, Type-K thermocouple boss, and \u00d816 mm quick-connect test barbs."
+        },
+        {
+          "group_id": "R5",
+          "title": "Module D: BTP-07/08 557 N Proof Saddle & Pull Clevis",
+          "maps_to_btp": [
+            "BTP-07",
+            "BTP-08"
+          ],
+          "explode_offset_mm": [
+            -150.0,
+            140.0,
+            -220.0
+          ],
+          "part_count": 8,
+          "est_mass_kg": 18.12,
+          "notes": "Contoured 260x220 mm CNC 6061-T6 557 N (2.5x) distributed deadweight saddle with elastomer pad, dial-indicator arms, and laser-cut steel 250 N horizontal anti-tip pull clevis."
+        },
+        {
+          "group_id": "R6",
+          "title": "Inert 12.5 kg Calibration Datum & 22 mm Grip Gauge",
+          "maps_to_btp": [
+            "BTP-06",
+            "BTP-08"
+          ],
+          "explode_offset_mm": [
+            160.0,
+            -80.0,
+            -220.0
+          ],
+          "part_count": 3,
+          "est_mass_kg": 12.932,
+          "notes": "Nonliving chamfered elastomer-clad 12.5 kg calibration test mass (toddler_p95 inertial reference) plus M14 22 mm parallel-jaw grip clearance verification gauge."
+        }
+      ],
+      "dxf_plate_catalog": [
+        {
+          "dxf_name": "btp_rig_gusset_front_left",
+          "part_name": "rig_gusset_front_left",
+          "group_id": "R1",
+          "material": "aluminum_6061",
+          "thickness_mm": 6.0,
+          "hole_count": 4,
+          "cutout_count": 0,
+          "description": "CNC 6 mm 6061-T6 corner stiffening gusset (front left, 4x M6 holes)"
+        },
+        {
+          "dxf_name": "btp_rig_gusset_front_right",
+          "part_name": "rig_gusset_front_right",
+          "group_id": "R1",
+          "material": "aluminum_6061",
+          "thickness_mm": 6.0,
+          "hole_count": 4,
+          "cutout_count": 0,
+          "description": "CNC 6 mm 6061-T6 corner stiffening gusset (front right, 4x M6 holes)"
+        },
+        {
+          "dxf_name": "btp_rig_gusset_rear_left",
+          "part_name": "rig_gusset_rear_left",
+          "group_id": "R1",
+          "material": "aluminum_6061",
+          "thickness_mm": 6.0,
+          "hole_count": 4,
+          "cutout_count": 0,
+          "description": "CNC 6 mm 6061-T6 corner stiffening gusset (rear left, 4x M6 holes)"
+        },
+        {
+          "dxf_name": "btp_rig_gusset_rear_right",
+          "part_name": "rig_gusset_rear_right",
+          "group_id": "R1",
+          "material": "aluminum_6061",
+          "thickness_mm": 6.0,
+          "hole_count": 4,
+          "cutout_count": 0,
+          "description": "CNC 6 mm 6061-T6 corner stiffening gusset (rear right, 4x M6 holes)"
+        },
+        {
+          "dxf_name": "btp_rig_loadcell_clevis_plate",
+          "part_name": "mod_a_loadcell_clevis_plate",
+          "group_id": "R2",
+          "material": "aluminum_6061",
+          "thickness_mm": 12.0,
+          "hole_count": 5,
+          "cutout_count": 0,
+          "description": "CNC 12 mm 6061-T6 S-beam load-cell upper adapter plate"
+        },
+        {
+          "dxf_name": "btp_rig_bnc_probe_faceplate",
+          "part_name": "mod_b_bnc_probe_faceplate",
+          "group_id": "R3",
+          "material": "aluminum_6061",
+          "thickness_mm": 4.0,
+          "hole_count": 11,
+          "cutout_count": 0,
+          "description": "CNC 4 mm 6061-T6 TP1-TP6 BNC oscilloscope & test E-stop faceplate (BTP-03)"
+        },
+        {
+          "dxf_name": "btp_rig_pneumatic_thermal_manifold",
+          "part_name": "mod_c_pneumatic_thermal_manifold",
+          "group_id": "R4",
+          "material": "aluminum_6061",
+          "thickness_mm": 48.0,
+          "hole_count": 6,
+          "cutout_count": 0,
+          "description": "CNC 6061-T6 BTP-04 <5 kPa manometer, Pitot & Type-K thermocouple test manifold"
+        },
+        {
+          "dxf_name": "btp_rig_proof_load_saddle_plate",
+          "part_name": "mod_d_proof_load_saddle_plate",
+          "group_id": "R5",
+          "material": "aluminum_6061",
+          "thickness_mm": 12.0,
+          "hole_count": 4,
+          "cutout_count": 2,
+          "description": "CNC 12 mm 6061-T6 557 N (2.5x) static proof-load distribution saddle (BTP-07/08)"
+        },
+        {
+          "dxf_name": "btp_rig_antitip_pull_clevis",
+          "part_name": "mod_d_antitip_pull_clevis",
+          "group_id": "R5",
+          "material": "steel",
+          "thickness_mm": 30.0,
+          "hole_count": 3,
+          "cutout_count": 0,
+          "description": "Laser-cut 10 mm steel 250 N horizontal anti-tip pull-scale clevis bracket (BTP-08)"
+        }
+      ],
+      "assets": {
+        "assembled_glb": "assets/test_rig/rig_assembled.glb",
+        "exploded_glb": "assets/test_rig/rig_exploded.glb",
+        "views": {
+          "isometric": "assets/test_rig/isometric.png",
+          "exploded_isometric": "assets/test_rig/exploded_isometric.png",
+          "exploded_front": "assets/test_rig/exploded_front.png",
+          "exploded_side": "assets/test_rig/exploded_side.png"
+        }
+      }
+    },
+    "mujoco_virtual_rehearsals": {
+      "passed_checks": 9,
+      "total_checks": 9,
+      "simulation_rehearsal_only": true,
+      "hardware_status": "unmeasured",
+      "machines": {
+        "m11": {
+          "machine_id": "m11",
+          "code": "M11",
+          "model_xml_unmutated": true,
+          "simulation_rehearsal_only": true,
+          "hardware_status": "unmeasured",
+          "overall_rehearsal_status": "pass",
+          "rehearsals": {
+            "btp_01_pinch_breakaway": {
+              "test_id": "BTP-01",
+              "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
+              "has_magnetic_breakaway": true,
+              "sim_breakaway_tripped": true,
+              "sim_peak_anvil_contact_n": 77.169,
+              "sim_post_trip_residual_n": 0.0,
+              "sim_peak_breakaway_load_n": 77.169,
+              "rehearsal_status": "pass",
+              "simulation_rehearsal_only": true,
+              "hardware_status": "unmeasured",
+              "bench_measurements": []
+            },
+            "btp_02_power_loss_retract": {
+              "test_id": "BTP-02",
+              "rig_module": "R3 (Module B Optical Retraction Gate)",
+              "expected_direction": "downward_gravity_plus_return_spring",
+              "target_max_retract_time_s": 0.5,
+              "sim_90pct_retract_time_s": 0.044,
+              "sim_post_cut_peak_contact_n": 0.0,
+              "bladder_pressure_cap_kpa": null,
+              "joint_retract_telemetry": [
+                {
+                  "joint": "elevator_z",
+                  "signed_retract_travel": 0.0114,
+                  "sim_90pct_settle_time_s": 0.044,
+                  "retracted_away": true
+                }
+              ],
+              "rehearsal_status": "pass",
+              "simulation_rehearsal_only": true,
+              "hardware_status": "unmeasured",
+              "bench_measurements": []
+            },
+            "btp_07_08_proof_load_557n": {
+              "test_id": "BTP-07/BTP-08",
+              "rig_module": "R5 (Module D 557 N Proof-Load Saddle)",
+              "applied_total_vertical_load_n": 557.0,
+              "sim_max_chassis_tilt_deg": 0.0,
+              "sim_max_horizontal_slip_mm": 0.0,
+              "nan_free": true,
+              "rehearsal_status": "pass",
+              "simulation_rehearsal_only": true,
+              "hardware_status": "unmeasured",
+              "bench_measurements": []
+            }
+          }
+        },
+        "m12": {
+          "machine_id": "m12",
+          "code": "M12",
+          "model_xml_unmutated": true,
+          "simulation_rehearsal_only": true,
+          "hardware_status": "unmeasured",
+          "overall_rehearsal_status": "pass",
+          "rehearsals": {
+            "btp_01_pinch_breakaway": {
+              "test_id": "BTP-01",
+              "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
+              "has_magnetic_breakaway": true,
+              "sim_breakaway_tripped": true,
+              "sim_peak_anvil_contact_n": 4.69,
+              "sim_post_trip_residual_n": 1.207,
+              "sim_peak_breakaway_load_n": 8.022,
+              "rehearsal_status": "pass",
+              "simulation_rehearsal_only": true,
+              "hardware_status": "unmeasured",
+              "bench_measurements": []
+            },
+            "btp_02_power_loss_retract": {
+              "test_id": "BTP-02",
+              "rig_module": "R3 (Module B Optical Retraction Gate)",
+              "expected_direction": "upward_return_spring_plus_passive_bladder_vent",
+              "target_max_retract_time_s": 0.4,
+              "sim_90pct_retract_time_s": 0.028,
+              "sim_post_cut_peak_contact_n": 0.0,
+              "bladder_pressure_cap_kpa": 4.5,
+              "joint_retract_telemetry": [
+                {
+                  "joint": "head_compliance_z",
+                  "signed_retract_travel": 0.01844,
+                  "sim_90pct_settle_time_s": 0.028,
+                  "retracted_away": true
+                },
+                {
+                  "joint": "pneumatic_bladder_lift",
+                  "signed_retract_travel": 0.00912,
+                  "sim_90pct_settle_time_s": 0.024,
+                  "retracted_away": true
+                }
+              ],
+              "rehearsal_status": "pass",
+              "simulation_rehearsal_only": true,
+              "hardware_status": "unmeasured",
+              "bench_measurements": []
+            },
+            "btp_07_08_proof_load_557n": {
+              "test_id": "BTP-07/BTP-08",
+              "rig_module": "R5 (Module D 557 N Proof-Load Saddle)",
+              "applied_total_vertical_load_n": 557.0,
+              "sim_max_chassis_tilt_deg": 0.0001,
+              "sim_max_horizontal_slip_mm": 0.0,
+              "nan_free": true,
+              "rehearsal_status": "pass",
+              "simulation_rehearsal_only": true,
+              "hardware_status": "unmeasured",
+              "bench_measurements": []
+            }
+          }
+        },
+        "m14": {
+          "machine_id": "m14",
+          "code": "M14",
+          "model_xml_unmutated": true,
+          "simulation_rehearsal_only": true,
+          "hardware_status": "unmeasured",
+          "overall_rehearsal_status": "pass",
+          "rehearsals": {
+            "btp_01_pinch_breakaway": {
+              "test_id": "BTP-01",
+              "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
+              "has_magnetic_breakaway": false,
+              "sim_breakaway_tripped": false,
+              "sim_peak_anvil_contact_n": 23.576,
+              "sim_post_trip_residual_n": 0.0,
+              "sim_peak_breakaway_load_n": 0.0,
+              "rehearsal_status": "pass",
+              "simulation_rehearsal_only": true,
+              "hardware_status": "unmeasured",
+              "bench_measurements": []
+            },
+            "btp_02_power_loss_retract": {
+              "test_id": "BTP-02",
+              "rig_module": "R3 (Module B Optical Retraction Gate)",
+              "expected_direction": "passive_spring_return_to_neutral_rest",
+              "target_max_retract_time_s": 0.4,
+              "sim_90pct_retract_time_s": 0.262,
+              "sim_post_cut_peak_contact_n": 0.0,
+              "bladder_pressure_cap_kpa": null,
+              "joint_retract_telemetry": [
+                {
+                  "joint": "wrap_wing_front_hinge",
+                  "signed_retract_travel": 0.13796,
+                  "sim_90pct_settle_time_s": 0.262,
+                  "retracted_away": true
+                }
+              ],
+              "rehearsal_status": "pass",
+              "simulation_rehearsal_only": true,
+              "hardware_status": "unmeasured",
+              "bench_measurements": []
+            },
+            "btp_07_08_proof_load_557n": {
+              "test_id": "BTP-07/BTP-08",
+              "rig_module": "R5 (Module D 557 N Proof-Load Saddle)",
+              "applied_total_vertical_load_n": 557.0,
+              "sim_max_chassis_tilt_deg": 0.0003,
+              "sim_max_horizontal_slip_mm": 0.0,
+              "nan_free": true,
+              "rehearsal_status": "pass",
+              "simulation_rehearsal_only": true,
+              "hardware_status": "unmeasured",
+              "bench_measurements": []
+            }
+          }
+        }
+      }
+    }
   }
 }

@@ -285,6 +285,56 @@ def _export_exploded_glb(
     return out_path
 
 
+def _export_test_rig_assets(root: Path, out_dir: Path, *, tolerance: float = 0.25) -> dict[str, Any]:
+    """Export interactive assembled & exploded (R1-R6) 3D GLBs and drawings for the BTP-01..08 test rig."""
+    from diaper_machines.core.exports import ORTHO_VIEWS, render_orthographic_view
+    from diaper_machines.test_rig.btp_rig_cad import (
+        build_btp_test_rig,
+        build_exploded_btp_rig_graph,
+        load_btp_rig_params,
+    )
+
+    rig_dir = out_dir / "assets" / "test_rig"
+    rig_dir.mkdir(parents=True, exist_ok=True)
+    params = load_btp_rig_params(root)
+    nom_graph = build_btp_test_rig(params)
+    exp_graph = build_exploded_btp_rig_graph(nom_graph, scale=1.0)
+
+    asm_glb = rig_dir / "rig_assembled.glb"
+    exp_glb = rig_dir / "rig_exploded.glb"
+    _export_glb(nom_graph, asm_glb, include_keepout=False, tolerance=tolerance)
+    _export_glb(exp_graph, exp_glb, include_keepout=False, tolerance=tolerance)
+
+    # Mirror pre-built drawings when present, otherwise render isometric & exploded previews directly
+    drawings_src = root / "builds" / "btp_test_rig" / "drawings"
+    view_map = {
+        "isometric": "btp_rig_isometric.png",
+        "exploded_isometric": "btp_rig_exploded_isometric.png",
+        "exploded_front": "btp_rig_exploded_front.png",
+        "exploded_side": "btp_rig_exploded_side.png",
+    }
+    views_rel: dict[str, str] = {}
+    for key, src_name in view_map.items():
+        dst = rig_dir / f"{key}.png"
+        src = drawings_src / src_name
+        if src.is_file():
+            shutil.copy2(src, dst)
+        else:
+            comp = nom_graph.to_compound() if key == "isometric" else exp_graph.to_compound()
+            vdir = ORTHO_VIEWS["isometric"] if "isometric" in key else ORTHO_VIEWS[key.replace("exploded_", "")]
+            svg_p = rig_dir / f"{key}.svg"
+            render_orthographic_view(comp, vdir, svg_p, title=f"BTP-01..08 Test Rig — {key.replace('_', ' ').title()}", subtitle="SIMULATION ONLY")
+            if svg_p.is_file():
+                svg_p.unlink()
+        views_rel[key] = dst.relative_to(out_dir).as_posix()
+
+    return {
+        "assembled_glb": asm_glb.relative_to(out_dir).as_posix(),
+        "exploded_glb": exp_glb.relative_to(out_dir).as_posix(),
+        "views": views_rel,
+    }
+
+
 def _bom_rows(graph: Any, hw: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     from diaper_machines.core.params import material_density_kg_m3
 
@@ -453,6 +503,71 @@ def _load_bench_pack_summary(root: Path, mid: str, out_dir: Path) -> dict[str, A
     }
 
 
+def _load_safety_wiring_and_test_rig_summary(root: Path, out_dir: Path) -> dict[str, Any] | None:
+    """Load M11/M12/M14 hardware safety wiring netlists, SVG paths, and BTP-01..08 rig summary (stdlib only)."""
+    rig_path = root / "machines" / "btp-test-rig-summary.json"
+    if not rig_path.is_file():
+        return None
+    rig_summary = loads_strict_json(rig_path.read_text(encoding="utf-8"), source="machines/btp-test-rig-summary.json")
+
+    # Mirror local rig drawings into gitignored web/assets/test_rig/ when present
+    drawings_src = root / "builds" / "btp_test_rig" / "drawings"
+    rig_assets_dir = out_dir / "assets" / "test_rig"
+    views_rel: dict[str, str] = {}
+    for key, src_name in (
+        ("isometric", "btp_rig_isometric.png"),
+        ("exploded_isometric", "btp_rig_exploded_isometric.png"),
+        ("exploded_front", "btp_rig_exploded_front.png"),
+        ("exploded_side", "btp_rig_exploded_side.png"),
+    ):
+        views_rel[key] = f"assets/test_rig/{key}.png"
+        src = drawings_src / src_name
+        if src.is_file():
+            rig_assets_dir.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, rig_assets_dir / f"{key}.png")
+
+    schematics: dict[str, Any] = {}
+    for mid in ("m11", "m12", "m14"):
+        sw_path = root / "machines" / mid / "safety-wiring.json"
+        if not sw_path.is_file():
+            continue
+        nl = loads_strict_json(sw_path.read_text(encoding="utf-8"), source=f"machines/{mid}/safety-wiring.json")
+        schematics[mid] = {
+            "machine_id": nl["machine_id"],
+            "code": nl["code"],
+            "display_name": nl["display_name"],
+            "architecture_class": nl["architecture_class"],
+            "svg_path": f"schematics/{mid}_safety_schematic.svg",
+            "json_path": f"machines/{mid}/safety-wiring.json",
+            "hardware_status": nl["hardware_status"],
+            "power_domains": nl["power_domains"],
+            "components": nl["components"],
+            "nets": nl["nets"],
+            "test_points": nl["test_points"],
+            "single_fault_fmea": nl["single_fault_fmea"],
+            "rejected_safety_antipatterns": nl["rejected_safety_antipatterns"],
+            "btp_traceability": nl["btp_traceability"],
+        }
+
+    return {
+        "doc_path": "docs/SAFETY_WIRING_AND_TEST_RIG.md",
+        "status_boundary": dict(STATUS_BOUNDARY),
+        "simulation_rehearsal_only": True,
+        "hardware_status": "unmeasured",
+        "schematic_machine_ids": sorted(schematics.keys()),
+        "schematics": schematics,
+        "test_rig": {
+            **rig_summary["rig_cad_summary"],
+            "assets": {
+                "assembled_glb": "assets/test_rig/rig_assembled.glb",
+                "exploded_glb": "assets/test_rig/rig_exploded.glb",
+                "views": views_rel,
+            },
+        },
+        "mujoco_virtual_rehearsals": rig_summary["mujoco_virtual_rehearsals"],
+    }
+
+
 def enrich_gallery_manifest(root: Path, out_dir: Path, manifest: dict[str, Any]) -> dict[str, Any]:
     """Attach Home-Fit tiers, MuJoCo stability, all 7 Tier A bench packs, exploded GLB paths, and REF-H1/REF-H2 references."""
     hf_path = root / "machines" / "home-fit-summary.json"
@@ -542,6 +657,9 @@ def enrich_gallery_manifest(root: Path, out_dir: Path, manifest: dict[str, Any])
         "rows": merged_ref_rows,
         "comparison_matrix": bm.get("humanoid_failure_mode_matrix", []),
     }
+    sw_rig = _load_safety_wiring_and_test_rig_summary(root, out_dir)
+    if sw_rig is not None:
+        manifest["safety_wiring_and_test_rig"] = sw_rig
 
     validate_no_host_paths(manifest, source="web/gallery-manifest.json")
     _assert_no_currency(manifest, "web/gallery-manifest.json")
@@ -779,12 +897,29 @@ def main() -> int:
     parser.add_argument(
         "--sync-metadata-only",
         action="store_true",
-        help="Refresh Home-Fit, Tier A bench packs, and humanoid references in existing web/gallery-manifest.json without re-tessellating GLBs (stdlib only).",
+        help="Refresh Home-Fit, Tier A bench packs, safety wiring/rig summary, and humanoid references in existing web/gallery-manifest.json without re-tessellating GLBs (stdlib only).",
+    )
+    parser.add_argument(
+        "--test-rig-only",
+        action="store_true",
+        help="Export BTP-01..08 test-rig GLBs (rig_assembled.glb & rig_exploded.glb) and refresh gallery-manifest.json without re-tessellating M01..M14.",
     )
     args = parser.parse_args()
 
     root = ROOT
     out_dir = args.out_dir or (root / "web")
+    if args.test_rig_only:
+        t0 = time.time()
+        _export_test_rig_assets(root, out_dir, tolerance=args.tolerance)
+        manifest_path = out_dir / "gallery-manifest.json"
+        if manifest_path.is_file():
+            manifest = loads_strict_json(manifest_path.read_text(encoding="utf-8"), source="web/gallery-manifest.json")
+            manifest["generated_at_utc"] = datetime.now(timezone.utc).isoformat()
+            manifest["status_boundary"] = dict(STATUS_BOUNDARY)
+            manifest = enrich_gallery_manifest(root, out_dir, manifest)
+            manifest_path.write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        print(f"[gallery] Exported BTP-01..08 test-rig GLBs & refreshed manifest ({time.time() - t0:.1f}s)", flush=True)
+        return 0
     if args.sync_metadata_only:
         manifest_path = out_dir / "gallery-manifest.json"
         if not manifest_path.is_file():
@@ -804,6 +939,8 @@ def main() -> int:
     from diaper_machines.core.registry import list_machine_ids
 
     mids = [m.lower() for m in args.machines] if args.machines else list_machine_ids()
+    if not args.machines:
+        _export_test_rig_assets(root, out_dir, tolerance=args.tolerance)
     build_gallery(
         root=root,
         out_dir=out_dir,

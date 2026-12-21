@@ -306,6 +306,13 @@ class StdlibLedgerAndBenchmarkTests(unittest.TestCase):
             self.assertFalse(hr.get("cross_repo_sha_coupled"))
             self.assertEqual({r["code"] for r in hr.get("rows", [])}, {"REF-H1", "REF-H2"})
             self.assertEqual(len(hr.get("comparison_matrix", [])), 8)
+            sw_rig = gm.get("safety_wiring_and_test_rig", {})
+            self.assertEqual(sw_rig.get("schematic_machine_ids"), ["m11", "m12", "m14"])
+            self.assertTrue(sw_rig.get("simulation_rehearsal_only"))
+            self.assertEqual(sw_rig.get("hardware_status"), "unmeasured")
+            self.assertEqual(sw_rig.get("test_rig", {}).get("assets", {}).get("assembled_glb"), "assets/test_rig/rig_assembled.glb")
+            self.assertEqual(sw_rig.get("test_rig", {}).get("assets", {}).get("exploded_glb"), "assets/test_rig/rig_exploded.glb")
+            self.assertEqual(sw_rig.get("mujoco_virtual_rehearsals", {}).get("passed_checks"), 9)
 
     def test_forbidden_path_regex_unit_cases_and_full_repo_scan(self):
         # Negative cases that MUST be caught
@@ -398,6 +405,7 @@ class StdlibLedgerAndBenchmarkTests(unittest.TestCase):
             "diaper_machines.sub_bom",
             "diaper_machines.home_fit",
             "diaper_machines.bench_pack",
+            "diaper_machines.safety_wiring",
             "diaper_machines.benchmark.compare",
         ):
             proc = subprocess.run(

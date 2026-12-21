@@ -16,11 +16,13 @@ on:
       - 'docs/M08_BENCH_PROTOTYPE.md'
       - 'docs/M06_BENCH_PROTOTYPE.md'
       - 'docs/M12_BENCH_PROTOTYPE.md'
+      - 'docs/SAFETY_WIRING_AND_TEST_RIG.md'
       - 'src/**'
       - 'scripts/**'
       - 'tests/**'
       - 'web/index.html'
       - 'web/gallery-manifest.json'
+      - 'web/schematics/**'
       - '.github/workflows/machines-cad-sim.yml'
   push:
     branches: [main]
@@ -38,11 +40,13 @@ on:
       - 'docs/M08_BENCH_PROTOTYPE.md'
       - 'docs/M06_BENCH_PROTOTYPE.md'
       - 'docs/M12_BENCH_PROTOTYPE.md'
+      - 'docs/SAFETY_WIRING_AND_TEST_RIG.md'
       - 'src/**'
       - 'scripts/**'
       - 'tests/**'
       - 'web/index.html'
       - 'web/gallery-manifest.json'
+      - 'web/schematics/**'
       - '.github/workflows/machines-cad-sim.yml'
   workflow_dispatch:
 
@@ -60,12 +64,13 @@ jobs:
           persist-credentials: false
       - name: Run zero-dependency stdlib unit tests
         run: python3 -m unittest discover -s tests/unit -v
-      - name: Validate all 14 machine ledgers, sub-BOMs, Home-Fit, all 7 Tier A bench packs (M11/M12/M14/M05/M02/M08/M06), and benchmark parity (stdlib-only)
+      - name: Validate all 14 machine ledgers, sub-BOMs, Home-Fit, all 7 Tier A bench packs (M11/M12/M14/M05/M02/M08/M06), safety schematics, and benchmark parity (stdlib-only)
         run: |
           PYTHONPATH=src python3 -m diaper_machines.ledger --check
           PYTHONPATH=src python3 -m diaper_machines.sub_bom --check
           PYTHONPATH=src python3 -m diaper_machines.home_fit --check
           PYTHONPATH=src python3 -m diaper_machines.bench_pack --check
+          PYTHONPATH=src python3 -m diaper_machines.safety_wiring --check
           PYTHONPATH=src python3 -m diaper_machines.benchmark.compare --check
       - name: Run secrets-guard scan across tracked files
         run: python3 .claude/skills/secrets-guard/scripts/scan_secrets.py --worktree

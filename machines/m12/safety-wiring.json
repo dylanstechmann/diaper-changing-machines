@@ -1,0 +1,470 @@
+{
+  "schema": "diaper-changing-machines/safety-wiring-netlist/1",
+  "schema_version": 1,
+  "machine_id": "m12",
+  "code": "M12",
+  "display_name": "M12 Soft-Pneumatic Bladder Lifter + Base-Driven 5-Bar Parallel Frame",
+  "architecture_class": "dual_channel_12v_sto_plus_mechanical_relief",
+  "schematic_svg_path": "web/schematics/m12_safety_schematic.svg",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "hardware_status": "unmeasured",
+  "bench_measurements": [],
+  "power_domains": [
+    {
+      "domain_id": "DOM-12V-SRC",
+      "name": "12 V DC Isolated Supply (or 4S2P LiFePO4 + 10 A Fuse + 45 C BMS)",
+      "nominal_rating": "12.0-12.8 V DC, 10 A blade fuse (zero unshielded LiPo pouches)",
+      "safety_isolated": true,
+      "notes": "Extra-low-voltage (SELV) architecture; zero AC mains inside frame."
+    },
+    {
+      "domain_id": "DOM-12V-SAFE",
+      "name": "Switched 12 V DC Hardware-STO Actuator & Blower Bus",
+      "nominal_rating": "12 V DC, 8 A fuse, cut upstream by force-guided dual-channel safety relay",
+      "safety_isolated": true,
+      "notes": "De-energizes both base NEMA-23 5-bar drivers and 12 V centrifugal blower in <= 25 ms; triggers upward 18 N spring retract on 73 g head + gravity bladder vent."
+    },
+    {
+      "domain_id": "DOM-PNEU-5KPA",
+      "name": "Inherently Low-Pressure (< 5 kPa) Mechanical Relief Pneumatic Loop",
+      "nominal_rating": "<= 6.5 kPa centrifugal blower stall -> 4.5 kPa calibrated brass relief (\u00d816 mm vent, 10.8 L/s)",
+      "safety_isolated": true,
+      "notes": "Physical brass poppet relief caps silicone bladder pressure strictly < 5.0 kPa (4.83 kPa WC) even under stuck-ON blower fault."
+    },
+    {
+      "domain_id": "DOM-5V-LOGIC",
+      "name": "Isolated 5 V DC Non-Safety MCU Logic Rail",
+      "nominal_rating": "5 V DC, 1.5 A isolated buck (5-bar Step/Dir & blower PWM only)",
+      "safety_isolated": false,
+      "notes": "Strictly non-safety: firmware cannot hold actuator bus energized or exceed 4.5 kPa mechanical relief ceiling."
+    }
+  ],
+  "components": [
+    {
+      "id": "SRC12",
+      "label": "12 V SELV PSU / 4S2P LiFePO4",
+      "domain": "DOM-12V-SRC",
+      "safety_role": "power_source",
+      "spec": "Class-II 12 V PSU or 4S2P 18650 LiFePO4 + 10 A fuse + 45 C NTC BMS",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "ESTOP1",
+      "label": "Dual-NC Mushroom E-Stop",
+      "domain": "DOM-12V-SAFE",
+      "safety_role": "hardware_cutoff",
+      "spec": "2x positive-opening NC contacts (CH1 + CH2), latching twist-release",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "KSAFE1",
+      "label": "Force-Guided Safety Relay",
+      "domain": "DOM-12V-SAFE",
+      "safety_role": "hardware_cutoff",
+      "spec": "12 V dual-channel force-guided safety relay (STO <= 25 ms)",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "DRV_5B",
+      "label": "2x Base NEMA-23 Drivers",
+      "domain": "DOM-12V-SAFE",
+      "safety_role": "actuator",
+      "spec": "Lower-shelf drivers coupled to hollow 12x8 mm 6061-T6 rear torque tubes",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "BLOW1",
+      "label": "12 V Centrifugal Blower",
+      "domain": "DOM-12V-SAFE",
+      "safety_role": "actuator",
+      "spec": "Inherently pressure-limited brushless blower (<= 6.5 kPa deadhead stall)",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "RV45",
+      "label": "4.5 kPa Brass Relief Valve",
+      "domain": "DOM-PNEU-5KPA",
+      "safety_role": "hardware_cutoff",
+      "spec": "Calibrated mechanical dead-weight/spring poppet (\u00d816 mm orifice, 10.8 L/s vent)",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "BLAD3",
+      "label": "3-Chamber Silicone Bladders",
+      "domain": "DOM-PNEU-5KPA",
+      "safety_role": "passive_mechanical",
+      "spec": "Shore-30A cast silicone bladders (0.524 L vol; >25 kPa burst target; ~0.10 s vent)",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "HEAD8N",
+      "label": "73 g 8 N Breakaway + 18 N Spring",
+      "domain": "DOM-12V-SAFE",
+      "safety_role": "passive_mechanical",
+      "spec": "PU-foam-shrouded 73 g head with 8 N N52 breakaway & +16.65 N upward retract",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "MCU1",
+      "label": "5 V MCU 5-Bar Controller",
+      "domain": "DOM-5V-LOGIC",
+      "safety_role": "logic_non_safety",
+      "spec": "Isolated 5 V controller outputting optocoupled Step/Dir + blower speed",
+      "hardware_status": "unmeasured"
+    }
+  ],
+  "nets": [
+    {
+      "net_id": "NET-M12-12V-MAIN",
+      "from": "SRC12",
+      "to": "ESTOP1",
+      "medium": "14 AWG + 10 A blade fuse",
+      "rating": "12 V DC / 10 A",
+      "channel": "DC_IN",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M12-ESTOP-CH1",
+      "from": "ESTOP1",
+      "to": "KSAFE1",
+      "medium": "20 AWG NC1 loop",
+      "rating": "12 V DC / 0.2 A",
+      "channel": "CH1",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M12-ESTOP-CH2",
+      "from": "ESTOP1",
+      "to": "KSAFE1",
+      "medium": "20 AWG NC2 loop",
+      "rating": "12 V DC / 0.2 A",
+      "channel": "CH2",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M12-12V-SW",
+      "from": "KSAFE1",
+      "to": "DRV_5B,BLOW1",
+      "medium": "14 AWG switched bus (8 A fuse)",
+      "rating": "12 V DC / 8 A",
+      "channel": "STO_BUS",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M12-BLOWER-AIR",
+      "from": "BLOW1",
+      "to": "RV45",
+      "medium": "\u00d816 mm silicone duct",
+      "rating": "<= 6.5 kPa blower stall",
+      "channel": "PNEU",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M12-PNEU-RELIEF",
+      "from": "RV45",
+      "to": "BLAD3",
+      "medium": "\u00d816 mm riser + mechanical vent",
+      "rating": "<= 4.5 kPa nom / < 5.0 kPa cap",
+      "channel": "PNEU",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M12-MECH-BREAKAWAY",
+      "from": "DRV_5B",
+      "to": "HEAD8N",
+      "medium": "Hollow 12x8 tubes + 8 N wrist",
+      "rating": "<= 8.0 N breakaway",
+      "channel": "MECH",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M12-MECH-UPRETRACT",
+      "from": "HEAD8N",
+      "to": "Upper Hard-Stop Collar",
+      "medium": "18 N upward return spring",
+      "rating": "+16.65 N upward <= 0.40 s",
+      "channel": "MECH",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M12-LOGIC-CTRL",
+      "from": "MCU1",
+      "to": "DRV_5B,BLOW1",
+      "medium": "24 AWG optocoupled Step/Dir + PWM",
+      "rating": "5 V DC logic",
+      "channel": "LOGIC",
+      "safety_critical": false,
+      "bypassable_by_firmware": true
+    }
+  ],
+  "test_points": [
+    {
+      "tp_id": "TP1",
+      "signal": "ESTOP1 CH1/CH2 NC Loop Voltage",
+      "instrument": "Oscilloscope CH1",
+      "expected_range": "12 V -> 0 V (< 2 ms)",
+      "maps_to_btp": "BTP-03"
+    },
+    {
+      "tp_id": "TP2",
+      "signal": "KSAFE1 Force-Guided Relay Coil",
+      "instrument": "Oscilloscope CH2",
+      "expected_range": "12 V -> 0 V on E-stop open",
+      "maps_to_btp": "BTP-03"
+    },
+    {
+      "tp_id": "TP3",
+      "signal": "Switched 12 V Actuator + Blower Bus",
+      "instrument": "Oscilloscope CH3",
+      "expected_range": "12 V -> < 0.5 V in <= 25 ms",
+      "maps_to_btp": "BTP-02, BTP-03"
+    },
+    {
+      "tp_id": "TP4",
+      "signal": "Blower + NEMA-23 Bus Current Shunt",
+      "instrument": "Oscilloscope CH4",
+      "expected_range": "< 5% current in <= 25 ms",
+      "maps_to_btp": "BTP-02, BTP-03"
+    },
+    {
+      "tp_id": "TP5",
+      "signal": "R2 S-Beam Load Cell (8 N Micro-Wrist)",
+      "instrument": "1 kHz Strain DAQ",
+      "expected_range": "<= 8.0 N nom (<= 10.0 N WC); residual <= 1.5 N",
+      "maps_to_btp": "BTP-01"
+    },
+    {
+      "tp_id": "TP6",
+      "signal": "R4 0-15 kPa Manometer + Type-K Outlet Air",
+      "instrument": "Digital Manometer + Thermocouple",
+      "expected_range": "<= 4.85 kPa peak under stuck-ON blower; <= 35 C",
+      "maps_to_btp": "BTP-04"
+    }
+  ],
+  "single_fault_fmea": [
+    {
+      "fault_id": "FMEA-M12-01",
+      "fault_mode": "Blower MOSFET shorted ON (100% continuous duty fault)",
+      "affected_domain": "DOM-PNEU-5KPA",
+      "hardware_mitigation": "Centrifugal blower stalls <= 6.5 kPa AND physical 4.5 kPa brass relief valve vents 10.8 L/s through \u00d816 mm orifice.",
+      "firmware_required": false,
+      "safe_state": "Bladder manifold strictly < 5.0 kPa (4.83 kPa WC); zero burst risk.",
+      "verification_btp": "BTP-04",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M12-02",
+      "fault_mode": "MCU firmware hang or runaway 5-bar step pulses",
+      "affected_domain": "DOM-5V-LOGIC",
+      "hardware_mitigation": "ESTOP1 + KSAFE1 drop 12 V bus upstream; 8 N magnetic micro-wrist decouples 73 g foam head on contact.",
+      "firmware_required": false,
+      "safe_state": "8 N decouple (0.057 J max drop energy) or STO in <= 25 ms.",
+      "verification_btp": "BTP-01, BTP-03",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M12-03",
+      "fault_mode": "Mid-cycle 12 V power loss",
+      "affected_domain": "DOM-12V-SRC",
+      "hardware_mitigation": "18 N upward return spring (+16.65 N net) retracts 73 g head to upper collar while bladders vent passively in ~0.10 s.",
+      "firmware_required": false,
+      "safe_state": "Head retracted upward <= 0.40 s; bladders ambient <= 0.50 s.",
+      "verification_btp": "BTP-02",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M12-04",
+      "fault_mode": "Single safety relay contact welded closed",
+      "affected_domain": "DOM-12V-SAFE",
+      "hardware_mitigation": "Force-guided dual-channel relay opens series contactor and inhibits restart via NC monitor feedback.",
+      "firmware_required": false,
+      "safe_state": "Actuator + blower bus cut; fault latched.",
+      "verification_btp": "BTP-03",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M12-05",
+      "fault_mode": "5-bar drive stall (5.0 N\u00b7m peak torque)",
+      "affected_domain": "DOM-12V-SAFE",
+      "hardware_mitigation": "Hollow 12x8 mm 6061-T6 torque tubes sustain 5.0 N\u00b7m with SF=8.71 shear margin while 8 N wrist limits tip contact.",
+      "firmware_required": false,
+      "safe_state": "Zero tube yield; tip contact <= 8 N.",
+      "verification_btp": "BTP-01, BTP-07",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M12-06",
+      "fault_mode": "Battery pack over-current or over-temperature (optional 4S2P LiFePO4)",
+      "affected_domain": "DOM-12V-SRC",
+      "hardware_mitigation": "Steel-can LiFePO4 chemistry + 10 A blade fuse + independent 45 C NTC BMS cutoff.",
+      "firmware_required": false,
+      "safe_state": "Pack disconnected prior to thermal rise.",
+      "verification_btp": "BTP-03, BTP-04",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M12-07",
+      "fault_mode": "Caregiver bump or 250 N horizontal pull",
+      "affected_domain": "Structural",
+      "hardware_mitigation": "Twin rear ASTM-F2057 wall anti-tip brackets anchored to wood studs + 230.5 N unanchored MuJoCo tip base.",
+      "firmware_required": false,
+      "safe_state": "Zero tip-over; doorway pass 719.5 mm <= 760 mm.",
+      "verification_btp": "BTP-08",
+      "hardware_status": "unmeasured"
+    }
+  ],
+  "rejected_safety_antipatterns": [
+    {
+      "pattern_id": "REJ-M12-COMPRESSOR",
+      "description": "200 kPa shop or diaphragm compressor with electronic regulator",
+      "reason": "REJECTED \u2014 single regulator failure delivers 4,368 N / bursts silicone bladders."
+    },
+    {
+      "pattern_id": "REJ-M12-PWM-ONLY",
+      "description": "Software-only blower PWM limit without mechanical relief valve",
+      "reason": "REJECTED \u2014 stuck-ON MOSFET over-pressurizes bladders."
+    },
+    {
+      "pattern_id": "REJ-M12-SOLID-STEEL",
+      "description": "Solid \u00d812 mm steel vertical shafts",
+      "reason": "REJECTED \u2014 adds 0.647 kg unnecessary inertia (exceeds 0.75 kg combined target); replaced by hollow 12x8 mm 6061-T6 tubes."
+    }
+  ],
+  "btp_traceability": [
+    {
+      "test_id": "BTP-01",
+      "title": "8 N Magnetic Micro-Wrist Breakaway & 5-Bar Opposing Pinch Force Characterization",
+      "maps_to_protective_function": "pinch_force_limit",
+      "rig_module": "R2 (Module A S-Beam 0-50 N Anvil)",
+      "test_points": [
+        "TP5"
+      ],
+      "verified_nets": [
+        "NET-M12-MECH-BREAKAWAY"
+      ],
+      "acceptance_criteria": "Peak breakaway force <= 8.0 N nominal (<= 10.0 N worst-case across eccentric hits); post-decouple force <= 1.5 N; zero finger pinch along exposed 5-bar elbows.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-02",
+      "title": "Power-Loss Passive Upward Head Spring Retraction & Gravity Bladder Deflation Drop Test",
+      "maps_to_protective_function": "power_loss_retraction",
+      "rig_module": "R3 (Module B Optical Retract Gate)",
+      "test_points": [
+        "TP3",
+        "TP4"
+      ],
+      "verified_nets": [
+        "NET-M12-12V-SW",
+        "NET-M12-MECH-UPRETRACT",
+        "NET-M12-PNEU-RELIEF"
+      ],
+      "acceptance_criteria": "73 g head retracts passively upward to upper hard-stop in <= 0.40 s; silicone bladders vent smoothly to <= 0.5 kPa ambient in <= 0.50 s with zero downward plunge.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-03",
+      "title": "Hardware E-Stop Dual-Channel Safety Relay & Blower Cutoff Latency",
+      "maps_to_protective_function": "e_stop_latency",
+      "rig_module": "R3 (Module B BNC Relay Probe Box)",
+      "test_points": [
+        "TP1",
+        "TP2",
+        "TP3",
+        "TP4"
+      ],
+      "verified_nets": [
+        "NET-M12-ESTOP-CH1",
+        "NET-M12-ESTOP-CH2",
+        "NET-M12-12V-SW"
+      ],
+      "acceptance_criteria": "Safe-Torque-Off <= 25 ms; full mechanical stop <= 100 ms; simultaneous upward spring retract and blower vent initiated (BTP-02).",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-04",
+      "title": "Mechanical <= 4.5 kPa Relief Valve Cracking/Reseat Hysteresis & Blocked-Line Fault Audit",
+      "maps_to_protective_function": "scald_pressure_cutoff",
+      "rig_module": "R4 (Module C <5 kPa Manometer Block)",
+      "test_points": [
+        "TP6"
+      ],
+      "verified_nets": [
+        "NET-M12-BLOWER-AIR",
+        "NET-M12-PNEU-RELIEF"
+      ],
+      "acceptance_criteria": "Peak bladder manifold pressure strictly <= 4.85 kPa (< 5.0 kPa ceiling) even under stuck-ON blower fault; outlet air temp <= 35 C; silicone bladder burst margin >= 5x (> 25 kPa).",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-05",
+      "title": "UV-C Emitter Non-Applicability Confirmation",
+      "maps_to_protective_function": "uv_shutter_interlock",
+      "rig_module": "Physical BOM / Wiring Audit",
+      "test_points": [],
+      "verified_nets": [
+        "NET-M12-NO-UVC"
+      ],
+      "acceptance_criteria": "Confirmed zero UV-C emitters installed.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-06",
+      "title": "Seamless Silicone Bladder Pad Washdown, Removable Wipe Head & Rear Mast Splash Isolation Audit",
+      "maps_to_protective_function": "sanitization_barrier",
+      "rig_module": "R6 (Inert Datum + Tracer Audit)",
+      "test_points": [],
+      "verified_nets": [
+        "NET-M12-SPLASH-BARRIER"
+      ],
+      "acceptance_criteria": "Zero tracer ingress into lower motor/blower bay or hollow rear drive masts; foam-shrouded wipe head detaches tool-free at breakaway wrist for washdown.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-07",
+      "title": "Hollow 12x8 mm 6061-T6 Torque-Tube Torsional Stiffness & 5-Bar Backlash Bench Audit",
+      "maps_to_protective_function": null,
+      "rig_module": "R1 + Torque/Dial Audit",
+      "test_points": [],
+      "verified_nets": [
+        "NET-M12-TORQUE-TUBES"
+      ],
+      "acceptance_criteria": "Zero permanent twist after 5.0 N\u00b7m proof; working twist <= 0.35 deg at 0.5 N\u00b7m; 5-bar wrist repeatability <= 1.0 mm across workspace.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-08",
+      "title": "2.5x Static Bed Proof Load (557 N), Doorway Roll-Through & 250 N Rear Wall Anti-Tip Pull Test",
+      "maps_to_protective_function": null,
+      "rig_module": "R5 + R6 (557 N Saddle & 250 N Pull)",
+      "test_points": [],
+      "verified_nets": [
+        "NET-M12-WALL-ANTITIP"
+      ],
+      "acceptance_criteria": "Clean 760 mm doorway passage; deck permanent set <= 0.10 mm; unanchored bump/lean tilt < 3.0 deg; anchored rear brackets hold 250 N for 60 s with zero pull-out.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    }
+  ]
+}

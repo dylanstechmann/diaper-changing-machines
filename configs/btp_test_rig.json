@@ -1,0 +1,29 @@
+{
+  "schema": "diaper-changing-machines/btp-test-rig-config/1",
+  "schema_version": 1,
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "inner_span_y_mm": 530.0,
+  "clamp_jaw_min_span_y_mm": 480.0,
+  "clamp_jaw_max_span_y_mm": 680.0,
+  "rail_span_x_mm": 600.0,
+  "bridge_clear_height_mm": 460.0,
+  "extrusion_upright_mm": 30.0,
+  "extrusion_rail_mm": 20.0,
+  "anvil_carriage_x_mm": 60.0,
+  "anvil_z_clearance_mm": 96.0,
+  "load_cell_capacity_n": 50.0,
+  "compliance_puck_dia_mm": 50.0,
+  "compliance_puck_h_mm": 25.0,
+  "optical_gate_spacing_mm": 200.0,
+  "manometer_range_kpa": 15.0,
+  "proof_load_target_n": 557.0,
+  "antitip_pull_target_n": 250.0,
+  "mannequin_reference_mass_kg": 12.5,
+  "supported_target_machines": ["m11", "m12", "m14"]
+}
