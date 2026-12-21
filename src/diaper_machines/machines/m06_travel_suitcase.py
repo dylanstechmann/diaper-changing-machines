@@ -52,6 +52,33 @@ from diaper_machines.subsystems._geom import (
 )
 
 
+def _rect_2d(w: float, h: float) -> list[tuple[float, float]]:
+    hw, hh = w / 2.0, h / 2.0
+    return [(-hw, -hh), (hw, -hh), (hw, hh), (-hw, hh)]
+
+
+def _rect_at_2d(cx: float, cy: float, w: float, h: float) -> list[tuple[float, float]]:
+    hw, hh = w / 2.0, h / 2.0
+    return [(cx - hw, cy - hh), (cx + hw, cy - hh), (cx + hw, cy + hh), (cx - hw, cy + hh)]
+
+
+def _rounded_rect_2d(w: float, h: float, r: float, arc_steps: int = 5) -> list[tuple[float, float]]:
+    hw, hh = w / 2.0, h / 2.0
+    rr = min(r, hw * 0.45, hh * 0.45)
+    corners = [
+        (hw - rr, -hh + rr, -math.pi / 2.0, 0.0),
+        (hw - rr, hh - rr, 0.0, math.pi / 2.0),
+        (-hw + rr, hh - rr, math.pi / 2.0, math.pi),
+        (-hw + rr, -hh + rr, math.pi, 1.5 * math.pi),
+    ]
+    pts: list[tuple[float, float]] = []
+    for cx, cy, a0, a1 in corners:
+        for i in range(arc_steps + 1):
+            ang = a0 + (a1 - a0) * (i / arc_steps)
+            pts.append((round(cx + rr * math.cos(ang), 4), round(cy + rr * math.sin(ang), 4)))
+    return pts
+
+
 @lru_cache(maxsize=32)
 def _m06_lower_shell_solid(L: float, W: float, h_low: float, wall: float, slot_y: float, slot_w: float, slot_z: float) -> cq.Shape:
     """Cached lower carry-on suitcase hardshell with clean side pass-through slots for telescoping wings."""
@@ -453,6 +480,9 @@ class M06TravelSuitcaseBuilder:
                         moving=True,
                         color=(0.45, 0.50, 0.56),
                         subsystem="telescoping_legs",
+                        dxf_profile_2d=_rect_2d(18.0, 24.0),
+                        dxf_holes_2d=[(0.0, -7.0, 4.5), (0.0, 7.0, 4.5)],
+                        dxf_name=f"m06_leg_pivot_pad_{sx_n}_{sy_n}",
                     )
                 )
                 contacts.append(ContactRule(pad_m_n, lower_n, "mating"))
@@ -562,6 +592,9 @@ class M06TravelSuitcaseBuilder:
                         moving=True,
                         color=(0.45, 0.50, 0.56),
                         subsystem="telescoping_legs",
+                        dxf_profile_2d=_rounded_rect_2d(out_piv_y - 2.0, 14.0, 3.0),
+                        dxf_holes_2d=[(-6.5, 0.0, 4.5), (7.5, 0.0, 5.2)],
+                        dxf_name=f"m06_leg_outrigger_clevis_{sx_n}_{sy_n}",
                     )
                 )
                 contacts.append(ContactRule(oclev_n, in_n, "mating"))
@@ -681,10 +714,11 @@ class M06TravelSuitcaseBuilder:
         # Hollow structural floor riser sitting cleanly in the 60 mm gap between the two retracted wings (x in [-30, +30])
         pad_riser_n = "suitcase_center_pad_riser"
         riser_h = (pad_z - 11.2) - (z_tray + wall + 0.2)
+        riser_w_y = pad_w - 20.0
         parts.append(
             PartNode(
                 name=pad_riser_n,
-                shape=hollow_cabinet_box(52.0, pad_w - 20.0, riser_h, wall_mm=3.0, corner_r_mm=4.0, open_face="bottom", flange_mm=10.0),
+                shape=hollow_cabinet_box(52.0, riser_w_y, riser_h, wall_mm=3.0, corner_r_mm=4.0, open_face="bottom", flange_mm=10.0),
                 location=make_location((0.0, pad_cy, z_tray + wall + 0.2 + riser_h / 2.0)),
                 category="fabricated-study",
                 material="aluminum_6061",
@@ -692,12 +726,29 @@ class M06TravelSuitcaseBuilder:
                 moving=True,
                 color=(0.74, 0.78, 0.82),
                 subsystem="bed_and_bolsters",
+                dxf_profile_2d=_rounded_rect_2d(52.0, riser_w_y, 4.0),
+                dxf_cutouts_2d=[_rect_2d(32.0, riser_w_y - 20.0)],
+                dxf_holes_2d=[
+                    (sx * 21.0, sy * (riser_w_y / 2.0 - 5.0), 4.5) for sx in (-1.0, 1.0) for sy in (-1.0, 1.0)
+                ],
+                dxf_name="m06_center_pad_riser_blank",
             )
         )
         contacts.append(ContactRule(pad_riser_n, lower_n, "mating"))
         contacts.append(ContactRule(pad_riser_n, center_pad_n, "mating"))
 
         # Twin lightweight pocketed telescoping head/foot wings slide cleanly OUT through side slots in lower_shell!
+        wing_w_y = pad_w - 14.0
+        wing_pw = (210.0 - 40.0 - 10.0) / 2.0
+        wing_ph = (wing_w_y - 40.0 - 10.0) / 2.0
+        wing_cutouts = [
+            _rect_at_2d(sx * (wing_pw / 2.0 + 5.0), sy * (wing_ph / 2.0 + 5.0), wing_pw, wing_ph)
+            for sx in (-1.0, 1.0)
+            for sy in (-1.0, 1.0)
+        ]
+        wing_holes = [
+            (sx * 82.0, sy * (wing_w_y / 2.0 - 10.0), 4.5) for sx in (-1.0, 1.0) for sy in (-1.0, 1.0)
+        ]
         for side, sx in (("head", -1.0), ("foot", 1.0)):
             wn = f"telescoping_bed_wing_{side}"
             wing_len = 210.0
@@ -705,7 +756,7 @@ class M06TravelSuitcaseBuilder:
             parts.append(
                 PartNode(
                     name=wn,
-                    shape=pocketed_plate(wing_len, pad_w - 14.0, 18.0, corner_r_mm=8.0, rim_mm=20.0, skin_t_mm=3.5, n_x=2, n_y=2, rib_mm=10.0),
+                    shape=pocketed_plate(wing_len, wing_w_y, 18.0, corner_r_mm=8.0, rim_mm=20.0, skin_t_mm=3.5, n_x=2, n_y=2, rib_mm=10.0),
                     location=make_location((wx, pad_cy, pad_z - 22.0)),
                     category="fabricated-study",
                     material="aluminum_6061",
@@ -713,6 +764,10 @@ class M06TravelSuitcaseBuilder:
                     moving=True,
                     color=(0.78, 0.86, 0.92),
                     subsystem="bed_and_bolsters",
+                    dxf_profile_2d=_rounded_rect_2d(wing_len, wing_w_y, 8.0),
+                    dxf_cutouts_2d=wing_cutouts,
+                    dxf_holes_2d=wing_holes,
+                    dxf_name=f"m06_bed_wing_{side}",
                 )
             )
             contacts.append(ContactRule(wn, lower_n, "sliding", min_clearance_mm=0.2))
@@ -776,10 +831,12 @@ class M06TravelSuitcaseBuilder:
             contacts.append(ContactRule(lkp_n, lid_n, "mating"))
 
         org_n = "lid_organizer_panel"
+        org_l = L - 56.0
+        org_w = W - 70.0
         parts.append(
             PartNode(
                 name=org_n,
-                shape=rounded_plate(L - 56.0, W - 70.0, 8.0, corner_r_mm=8.0),
+                shape=rounded_plate(org_l, org_w, 8.0, corner_r_mm=8.0),
                 location=compose_locations(lid_frame, make_location((0.0, -hinge_y, h_lid - wall - 4.2))),
                 category="fabricated-study",
                 material="petg",
@@ -787,6 +844,13 @@ class M06TravelSuitcaseBuilder:
                 moving=True,
                 color=(0.94, 0.96, 0.98),
                 subsystem="suitcase_lid",
+                dxf_profile_2d=_rounded_rect_2d(org_l, org_w, 8.0),
+                dxf_holes_2d=[
+                    (sx * (org_l / 2.0 - 16.0), sy * (org_w / 2.0 - 16.0), 4.5)
+                    for sx in (-1.0, 0.0, 1.0)
+                    for sy in (-1.0, 1.0)
+                ],
+                dxf_name="m06_lid_organizer_panel",
             )
         )
         contacts.append(ContactRule(org_n, lid_n, "mating"))
@@ -849,6 +913,9 @@ class M06TravelSuitcaseBuilder:
                     moving=True,
                     color=(0.50, 0.56, 0.62),
                     subsystem="suitcase_lid",
+                    dxf_profile_2d=_rounded_rect_2d(148.0, 12.0, 4.0),
+                    dxf_holes_2d=[(-66.0, 0.0, 5.2), (66.0, 0.0, 5.2)],
+                    dxf_name=f"m06_lid_locking_stay_{side}",
                 )
             )
             contacts.append(ContactRule(stay_n, lower_n, "mating"))

@@ -272,11 +272,14 @@ class StdlibLedgerAndBenchmarkTests(unittest.TestCase):
         self.assertIn("Humanoid + M14 Fixture", actual_md)
         self.assertIn("PYTHONPATH=src python3 -m diaper_machines.benchmark.compare --check", actual_md)
 
-        # Gallery manifest stays aligned with all 14 profiles
+        # Gallery manifest stays aligned with all 14 profiles, Home-Fit, all 6 Tier A bench packs & REF-H1/H2
         gm_path = ROOT / "web" / "gallery-manifest.json"
         if gm_path.is_file():
-            gm = loads_strict_json(gm_path.read_text(encoding="utf-8"), source="web/gallery-manifest.json")
+            gm_text = gm_path.read_text(encoding="utf-8")
+            gm = loads_strict_json(gm_text, source="web/gallery-manifest.json")
+            validate_no_host_paths(gm, source="web/gallery-manifest.json")
             self.assertEqual(gm["machine_count"], 14)
+            self.assertEqual(gm.get("bench_pack_machine_ids"), ["m02", "m05", "m06", "m08", "m11", "m14"])
             gm_by_id = {m["machine_id"]: m for m in gm["machines"]}
             for row in existing["machines"]:
                 mid = row["machine_id"]
@@ -285,6 +288,19 @@ class StdlibLedgerAndBenchmarkTests(unittest.TestCase):
                     row["standard_tabbed"]["bom_part_count"],
                     f"web/gallery-manifest.json part count out of sync for {mid}",
                 )
+                self.assertIn("home_fit", gm_by_id[mid])
+                if mid in ("m02", "m05", "m06", "m08", "m11", "m14"):
+                    bp = gm_by_id[mid].get("bench_pack")
+                    self.assertIsInstance(bp, dict, f"Missing bench_pack in gallery manifest for Tier A {mid}")
+                    for btp in bp["bench_test_protocol"]:
+                        self.assertEqual(btp["hardware_status"], "unmeasured")
+                        self.assertEqual(btp["bench_measurements"], [])
+            hr = gm.get("humanoid_references", {})
+            self.assertTrue(hr.get("reference_only"))
+            self.assertFalse(hr.get("measured_in_this_repo"))
+            self.assertFalse(hr.get("cross_repo_sha_coupled"))
+            self.assertEqual({r["code"] for r in hr.get("rows", [])}, {"REF-H1", "REF-H2"})
+            self.assertEqual(len(hr.get("comparison_matrix", [])), 8)
 
     def test_forbidden_path_regex_unit_cases_and_full_repo_scan(self):
         # Negative cases that MUST be caught

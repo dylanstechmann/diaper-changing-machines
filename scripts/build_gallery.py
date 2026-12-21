@@ -26,21 +26,8 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
 from diaper_machines import STATUS_BOUNDARY  # noqa: E402
-from diaper_machines.core.collisions import (  # noqa: E402
-    aabb_of_shape,
-    bounds_dict,
-    check_assembly_connectivity,
-)
-from diaper_machines.core.exports import ORTHO_VIEWS, render_orthographic_view  # noqa: E402
-from diaper_machines.core.params import (  # noqa: E402
-    AssemblyGraph,
-    MachinePose,
-    load_hardware_reference,
-    material_density_kg_m3,
-    project_root,
-)
-from diaper_machines.core.pipeline import inspect_machine  # noqa: E402
-from diaper_machines.core.registry import list_machine_ids  # noqa: E402
+from diaper_machines.home_fit import FORBIDDEN_CURRENCY_RE  # noqa: E402
+from diaper_machines.ledger import loads_strict_json, validate_no_host_paths  # noqa: E402
 
 MACHINE_METADATA: dict[str, dict[str, str]] = {
     "m01": {
@@ -77,7 +64,7 @@ MACHINE_METADATA: dict[str, dict[str, str]] = {
         "archetype": "portable-clamshell",
         "archetype_label": "Portable Clamshell",
         "short_name": "TravelSuitcase",
-        "tagline": "IATA carry-on hard-shell suitcase (<= 560 x 360 x 230 mm stowed) with folding telescoping legs, diagonal locking struts, and fold-out assist arm.",
+        "tagline": "IATA carry-on hard-shell suitcase (<= 560 x 360 x 230 mm, 12.4 kg) with -14 deg splayed legs, fold-out Y-stabilizer outriggers, slotted bed wings, and corner wipe arm.",
     },
     "m07": {
         "archetype": "normalized-catalog",
@@ -205,8 +192,10 @@ def _extract_highlights(mid: str, report: dict[str, Any]) -> list[dict[str, str]
     return out
 
 
-def _select_phase_poses(builder: Any, params: Any, max_phases: int = 5) -> list[tuple[str, str, MachinePose]]:
+def _select_phase_poses(builder: Any, params: Any, max_phases: int = 5) -> list[tuple[str, str, Any]]:
     """Choose representative distinct poses across the machine's motion cycle."""
+    from diaper_machines.core.params import MachinePose
+
     phases = builder.motion_cycle(params)
     candidates: list[tuple[str, str, MachinePose]] = [
         (
@@ -250,7 +239,7 @@ def _select_phase_poses(builder: Any, params: Any, max_phases: int = 5) -> list[
     return [deduped[i] for i in chosen_idx[:max_phases]]
 
 
-def _export_glb(graph: AssemblyGraph, out_path: Path, *, include_keepout: bool, tolerance: float) -> None:
+def _export_glb(graph: Any, out_path: Path, *, include_keepout: bool, tolerance: float) -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     assy = graph.to_cq_assembly(include_keepout_preview=include_keepout)
     assy.export(
@@ -261,7 +250,9 @@ def _export_glb(graph: AssemblyGraph, out_path: Path, *, include_keepout: bool, 
     )
 
 
-def _bom_rows(graph: AssemblyGraph, hw: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def _bom_rows(graph: Any, hw: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    from diaper_machines.core.params import material_density_kg_m3
+
     rows: list[dict[str, Any]] = []
     total_mass = 0.0
     moving_mass = 0.0
@@ -299,6 +290,226 @@ def _bom_rows(graph: AssemblyGraph, hw: dict[str, Any]) -> tuple[list[dict[str, 
     return rows, summary
 
 
+def _assert_no_currency(obj: Any, source: str) -> None:
+    if isinstance(obj, str):
+        m = FORBIDDEN_CURRENCY_RE.search(obj)
+        if m:
+            raise ValueError(f"{source}: forbidden currency/pricing string {m.group(0)!r}")
+    elif isinstance(obj, dict):
+        for k, v in obj.items():
+            _assert_no_currency(v, f"{source}.{k}")
+    elif isinstance(obj, list):
+        for i, item in enumerate(obj):
+            _assert_no_currency(item, f"{source}[{i}]")
+
+
+def _extract_safety_screenings(loads: dict[str, Any]) -> list[dict[str, Any]]:
+    """Harvest REJECTED vs. RECOMMENDED analytical safety screening options from any Tier A bench pack."""
+    screenings: list[dict[str, Any]] = []
+    for section_key, section_val in loads.items():
+        if not isinstance(section_val, dict):
+            continue
+        for sub_key, sub_val in section_val.items():
+            if not (sub_key.endswith("_options") and isinstance(sub_val, dict)):
+                continue
+            category_label = section_key.replace("_", " ").title()
+            for opt_id, opt in sub_val.items():
+                if not isinstance(opt, dict):
+                    continue
+                verdict = str(opt.get("verdict", "")).strip()
+                up = verdict.upper()
+                if "REJECTED" in up or "UNSAFE" in up:
+                    status = "rejected"
+                elif "RECOMMENDED" in up:
+                    status = "recommended"
+                else:
+                    status = "candidate"
+                metrics = {
+                    k: v
+                    for k, v in opt.items()
+                    if k != "verdict" and isinstance(v, (int, float, bool, str))
+                }
+                screenings.append(
+                    {
+                        "category": category_label,
+                        "option_id": opt_id,
+                        "status": status,
+                        "verdict": verdict,
+                        "metrics": metrics,
+                    }
+                )
+    return screenings
+
+
+def _load_bench_pack_summary(root: Path, mid: str, out_dir: Path) -> dict[str, Any] | None:
+    pack_path = root / "machines" / mid / "bench-prototype-pack.json"
+    if not pack_path.is_file():
+        return None
+    pack = loads_strict_json(pack_path.read_text(encoding="utf-8"), source=f"machines/{mid}/bench-prototype-pack.json")
+
+    # Mirror local exploded drawings into gitignored web/assets/<mid>/ when available
+    drawings_src = root / "builds" / f"{mid}_bench_pack" / "drawings"
+    m_assets_dir = out_dir / "assets" / mid
+    exploded_views: dict[str, str] = {}
+    for vname in ("isometric", "front", "side"):
+        rel = f"assets/{mid}/exploded_{vname}.png"
+        exploded_views[vname] = rel
+        src_png = drawings_src / f"{mid}_exploded_{vname}.png"
+        if src_png.is_file():
+            m_assets_dir.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src_png, m_assets_dir / f"exploded_{vname}.png")
+
+    subassembly_views: dict[str, str] = {}
+    for gid in ("G1", "G2", "G3", "G4", "G5", "G6"):
+        rel = f"assets/{mid}/{gid}_isometric.png"
+        subassembly_views[gid] = rel
+        src_png = drawings_src / f"{mid}_{gid}_isometric.png"
+        if src_png.is_file():
+            m_assets_dir.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src_png, m_assets_dir / f"{gid}_isometric.png")
+
+    loads = pack.get("structural_and_drive_calculations", {})
+    return {
+        "has_bench_pack": True,
+        "code": pack["code"],
+        "doc_path": f"docs/{pack['code']}_BENCH_PROTOTYPE.md",
+        "json_path": f"machines/{mid}/bench-prototype-pack.json",
+        "reconciled_bom_snapshot": pack["reconciled_bom_snapshot"],
+        "subassembly_groups": [
+            {
+                "group_id": g["group_id"],
+                "title": g["title"],
+                "explode_offset_mm": g["explode_offset_mm"],
+                "notes": g["notes"],
+            }
+            for g in pack["subassembly_groups"]
+        ],
+        "dxf_plate_count": len(pack["dxf_plate_catalog"]),
+        "dxf_plate_catalog": pack["dxf_plate_catalog"],
+        "tolerance_stackups": [
+            {
+                "stack_id": ts["stack_id"],
+                "title": ts["title"],
+                "nominal_mm": ts["nominal_mm"],
+                "wc_range_mm": ts["wc_range_mm"],
+                "rss_range_mm": ts["rss_range_mm"],
+                "min_acceptable_mm": ts["min_acceptable_mm"],
+                "max_acceptable_mm": ts["max_acceptable_mm"],
+                "analytical_status": ts["analytical_status"],
+                "design_mitigation": ts["design_mitigation"],
+            }
+            for ts in pack["tolerance_stackups"]
+        ],
+        "safety_screenings": _extract_safety_screenings(loads),
+        "fastener_joints": loads.get("fastener_joints", []),
+        "bench_test_protocol": [
+            {
+                "test_id": btp["test_id"],
+                "title": btp["title"],
+                "maps_to_protective_function": btp["maps_to_protective_function"],
+                "hardware_status": btp["hardware_status"],
+                "bench_measurements": btp["bench_measurements"],
+                "acceptance_criteria": btp["acceptance_criteria"],
+            }
+            for btp in pack["bench_test_protocol"]
+        ],
+        "exploded_views": exploded_views,
+        "subassembly_views": subassembly_views,
+    }
+
+
+def enrich_gallery_manifest(root: Path, out_dir: Path, manifest: dict[str, Any]) -> dict[str, Any]:
+    """Attach Home-Fit tiers, MuJoCo stability, 6 Tier A bench packs, and REF-H1/REF-H2 references."""
+    hf_path = root / "machines" / "home-fit-summary.json"
+    bm_path = root / "machines" / "benchmark-summary.json"
+    hf = loads_strict_json(hf_path.read_text(encoding="utf-8"), source="machines/home-fit-summary.json")
+    bm = loads_strict_json(bm_path.read_text(encoding="utf-8"), source="machines/benchmark-summary.json")
+
+    hf_by_id = {m["machine_id"]: m for m in hf["machines"]}
+    bm_by_id = {m["machine_id"]: m for m in bm["machines"]}
+    bm_ref_by_id = {r["reference_id"]: r for r in bm.get("humanoid_reference_rows", [])}
+    hf_ref_by_id = {r["reference_id"]: r for r in hf.get("humanoid_reference_rows", [])}
+
+    bench_pack_ids: list[str] = []
+    for entry in manifest.get("machines", []):
+        mid = entry["machine_id"]
+        if mid in MACHINE_METADATA:
+            entry["tagline"] = MACHINE_METADATA[mid]["tagline"]
+        hf_m = hf_by_id.get(mid)
+        if hf_m:
+            entry["home_fit"] = {
+                "home_tier": hf_m["home_tier"],
+                "home_track": hf_m["home_track"],
+                "failed_tier_a_gates": hf_m["failed_tier_a_gates"],
+                "gates": hf_m["gates"],
+                "operation": hf_m["operation"],
+                "home_stability_sim": hf_m["home_stability_sim"],
+            }
+        bm_m = bm_by_id.get(mid)
+        if bm_m:
+            entry["gauntlet_summary"] = {
+                **bm_m["simulation_gauntlet"],
+                "washdown_and_cassette_modularity": bm_m["washdown_and_cassette_modularity"],
+                "protective_hardware_all_unmeasured": bm_m["protective_hardware_all_unmeasured"],
+            }
+        bp = _load_bench_pack_summary(root, mid, out_dir)
+        entry["bench_pack"] = bp
+        if bp is not None:
+            bench_pack_ids.append(mid)
+
+    merged_ref_rows: list[dict[str, Any]] = []
+    for ref_id in ("bare_humanoid", "humanoid_plus_m14_fixture"):
+        bm_r = bm_ref_by_id.get(ref_id, {})
+        hf_r = hf_ref_by_id.get(ref_id, {})
+        if bm_r or hf_r:
+            merged_ref_rows.append(
+                {
+                    "reference_id": ref_id,
+                    "code": bm_r.get("code") or hf_r.get("code"),
+                    "display_name": bm_r.get("display_name") or hf_r.get("short_name"),
+                    "short_name": bm_r.get("short_name") or hf_r.get("short_name"),
+                    "home_tier": hf_r.get("home_tier", "Tier C"),
+                    "home_track": hf_r.get("home_track", "humanoid_reference"),
+                    "reference_only": True,
+                    "measured_in_this_repo": False,
+                    "cross_repo_sha_coupled": False,
+                    "status_boundary": dict(STATUS_BOUNDARY),
+                    "cited_snapshot_date_utc": bm_r.get("cited_snapshot_date_utc", hf["provenance"]["humanoid_snapshot_date_utc"]),
+                    "failed_tier_a_gates": hf_r.get("failed_tier_a_gates", []),
+                    "summary_metrics": hf_r.get("summary_metrics", {}),
+                    "active_dof_description": bm_r.get("active_dof_description", ""),
+                    "moving_mass_in_occupant_zone_description": bm_r.get("moving_mass_in_occupant_zone_description", ""),
+                    "power_loss_retraction_direction": bm_r.get("power_loss_retraction_direction", ""),
+                    "washdown_and_cassette_modularity": bm_r.get("washdown_and_cassette_modularity", {}),
+                    "notes": bm_r.get("notes", ""),
+                }
+            )
+
+    snap = hf["humanoid_analytical_snapshot"]
+    manifest["bench_pack_machine_ids"] = sorted(bench_pack_ids)
+    manifest["home_fit_overview"] = {
+        "gate_thresholds": hf["gate_thresholds"],
+        "track_summary": hf["track_summary"],
+        "catalog_counts": bm["catalog_counts"],
+    }
+    manifest["humanoid_references"] = {
+        "schema": snap["schema"],
+        "snapshot_date_utc": snap["snapshot_date_utc"],
+        "reference_only": True,
+        "measured_in_this_repo": False,
+        "cross_repo_sha_coupled": False,
+        "status_boundary": dict(STATUS_BOUNDARY),
+        "provenance_note": snap["provenance_note"],
+        "anthro_01": snap["anthro_01"],
+        "rows": merged_ref_rows,
+        "comparison_matrix": bm.get("humanoid_failure_mode_matrix", []),
+    }
+
+    validate_no_host_paths(manifest, source="web/gallery-manifest.json")
+    _assert_no_currency(manifest, "web/gallery-manifest.json")
+    return manifest
+
+
 def build_gallery(
     *,
     root: Path,
@@ -309,6 +520,15 @@ def build_gallery(
     max_samples: int = 16,
     merge_existing: bool = False,
 ) -> dict[str, Any]:
+    from diaper_machines.core.collisions import (
+        aabb_of_shape,
+        bounds_dict,
+        check_assembly_connectivity,
+    )
+    from diaper_machines.core.exports import ORTHO_VIEWS, render_orthographic_view
+    from diaper_machines.core.params import MachinePose, load_hardware_reference
+    from diaper_machines.core.pipeline import inspect_machine
+
     hw = load_hardware_reference(root)
     assets_root = out_dir / "assets"
     assets_root.mkdir(parents=True, exist_ok=True)
@@ -502,8 +722,9 @@ def build_gallery(
         "machine_count": len(final_entries),
         "machines": final_entries,
     }
+    manifest = enrich_gallery_manifest(root, out_dir, manifest)
     manifest_path.write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-    print(f"[gallery] Wrote {manifest_path} ({len(final_entries)} machines)", flush=True)
+    print(f"[gallery] Wrote {manifest_path} ({len(final_entries)} machines, {len(manifest['bench_pack_machine_ids'])} Tier A bench packs)", flush=True)
     return manifest
 
 
@@ -514,10 +735,33 @@ def main() -> int:
     parser.add_argument("--tolerance", type=float, default=0.25, help="GLB mesh tessellation tolerance in mm")
     parser.add_argument("--max-phases", type=int, default=5, help="Max motion phases exported per machine")
     parser.add_argument("--max-samples", type=int, default=16, help="Adaptive trajectory sample budget per machine")
+    parser.add_argument(
+        "--sync-metadata-only",
+        action="store_true",
+        help="Refresh Home-Fit, Tier A bench packs, and humanoid references in existing web/gallery-manifest.json without re-tessellating GLBs (stdlib only).",
+    )
     args = parser.parse_args()
 
-    root = project_root()
+    root = ROOT
     out_dir = args.out_dir or (root / "web")
+    if args.sync_metadata_only:
+        manifest_path = out_dir / "gallery-manifest.json"
+        if not manifest_path.is_file():
+            raise FileNotFoundError(f"Missing {manifest_path}; run full build_gallery.py first")
+        manifest = loads_strict_json(manifest_path.read_text(encoding="utf-8"), source="web/gallery-manifest.json")
+        manifest["generated_at_utc"] = datetime.now(timezone.utc).isoformat()
+        manifest["status_boundary"] = dict(STATUS_BOUNDARY)
+        manifest = enrich_gallery_manifest(root, out_dir, manifest)
+        manifest_path.write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        print(
+            f"[gallery] Synced metadata in {manifest_path} "
+            f"({manifest['machine_count']} machines, {len(manifest['bench_pack_machine_ids'])} Tier A bench packs)",
+            flush=True,
+        )
+        return 0
+
+    from diaper_machines.core.registry import list_machine_ids
+
     mids = [m.lower() for m in args.machines] if args.machines else list_machine_ids()
     build_gallery(
         root=root,

@@ -901,6 +901,12 @@ def main(argv: list[str] | None = None) -> int:
         validate_m05_bench_pack,
         write_m05_bench_pack,
     )
+    from diaper_machines.bench_pack_m06 import (
+        build_m06_bench_pack,
+        render_m06_bench_pack_markdown,
+        validate_m06_bench_pack,
+        write_m06_bench_pack,
+    )
     from diaper_machines.bench_pack_m08 import (
         build_m08_bench_pack,
         render_m08_bench_pack_markdown,
@@ -916,20 +922,20 @@ def main(argv: list[str] | None = None) -> int:
 
     parser = argparse.ArgumentParser(
         prog="python3 -m diaper_machines.bench_pack",
-        description="Generate or verify M11 / M14 / M05 / M02 / M08 Tier A bench-prototype engineering packages (stdlib only).",
+        description="Generate or verify all 6 Tier A bench-prototype engineering packages (M11 / M14 / M05 / M02 / M08 / M06; stdlib only).",
     )
     parser.add_argument("--root", type=Path, default=None, help="Repository root directory")
     parser.add_argument(
         "--machine",
         default="all",
-        choices=("m11", "m14", "m05", "m02", "m08", "all"),
+        choices=("m11", "m14", "m05", "m02", "m08", "m06", "all"),
         help="Target machine bench-prototype package (default: all)",
     )
     parser.add_argument("--generate", action="store_true", help="Write machines/<id>/bench-prototype-pack.json and docs/<CODE>_BENCH_PROTOTYPE.md")
     parser.add_argument("--check", action="store_true", help="Verify checked-in bench-prototype pack JSON and Markdown dossier(s)")
     args = parser.parse_args(argv)
     base = args.root.resolve() if args.root is not None else _repo_root()
-    targets = ("m11", "m14", "m05", "m02", "m08") if args.machine == "all" else (args.machine,)
+    targets = ("m11", "m14", "m05", "m02", "m08", "m06") if args.machine == "all" else (args.machine,)
 
     dispatch = {
         "m11": (
@@ -971,6 +977,14 @@ def main(argv: list[str] | None = None) -> int:
             validate_m08_bench_pack,
             render_m08_bench_pack_markdown,
             write_m08_bench_pack,
+        ),
+        "m06": (
+            "machines/m06/bench-prototype-pack.json",
+            "docs/M06_BENCH_PROTOTYPE.md",
+            build_m06_bench_pack,
+            validate_m06_bench_pack,
+            render_m06_bench_pack_markdown,
+            write_m06_bench_pack,
         ),
     }
 

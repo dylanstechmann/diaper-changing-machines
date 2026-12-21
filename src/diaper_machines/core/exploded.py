@@ -1,8 +1,9 @@
 """Exploded subassembly CAD drawings and fail-closed bench-prototype fabrication pack exporter.
 
-Supports all five Tier A home bench-prototype packages (``M11`` Under-Bed Shuttle,
+Supports all six Tier A home bench-prototype packages (``M11`` Under-Bed Shuttle,
 ``M14`` Zero-Electronics Cradle, ``M05`` WallMount FoldAway, ``M02`` Portable
-ChangePod, and ``M08`` Zero-Electronics Mechanical Table):
+ChangePod, ``M08`` Zero-Electronics Mechanical Table, and ``M06`` Portable
+Carry-On TravelSuitcase):
 - Partitions each machine's ``AssemblyGraph`` cleanly into 6 canonical functional
   subassemblies (``G1``..``G6``) with 100% part coverage and zero duplicates.
 - Renders exploded isometric/front/side and per-subassembly orthographic SVG+PNG drawings.
@@ -31,6 +32,7 @@ from diaper_machines import STATUS_BOUNDARY
 from diaper_machines.bench_pack import M11_SUBASSEMBLY_GROUPS, build_m11_bench_pack
 from diaper_machines.bench_pack_m02 import M02_SUBASSEMBLY_GROUPS, build_m02_bench_pack
 from diaper_machines.bench_pack_m05 import M05_SUBASSEMBLY_GROUPS, build_m05_bench_pack
+from diaper_machines.bench_pack_m06 import M06_SUBASSEMBLY_GROUPS, build_m06_bench_pack
 from diaper_machines.bench_pack_m08 import M08_SUBASSEMBLY_GROUPS, build_m08_bench_pack
 from diaper_machines.bench_pack_m14 import M14_SUBASSEMBLY_GROUPS, build_m14_bench_pack
 from diaper_machines.core.collisions import aabb_of_shape
@@ -155,6 +157,25 @@ def classify_m08_part_group(part: PartNode) -> str:
     raise ValueError(f"Unclassified M08 part {name!r} (subsystem={sub!r})")
 
 
+def classify_m06_part_group(part: PartNode) -> str:
+    """Assign every M06 PartNode deterministically to exactly one subassembly group G1..G6."""
+    name = part.name
+    sub = part.subsystem
+    if name.startswith("leg_outrigger_"):
+        return "G3"
+    if sub == "suitcase_shell":
+        return "G1"
+    if sub == "telescoping_legs":
+        return "G2"
+    if sub == "bed_and_bolsters":
+        return "G4"
+    if sub == "suitcase_lid":
+        return "G5"
+    if sub == "assist_arm":
+        return "G6"
+    raise ValueError(f"Unclassified M06 part {name!r} (subsystem={sub!r})")
+
+
 def _partition_subassemblies(
     graph: AssemblyGraph,
     groups_spec: tuple[dict[str, Any], ...],
@@ -201,6 +222,14 @@ def _build_exploded_graph(
             for pref, fx in fan.items():
                 if part.name.startswith(f"{pref}_"):
                     dx += float(fx) * scale
+                    break
+        token_fan = gspec.get("per_token_offset_mm", {})
+        if token_fan:
+            for token, vec in token_fan.items():
+                if token in part.name:
+                    dx += float(vec[0]) * scale
+                    dy += float(vec[1]) * scale
+                    dz += float(vec[2]) * scale
                     break
         new_loc = compose_locations(make_location((dx, dy, dz)), part.location)
         exploded_parts.append(
@@ -281,6 +310,16 @@ def partition_m08_subassemblies(graph: AssemblyGraph) -> dict[str, list[PartNode
 def build_exploded_m08_graph(graph: AssemblyGraph, *, scale: float = 1.0) -> AssemblyGraph:
     """Return a non-mutated exploded M08 AssemblyGraph separating G1..G6 and fanning G5 supply/wipe modules."""
     return _build_exploded_graph(graph, M08_SUBASSEMBLY_GROUPS, classify_m08_part_group, scale=scale)
+
+
+def partition_m06_subassemblies(graph: AssemblyGraph) -> dict[str, list[PartNode]]:
+    """Partition all M06 parts across G1..G6 and assert 100% coverage with zero duplicates."""
+    return _partition_subassemblies(graph, M06_SUBASSEMBLY_GROUPS, classify_m06_part_group, "M06")
+
+
+def build_exploded_m06_graph(graph: AssemblyGraph, *, scale: float = 1.0) -> AssemblyGraph:
+    """Return a non-mutated exploded M06 AssemblyGraph separating G1..G6 and fanning outriggers & wings."""
+    return _build_exploded_graph(graph, M06_SUBASSEMBLY_GROUPS, classify_m06_part_group, scale=scale)
 
 
 def _sha256_file(path: Path) -> str:
@@ -684,4 +723,34 @@ def export_m08_fabrication_pack(
         diaper_mode=diaper_mode,
         run_slicer_audit=run_slicer_audit,
         render_subassembly_views=render_subassembly_views,
+    )
+
+
+def export_m06_fabrication_pack(
+    *,
+    root: Path | None = None,
+    out_dir: Path | None = None,
+    diaper_mode: str = "standard_tabbed",
+    run_slicer_audit: bool = True,
+    render_subassembly_views: bool = True,
+) -> dict[str, Any]:
+    """Generate the complete fail-closed M06 portable TravelSuitcase fabrication & drawing pack (deployed pose)."""
+    return _export_bench_fabrication_pack(
+        machine_id="m06",
+        code="M06",
+        title_label="M06 Portable Carry-On TravelSuitcase",
+        subtitle_extra="12.4 kg | IATA Carry-On | Outriggers",
+        groups_spec=M06_SUBASSEMBLY_GROUPS,
+        classifier=classify_m06_part_group,
+        bench_pack_builder=build_m06_bench_pack,
+        root=root,
+        out_dir=out_dir,
+        diaper_mode=diaper_mode,
+        run_slicer_audit=run_slicer_audit,
+        render_subassembly_views=render_subassembly_views,
+        pose_selector=lambda phases: MachinePose(
+            phase=phases[3].name,
+            t=0.0,
+            dof_values=dict(phases[3].start_pose),
+        ),
     )

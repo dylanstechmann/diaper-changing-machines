@@ -28,6 +28,10 @@ from diaper_machines.bench_pack_m05 import (  # noqa: E402
     render_m05_bench_pack_markdown,
     validate_m05_bench_pack,
 )
+from diaper_machines.bench_pack_m06 import (  # noqa: E402
+    render_m06_bench_pack_markdown,
+    validate_m06_bench_pack,
+)
 from diaper_machines.bench_pack_m08 import (  # noqa: E402
     render_m08_bench_pack_markdown,
     validate_m08_bench_pack,
@@ -309,6 +313,66 @@ class StdlibM11BenchPackTests(unittest.TestCase):
         bad_meas["bench_test_protocol"][0]["hardware_status"] = "measured"
         with self.assertRaises(SchemaValidationError):
             validate_m08_bench_pack(bad_meas)
+
+    def test_checked_in_m06_bench_pack_reconciles_and_enforces_honesty(self):
+        json_path = ROOT / "machines" / "m06" / "bench-prototype-pack.json"
+        md_path = ROOT / "docs" / "M06_BENCH_PROTOTYPE.md"
+        self.assertTrue(json_path.is_file(), "Missing machines/m06/bench-prototype-pack.json")
+        self.assertTrue(md_path.is_file(), "Missing docs/M06_BENCH_PROTOTYPE.md")
+
+        data = loads_strict_json(json_path.read_text(encoding="utf-8"), source="machines/m06/bench-prototype-pack.json")
+        validate_m06_bench_pack(data, root=ROOT)
+        self.assertEqual(data["schema"], BENCH_PACK_SCHEMA)
+        self.assertEqual(data["machine_id"], "m06")
+        self.assertEqual(data["status_boundary"], REQUIRED_STATUS_BOUNDARY)
+        self.assertEqual(md_path.read_text(encoding="utf-8"), render_m06_bench_pack_markdown(data))
+
+        self.assertEqual(len(data["tolerance_stackups"]), 6)
+        by_ts = {st["stack_id"]: st for st in data["tolerance_stackups"]}
+        # TS-01 legitimately catches 359.4 +- 1.25 -> 360.65 mm WC vs 360.0 mm IATA limit
+        self.assertEqual(by_ts["TS-01"]["analytical_status"], "requires_adjustment_feature")
+        for sid in ("TS-02", "TS-03", "TS-04", "TS-05", "TS-06"):
+            self.assertEqual(by_ts[sid]["analytical_status"], "pass", f"M06 {sid} did not pass WC bounds")
+
+        loads = data["structural_and_drive_calculations"]
+        stance = loads["splayed_legs_and_outrigger_stability"]["stance_and_material_options"]
+        self.assertFalse(stance["vertical_0deg_legs_no_outriggers_rejected"]["passes_100n_home_gate"])
+        self.assertFalse(stance["petg_plastic_outrigger_arms_rejected"]["passes_structural_margin"])
+        self.assertTrue(stance["splayed_14deg_6061_t6_outriggers_recommended"]["passes_100n_home_gate"])
+        self.assertTrue(loads["dual_bed_wing_cantilever"]["positive_mechanical_detent_required"])
+        chem = loads["battery_pack_and_faa_carryon_screening"]["chemistry_options"]
+        self.assertFalse(chem["3S_LiPo_pouch_unshielded_rejected"]["safe_for_nursery_enclosure"])
+        self.assertTrue(chem["4S1P_18650_LiFePO4_recommended"]["faa_carryon_under_100wh"])
+        screws = loads["assist_arm_and_lid_stays"]["leadscrew_options"]
+        self.assertFalse(screws["TR8x2_single_start"]["backdrivable"])
+        self.assertTrue(screws["rack_and_pinion_or_SFU1204_recommended"]["backdrivable"])
+
+        mapped = {btp["maps_to_protective_function"] for btp in data["bench_test_protocol"] if btp["maps_to_protective_function"]}
+        self.assertEqual(mapped, set(REQUIRED_PROTECTIVE_FUNCTIONS))
+        for btp in data["bench_test_protocol"]:
+            self.assertEqual(btp["hardware_status"], "unmeasured")
+            self.assertEqual(btp["bench_measurements"], [])
+
+        # Negative tampering tests
+        bad_stance = copy.deepcopy(data)
+        bad_stance["structural_and_drive_calculations"]["splayed_legs_and_outrigger_stability"]["stance_and_material_options"]["vertical_0deg_legs_no_outriggers_rejected"]["passes_100n_home_gate"] = True
+        with self.assertRaises(SchemaValidationError):
+            validate_m06_bench_pack(bad_stance)
+
+        bad_batt = copy.deepcopy(data)
+        bad_batt["structural_and_drive_calculations"]["battery_pack_and_faa_carryon_screening"]["chemistry_options"]["3S_LiPo_pouch_unshielded_rejected"]["safe_for_nursery_enclosure"] = True
+        with self.assertRaises(SchemaValidationError):
+            validate_m06_bench_pack(bad_batt)
+
+        bad_meas = copy.deepcopy(data)
+        bad_meas["bench_test_protocol"][0]["hardware_status"] = "measured"
+        with self.assertRaises(SchemaValidationError):
+            validate_m06_bench_pack(bad_meas)
+
+        bad_curr = copy.deepcopy(data)
+        bad_curr["bench_test_protocol"][0]["apparatus"] = "$180 IATA sizer"
+        with self.assertRaises(SchemaValidationError):
+            validate_m06_bench_pack(bad_curr)
 
 
 if __name__ == "__main__":

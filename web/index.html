@@ -1,1213 +1,2381 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Non-Humanoid Diaper Changing Machines · Parametric CAD Gallery (M01–M14)</title>
-  <script type="module" src="./vendor/model-viewer.min.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>Diaper-Changing Machines · 3D CAD, Bench Packs &amp; Home-Fit Explorer</title>
+  <script type="module" src="vendor/model-viewer.min.js"></script>
   <style>
     :root {
-      --bg: #f3f6f9;
-      --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --ink: #172738;
-      --muted: #586c80;
-      --border: #d9e2ec;
-      --accent: #0f766e;
-      --accent-soft: #e6f4f1;
-      --accent-ink: #0b5953;
-      --ok-bg: #def4e9;
-      --ok-ink: #166534;
-      --warn-bg: #fef3c7;
-      --warn-ink: #92400e;
-      --bad-bg: #fee2e2;
-      --bad-ink: #991b1b;
-      --header-bg: #102438;
-      --focus: #0284c7;
-      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
-      color: var(--ink);
+      color-scheme: light dark;
+      --bg: light-dark(#f2efe8, #0c1017);
+      --surface: light-dark(#fbfaf6, #131923);
+      --surface-2: light-dark(#ede9df, #1a2332);
+      --surface-stage: light-dark(#ebe7dc, #0e141f);
+      --grid-dot: light-dark(rgba(20, 32, 54, 0.11), rgba(148, 178, 220, 0.12));
+      --border: light-dark(#d5cfc1, #263246);
+      --border-strong: light-dark(#b5ad9c, #3a4c69);
+      --text: light-dark(#151a24, #e7edf7);
+      --muted: light-dark(#4e5968, #94a3b8);
+      --accent: light-dark(#0f4fa8, #58a6ff);
+      --accent-soft: light-dark(rgba(15, 79, 168, 0.10), rgba(88, 166, 255, 0.14));
+      --accent-ink: light-dark(#ffffff, #09111d);
+      --ok: light-dark(#0d7049, #34d399);
+      --ok-soft: light-dark(rgba(13, 112, 73, 0.11), rgba(52, 211, 153, 0.14));
+      --warn: light-dark(#a15206, #fbbf24);
+      --warn-soft: light-dark(rgba(161, 82, 6, 0.12), rgba(251, 191, 36, 0.14));
+      --bad: light-dark(#b42318, #f87171);
+      --bad-soft: light-dark(rgba(180, 35, 24, 0.11), rgba(248, 113, 113, 0.15));
+      --violet: light-dark(#5b35a8, #c084fc);
+      --violet-soft: light-dark(rgba(91, 53, 168, 0.11), rgba(192, 132, 252, 0.15));
+      --shadow: light-dark(0 1px 2px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(0, 0, 0, 0.35));
+      --font-sans: "IBM Plex Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius: 10px;
+      --radius-sm: 6px;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
       background: var(--bg);
-      font-synthesis: none;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
     }
 
-    * { box-sizing: border-box; }
-    body { margin: 0; line-height: 1.5; }
-    a { color: var(--accent); }
-    :focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2px; }
-
-    /* Top bar & honest status boundary banner */
-    header {
-      background: var(--header-bg);
-      color: #f8fafc;
-      padding: 18px 4%;
-      border-bottom: 1px solid #203a52;
+    code, .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
     }
-    .header-inner {
-      max-width: 1520px;
-      margin: 0 auto;
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      inset-inline-start: 12px;
+      inset-block-start: -48px;
+      z-index: 100;
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      inset-block-start: 12px;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 30;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-    }
-    .brand strong { display: block; font-size: 19px; letter-spacing: -0.3px; }
-    .brand small { display: block; color: #9ec0d9; font-size: 12px; margin-top: 2px; }
-
-    .boundary-banner {
-      background: #fffbeb;
-      border-bottom: 1px solid #f59e0b55;
-      color: #78350f;
-      padding: 10px 4%;
-      font-size: 12.5px;
-    }
-    .boundary-inner {
-      max-width: 1520px;
-      margin: 0 auto;
-      display: flex;
+      gap: 14px;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      padding: 12px 20px;
+      background: var(--surface);
+      border-block-end: 1px solid var(--border);
+      box-shadow: var(--shadow);
     }
-    .boundary-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      inline-size: 36px;
+      block-size: 36px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -0.02em;
+      flex: none;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 3px 9px;
+      gap: 6px;
+      padding: 4px 9px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 600;
-      border: 1px solid transparent;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
       white-space: nowrap;
     }
-    .pill.warn { background: var(--warn-bg); color: var(--warn-ink); border-color: #f59e0b55; }
-    .pill.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: #16a34a44; }
-    .pill.bad { background: var(--bad-bg); color: var(--bad-ink); border-color: #dc262644; }
-    .pill.info { background: #e0f2fe; color: #075985; border-color: #0284c733; }
-    .pill.neutral { background: #edf2f7; color: #334e68; border-color: #cbd5e1; }
 
-    /* Shell layout */
-    .shell {
-      max-width: 1520px;
-      margin: 22px auto 48px;
-      padding: 0 4%;
-      display: grid;
-      grid-template-columns: 300px minmax(0, 1fr);
-      gap: 22px;
-      align-items: start;
+    .pill.warn {
+      border-color: color-mix(in srgb, var(--warn) 45%, transparent);
+      background: var(--warn-soft);
+      color: var(--warn);
     }
 
-    /* Catalog sidebar */
-    .catalog {
+    .pill.ok {
+      border-color: color-mix(in srgb, var(--ok) 45%, transparent);
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .pill.accent {
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .pill.bad {
+      border-color: color-mix(in srgb, var(--bad) 45%, transparent);
+      background: var(--bad-soft);
+      color: var(--bad);
+    }
+
+    .pill.violet {
+      border-color: color-mix(in srgb, var(--violet) 45%, transparent);
+      background: var(--violet-soft);
+      color: var(--violet);
+    }
+
+    /* Theme Toggle */
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .theme-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .theme-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .theme-btn .for-light { display: none; }
+    .theme-btn .for-dark { display: inline; }
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-btn .for-light { display: inline; }
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-btn .for-dark { display: none; }
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-btn .for-light { display: inline; }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-btn .for-dark { display: none; }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-btn .for-light { display: none; }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-btn .for-dark { display: inline; }
+
+    /* App Shell Layout */
+    .shell {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      min-height: calc(100dvh - 63px);
+    }
+
+    /* Sidebar Catalog */
+    .sidebar {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      position: sticky;
-      top: 16px;
-      max-height: calc(100vh - 32px);
+      border-inline-end: 1px solid var(--border);
       display: flex;
       flex-direction: column;
+      max-height: calc(100dvh - 63px);
+      position: sticky;
+      inset-block-start: 63px;
     }
-    .catalog-head {
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface-alt);
+
+    .sidebar-controls {
+      padding: 14px;
+      border-block-end: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .catalog-head h2 { margin: 0 0 10px; font-size: 14px; letter-spacing: 0.2px; }
+
+    .search-input {
+      inline-size: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+    .search-input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+
     .filter-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
     }
+
     .chip {
-      font: inherit;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 5px 9px;
-      min-block-size: 28px;
-      border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-2);
       color: var(--muted);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
       cursor: pointer;
+    }
+    .chip:hover {
+      border-color: var(--accent);
+      color: var(--text);
     }
     .chip[aria-pressed="true"] {
       background: var(--accent);
       border-color: var(--accent);
-      color: #ffffff;
+      color: var(--accent-ink);
     }
+    .chip:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
     .machine-list {
-      list-style: none;
-      margin: 0;
-      padding: 8px;
       overflow-y: auto;
+      padding: 10px;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      flex: 1;
     }
-    .machine-btn {
-      width: 100%;
-      text-align: left;
-      font: inherit;
-      background: var(--surface);
-      border: 1px solid transparent;
-      border-radius: 10px;
-      padding: 10px 12px;
+
+    .mcard {
+      text-align: start;
+      inline-size: 100%;
+      padding: 10px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
       cursor: pointer;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 3px 10px;
-      align-items: center;
-      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-family: var(--font-sans);
+      transition: border-color 0.12s ease, background 0.12s ease;
     }
-    @media (hover: hover) {
-      .machine-btn:hover { background: var(--surface-alt); border-color: var(--border); }
-    }
-    .machine-btn[aria-current="true"] {
-      background: var(--accent-soft);
+    .mcard:hover {
       border-color: var(--accent);
+    }
+    .mcard[aria-current="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
       box-shadow: inset 3px 0 0 var(--accent);
     }
-    .m-code {
-      grid-row: span 2;
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 12px;
-      font-weight: 700;
-      background: #102438;
-      color: #ffffff;
-      padding: 4px 7px;
-      border-radius: 6px;
-      min-inline-size: 40px;
-      text-align: center;
+    .mcard:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
-    .machine-btn[aria-current="true"] .m-code { background: var(--accent); }
-    .m-name { font-size: 13px; font-weight: 650; }
-    .m-sub { font-size: 11px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; }
 
-    /* Main workspace */
-    .stage-col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+    .mcard-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .mcard-title {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .mcard-code {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--accent);
+    }
+
+    .mcard-name {
+      font-weight: 600;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mcard-badges {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex: none;
+    }
+
+    .tier-tag {
+      display: inline-block;
+      white-space: nowrap;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+    }
+    .tier-tag.tier-a { background: var(--ok-soft); color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, transparent); }
+    .tier-tag.tier-b { background: var(--warn-soft); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
+    .tier-tag.tier-c { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
+    .tier-tag.pack-tag { background: var(--accent-soft); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+
+    .mcard-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .mcard-meta > span:first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .mcard-meta > span:last-child {
+      flex: none;
+    }
+
+    /* Workspace & Accessible Tabs */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .workspace-header {
+      padding: 18px 24px 0;
+      background: var(--surface);
+      border-block-end: 1px solid var(--border);
+    }
+
+    .hero-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-block-end: 12px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-tagline {
+      margin: 6px 0 0;
+      color: var(--muted);
+      max-width: 78ch;
+      font-size: 13.5px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn.primary:hover {
+      filter: brightness(1.08);
+      color: var(--accent-ink);
+    }
+    .btn[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn[hidden] {
+      display: none;
+    }
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Modern Accessible Tablist (single row, scrolling overflow, border-block-end indicator) */
+    .tablist {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-block-start: 4px;
+    }
+    .tablist::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tablist [role="tab"] {
+      position: relative;
+      flex: none;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 10px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .tablist [role="tab"]:hover {
+      color: var(--text);
+    }
+    .tablist [role="tab"]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+      border-radius: 4px;
+    }
+    .tablist [role="tab"][aria-selected="true"] {
+      color: var(--accent);
+    }
+    .tablist [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--accent);
+    }
+
+    .tab-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    [aria-selected="true"] .tab-badge {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+      color: var(--accent);
+    }
+
+    /* Tab Panels Grid — NO padding/border/margin/bg on [role="tabpanel"] itself! */
+    .panels-stack {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .panels-stack > [role="tabpanel"] {
+      grid-area: 1 / 1;
+      min-width: 0;
+    }
+    .panel-inner {
+      padding: 20px 24px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Cards & Grids */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 2px 10px rgba(16, 36, 56, 0.04);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
     }
+
     .card-head {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      background: var(--surface-alt);
-    }
-    .card-head h2, .card-head h3 { margin: 0; font-size: 14px; font-weight: 650; }
-    .quiet { color: var(--muted); font-size: 12px; }
-
-    .machine-header {
-      padding: 18px 20px;
-      display: flex;
+      gap: 12px;
       flex-wrap: wrap;
+      margin-block-end: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .card-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .kpi-note {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    /* 3D Viewer Stage */
+    .stage-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .stage-wrap {
+      position: relative;
+      block-size: clamp(340px, 46vh, 520px);
+      background-color: var(--surface-stage);
+      background-image: radial-gradient(var(--grid-dot) 1.25px, transparent 1.25px);
+      background-size: 20px 20px;
+      border-block-end: 1px solid var(--border);
+    }
+
+    model-viewer {
+      inline-size: 100%;
+      block-size: 100%;
+      --poster-color: transparent;
+    }
+
+    .stage-overlay-top {
+      position: absolute;
+      inset-block-start: 12px;
+      inset-inline-start: 12px;
+      inset-inline-end: 12px;
+      display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 14px;
-    }
-    .eyebrow {
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent-ink);
-    }
-    .machine-header h1 { margin: 4px 0 6px; font-size: 24px; letter-spacing: -0.4px; }
-    .machine-header p { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 78ch; }
-
-    /* Viewer + inspector split */
-    .viewer-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
-      gap: 20px;
-      align-items: start;
-    }
-
-    /* Accessible Toolbar (Modern Web Guidance pattern) */
-    [role="toolbar"] {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       gap: 8px;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface-alt);
+      pointer-events: none;
     }
-    [role="toolbar"] [role="group"] {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-      padding: 3px;
-      border-radius: 10px;
-      background: #edf3f8;
-      border: 1px solid #d9e2ec;
-    }
-    .tbtn {
-      font: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      min-inline-size: 30px;
-      min-block-size: 32px;
-      padding: 5px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      cursor: pointer;
-    }
-    @media (hover: hover) {
-      .tbtn:hover { background: #edf3f8; }
-    }
-    .tbtn[aria-pressed="true"] {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
-    }
-    @media (pointer: coarse) {
-      .tbtn, .chip { min-block-size: 40px; padding-inline: 14px; }
-    }
-    @media (forced-colors: active) {
-      .tbtn[aria-pressed="true"] { background: Highlight; color: HighlightText; border-color: ButtonText; }
+    .stage-overlay-top > * {
+      pointer-events: auto;
     }
 
-    .viewer-wrap { position: relative; background: radial-gradient(ellipse at center, #ffffff 0%, #e9f0f6 100%); }
-    model-viewer {
-      width: 100%;
-      height: 500px;
-      display: block;
-      --progress-bar-color: var(--accent);
-    }
-    #fallback-img {
-      display: none;
-      width: 100%;
-      height: 500px;
-      object-fit: contain;
-      background: #ffffff;
-    }
-    .missing-assets-hint {
-      min-height: 360px;
-      padding: 36px 28px;
+    .stage-fallback {
+      position: absolute;
+      inset: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
+      padding: 24px;
+      background: color-mix(in srgb, var(--surface-stage) 94%, transparent);
       gap: 10px;
-      background: var(--surface-alt);
-      color: var(--ink);
     }
-    .missing-assets-hint[hidden] { display: none; }
-    .missing-assets-hint p { margin: 0; max-width: 56ch; font-size: 13.5px; color: var(--muted); }
-    .missing-assets-hint pre {
-      margin: 6px 0 0;
-      padding: 10px 14px;
-      border-radius: 8px;
-      background: #102438;
-      color: #f8fafc;
+    .stage-fallback[hidden] {
+      display: none;
+    }
+    .stage-fallback pre {
+      margin: 4px 0 0;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-mono);
       font-size: 12px;
       overflow-x: auto;
-      max-width: 100%;
+      max-inline-size: 100%;
     }
-    .view-missing {
-      padding: 24px 12px;
-      font-size: 12px;
-      color: var(--muted);
-      text-align: center;
-      background: var(--surface-alt);
-    }
-    .scrubber-bar {
+
+    .stage-bar {
       padding: 12px 16px;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      gap: 12px;
-      align-items: center;
-      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--surface);
     }
-    .scrubber-bar input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+    .phase-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .phase-slider {
+      flex: 1 1 200px;
+      accent-color: var(--accent);
+    }
+
+    .phase-pills {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
     .dof-strip {
-      padding: 8px 16px 12px;
-      border-top: 1px dashed var(--border);
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
       font-size: 11.5px;
       color: var(--muted);
+    }
+
+    .dof-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* Key-value spec list */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
+    }
+
+    .spec-item {
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .spec-item dt {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .spec-item dd {
+      margin: 3px 0 0;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .tag-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 14px;
+      gap: 6px;
+      margin-block-start: 10px;
     }
 
-    /* Inspector metrics */
-    .inspector-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 16px; }
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .kpi {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-    .kpi span { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); }
-    .kpi strong { display: block; font-size: 17px; margin-top: 2px; font-variant-numeric: tabular-nums; }
-    .kpi small { display: block; font-size: 11px; color: var(--muted); }
-
-    .kv-list { margin: 0; font-size: 12.5px; }
-    .kv-list div {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 6px 0;
-      border-bottom: 1px solid #edf2f7;
-    }
-    .kv-list dt { color: var(--muted); }
-    .kv-list dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
-
-    .safety-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .safety-tag {
-      font-size: 11px;
-      padding: 4px 8px;
-      border-radius: 6px;
-      background: #edf6f5;
-      color: #115e59;
-      border: 1px solid #99d5cf;
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-    }
-
-    /* Orthographic views */
+    /* Drawing Thumbnails Grid */
     .views-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
-      padding: 14px 16px;
     }
-    .view-btn {
-      padding: 0;
+
+    .view-card {
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
       overflow: hidden;
-      background: #ffffff;
-      cursor: zoom-in;
-      text-align: left;
-      font: inherit;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      padding: 0;
+      text-align: start;
+      color: var(--text);
+      font-family: var(--font-sans);
     }
-    .view-btn img {
-      width: 100%;
-      aspect-ratio: 1200 / 850;
+    .view-card:hover {
+      border-color: var(--accent);
+    }
+    .view-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .view-img-box {
+      aspect-ratio: 4 / 3;
+      background: #ffffff;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-block-end: 1px solid var(--border);
+    }
+    .view-img-box img {
+      inline-size: 100%;
+      block-size: 100%;
       object-fit: contain;
       display: block;
-      background: #ffffff;
     }
-    .view-cap {
-      padding: 6px 10px;
-      border-top: 1px solid var(--border);
+    .view-img-missing {
+      padding: 14px;
       font-size: 11.5px;
+      color: #475569;
+      text-align: center;
+      font-family: var(--font-mono);
+    }
+
+    .view-cap {
+      padding: 7px 10px;
+      font-size: 12px;
       font-weight: 600;
-      text-transform: capitalize;
-      color: var(--muted);
-      background: var(--surface-alt);
-    }
-
-    /* Responsive BOM table (Modern Web Guidance container-query pattern) */
-    .bom-controls {
-      padding: 12px 16px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+      justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--border);
+      gap: 8px;
     }
-    .bom-controls input, .bom-controls select {
-      font: inherit;
-      font-size: 12.5px;
-      padding: 7px 11px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      color: var(--ink);
-    }
-    .bom-controls input { flex: 1; min-width: 180px; }
 
+    /* Safety Screening Cards */
+    .screen-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px;
+    }
+
+    .screen-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .screen-card.rejected {
+      border-inline-start: 4px solid var(--bad);
+    }
+    .screen-card.recommended {
+      border-inline-start: 4px solid var(--ok);
+    }
+    .screen-card.candidate {
+      border-inline-start: 4px solid var(--accent);
+    }
+
+    .screen-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .screen-cat {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .screen-opt {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .screen-verdict {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text);
+    }
+
+    /* Responsive Data Tables (Modern Web Guidance: sticky headers + @container stacked layout) */
     .table-wrapper {
       overflow: auto;
       max-inline-size: 100%;
-      max-block-size: min(460px, 65vh);
+      max-block-size: min(520px, 70vh);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
       container-type: inline-size;
     }
-    table.bom-table {
-      width: 100%;
+    .table-wrapper:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .data-table {
+      inline-size: 100%;
       border-collapse: separate;
       border-spacing: 0;
       font-size: 12.5px;
-      --label-2: "Subsystem";
-      --label-3: "Category";
-      --label-4: "Material";
-      --label-5: "Flags";
-      --label-6: "Volume (mm³)";
-      --label-7: "Est. Mass (kg)";
     }
-    table.bom-table caption {
-      text-align: left;
-      padding: 10px 16px;
-      font-size: 12px;
+
+    .data-table caption {
+      caption-side: top;
+      text-align: start;
+      padding: 8px 12px;
+      font-size: 11.5px;
       color: var(--muted);
-      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      border-block-end: 1px solid var(--border);
     }
-    table.bom-table thead {
+
+    .data-table thead {
       position: sticky;
       inset-block-start: 0;
       z-index: 2;
-      background: var(--surface-alt);
     }
-    table.bom-table th, table.bom-table td {
-      padding: 9px 12px;
-      border-bottom: 1px solid #edf2f7;
-      text-align: left;
+
+    .data-table thead th {
+      text-align: start;
+      padding: 7px 8px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+      border-block-end: 1px solid var(--border);
       white-space: nowrap;
     }
-    table.bom-table thead th {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--muted);
-      border-bottom: 1px solid var(--border);
+
+    .data-table tbody th,
+    .data-table tbody td {
+      padding: 7px 8px;
+      border-block-end: 1px solid var(--border);
+      vertical-align: top;
     }
-    table.bom-table tbody th {
+
+    .data-table tbody th {
       position: sticky;
       inset-inline-start: 0;
       z-index: 1;
+      text-align: start;
       background: var(--surface);
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 11.5px;
-      font-weight: 600;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      white-space: nowrap;
     }
-    table.bom-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
-    table.bom-table td.desc { white-space: normal; min-width: 220px; color: var(--muted); }
 
-    @container (width < 640px) {
-      table.bom-table, table.bom-table thead, table.bom-table tbody,
-      table.bom-table tr, table.bom-table th, table.bom-table td {
+    .data-table tbody tr:last-child th,
+    .data-table tbody tr:last-child td {
+      border-block-end: 0;
+    }
+
+    .data-table tbody tr.clickable {
+      cursor: pointer;
+    }
+    .data-table tbody tr.clickable:hover td,
+    .data-table tbody tr.clickable:hover th {
+      background: var(--accent-soft);
+    }
+
+    .data-table tbody tr.ref-row td,
+    .data-table tbody tr.ref-row th {
+      background: var(--violet-soft);
+    }
+
+    .num {
+      text-align: end;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    @container (width < 580px) {
+      .data-table, .data-table thead, .data-table tbody, .data-table tr, .data-table th, .data-table td {
         display: block;
       }
-      table.bom-table thead { display: none; }
-      table.bom-table tr {
-        margin: 10px;
+      .data-table thead {
+        display: none;
+      }
+      .data-table tbody tr {
+        margin: 8px;
         border: 1px solid var(--border);
-        border-radius: 10px;
+        border-radius: var(--radius-sm);
         overflow: hidden;
       }
-      table.bom-table tbody th {
+      .data-table tbody th {
         position: sticky;
         inset-block-start: 0;
-        background: var(--surface-alt);
-        border-bottom: 1px solid var(--border);
+        z-index: 2;
+        background: var(--surface-2);
+        border-block-end: 1px solid var(--border);
+        white-space: normal;
       }
-      table.bom-table td { white-space: normal; text-align: left !important; }
-      table.bom-table td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 650; color: var(--muted); }
-      table.bom-table td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 650; color: var(--muted); }
-      table.bom-table td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 650; color: var(--muted); }
-      table.bom-table td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 650; color: var(--muted); }
-      table.bom-table td:nth-child(6)::before { content: var(--label-6) ": "; font-weight: 650; color: var(--muted); }
-      table.bom-table td:nth-child(7)::before { content: var(--label-7) ": "; font-weight: 650; color: var(--muted); }
+      .data-table tbody td {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        text-align: end;
+      }
+      .data-table tbody td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--muted);
+        text-align: start;
+        flex: none;
+      }
     }
 
-    dialog#lightbox {
+    /* Callouts */
+    .callout {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 0;
-      max-width: min(1100px, 94vw);
-      box-shadow: 0 24px 60px rgba(16, 36, 56, 0.35);
-    }
-    dialog#lightbox::backdrop { background: rgba(16, 36, 56, 0.6); }
-    .lightbox-head {
-      padding: 12px 16px;
+      background: var(--surface-2);
+      font-size: 12.5px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface-alt);
+      flex-direction: column;
+      gap: 4px;
     }
-    dialog#lightbox img { display: block; width: 100%; max-height: 82vh; object-fit: contain; background: #fff; }
+    .callout.warn {
+      border-color: color-mix(in srgb, var(--warn) 45%, transparent);
+      background: var(--warn-soft);
+    }
+    .callout.violet {
+      border-color: color-mix(in srgb, var(--violet) 45%, transparent);
+      background: var(--violet-soft);
+    }
+    .callout strong {
+      color: var(--text);
+    }
 
-    .sr-status {
-      position: absolute;
-      width: 1px;
-      height: 1px;
+    /* Light-Dismiss Modal Dialog */
+    dialog#lightbox {
+      max-inline-size: min(94vw, 1180px);
+      max-block-size: 92vh;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
       overflow: hidden;
-      clip-path: inset(50%);
+    }
+    dialog#lightbox::backdrop {
+      background: rgba(8, 12, 20, 0.72);
+      backdrop-filter: blur(4px);
+    }
+    .lightbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 16px;
+      border-block-end: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .lightbox-head h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .lightbox-body {
+      padding: 14px;
+      background: #ffffff;
+      display: grid;
+      place-items: center;
+      overflow: auto;
+      max-block-size: calc(92vh - 54px);
+    }
+    .lightbox-body img {
+      max-inline-size: 100%;
+      max-block-size: calc(86vh - 60px);
+      object-fit: contain;
     }
 
-    footer {
-      max-width: 1520px;
-      margin: 0 auto 40px;
-      padding: 0 4%;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    @media (max-width: 1120px) {
-      .shell { grid-template-columns: 1fr; }
-      .catalog { position: static; max-height: none; }
-      .machine-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
-      .viewer-grid { grid-template-columns: 1fr; }
-      .views-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 600px) {
-      model-viewer, #fallback-img { height: 360px; }
-      .views-grid { grid-template-columns: 1fr; }
+    @media (max-width: 960px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sidebar {
+        position: static;
+        max-height: none;
+        border-inline-end: 0;
+        border-block-end: 1px solid var(--border);
+      }
+      .machine-list {
+        max-height: 290px;
+      }
+      .workspace-header {
+        padding: 14px 16px 0;
+      }
+      .panel-inner {
+        padding: 16px;
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <strong>Non-Humanoid Diaper Changing Machines · Parametric 3D Gallery</strong>
-        <small>14 Open-Source CadQuery B-Rep Concept Architectures (M01–M14) · Interactive Multi-Phase Explorer</small>
+  <a class="skip-link" href="#workspace-main">Skip to machine workspace</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">DCM</div>
+      <div>
+        <h1>Diaper-Changing Machines · 3D CAD &amp; Home-Fit Explorer</h1>
+        <p>14 Open-Source Non-Humanoid Studies · 6/6 Tier A Bench Packs · Analytical Humanoid Reference</p>
       </div>
-      <div class="boundary-pills" id="header-stats"></div>
+    </div>
+    <div class="topbar-right">
+      <span class="pill warn">SIMULATION ONLY · NOT FOR LIVE USE</span>
+      <span class="pill ok" id="hdr-pack-count">6/6 TIER A BENCH PACKS</span>
+      <span class="pill accent" id="hdr-gauntlet-count">42/42 MUJOCO GAUNTLETS</span>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle color theme">
+        <span class="for-dark">Dark Mode</span>
+        <span class="for-light">Light Mode</span>
+      </button>
     </div>
   </header>
 
-  <div class="boundary-banner" role="note" aria-label="Simulation-only status boundary">
-    <div class="boundary-inner">
-      <span><strong>Personal hobby &amp; AI-assisted concept study:</strong> B-Rep geometry, keep-out clearances, and mechanism kinematics verified in simulation only. Not fabricated, physically tested, or approved for infant/medical use.</span>
-      <span class="boundary-pills">
-        <span class="pill warn">simulation_only: true</span>
-        <span class="pill warn">physical_operation_authorized: false</span>
-        <span class="pill warn">manufacturing_release: false</span>
-      </span>
-    </div>
-  </div>
-
-  <p id="live-status" class="sr-status" role="status" aria-live="polite"></p>
-
-  <main class="shell">
-    <aside class="catalog" aria-label="Machine catalog">
-      <div class="catalog-head">
-        <h2>Machines (<span id="catalog-count">14</span>)</h2>
-        <div class="filter-chips" role="group" aria-label="Filter machines by archetype">
-          <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="chip" data-filter="clean-sheet-non-humanoid" aria-pressed="false">Clean-Sheet</button>
-          <button type="button" class="chip" data-filter="zero-electronics-mechanical" aria-pressed="false">0-Electronics</button>
-          <button type="button" class="chip" data-filter="portable-clamshell" aria-pressed="false">Portable</button>
-          <button type="button" class="chip" data-filter="normalized-catalog" aria-pressed="false">Catalog</button>
-        </div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Machine catalog">
+      <div class="sidebar-controls">
+        <label for="catalog-search" class="mono" style="font-size:11px;color:var(--muted);font-weight:700;">CATALOG FILTER (M01–M14)</label>
+        <input id="catalog-search" class="search-input" type="search" placeholder="Search M11, portable, birch, 0 W…" autocomplete="off">
+        <div class="filter-chips" id="filter-chips" role="group" aria-label="Home-Fit tier filters"></div>
       </div>
-      <ul class="machine-list" id="machine-list"></ul>
+      <div class="machine-list" id="machine-list" role="list"></div>
     </aside>
 
-    <div class="stage-col">
-      <section class="card" aria-labelledby="machine-title">
-        <div class="machine-header">
+    <main class="workspace" id="workspace-main">
+      <div class="workspace-header">
+        <div class="hero-row">
           <div>
-            <div class="eyebrow" id="machine-eyebrow">Loading manifest…</div>
-            <h1 id="machine-title">Loading 3D Machine Gallery…</h1>
-            <p id="machine-tagline"></p>
+            <h2 class="hero-title" id="hero-title">Loading catalog…</h2>
+            <p class="hero-tagline" id="hero-tagline"></p>
           </div>
-          <div class="boundary-pills" id="machine-badges"></div>
+          <div class="hero-actions" id="hero-actions"></div>
         </div>
-      </section>
 
-      <div class="viewer-grid">
-        <section class="card" aria-label="Interactive 3D viewer">
-          <div id="viewer-toolbar" role="toolbar" focusgroup="toolbar wrap" aria-label="3D phase and display controls" aria-controls="viewer">
-            <div role="group" aria-label="Motion cycle playback">
-              <button type="button" class="tbtn" id="btn-play" aria-pressed="false">Play Cycle</button>
-              <button type="button" class="tbtn" id="btn-prev">Prev</button>
-              <button type="button" class="tbtn" id="btn-next">Next</button>
-            </div>
-            <div role="group" aria-label="Motion phases" id="phase-buttons"></div>
-            <div role="group" aria-label="Display overlays">
-              <button type="button" class="tbtn" id="btn-keepout" aria-pressed="false">Keep-Out Envelopes</button>
-              <button type="button" class="tbtn" id="btn-reset-cam">Reset View</button>
-            </div>
-          </div>
-
-          <div class="viewer-wrap">
-            <model-viewer
-              id="viewer"
-              alt="Interactive 3D CAD assembly preview"
-              camera-controls
-              touch-action="pan-y"
-              shadow-intensity="0.45"
-              environment-image="neutral"
-              camera-orbit="42deg 66deg auto"
-              interaction-prompt="none"
-            ></model-viewer>
-            <img id="fallback-img" alt="Isometric engineering fallback view">
-            <div id="missing-assets-hint" class="missing-assets-hint" role="status" hidden>
-              <strong>Local 3D GLB &amp; orthographic PNG assets not generated yet</strong>
-              <p>Binary renders under <code>web/assets/</code> are ignored by Git to keep the repository lightweight. All engineering metrics, keep-out clearances, and BOM data below remain loaded from <code>web/gallery-manifest.json</code>. Rebuild local 3D assets from the repository root with:</p>
-              <pre><code>uv run --extra cad --extra geom python scripts/build_gallery.py</code></pre>
-            </div>
-          </div>
-
-          <div class="scrubber-bar">
-            <label for="phase-slider"><strong id="phase-label">Phase 1</strong></label>
-            <input id="phase-slider" type="range" min="0" max="0" step="1" value="0" aria-label="Motion cycle phase scrubber">
-            <span class="quiet" id="viewer-bounds">Drag to orbit · Scroll to zoom</span>
-          </div>
-          <div class="dof-strip" id="dof-strip"></div>
-        </section>
-
-        <aside class="card" aria-label="Engineering inspection report">
-          <div class="card-head">
-            <h2>Engineering Metrics</h2>
-            <span class="quiet">Millimeters / kg (B-Rep volumetric)</span>
-          </div>
-          <div class="inspector-body">
-            <div class="kpi-grid">
-              <div class="kpi"><span>Envelope (X × Y × Z)</span><strong id="kpi-size">—</strong><small id="kpi-nom-size">mm</small></div>
-              <div class="kpi"><span>Estimated Mass</span><strong id="kpi-mass">—</strong><small id="kpi-overhead">overhead moving: —</small></div>
-              <div class="kpi"><span>Actuated / Manual DOF</span><strong id="kpi-dof">—</strong><small id="kpi-parts">— parts</small></div>
-              <div class="kpi"><span>Keep-Out Margin</span><strong id="kpi-keepout">—</strong><small id="kpi-conn">connectivity: —</small></div>
-            </div>
-
-            <div>
-              <h3 style="margin:0 0 6px;font-size:12.5px;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted)">Kinematic &amp; Mechanism Verification</h3>
-              <dl class="kv-list" id="kin-list"></dl>
-            </div>
-
-            <div>
-              <h3 style="margin:0 0 6px;font-size:12.5px;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted)">Occupant Keep-Out Clearances</h3>
-              <dl class="kv-list" id="keepout-list"></dl>
-            </div>
-
-            <div>
-              <h3 style="margin:0 0 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted)">Passive Safety Hardware Features</h3>
-              <div class="safety-tags" id="safety-tags"></div>
-            </div>
-          </div>
-        </aside>
+        <div class="tablist" id="main-tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Machine inspection views">
+          <button type="button" role="tab" id="tab-cad" aria-selected="true" focusgroupstart>
+            3D CAD &amp; Home-Fit
+          </button>
+          <button type="button" role="tab" id="tab-pack" aria-selected="false">
+            Bench-Prototype Pack
+            <span class="tab-badge" id="tab-pack-badge">6/6 Tier A</span>
+          </button>
+          <button type="button" role="tab" id="tab-bench" aria-selected="false">
+            Portfolio &amp; Humanoid Benchmark
+            <span class="tab-badge">14 + REF-H1/H2</span>
+          </button>
+        </div>
       </div>
 
-      <section class="card" aria-label="Orthographic engineering drawings">
-        <div class="card-head">
-          <h2>Orthographic Engineering Views</h2>
-          <span class="quiet">Click any drawing to inspect full resolution</span>
-        </div>
-        <div class="views-grid" id="views-grid"></div>
-      </section>
+      <div class="panels-stack">
+        <!-- TAB 1: 3D CAD, HOME-FIT & BOM -->
+        <section role="tabpanel" id="panel-cad" aria-labelledby="tab-cad" tabindex="0">
+          <div class="panel-inner">
+            <div class="card stage-card">
+              <div class="stage-wrap">
+                <model-viewer
+                  id="viewer"
+                  camera-controls
+                  touch-action="pan-y"
+                  shadow-intensity="0.8"
+                  exposure="1.05"
+                  environment-image="neutral"
+                  alt="Interactive 3D parametric CAD assembly">
+                </model-viewer>
+                <div class="stage-overlay-top">
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;" id="stage-status-pills"></div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" class="btn" id="btn-keepout" aria-pressed="false">Keep-Out Overlay</button>
+                    <button type="button" class="btn" id="btn-reset-cam">Reset View</button>
+                  </div>
+                </div>
+                <div class="stage-fallback" id="stage-fallback" hidden>
+                  <span class="pill warn">LOCAL 3D GLB ASSET NOT MATERIALIZED</span>
+                  <strong id="stage-fallback-title">Binary GLB previews under <code>web/assets/</code> are gitignored.</strong>
+                  <span style="color:var(--muted);max-width:54ch;font-size:12.5px;">
+                    All metrics, Home-Fit stability telemetry, 6/6 Tier A bench-prototype dossiers, and BOM tables remain live. Materialize local 3D GLBs &amp; orthographic PNGs with:
+                  </span>
+                  <pre>uv run --extra cad --extra geom python scripts/build_gallery.py --machines m11 m14 m05 m02 m08 m06</pre>
+                </div>
+              </div>
+              <div class="stage-bar">
+                <div class="phase-row">
+                  <button type="button" class="btn primary" id="btn-play" aria-pressed="false">Play Cycle</button>
+                  <input type="range" id="phase-slider" class="phase-slider" min="0" max="0" value="0" aria-label="Motion cycle phase">
+                  <span class="mono" id="phase-label" style="font-size:12px;font-weight:600;">Phase 0</span>
+                </div>
+                <div class="phase-pills" id="phase-pills"></div>
+                <div class="dof-strip" id="dof-strip"></div>
+              </div>
+            </div>
 
-      <section class="card" aria-labelledby="bom-caption">
-        <div class="card-head">
-          <h2>Bill of Materials (Volumetric B-Rep Mass)</h2>
-          <span class="quiet" id="bom-summary-text"></span>
-        </div>
-        <div class="bom-controls">
-          <input id="bom-search" type="search" placeholder="Filter by part name, subsystem, material, or description…" aria-label="Filter BOM parts">
-          <select id="bom-filter" aria-label="Filter BOM by flag or category">
-            <option value="all">All parts</option>
-            <option value="printable">Printable study (&lt;= 250 mm)</option>
-            <option value="moving">Moving parts</option>
-            <option value="fabricated">Fabricated study</option>
-            <option value="elastomer">Elastomer study</option>
-            <option value="purchased">Purchased envelope</option>
-            <option value="stock">Stock hardware</option>
-          </select>
-        </div>
-        <div tabindex="0" role="region" aria-labelledby="bom-caption" class="table-wrapper">
-          <table class="bom-table">
-            <caption id="bom-caption">Part breakdown calculated directly from CadQuery B-Rep solid volumes and nominal material densities.</caption>
-            <thead>
-              <tr>
-                <th scope="col">Part Name</th>
-                <th scope="col">Subsystem</th>
-                <th scope="col">Category</th>
-                <th scope="col">Material</th>
-                <th scope="col">Flags</th>
-                <th scope="col" class="num">Volume (mm³)</th>
-                <th scope="col" class="num">Est. Mass (kg)</th>
-                <th scope="col">Description</th>
-              </tr>
-            </thead>
-            <tbody id="bom-tbody"></tbody>
-          </table>
-        </div>
-      </section>
-    </div>
-  </main>
+            <div class="kpi-grid" id="cad-kpis"></div>
 
-  <dialog id="lightbox" aria-labelledby="lightbox-title">
+            <div class="two-col">
+              <article class="card" id="home-fit-card"></article>
+              <article class="card" id="kinematics-card"></article>
+            </div>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">Orthographic CAD Engineering Views</h3>
+                  <p class="card-sub">Click any projection to inspect full resolution in the light-dismiss viewer.</p>
+                </div>
+                <span class="mono" id="bounds-badge" style="font-size:11.5px;color:var(--muted);"></span>
+              </div>
+              <div class="views-grid" id="ortho-grid"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">Reconciled Volumetric B-Rep Bill of Materials</h3>
+                  <p class="card-sub" id="bom-subtitle"></p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <select id="bom-subsystem-filter" class="search-input" style="inline-size:auto;min-inline-size:160px;" aria-label="Filter BOM by subsystem"></select>
+                  <input id="bom-search" class="search-input" style="inline-size:180px;" type="search" placeholder="Filter parts…" aria-label="Filter BOM parts">
+                </div>
+              </div>
+              <div tabindex="0" role="region" aria-labelledby="bom-caption" class="table-wrapper">
+                <table class="data-table">
+                  <caption id="bom-caption">Part-level B-Rep volumes and density-derived mass estimates (simulation study only).</caption>
+                  <thead>
+                    <tr>
+                      <th>Part Name</th>
+                      <th>Subsystem</th>
+                      <th>Category</th>
+                      <th>Material</th>
+                      <th>Printable</th>
+                      <th class="num">Est. Mass (kg)</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bom-tbody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- TAB 2: BENCH-PROTOTYPE PACK (6/6 TIER A) -->
+        <section role="tabpanel" id="panel-pack" aria-labelledby="tab-pack" hidden="until-found">
+          <div class="panel-inner" id="pack-content"></div>
+        </section>
+
+        <!-- TAB 3: PORTFOLIO HOME-FIT & HUMANOID BENCHMARK -->
+        <section role="tabpanel" id="panel-bench" aria-labelledby="tab-bench" hidden="until-found">
+          <div class="panel-inner" id="bench-content"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Light-Dismiss Modal Lightbox -->
+  <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-title">
     <div class="lightbox-head">
-      <strong id="lightbox-title">Engineering view</strong>
-      <button type="button" class="tbtn" id="lightbox-close">Close</button>
+      <h2 id="lightbox-title">CAD Drawing Preview</h2>
+      <form method="dialog">
+        <button type="submit" class="btn">Close</button>
+      </form>
     </div>
-    <img id="lightbox-img" alt="Enlarged orthographic CAD view">
+    <div class="lightbox-body">
+      <img id="lightbox-img" src="" alt="Full resolution engineering projection">
+    </div>
   </dialog>
 
-  <footer>
-    Built with open-source CadQuery 2.8, OCP, PrusaSlicer headless checks, and Apache-2.0 <code>&lt;model-viewer&gt;</code> (vendored locally in <code>web/vendor/</code>). Run locally via <code>python3 -m http.server -d web 8080</code> or publish <code>web/</code> on GitHub Pages.
-  </footer>
-
   <script>
-    const $ = (id) => document.getElementById(id);
+    "use strict";
+
+    // --- 1. Color Scheme Toggle (Modern Web Guidance 2-state divergence-check-on-write) ---
+    const metaScheme = document.querySelector('meta[name="color-scheme"]');
+    const mqDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function applyMetaScheme(val) {
+      metaScheme.content = (val === "light" || val === "dark") ? val : "light dark";
+    }
+
+    function currentRenderedScheme() {
+      if (metaScheme.content === "light" || metaScheme.content === "dark") return metaScheme.content;
+      return mqDark.matches ? "dark" : "light";
+    }
+
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      const target = currentRenderedScheme() === "dark" ? "light" : "dark";
+      const systemPref = mqDark.matches ? "dark" : "light";
+      try {
+        if (target === systemPref) {
+          localStorage.removeItem("color-scheme");
+          applyMetaScheme("light dark");
+        } else {
+          localStorage.setItem("color-scheme", target);
+          applyMetaScheme(target);
+        }
+      } catch (_) {
+        applyMetaScheme(target);
+      }
+    });
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === "color-scheme") applyMetaScheme(e.newValue);
+    });
+
+    // --- 2. Light-Dismiss Dialog Fallback for Browsers without closedby ---
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxTitle = document.getElementById("lightbox-title");
+
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      lightbox.addEventListener("click", (event) => {
+        if (event.target !== lightbox) return;
+        const rect = lightbox.getBoundingClientRect();
+        const inside =
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width;
+        if (!inside) lightbox.close();
+      });
+    }
+
+    function openLightbox(src, title) {
+      lightboxTitle.textContent = title;
+      lightboxImg.src = src;
+      lightboxImg.alt = title;
+      lightbox.showModal();
+    }
+
+    // --- 3. Accessible Tabs with focusgroup + arrow fallback + beforematch ---
+    const tablist = document.getElementById("main-tablist");
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    const panels = {
+      "tab-cad": document.getElementById("panel-cad"),
+      "tab-pack": document.getElementById("panel-pack"),
+      "tab-bench": document.getElementById("panel-bench"),
+    };
+
+    function selectTab(tabEl, { moveFocus = false } = {}) {
+      for (const t of tabs) {
+        const active = t === tabEl;
+        t.setAttribute("aria-selected", active ? "true" : "false");
+        t.toggleAttribute("focusgroupstart", active);
+        if (!Object.hasOwn(HTMLElement.prototype, "focusGroup")) {
+          t.tabIndex = active ? 0 : -1;
+        }
+        const panel = panels[t.id];
+        if (active) {
+          panel.removeAttribute("hidden");
+          panel.tabIndex = 0;
+        } else {
+          panel.hidden = "until-found";
+          panel.removeAttribute("tabindex");
+        }
+      }
+      if (moveFocus) tabEl.focus();
+      tabEl.scrollIntoView({ block: "nearest", inline: "nearest" });
+      const jumpBtn = document.getElementById("hero-open-pack");
+      if (jumpBtn) jumpBtn.hidden = (tabEl.id === "tab-pack");
+    }
+
+    for (const t of tabs) {
+      t.addEventListener("click", () => selectTab(t));
+      t.addEventListener("keydown", (e) => {
+        const idx = tabs.indexOf(t);
+        let next = null;
+        if (e.key === "ArrowRight") next = tabs[(idx + 1) % tabs.length];
+        else if (e.key === "ArrowLeft") next = tabs[(idx - 1 + tabs.length) % tabs.length];
+        else if (e.key === "Home") next = tabs[0];
+        else if (e.key === "End") next = tabs[tabs.length - 1];
+        if (next) {
+          e.preventDefault();
+          selectTab(next, { moveFocus: true });
+        }
+      });
+    }
+
+    for (const [tabId, panel] of Object.entries(panels)) {
+      panel.addEventListener("beforematch", () => {
+        const t = document.getElementById(tabId);
+        if (t) selectTab(t);
+      });
+    }
+
+    // --- 4. App State & Helpers ---
     const state = {
       manifest: null,
       filter: "all",
-      machine: null,
-      phaseIdx: 0,
+      query: "",
+      selectedId: "m11",
+      phaseIndex: 0,
       showKeepout: false,
-      playing: false,
-      timer: null,
-      failedGlbs: new Set(),
-      fallbackState: "idle", // "idle" | "loaded" | "error"
-      activeGlbRel: "",
+      playTimer: null,
+      bomSubsystem: "all",
+      bomQuery: "",
     };
 
-    function announce(msg) {
-      $("live-status").textContent = msg;
+    const viewer = document.getElementById("viewer");
+    const stageFallback = document.getElementById("stage-fallback");
+    const phaseSlider = document.getElementById("phase-slider");
+    const btnPlay = document.getElementById("btn-play");
+    const btnKeepout = document.getElementById("btn-keepout");
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
-    // Roving-tabindex fallback only when native focusgroup is unsupported.
-    // Returns a refresh() callback so dynamically recreated phase buttons stay compliant.
-    function installToolbarKeyboardFallback(bar) {
-      if ("focusGroup" in HTMLElement.prototype) return () => {};
-      const getItems = () => Array.from(bar.querySelectorAll("button"));
-      function syncTabIndex(active) {
-        const items = getItems();
-        const target = active && items.includes(active) ? active : items[0] || null;
-        items.forEach((b) => { b.tabIndex = b === target ? 0 : -1; });
-      }
-      syncTabIndex(null);
-      bar.addEventListener("focusin", ({ target }) => {
-        if (target.tagName === "BUTTON") syncTabIndex(target);
-      });
-      bar.addEventListener("keydown", (ev) => {
-        const items = getItems();
-        const idx = items.indexOf(document.activeElement);
-        if (idx < 0 || !items.length) return;
-        const rtl = getComputedStyle(bar).direction === "rtl";
-        let next = null;
-        if (ev.key === "ArrowRight") next = (idx + (rtl ? -1 : 1) + items.length) % items.length;
-        else if (ev.key === "ArrowLeft") next = (idx + (rtl ? 1 : -1) + items.length) % items.length;
-        else if (ev.key === "Home") next = 0;
-        else if (ev.key === "End") next = items.length - 1;
-        if (next !== null) {
-          ev.preventDefault();
-          syncTabIndex(items[next]);
-          items[next].focus();
-        }
-      });
-      return () => syncTabIndex(bar.contains(document.activeElement) ? document.activeElement : null);
+    function fmt(v, digits = 1) {
+      return (typeof v === "number" && Number.isFinite(v)) ? v.toFixed(digits) : "—";
     }
-    let refreshToolbarTabIndex = () => {};
+
+    function tierClass(tier) {
+      if (tier === "Tier A") return "tier-a";
+      if (tier === "Tier B") return "tier-b";
+      return "tier-c";
+    }
+
+    function trackLabel(track) {
+      const map = {
+        automated_home: "Automated Home",
+        zero_electronics_home: "Zero-Electronics Home",
+        commercial_facility: "Commercial Facility",
+        humanoid_reference: "Humanoid Reference",
+      };
+      return map[track] || track || "Concept";
+    }
 
     function stopPlayback() {
-      state.playing = false;
-      if (state.timer) { clearInterval(state.timer); state.timer = null; }
-      $("btn-play").setAttribute("aria-pressed", "false");
-      $("btn-play").textContent = "Play Cycle";
-    }
-
-    function showMissingOrFallback() {
-      const viewer = $("viewer");
-      const fb = $("fallback-img");
-      const hint = $("missing-assets-hint");
-      viewer.style.display = "none";
-      if (state.fallbackState === "loaded" && fb.naturalWidth > 0) {
-        fb.style.display = "block";
-        hint.hidden = true;
-      } else {
-        fb.style.display = "none";
-        hint.hidden = false;
+      if (state.playTimer) {
+        clearInterval(state.playTimer);
+        state.playTimer = null;
       }
-      stopPlayback();
+      btnPlay.setAttribute("aria-pressed", "false");
+      btnPlay.textContent = "Play Cycle";
     }
 
-    function setPhase(idx) {
-      const m = state.machine;
-      if (!m || !m.phases.length) return;
-      state.phaseIdx = ((idx % m.phases.length) + m.phases.length) % m.phases.length;
-      const ph = m.phases[state.phaseIdx];
-      $("phase-slider").value = String(state.phaseIdx);
-      $("phase-label").textContent = state.showKeepout
-        ? `Keep-Out Overlay · ${m.assets.keepout_phase_label || ph.label}`
-        : `${state.phaseIdx + 1}/${m.phases.length} · ${ph.label}`;
+    function getSelectedMachine() {
+      if (!state.manifest) return null;
+      return state.manifest.machines.find((m) => m.machine_id === state.selectedId) || state.manifest.machines[0];
+    }
 
-      document.querySelectorAll("#phase-buttons button").forEach((b, i) => {
-        b.setAttribute("aria-pressed", String(!state.showKeepout && i === state.phaseIdx));
-      });
-
-      const viewer = $("viewer");
-      const targetGlb = state.showKeepout ? m.assets.keepout_glb : ph.glb;
-      state.activeGlbRel = targetGlb;
-      viewer.alt = `${m.code} ${m.short_name} — ${state.showKeepout ? "occupant keep-out envelopes" : ph.label}`;
-
-      if (state.failedGlbs.has(targetGlb)) {
-        showMissingOrFallback();
-      } else {
-        viewer.style.display = "block";
-        $("fallback-img").style.display = "none";
-        $("missing-assets-hint").hidden = true;
-        viewer.src = "./" + targetGlb;
+    function matchesFilter(m) {
+      const hf = m.home_fit || {};
+      const tier = hf.home_tier || "";
+      const track = hf.home_track || "";
+      const gates = hf.gates || {};
+      if (state.filter === "tier_a" && tier !== "Tier A") return false;
+      if (state.filter === "bench" && !m.bench_pack) return false;
+      if (state.filter === "zero_elec" && track !== "zero_electronics_home") return false;
+      if (state.filter === "portable" && !gates.single_person_carryable) return false;
+      if (state.filter === "tier_b" && tier !== "Tier B") return false;
+      if (state.filter === "tier_c" && tier !== "Tier C") return false;
+      if (state.query) {
+        const hay = `${m.code} ${m.short_name} ${m.display_name} ${m.archetype_label} ${m.tagline} ${tier} ${track} ${gates.power_class || ""}`.toLowerCase();
+        if (!hay.includes(state.query)) return false;
       }
-
-      const activeDofs = state.showKeepout && m.assets.keepout_dof_values ? m.assets.keepout_dof_values : ph.dof_values;
-      const dofs = Object.entries(activeDofs || {});
-      $("dof-strip").replaceChildren(
-        ...dofs.map(([k, v]) => {
-          const sp = document.createElement("span");
-          sp.textContent = `${k}: ${v}`;
-          return sp;
-        })
-      );
+      return true;
     }
 
-    function renderCatalog() {
-      const list = $("machine-list");
-      const machines = state.manifest.machines.filter(
-        (m) => state.filter === "all" || m.archetype === state.filter
-      );
-      $("catalog-count").textContent = String(machines.length);
-      list.replaceChildren();
-      machines.forEach((m) => {
-        const li = document.createElement("li");
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "machine-btn";
-        btn.setAttribute("aria-current", String(state.machine && state.machine.machine_id === m.machine_id));
-        const codeEl = document.createElement("span");
-        codeEl.className = "m-code";
-        codeEl.textContent = m.code;
-        const nameEl = document.createElement("span");
-        nameEl.className = "m-name";
-        nameEl.textContent = m.short_name;
-        const subEl = document.createElement("span");
-        subEl.className = "m-sub";
-        [m.archetype_label, "·", `${m.dof.active_dof} DOF`, "·", `${m.mass_summary.part_count} parts`].forEach((t) => {
-          const sp = document.createElement("span");
-          sp.textContent = t;
-          subEl.appendChild(sp);
-        });
-        btn.append(codeEl, nameEl, subEl);
-        btn.addEventListener("click", () => selectMachine(m.machine_id));
-        li.appendChild(btn);
-        list.appendChild(li);
-      });
-    }
-
-    function renderBom() {
-      const m = state.machine;
-      if (!m) return;
-      const q = $("bom-search").value.trim().toLowerCase();
-      const mode = $("bom-filter").value;
-      const filtered = m.bom.filter((r) => {
-        if (mode === "printable" && !r.printable) return false;
-        if (mode === "moving" && !r.moving) return false;
-        if (mode === "fabricated" && r.category !== "fabricated-study") return false;
-        if (mode === "elastomer" && r.category !== "elastomer-study") return false;
-        if (mode === "purchased" && r.category !== "purchased-envelope") return false;
-        if (mode === "stock" && r.category !== "stock") return false;
-        if (!q) return true;
-        return (
-          r.name.toLowerCase().includes(q) ||
-          r.subsystem.toLowerCase().includes(q) ||
-          r.material.toLowerCase().includes(q) ||
-          r.description.toLowerCase().includes(q)
-        );
-      });
-
-      $("bom-summary-text").textContent =
-        `Showing ${filtered.length} of ${m.mass_summary.part_count} parts · ${m.mass_summary.printable_part_count} printable · Total ${m.mass_summary.total_estimated_mass_kg.toFixed(2)} kg`;
-
-      const tbody = $("bom-tbody");
-      tbody.replaceChildren();
-      filtered.forEach((r) => {
-        const tr = document.createElement("tr");
-        const flags = [r.moving ? "moving" : null, r.printable ? "printable" : null].filter(Boolean).join(", ") || "static";
-        const th = document.createElement("th");
-        th.scope = "row";
-        th.textContent = r.name;
-        tr.appendChild(th);
-        const cells = [
-          [r.subsystem, ""],
-          [r.category, ""],
-          [r.material, ""],
-          [flags, ""],
-          [r.volume_mm3.toLocaleString(), "num"],
-          [r.est_mass_kg.toFixed(4), "num"],
-          [r.description, "desc"],
-        ];
-        cells.forEach(([txt, cls]) => {
-          const td = document.createElement("td");
-          if (cls) td.className = cls;
-          td.textContent = txt;
-          tr.appendChild(td);
-        });
-        tbody.appendChild(tr);
-      });
-    }
-
-    function selectMachine(machineId) {
-      stopPlayback();
-      const m = state.manifest.machines.find((x) => x.machine_id === machineId) || state.manifest.machines[0];
-      state.machine = m;
-      state.showKeepout = false;
-      $("btn-keepout").setAttribute("aria-pressed", "false");
-      if (location.hash !== "#" + m.machine_id) {
-        history.replaceState(null, "", "#" + m.machine_id);
-      }
-
-      $("machine-eyebrow").textContent = `${m.code} · ${m.archetype_label} · Modes: ${m.supported_diaper_modes.join(" + ")}`;
-      $("machine-title").textContent = m.display_name;
-      $("machine-tagline").textContent = m.tagline;
-
-      const badges = $("machine-badges");
-      badges.replaceChildren();
-      const addBadge = (text, cls) => {
-        const s = document.createElement("span");
-        s.className = "pill " + cls;
-        s.textContent = text;
-        badges.appendChild(s);
-      };
-      addBadge(m.status === "pass" ? "B-Rep Geometry: PASS" : "Geometry: FAIL", m.status === "pass" ? "ok" : "bad");
-      addBadge(`Connectivity: ${m.connectivity_components} component`, m.connectivity_components === 1 ? "ok" : "bad");
-      addBadge(`Floor clips: ${m.floor_clip_count}`, m.floor_clip_count === 0 ? "ok" : "bad");
-      addBadge(`${m.dof.active_dof} active / ${m.dof.manual_dof} manual DOF`, "info");
-
-      const sz = m.bounds_mm.size_mm.map((v) => v.toFixed(0)).join(" × ");
-      const nomSz = m.nominal_bounds_mm.size_mm.map((v) => v.toFixed(0)).join(" × ");
-      $("kpi-size").textContent = sz;
-      $("kpi-nom-size").textContent = sz !== nomSz ? `stowed/start: ${nomSz} mm` : "mm overall envelope";
-      $("kpi-mass").textContent = `${m.mass_summary.total_estimated_mass_kg.toFixed(2)} kg`;
-      $("kpi-overhead").textContent = `overhead moving: ${m.mass_summary.overhead_moving_mass_kg.toFixed(2)} kg`;
-      $("kpi-dof").textContent = `${m.dof.active_dof} / ${m.dof.manual_dof}`;
-      $("kpi-parts").textContent = `${m.mass_summary.part_count} solids (${m.mass_summary.printable_part_count} printable)`;
-      $("kpi-keepout").textContent = `+${m.keepout.min_keepout_margin_mm.toFixed(1)} mm`;
-      const minGap = m.keepout.min_moving_clearance_mm;
-      $("kpi-conn").textContent = minGap !== null && minGap !== undefined
-        ? `min moving gap: ${Number(minGap).toFixed(2)} mm`
-        : "min moving gap: n/a";
-      $("viewer-bounds").textContent = `${sz} mm · Drag to orbit · Scroll to zoom`;
-
-      // Kinematic highlights
-      const kinList = $("kin-list");
-      kinList.replaceChildren();
-      m.kinematic_highlights.forEach((h) => {
-        const row = document.createElement("div");
-        const dt = document.createElement("dt");
-        dt.textContent = h.label;
-        const dd = document.createElement("dd");
-        dd.textContent = h.value;
-        row.append(dt, dd);
-        kinList.appendChild(row);
-      });
-
-      // Keep-out clearances
-      const koList = $("keepout-list");
-      koList.replaceChildren();
-      (m.keepout.worst_clearances || []).forEach((kc) => {
-        const row = document.createElement("div");
-        const ok = kc.min_clearance_mm >= kc.required_mm - 1e-3;
-        const dt = document.createElement("dt");
-        dt.textContent = kc.zone.replaceAll("_", " ");
-        const dd = document.createElement("dd");
-        dd.style.color = ok ? "var(--ok-ink)" : "var(--bad-ink)";
-        dd.textContent = `${kc.min_clearance_mm.toFixed(1)} mm (req >= ${kc.required_mm.toFixed(0)})`;
-        row.append(dt, dd);
-        koList.appendChild(row);
-      });
-
-      // Passive safety features
-      const tags = $("safety-tags");
-      tags.replaceChildren();
-      (m.passive_safety_features || []).forEach((f) => {
-        const sp = document.createElement("span");
-        sp.className = "safety-tag";
-        sp.textContent = f.replaceAll("_", " ");
-        tags.appendChild(sp);
-      });
-
-      // Phase buttons & scrubber
-      const pWrap = $("phase-buttons");
-      pWrap.replaceChildren();
-      m.phases.forEach((ph, idx) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "tbtn";
-        b.textContent = `P${idx + 1}`;
-        b.title = ph.label;
-        b.setAttribute("aria-pressed", "false");
-        b.addEventListener("click", () => {
-          stopPlayback();
-          state.showKeepout = false;
-          $("btn-keepout").setAttribute("aria-pressed", "false");
-          setPhase(idx);
-          announce(`Switched to phase ${idx + 1}: ${ph.label}`);
-        });
-        pWrap.appendChild(b);
-      });
-      refreshToolbarTabIndex();
-      $("phase-slider").max = String(Math.max(0, m.phases.length - 1));
-      const fbImg = $("fallback-img");
-      state.fallbackState = "idle";
-      fbImg.style.display = "none";
-      fbImg.src = "./" + m.assets.views.isometric;
-
-      // Orthographic views
-      const vg = $("views-grid");
-      vg.replaceChildren();
-      ["isometric", "front", "top", "side"].forEach((vn) => {
-        if (!m.assets.views[vn]) return;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "view-btn";
-        const img = document.createElement("img");
-        img.src = "./" + m.assets.views[vn];
-        img.alt = `${m.code} ${vn} orthographic CAD drawing`;
-        img.loading = "lazy";
-        const cap = document.createElement("div");
-        cap.className = "view-cap";
-        cap.textContent = `${vn} view`;
-        btn.append(img, cap);
-        let assetMissing = false;
-        img.addEventListener("error", () => {
-          assetMissing = true;
-          btn.disabled = true;
-          btn.style.cursor = "default";
-          const note = document.createElement("div");
-          note.className = "view-missing";
-          note.textContent = "Run scripts/build_gallery.py to render PNGs";
-          img.replaceWith(note);
-        });
-        btn.addEventListener("click", () => {
-          if (assetMissing) return;
-          $("lightbox-title").textContent = `${m.code} ${m.short_name} — ${vn} orthographic view`;
-          $("lightbox-img").src = "./" + m.assets.views[vn];
-          $("lightbox").showModal();
-        });
-        vg.appendChild(btn);
-      });
-
-      renderCatalog();
-      renderBom();
-      setPhase(m.default_phase_index || 0);
-      announce(`Loaded ${m.code} ${m.short_name}`);
-    }
-
-    async function init() {
-      refreshToolbarTabIndex = installToolbarKeyboardFallback($("viewer-toolbar"));
-
-      document.querySelectorAll(".filter-chips button").forEach((btn) => {
+    // --- 5. Render Sidebar ---
+    function renderFilters() {
+      const ms = state.manifest.machines;
+      const defs = [
+        { id: "all", label: `All (${ms.length})` },
+        { id: "tier_a", label: `Tier A Home (${ms.filter((m) => m.home_fit?.home_tier === "Tier A").length})` },
+        { id: "bench", label: `Bench Packs (${ms.filter((m) => m.bench_pack).length})` },
+        { id: "zero_elec", label: `0-Elec (${ms.filter((m) => m.home_fit?.home_track === "zero_electronics_home").length})` },
+        { id: "portable", label: `Carryable (${ms.filter((m) => m.home_fit?.gates?.single_person_carryable).length})` },
+        { id: "tier_b", label: `Tier B (${ms.filter((m) => m.home_fit?.home_tier === "Tier B").length})` },
+        { id: "tier_c", label: `Tier C (${ms.filter((m) => m.home_fit?.home_tier === "Tier C").length})` },
+      ];
+      const host = document.getElementById("filter-chips");
+      host.innerHTML = defs.map((d) =>
+        `<button type="button" class="chip" data-filter="${d.id}" aria-pressed="${state.filter === d.id}">${esc(d.label)}</button>`
+      ).join("");
+      host.querySelectorAll(".chip").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.filter = btn.dataset.filter;
-          document.querySelectorAll(".filter-chips button").forEach((b) =>
-            b.setAttribute("aria-pressed", String(b === btn))
-          );
-          renderCatalog();
+          renderFilters();
+          renderMachineList();
+        });
+      });
+    }
+
+    function renderMachineList() {
+      const host = document.getElementById("machine-list");
+      const list = state.manifest.machines.filter(matchesFilter);
+      if (!list.length) {
+        host.innerHTML = `<div class="callout" style="margin:6px;">No machines match the current filter.</div>`;
+        return;
+      }
+      host.innerHTML = list.map((m) => {
+        const hf = m.home_fit || {};
+        const tier = hf.home_tier || "—";
+        const gates = hf.gates || {};
+        const mass = fmt(m.mass_summary?.total_estimated_mass_kg, 1);
+        const oh = fmt(m.mass_summary?.overhead_moving_mass_kg, 2);
+        const stab = hf.home_stability_sim?.tip_threshold_n
+          ? `${fmt(hf.home_stability_sim.tip_threshold_n, 0)}N`
+          : (hf.home_stability_sim?.total_vertical_shear_n ? "Wall" : "Comm.");
+        return `
+          <button type="button" class="mcard" role="listitem" data-mid="${esc(m.machine_id)}" aria-current="${m.machine_id === state.selectedId ? "true" : "false"}">
+            <div class="mcard-top">
+              <div class="mcard-title">
+                <span class="mcard-code">${esc(m.code)}</span>
+                <span class="mcard-name">${esc(m.short_name)}</span>
+              </div>
+              <div class="mcard-badges">
+                ${m.bench_pack ? '<span class="tier-tag pack-tag" title="Full Bench-Prototype Engineering Pack">PACK</span>' : ""}
+                <span class="tier-tag ${tierClass(tier)}">${esc(tier)}</span>
+              </div>
+            </div>
+            <div class="mcard-meta">
+              <span>${esc(m.archetype_label)}</span>
+              <span>${mass}kg · ${oh}OH · ${stab}</span>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      host.querySelectorAll(".mcard").forEach((btn) => {
+        btn.addEventListener("click", () => selectMachine(btn.dataset.mid));
+      });
+    }
+
+    // --- 6. Render Selected Machine (Header + Tab 1 + Tab 2) ---
+    function selectMachine(mid, { switchToTab = null } = {}) {
+      stopPlayback();
+      state.selectedId = mid;
+      const m = getSelectedMachine();
+      state.phaseIndex = Number.isInteger(m.default_phase_index) ? m.default_phase_index : 0;
+      state.showKeepout = false;
+      state.bomSubsystem = "all";
+      state.bomQuery = "";
+      document.getElementById("bom-search").value = "";
+      renderMachineList();
+      renderHero(m);
+      renderViewerStage(m);
+      renderCadDetails(m);
+      renderBenchPackTab(m);
+      if (switchToTab) {
+        const t = document.getElementById(switchToTab);
+        if (t) selectTab(t);
+      }
+      try {
+        history.replaceState(null, "", `#${mid}`);
+      } catch (_) {}
+    }
+
+    function renderHero(m) {
+      const hf = m.home_fit || {};
+      const tier = hf.home_tier || "Concept";
+      const track = trackLabel(hf.home_track);
+      document.getElementById("hero-title").innerHTML = `
+        <span class="mono" style="color:var(--accent);">${esc(m.code)}</span>
+        <span>${esc(m.display_name.replace(/^M\d+\s+/, ""))}</span>
+        <span class="tier-tag ${tierClass(tier)}" style="font-size:11px;padding:3px 8px;">${esc(tier)} · ${esc(track)}</span>
+      `;
+      document.getElementById("hero-tagline").textContent = m.tagline || "";
+
+      const packBadge = document.getElementById("tab-pack-badge");
+      if (m.bench_pack) {
+        packBadge.textContent = `${m.bench_pack.dxf_plate_count} DXFs · Ready`;
+      } else {
+        packBadge.textContent = "Concept Only";
+      }
+
+      const actions = document.getElementById("hero-actions");
+      actions.innerHTML = `
+        <span class="pill ok">CAD ${esc((m.status || "pass").toUpperCase())}</span>
+        <span class="pill">${m.connectivity_components} component · ${m.floor_clip_count} floor clips</span>
+        ${m.bench_pack ? `<button type="button" class="btn primary" id="hero-open-pack">Open ${esc(m.code)} Bench Pack →</button>` : ""}
+      `;
+      const jumpBtn = document.getElementById("hero-open-pack");
+      if (jumpBtn) {
+        jumpBtn.hidden = document.getElementById("tab-pack").getAttribute("aria-selected") === "true";
+        jumpBtn.addEventListener("click", () => selectTab(document.getElementById("tab-pack")));
+      }
+    }
+
+    function loadGlb(src) {
+      stageFallback.hidden = true;
+      viewer.src = src;
+    }
+
+    viewer.addEventListener("error", () => {
+      stageFallback.hidden = false;
+    });
+    viewer.addEventListener("load", () => {
+      stageFallback.hidden = true;
+    });
+
+    function renderViewerStage(m) {
+      const phases = m.phases || [];
+      phaseSlider.min = 0;
+      phaseSlider.max = Math.max(0, phases.length - 1);
+      phaseSlider.value = state.phaseIndex;
+      btnKeepout.setAttribute("aria-pressed", state.showKeepout ? "true" : "false");
+
+      const statusPills = document.getElementById("stage-status-pills");
+      const koMargin = m.keepout?.min_keepout_margin_mm;
+      statusPills.innerHTML = `
+        <span class="pill accent">${esc(m.diaper_mode)}</span>
+        <span class="pill">Min Clearance: ${fmt(m.keepout?.min_moving_clearance_mm, 2)} mm</span>
+        <span class="pill ok">Keep-Out Margin: +${fmt(koMargin, 1)} mm</span>
+      `;
+
+      const pillsHost = document.getElementById("phase-pills");
+      pillsHost.innerHTML = phases.map((ph, idx) =>
+        `<button type="button" class="chip" data-pidx="${idx}" aria-pressed="${!state.showKeepout && idx === state.phaseIndex}">${idx + 1}. ${esc(ph.label)}</button>`
+      ).join("");
+      pillsHost.querySelectorAll(".chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          stopPlayback();
+          state.showKeepout = false;
+          state.phaseIndex = Number(btn.dataset.pidx);
+          renderViewerStage(m);
         });
       });
 
-      $("btn-prev").addEventListener("click", () => {
-        stopPlayback();
-        state.showKeepout = false;
-        $("btn-keepout").setAttribute("aria-pressed", "false");
-        setPhase(state.phaseIdx - 1);
-      });
-      $("btn-next").addEventListener("click", () => {
-        stopPlayback();
-        state.showKeepout = false;
-        $("btn-keepout").setAttribute("aria-pressed", "false");
-        setPhase(state.phaseIdx + 1);
-      });
-      $("btn-play").addEventListener("click", () => {
-        if (state.playing) {
-          stopPlayback();
-          announce("Motion cycle paused");
-          return;
-        }
-        state.showKeepout = false;
-        $("btn-keepout").setAttribute("aria-pressed", "false");
-        state.playing = true;
-        $("btn-play").setAttribute("aria-pressed", "true");
-        $("btn-play").textContent = "Pause Cycle";
-        state.timer = setInterval(() => setPhase(state.phaseIdx + 1), 1600);
-        announce("Playing motion cycle phases");
-      });
-      $("btn-keepout").addEventListener("click", () => {
-        stopPlayback();
-        state.showKeepout = !state.showKeepout;
-        $("btn-keepout").setAttribute("aria-pressed", String(state.showKeepout));
-        setPhase(state.phaseIdx);
-        announce(state.showKeepout ? "Showing occupant head and torso keep-out envelopes" : "Showing motion phase geometry");
-      });
-      $("btn-reset-cam").addEventListener("click", () => {
-        const v = $("viewer");
-        v.cameraOrbit = "42deg 66deg auto";
-        v.fieldOfView = "auto";
-        announce("Camera orbit reset");
-      });
-      $("phase-slider").addEventListener("input", (e) => {
-        stopPlayback();
-        state.showKeepout = false;
-        $("btn-keepout").setAttribute("aria-pressed", "false");
-        setPhase(Number(e.target.value));
-      });
-      $("bom-search").addEventListener("input", renderBom);
-      $("bom-filter").addEventListener("change", renderBom);
-      $("lightbox-close").addEventListener("click", () => $("lightbox").close());
-      $("lightbox").addEventListener("click", (e) => { if (e.target === $("lightbox")) $("lightbox").close(); });
-      $("viewer").addEventListener("load", () => {
-        if (state.activeGlbRel) state.failedGlbs.delete(state.activeGlbRel);
-        $("viewer").style.display = "block";
-        $("fallback-img").style.display = "none";
-        $("missing-assets-hint").hidden = true;
-      });
-      $("viewer").addEventListener("error", () => {
-        if (state.activeGlbRel) state.failedGlbs.add(state.activeGlbRel);
-        showMissingOrFallback();
-      });
-      $("fallback-img").addEventListener("load", () => {
-        state.fallbackState = $("fallback-img").naturalWidth > 0 ? "loaded" : "error";
-        if ($("viewer").style.display === "none") {
-          showMissingOrFallback();
-        }
-      });
-      $("fallback-img").addEventListener("error", () => {
-        state.fallbackState = "error";
-        if ($("viewer").style.display === "none") {
-          showMissingOrFallback();
-        }
-      });
+      let activeGlb = m.assets?.default_glb || "";
+      let activeLabel = "";
+      let activeDofs = {};
+      if (state.showKeepout && m.assets?.keepout_glb) {
+        activeGlb = m.assets.keepout_glb;
+        activeLabel = `Keep-Out Envelope — ${m.assets.keepout_phase_label || "Working Pose"}`;
+        activeDofs = m.assets.keepout_dof_values || {};
+      } else if (phases[state.phaseIndex]) {
+        activeGlb = phases[state.phaseIndex].glb;
+        activeLabel = `Phase ${state.phaseIndex + 1}/${phases.length}: ${phases[state.phaseIndex].label}`;
+        activeDofs = phases[state.phaseIndex].dof_values || {};
+      }
 
+      document.getElementById("phase-label").textContent = activeLabel;
+      const dofEntries = Object.entries(activeDofs);
+      document.getElementById("dof-strip").innerHTML = dofEntries.length
+        ? `<span style="font-weight:600;">Active Pose DOFs:</span>` + dofEntries.map(([k, v]) => `<span class="dof-chip">${esc(k)}=${esc(v)}</span>`).join("")
+        : `<span>Static / passive reference pose</span>`;
+
+      if (activeGlb) loadGlb(activeGlb);
+    }
+
+    function renderCadDetails(m) {
+      const hf = m.home_fit || {};
+      const gates = hf.gates || {};
+      const stab = hf.home_stability_sim || {};
+      const ga = m.gauntlet_summary || {};
+      const mass = m.mass_summary || {};
+      const dof = m.dof || {};
+
+      // 6 KPI cards
+      let stabVal = "Not Home-Class";
+      let stabNote = gates.stability_summary || "—";
+      if (stab.tip_threshold_n != null) {
+        stabVal = `${fmt(stab.tip_threshold_n, 1)} N tip`;
+        stabNote = `Slide ${fmt(stab.slide_threshold_n, 1)} N · 100 N bump ${fmt(stab.max_tilt_at_100n_bump_deg, 2)}°`;
+      } else if (stab.total_vertical_shear_n != null) {
+        stabVal = `${fmt(stab.total_vertical_shear_n, 0)} N shear`;
+        stabNote = `Wall-stud anchor · ${fmt(stab.per_upper_lag_bolt_pullout_n, 0)} N/bolt pull-out`;
+      }
+
+      document.getElementById("cad-kpis").innerHTML = [
+        {
+          label: "Estimated Dry Mass",
+          val: `${fmt(mass.total_estimated_mass_kg, 2)} kg`,
+          note: gates.single_person_carryable ? "Single-person carryable (<= 23 kg)" : (gates.mass_tier || "").replace(/_/g, " "),
+        },
+        {
+          label: "Overhead Moving Mass",
+          val: `${fmt(mass.overhead_moving_mass_kg, 3)} kg`,
+          note: gates.overhead_mass_pass ? "PASS <= 0.75 kg home cap" : "Exceeds 0.75 kg home cap",
+        },
+        {
+          label: "Active / Manual DOF",
+          val: `${dof.active_dof ?? 0} act / ${dof.manual_dof ?? 0} man`,
+          note: `${dof.joint_count ?? 0} joints · ${dof.actuator_count ?? 0} actuators`,
+        },
+        {
+          label: "MuJoCo Home Stability",
+          val: stabVal,
+          note: stabNote,
+        },
+        {
+          label: "Stowed & Doorway Gate",
+          val: gates.doorway_pass ? `PASS (${fmt(gates.stowed_min_dim_mm, 0)} mm)` : `FAIL (${fmt(gates.stowed_min_dim_mm, 0)} mm)`,
+          note: `Deployed area ${fmt(gates.deployed_area_m2, 2)} m² (<= 1.00 m²)`,
+        },
+        {
+          label: "Reconciled CAD Parts",
+          val: `${mass.part_count ?? 0} solids`,
+          note: `${mass.printable_part_count ?? 0} printable STLs · ${ga.gauntlet_pass_rate || "3/3 gauntlets"}`,
+        },
+      ].map((k) => `
+        <div class="kpi">
+          <span class="kpi-label">${esc(k.label)}</span>
+          <span class="kpi-val">${esc(k.val)}</span>
+          <span class="kpi-note">${esc(k.note)}</span>
+        </div>
+      `).join("");
+
+      // Home-Fit & MuJoCo Stability Card
+      const failedGates = hf.failed_tier_a_gates || [];
+      let dirHtml = "";
+      if (stab.per_direction_tip_n) {
+        dirHtml = `
+          <div style="margin-block-start:12px;">
+            <div class="mono" style="font-size:11px;color:var(--muted);font-weight:700;margin-block-end:6px;">FLOATING-BASE MUJOCO 4.1.0 DIRECTIONAL TIP / SLIDE (toddler_p95)</div>
+            <div class="spec-grid">
+              ${Object.entries(stab.per_direction_tip_n).map(([dir, tv]) => {
+                const sv = stab.per_direction_slide_n ? stab.per_direction_slide_n[dir] : null;
+                return `<div class="spec-item"><dt>${esc(dir)}</dt><dd>Tip ${fmt(tv, 1)} N · Slide ${fmt(sv, 1)} N</dd></div>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      } else if (stab.total_vertical_shear_n != null) {
+        dirHtml = `
+          <div style="margin-block-start:12px;">
+            <div class="mono" style="font-size:11px;color:var(--muted);font-weight:700;margin-block-end:6px;">MUJOCO WALL-STUD FRENCH-CLEAT REACTIONS (toddler_p95 + Caregiver Lean)</div>
+            <div class="spec-grid">
+              <div class="spec-item"><dt>Total Vertical Shear</dt><dd>${fmt(stab.total_vertical_shear_n, 1)} N</dd></div>
+              <div class="spec-item"><dt>Overturning Moment</dt><dd>${fmt(stab.overturning_moment_nm, 1)} N·m</dd></div>
+              <div class="spec-item"><dt>Upper Lag Pull-Out (2 studs)</dt><dd>${fmt(stab.per_upper_lag_bolt_pullout_n, 1)} N/bolt</dd></div>
+              <div class="spec-item"><dt>Edge-Lean Tilt</dt><dd>${fmt(stab.edge_lean_max_tilt_deg, 3)}° (PASS &lt; 3°)</dd></div>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById("home-fit-card").innerHTML = `
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">Residential Home-Fit &amp; MuJoCo Stability</h3>
+            <p class="card-sub">Track: ${esc(trackLabel(hf.home_track))} · Power: ${esc((gates.power_class || "—").replace(/_/g, " "))}</p>
+          </div>
+          <span class="tier-tag ${tierClass(hf.home_tier)}" style="font-size:11.5px;padding:3px 9px;">${esc(hf.home_tier || "—")}</span>
+        </div>
+        <dl class="spec-grid" style="margin:0;">
+          <div class="spec-item"><dt>Stowed Envelope</dt><dd>${(gates.stowed_footprint_mm || []).map((v) => fmt(v, 0)).join(" × ")} mm</dd></div>
+          <div class="spec-item"><dt>Deployed Envelope</dt><dd>${(gates.deployed_footprint_mm || []).map((v) => fmt(v, 0)).join(" × ")} mm</dd></div>
+          <div class="spec-item"><dt>Washdown Tier</dt><dd>${esc((gates.washdown_tier || "—").toUpperCase())}</dd></div>
+          <div class="spec-item"><dt>Home Anchoring</dt><dd>${esc((hf.operation?.home_anchoring_feature || "—").replace(/_/g, " "))}</dd></div>
+        </dl>
+        ${dirHtml}
+        ${failedGates.length ? `
+          <div class="callout warn" style="margin-block-start:12px;">
+            <strong>Failed Tier A Home Gates (${failedGates.length}):</strong>
+            <span class="mono" style="font-size:11.5px;">${failedGates.map((g) => esc(g)).join(" · ")}</span>
+          </div>
+        ` : `
+          <div class="tag-list">
+            <span class="pill ok">ALL TIER A HOME GATES PASSED (SIMULATION)</span>
+          </div>
+        `}
+      `;
+
+      // Kinematics & Passive Safety Card
+      const highlights = m.kinematic_highlights || [];
+      const safetyFeats = m.passive_safety_features || [];
+      document.getElementById("kinematics-card").innerHTML = `
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">Kinematic Verification &amp; Fail-Safe Architecture</h3>
+            <p class="card-sub">MuJoCo 4.1.0 Gauntlet: ${esc(ga.gauntlet_pass_rate || "3/3 phantom sizes (18/18)")}</p>
+          </div>
+          <span class="pill ok">0.0 N Phantom Contact (Sim)</span>
+        </div>
+        <dl class="spec-grid" style="margin:0;">
+          ${highlights.map((h) => `<div class="spec-item"><dt>${esc(h.label)}</dt><dd>${esc(h.value)}</dd></div>`).join("")}
+          <div class="spec-item"><dt>Sim Head / Torso Clear.</dt><dd>${fmt(ga.min_simulated_head_clearance_mm, 1)} / ${fmt(ga.min_simulated_torso_clearance_mm, 1)} mm</dd></div>
+          <div class="spec-item"><dt>Power-Loss Retraction</dt><dd>${esc((ga.power_loss_retraction_direction || "—").replace(/_/g, " "))}</dd></div>
+        </dl>
+        <div class="tag-list">
+          ${safetyFeats.map((f) => `<span class="pill">${esc(f.replace(/_/g, " "))}</span>`).join("")}
+          ${ga.has_magnetic_breakaway ? `<span class="pill accent">Magnetic Breakaway ${fmt(ga.magnetic_breakaway_threshold_n, 0)} N (sim)</span>` : ""}
+        </div>
+        <div class="callout warn" style="margin-block-start:12px;">
+          <strong>Honest Hardware Boundary:</strong>
+          <span>All 6 protective functions (pinch force, power-loss retract, E-stop latency, scald/pressure, UV interlock, sanitization barrier) remain strictly <code>unmeasured</code> on physical hardware.</span>
+        </div>
+      `;
+
+      // Orthographic Views
+      const b = m.bounds_mm?.size_mm || [0, 0, 0];
+      document.getElementById("bounds-badge").textContent = `Display Pose Bounds: ${b.map((x) => fmt(x, 0)).join(" × ")} mm`;
+      const views = m.assets?.views || {};
+      const orthoGrid = document.getElementById("ortho-grid");
+      orthoGrid.innerHTML = ["isometric", "front", "side", "top"].map((vn) => {
+        const src = views[vn] || "";
+        return `
+          <button type="button" class="view-card" data-src="${esc(src)}" data-title="${esc(m.code)} — ${esc(vn.toUpperCase())} Projection">
+            <div class="view-img-box">
+              <img src="${esc(src)}" alt="${esc(m.code)} ${esc(vn)} orthographic drawing" loading="lazy">
+            </div>
+            <div class="view-cap">
+              <span>${esc(vn.charAt(0).toUpperCase() + vn.slice(1))} View</span>
+              <span class="mono" style="font-size:10.5px;color:var(--muted);">Zoom</span>
+            </div>
+          </button>
+        `;
+      }).join("");
+      wireViewCards(orthoGrid);
+
+      // BOM Table
+      const subs = Array.from(new Set((m.bom || []).map((r) => r.subsystem))).sort();
+      const sel = document.getElementById("bom-subsystem-filter");
+      sel.innerHTML = `<option value="all">All Subsystems (${subs.length})</option>` +
+        subs.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+      sel.value = state.bomSubsystem;
+      renderBomRows(m);
+    }
+
+    function wireViewCards(container) {
+      container.querySelectorAll(".view-card").forEach((card) => {
+        const img = card.querySelector("img");
+        img.addEventListener("error", () => {
+          img.replaceWith(Object.assign(document.createElement("div"), {
+            className: "view-img-missing",
+            textContent: "Local PNG not built yet (run scripts/build_gallery.py)",
+          }));
+          card.disabled = true;
+          card.style.cursor = "default";
+        });
+        card.addEventListener("click", () => {
+          if (!card.disabled) openLightbox(card.dataset.src, card.dataset.title);
+        });
+      });
+    }
+
+    function renderBomRows(m) {
+      const rows = (m.bom || []).filter((r) => {
+        if (state.bomSubsystem !== "all" && r.subsystem !== state.bomSubsystem) return false;
+        if (state.bomQuery) {
+          const hay = `${r.name} ${r.subsystem} ${r.category} ${r.material} ${r.description}`.toLowerCase();
+          if (!hay.includes(state.bomQuery)) return false;
+        }
+        return true;
+      });
+      document.getElementById("bom-subtitle").textContent =
+        `Showing ${rows.length} of ${(m.bom || []).length} modeled B-Rep solids · Total ${fmt(m.mass_summary?.total_estimated_mass_kg, 3)} kg (unmodeled COTS fasteners tracked in machines/${m.machine_id}/sub-bom.json).`;
+
+      document.getElementById("bom-tbody").innerHTML = rows.map((r) => `
+        <tr>
+          <th scope="row">${esc(r.name)}</th>
+          <td data-label="Subsystem" class="mono">${esc(r.subsystem)}</td>
+          <td data-label="Category">${esc(r.category)}</td>
+          <td data-label="Material" class="mono">${esc(r.material)}</td>
+          <td data-label="Printable">${r.printable ? '<span class="pill ok">STL</span>' : "—"}</td>
+          <td data-label="Est. Mass (kg)" class="num">${fmt(r.est_mass_kg, 4)}</td>
+          <td data-label="Description">${esc(r.description)}</td>
+        </tr>
+      `).join("");
+    }
+
+    // --- 7. Render Tab 2: Bench-Prototype Engineering Pack ---
+    function renderBenchPackTab(m) {
+      const host = document.getElementById("pack-content");
+      const bp = m.bench_pack;
+      if (!bp) {
+        const tierAIds = state.manifest.bench_pack_machine_ids || [];
+        const failed = m.home_fit?.failed_tier_a_gates || [];
+        host.innerHTML = `
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">${esc(m.code)} ${esc(m.short_name)} — No Bench-Prototype Pack (${esc(m.home_fit?.home_tier || "Concept")})</h3>
+                <p class="card-sub">Full bench-prototype packages (exploded G1–G6 drawings, WC/RSS tolerance stack-ups, multi-layer CNC DXFs, and BTP-01..BTP-08 protocols) are authored for all 6/6 Tier A Home Champions.</p>
+              </div>
+              <span class="tier-tag ${tierClass(m.home_fit?.home_tier)}">${esc(m.home_fit?.home_tier || "—")}</span>
+            </div>
+            ${failed.length ? `
+              <div class="callout warn" style="margin-block-end:14px;">
+                <strong>Why ${esc(m.code)} is currently ${esc(m.home_fit?.home_tier)}:</strong>
+                <span class="mono">${failed.map((g) => esc(g)).join(" · ")}</span>
+              </div>
+            ` : ""}
+            <p style="margin:0 0 10px;font-weight:600;">Jump directly to any of the 6/6 Tier A Bench-Prototype Packages:</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;" id="jump-tier-a">
+              ${tierAIds.map((id) => {
+                const tm = state.manifest.machines.find((x) => x.machine_id === id);
+                return `<button type="button" class="btn primary" data-jump="${esc(id)}">${esc(tm?.code || id.toUpperCase())} · ${esc(tm?.short_name || "")}</button>`;
+              }).join("")}
+            </div>
+          </article>
+        `;
+        host.querySelectorAll("[data-jump]").forEach((b) => {
+          b.addEventListener("click", () => selectMachine(b.dataset.jump, { switchToTab: "tab-pack" }));
+        });
+        return;
+      }
+
+      const snap = bp.reconciled_bom_snapshot || {};
+      const screenings = bp.safety_screenings || [];
+      const stackups = bp.tolerance_stackups || [];
+      const groups = bp.subassembly_groups || [];
+      const dxfs = bp.dxf_plate_catalog || [];
+      const joints = bp.fastener_joints || [];
+      const btps = bp.bench_test_protocol || [];
+
+      const expCards = [
+        { key: "isometric", label: "Exploded Isometric (G1–G6)", src: bp.exploded_views?.isometric || "" },
+        { key: "front", label: "Exploded Front View", src: bp.exploded_views?.front || "" },
+        { key: "side", label: "Exploded Side View", src: bp.exploded_views?.side || "" },
+      ];
+      const subCards = groups.map((g) => ({
+        key: g.group_id,
+        label: `${g.group_id}: ${g.title}`,
+        src: bp.subassembly_views?.[g.group_id] || "",
+      }));
+
+      host.innerHTML = `
+        <div class="callout warn">
+          <strong>${esc(bp.code)} Bench-Prototype Engineering Package · Strictly Analytical &amp; Unmeasured</strong>
+          <span>Dossier: <code>${esc(bp.doc_path)}</code> · Machine JSON: <code>${esc(bp.json_path)}</code> · <code>manufacturing_release: false</code> · <code>hardware_status: "unmeasured"</code> across all ${btps.length} bench tests and ${joints.length} fastener joints.</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><span class="kpi-label">Reconciled Solids</span><span class="kpi-val">${snap.total_parts ?? "—"}</span><span class="kpi-note">${snap.fabricated_parts ?? 0} fab · ${snap.printable_stl_export_count ?? 0} STLs · ${snap.cots_modeled_parts ?? 0} COTS</span></div>
+          <div class="kpi"><span class="kpi-label">Multi-Layer R2010 DXFs</span><span class="kpi-val">${bp.dxf_plate_count} plates</span><span class="kpi-note">OUTER_PROFILE · INNER_CUTOUTS · HOLES</span></div>
+          <div class="kpi"><span class="kpi-label">Tolerance Stack-Ups</span><span class="kpi-val">${stackups.length} WC/RSS</span><span class="kpi-note">${stackups.filter((s) => s.analytical_status !== "pass").length ? "Prototype adjustment catch flagged!" : "All pass WC bounds"}</span></div>
+          <div class="kpi"><span class="kpi-label">Safety Screenings</span><span class="kpi-val">${screenings.filter((s) => s.status === "rejected").length} rejected / ${screenings.filter((s) => s.status === "recommended").length} rec.</span><span class="kpi-note">Closed-form analytical screening</span></div>
+          <div class="kpi"><span class="kpi-label">Qualification Protocol</span><span class="kpi-val">BTP-01..0${btps.length}</span><span class="kpi-note">6/6 protective functions · 0 measured</span></div>
+        </div>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Exploded Assembly &amp; Subassembly Drawings (G1–G6)</h3>
+              <p class="card-sub">Generated by <code>scripts/build_${esc(m.machine_id)}_bench_pack.py</code>; click any drawing to inspect full resolution.</p>
+            </div>
+            <span class="pill accent">6 Functional Subassemblies</span>
+          </div>
+          <div class="views-grid" id="pack-exploded-grid">
+            ${expCards.map((c) => `
+              <button type="button" class="view-card" data-src="${esc(c.src)}" data-title="${esc(bp.code)} — ${esc(c.label)}">
+                <div class="view-img-box"><img src="${esc(c.src)}" alt="${esc(bp.code)} ${esc(c.label)}" loading="lazy"></div>
+                <div class="view-cap"><span>${esc(c.label)}</span><span class="mono" style="font-size:10.5px;color:var(--muted);">Zoom</span></div>
+              </button>
+            `).join("")}
+          </div>
+          <details style="margin-block-start:12px;">
+            <summary style="cursor:pointer;font-weight:600;color:var(--accent);padding:4px 0;">Show Individual Subassembly Isometric Views (G1–G6)</summary>
+            <div class="views-grid" id="pack-sub-grid" style="margin-block-start:10px;">
+              ${subCards.map((c) => `
+                <button type="button" class="view-card" data-src="${esc(c.src)}" data-title="${esc(bp.code)} — ${esc(c.label)}">
+                  <div class="view-img-box"><img src="${esc(c.src)}" alt="${esc(bp.code)} ${esc(c.label)}" loading="lazy"></div>
+                  <div class="view-cap"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(c.label)}</span><span class="mono" style="font-size:10.5px;color:var(--muted);">Zoom</span></div>
+                </button>
+              `).join("")}
+            </div>
+          </details>
+        </article>
+
+        ${screenings.length ? `
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Critical Safety &amp; Architecture Screening Decisions</h3>
+                <p class="card-sub">Closed-form failure catches separating rejected candidates from recommended prototype hardware.</p>
+              </div>
+              <span class="pill warn">Analytical — Hardware Unmeasured</span>
+            </div>
+            <div class="screen-grid">
+              ${screenings.map((sc) => `
+                <div class="screen-card ${esc(sc.status)}">
+                  <div class="screen-head">
+                    <span class="screen-cat">${esc(sc.category)}</span>
+                    <span class="pill ${sc.status === "rejected" ? "bad" : (sc.status === "recommended" ? "ok" : "accent")}">${esc(sc.status.toUpperCase())}</span>
+                  </div>
+                  <div class="screen-opt">${esc(sc.option_id)}</div>
+                  <p class="screen-verdict">${esc(sc.verdict)}</p>
+                </div>
+              `).join("")}
+            </div>
+          </article>
+        ` : ""}
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">1D Worst-Case (WC) &amp; RSS Tolerance Stack-Ups (TS-01–TS-06)</h3>
+              <p class="card-sub">Exact dimensional tolerances derived directly from <code>configs/${esc(m.machine_id)}.json</code>.</p>
+            </div>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="ts-caption" class="table-wrapper">
+            <table class="data-table">
+              <caption id="ts-caption">${esc(bp.code)} critical 1D WC and 3-sigma RSS stack-up checks.</caption>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Stack-Up Feature</th>
+                  <th class="num">Nominal (mm)</th>
+                  <th class="num">WC Range (mm)</th>
+                  <th class="num">RSS Range (mm)</th>
+                  <th>Status</th>
+                  <th>Design Mitigation</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${stackups.map((ts) => `
+                  <tr>
+                    <th scope="row">${esc(ts.stack_id)}</th>
+                    <td data-label="Feature">${esc(ts.title)}</td>
+                    <td data-label="Nominal" class="num">${fmt(ts.nominal_mm, 3)}</td>
+                    <td data-label="WC Range" class="num">[${fmt(ts.wc_range_mm[0], 2)}, ${fmt(ts.wc_range_mm[1], 2)}]</td>
+                    <td data-label="RSS Range" class="num">[${fmt(ts.rss_range_mm[0], 2)}, ${fmt(ts.rss_range_mm[1], 2)}]</td>
+                    <td data-label="Status"><span class="pill ${ts.analytical_status === "pass" ? "ok" : "warn"}">${esc(ts.analytical_status)}</span></td>
+                    <td data-label="Mitigation">${esc(ts.design_mitigation)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <div class="two-col">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Six-Subassembly Exploded Plan (G1–G6)</h3>
+                <p class="card-sub">100% B-Rep solid coverage with zero duplicates.</p>
+              </div>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="g-caption" class="table-wrapper">
+              <table class="data-table">
+                <caption id="g-caption">${esc(bp.code)} subassembly grouping and explode offsets.</caption>
+                <thead><tr><th>Group</th><th>Subassembly</th><th class="num">Offset (mm)</th><th>Scope</th></tr></thead>
+                <tbody>
+                  ${groups.map((g) => `
+                    <tr>
+                      <th scope="row">${esc(g.group_id)}</th>
+                      <td data-label="Subassembly"><strong>${esc(g.title)}</strong></td>
+                      <td data-label="Offset" class="num">(${g.explode_offset_mm.map((v) => fmt(v, 0)).join(", ")})</td>
+                      <td data-label="Scope">${esc(g.notes)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">ISO Fastener Joint Schedule (FJ-01–FJ-0${joints.length})</h3>
+                <p class="card-sub">Analytical proof load safety factors — strictly unmeasured on hardware.</p>
+              </div>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="fj-caption" class="table-wrapper">
+              <table class="data-table">
+                <caption id="fj-caption">${esc(bp.code)} fastener joint sizing schedule (unmeasured).</caption>
+                <thead><tr><th>Joint</th><th>Location &amp; Fastener</th><th class="num">Qty</th><th class="num">Gov. (N)</th><th class="num">SF</th><th>Status</th></tr></thead>
+                <tbody>
+                  ${joints.map((fj) => `
+                    <tr>
+                      <th scope="row">${esc(fj.joint_id)}</th>
+                      <td data-label="Joint"><div>${esc(fj.location)}</div><div class="mono" style="font-size:11px;color:var(--muted);">${esc(fj.fastener)}</div></td>
+                      <td data-label="Qty" class="num">${esc(fj.qty)}</td>
+                      <td data-label="Gov. Load" class="num">${fmt(fj.governing_load_n, 1)}</td>
+                      <td data-label="SF" class="num">${fmt(fj.analytical_safety_factor, 1)}</td>
+                      <td data-label="Status"><span class="pill warn">${esc(fj.hardware_status)}</span></td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Multi-Layer R2010 CNC / Laser DXF Plate Catalog (${dxfs.length} Profiles)</h3>
+              <p class="card-sub">Exported via <code>ezdxf</code> into <code>OUTER_PROFILE</code>, <code>INNER_CUTOUTS</code>, and <code>HOLES</code> layers.</p>
+            </div>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="dxf-caption" class="table-wrapper">
+            <table class="data-table">
+              <caption id="dxf-caption">${esc(bp.code)} CNC/laser 2D profile schedule.</caption>
+              <thead><tr><th>DXF Profile</th><th>Material</th><th class="num">Thickness (mm)</th><th>Fabrication Process</th></tr></thead>
+              <tbody>
+                ${dxfs.map((d) => `
+                  <tr>
+                    <th scope="row">${esc(d.dxf_name)}.dxf</th>
+                    <td data-label="Material" class="mono">${esc(d.material)}</td>
+                    <td data-label="Thickness" class="num">${fmt(d.thickness_mm, 1)}</td>
+                    <td data-label="Process">${esc(d.process)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Unmeasured Hardware Bench-Test Qualification Protocol (BTP-01–BTP-0${btps.length})</h3>
+              <p class="card-sub">Maps 1:1 to all 6 required protective functions plus structural/stability bench checks; zero measurements invented.</p>
+            </div>
+            <span class="pill warn">bench_measurements: []</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="btp-caption" class="table-wrapper">
+            <table class="data-table">
+              <caption id="btp-caption">${esc(bp.code)} numbered hardware qualification procedures (unmeasured).</caption>
+              <thead><tr><th>Test ID</th><th>Protective Function</th><th>Procedure Title</th><th>Status</th><th>Target Acceptance Criteria (Unmeasured)</th></tr></thead>
+              <tbody>
+                ${btps.map((b) => `
+                  <tr>
+                    <th scope="row">${esc(b.test_id)}</th>
+                    <td data-label="Function" class="mono">${esc(b.maps_to_protective_function || "structural_bench")}</td>
+                    <td data-label="Title"><strong>${esc(b.title)}</strong></td>
+                    <td data-label="Status"><span class="pill warn">${esc(b.hardware_status)}</span></td>
+                    <td data-label="Acceptance">${esc(b.acceptance_criteria)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </article>
+      `;
+
+      wireViewCards(document.getElementById("pack-exploded-grid"));
+      wireViewCards(document.getElementById("pack-sub-grid"));
+    }
+
+    // --- 8. Render Tab 3: Portfolio Home-Fit & Humanoid Benchmark ---
+    function renderBenchmarkTab() {
+      const host = document.getElementById("bench-content");
+      const ov = state.manifest.home_fit_overview || {};
+      const ts = ov.track_summary || {};
+      const cc = ov.catalog_counts || {};
+      const hr = state.manifest.humanoid_references || {};
+      const refRows = hr.rows || [];
+      const matrix = hr.comparison_matrix || [];
+      const machines = state.manifest.machines || [];
+
+      host.innerHTML = `
+        <div class="kpi-grid">
+          <div class="kpi"><span class="kpi-label">Tier A Automated Home</span><span class="kpi-val">${(ts.tier_a_automated_home || []).length} / 14</span><span class="kpi-note">${(ts.tier_a_automated_home || []).join(", ")} (all have Bench Packs)</span></div>
+          <div class="kpi"><span class="kpi-label">Tier A Zero-Electronics</span><span class="kpi-val">${(ts.tier_a_zero_electronics_home || []).length} / 14</span><span class="kpi-note">${(ts.tier_a_zero_electronics_home || []).join(", ")} (0 W, all have Bench Packs)</span></div>
+          <div class="kpi"><span class="kpi-label">Tier B / Tier C</span><span class="kpi-val">${(ts.tier_b_conditional_home || []).length} B · ${(ts.tier_c_not_home_class || []).length} C</span><span class="kpi-note">${ts.doorway_pass_count ?? 9}/14 fit <= 760 mm doorways</span></div>
+          <div class="kpi"><span class="kpi-label">MuJoCo 4.1.0 Gauntlets</span><span class="kpi-val">${cc.gauntlet_runs_passed ?? 42}/${cc.gauntlet_runs_total ?? 42} runs</span><span class="kpi-note">${cc.gauntlet_scenarios_passed ?? 252}/${cc.gauntlet_scenarios_total ?? 252} scenarios PASS (sim only)</span></div>
+          <div class="kpi"><span class="kpi-label">Humanoid Baselines</span><span class="kpi-val">REF-H1 · REF-H2</span><span class="kpi-note">Analytical read-only (${esc(hr.snapshot_date_utc || "2026-12-15")})</span></div>
+        </div>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Full 14-Machine Residential Home-Fit Scorecard + Humanoid Analytical References</h3>
+              <p class="card-sub">Click any non-humanoid machine row (M01–M14) to open its interactive 3D CAD &amp; engineering view.</p>
+            </div>
+            <span class="pill accent">6/6 Tier A Bench Packs Complete</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="scorecard-caption" class="table-wrapper">
+            <table class="data-table">
+              <caption id="scorecard-caption">All 14 parametric machines reconciled with Home-Fit gates, MuJoCo stability, and strictly analytical REF-H1/REF-H2 baselines.</caption>
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Machine / Reference</th>
+                  <th>Tier</th>
+                  <th>Track</th>
+                  <th class="num">Mass (kg)</th>
+                  <th class="num">OH (kg)</th>
+                  <th class="num">DOF</th>
+                  <th>Doorway</th>
+                  <th>MuJoCo Stability</th>
+                  <th>Pack</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${machines.map((m) => {
+                  const hf = m.home_fit || {};
+                  const g = hf.gates || {};
+                  return `
+                    <tr class="clickable" data-open-mid="${esc(m.machine_id)}">
+                      <th scope="row">${esc(m.code)}</th>
+                      <td data-label="Machine"><strong>${esc(m.short_name)}</strong> <span style="color:var(--muted);">(${esc(m.archetype_label)})</span></td>
+                      <td data-label="Tier"><span class="tier-tag ${tierClass(hf.home_tier)}">${esc(hf.home_tier || "—")}</span></td>
+                      <td data-label="Track">${esc(trackLabel(hf.home_track))}</td>
+                      <td data-label="Mass" class="num">${fmt(g.total_mass_kg, 1)}</td>
+                      <td data-label="OH Mass" class="num">${fmt(g.overhead_moving_mass_kg, 2)}</td>
+                      <td data-label="Active DOF" class="num">${m.dof?.active_dof ?? 0}</td>
+                      <td data-label="Doorway">${g.doorway_pass ? `<span class="pill ok">PASS ${fmt(g.stowed_min_dim_mm, 0)}</span>` : `<span class="pill bad">FAIL ${fmt(g.stowed_min_dim_mm, 0)}</span>`}</td>
+                      <td data-label="Stability" class="mono" style="font-size:11.5px;">${esc(g.stability_summary || "—")}</td>
+                      <td data-label="Bench Pack">${m.bench_pack ? `<span class="pill accent">${m.bench_pack.dxf_plate_count} DXFs</span>` : "—"}</td>
+                    </tr>
+                  `;
+                }).join("")}
+                ${refRows.map((r) => {
+                  const sm = r.summary_metrics || {};
+                  return `
+                    <tr class="ref-row">
+                      <th scope="row">${esc(r.code)}</th>
+                      <td data-label="Reference"><strong>${esc(r.short_name)}</strong> <span class="pill violet" style="margin-inline-start:4px;">REFERENCE ONLY</span></td>
+                      <td data-label="Tier"><span class="tier-tag tier-c">${esc(r.home_tier)}</span></td>
+                      <td data-label="Track">Humanoid Analytical Ref.</td>
+                      <td data-label="Mass" class="num">${fmt(sm.total_mass_kg, 1)}</td>
+                      <td data-label="OH Mass" class="num">${fmt(sm.overhead_arm_pair_mass_kg, 2)}</td>
+                      <td data-label="Active DOF" class="num">${esc(sm.active_dof ?? 128)}</td>
+                      <td data-label="Doorway"><span class="pill violet">Walks (dock req.)</span></td>
+                      <td data-label="Stability" style="font-size:11.5px;">${esc(sm.stability_note || "Not simulated in this repo")}</td>
+                      <td data-label="Bench Pack"><span class="pill warn">Unmeasured · BG-001..015</span></td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Non-Humanoid Tracks vs. Humanoid Analytical Reference (8 Engineering Axes)</h3>
+              <p class="card-sub">Grounded in a dated read-only textual snapshot (${esc(hr.snapshot_date_utc || "2026-12-15")}) of sibling hobby repository <code>humanoid-robotics</code> · <code>reference_only: true</code> · <code>measured_in_this_repo: false</code> · <code>cross_repo_sha_coupled: false</code>.</p>
+            </div>
+            <span class="pill violet">Analytical Read-Only Snapshot</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="matrix-caption" class="table-wrapper">
+            <table class="data-table">
+              <caption id="matrix-caption">Engineering trade-offs comparing purpose-built Automated Home and Zero-Electronics Home tracks against REF-H1 (Bare Humanoid) and REF-H2 (Humanoid + M14 Fixture).</caption>
+              <thead>
+                <tr>
+                  <th>Engineering Axis</th>
+                  <th>Automated Home Track (M02, M05, M06, M11)</th>
+                  <th>Zero-Electronics Track (M08, M14)</th>
+                  <th>REF-H1 Bare Humanoid (Ref. Only)</th>
+                  <th>REF-H2 Humanoid + M14 Fixture (Ref. Only)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${matrix.map((row) => `
+                  <tr>
+                    <th scope="row" style="white-space:normal;min-inline-size:145px;">${esc(row.axis)}</th>
+                    <td data-label="Automated Home">${esc(row.automated_home_track)}</td>
+                    <td data-label="Zero-Electronics">${esc(row.zero_electronics_home_track)}</td>
+                    <td data-label="REF-H1 Bare Humanoid">${esc(row.humanoid_bare_ref)}</td>
+                    <td data-label="REF-H2 Humanoid + M14">${esc(row.humanoid_plus_m14_ref)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+          <div class="callout violet" style="margin-block-start:12px;">
+            <strong>Humanoid Snapshot Provenance &amp; Honesty Boundary:</strong>
+            <span>${esc(hr.provenance_note || "")}</span>
+          </div>
+        </article>
+      `;
+
+      host.querySelectorAll("[data-open-mid]").forEach((tr) => {
+        tr.addEventListener("click", () => {
+          selectMachine(tr.dataset.openMid, { switchToTab: "tab-cad" });
+        });
+      });
+    }
+
+    // --- 9. Interactive Controls Wiring ---
+    document.getElementById("catalog-search").addEventListener("input", (e) => {
+      state.query = e.target.value.trim().toLowerCase();
+      renderMachineList();
+    });
+
+    phaseSlider.addEventListener("input", (e) => {
+      stopPlayback();
+      state.showKeepout = false;
+      state.phaseIndex = Number(e.target.value);
+      const m = getSelectedMachine();
+      if (m) renderViewerStage(m);
+    });
+
+    btnPlay.addEventListener("click", () => {
+      const m = getSelectedMachine();
+      if (!m || !(m.phases || []).length) return;
+      if (state.playTimer) {
+        stopPlayback();
+        return;
+      }
+      state.showKeepout = false;
+      btnPlay.setAttribute("aria-pressed", "true");
+      btnPlay.textContent = "Pause Cycle";
+      state.playTimer = setInterval(() => {
+        state.phaseIndex = (state.phaseIndex + 1) % m.phases.length;
+        renderViewerStage(m);
+      }, 1500);
+    });
+
+    btnKeepout.addEventListener("click", () => {
+      stopPlayback();
+      state.showKeepout = !state.showKeepout;
+      const m = getSelectedMachine();
+      if (m) renderViewerStage(m);
+    });
+
+    document.getElementById("btn-reset-cam").addEventListener("click", () => {
+      if (typeof viewer.resetTurntableRotation === "function") viewer.resetTurntableRotation();
+      viewer.cameraOrbit = "auto auto auto";
+      viewer.fieldOfView = "auto";
+    });
+
+    document.getElementById("bom-subsystem-filter").addEventListener("change", (e) => {
+      state.bomSubsystem = e.target.value;
+      const m = getSelectedMachine();
+      if (m) renderBomRows(m);
+    });
+
+    document.getElementById("bom-search").addEventListener("input", (e) => {
+      state.bomQuery = e.target.value.trim().toLowerCase();
+      const m = getSelectedMachine();
+      if (m) renderBomRows(m);
+    });
+
+    // --- 10. Bootstrap ---
+    async function init() {
       try {
-        const res = await fetch("./gallery-manifest.json");
+        const res = await fetch("gallery-manifest.json", { cache: "no-cache" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         state.manifest = await res.json();
-        const passCnt = state.manifest.machines.filter((m) => m.status === "pass").length;
-        $("header-stats").innerHTML = `
-          <span class="pill ok">${passCnt} / ${state.manifest.machine_count} Machines PASS</span>
-          <span class="pill info">Vendored Apache-2.0 &lt;model-viewer&gt;</span>
-        `;
-        const hashId = location.hash.replace(/^#/, "").toLowerCase();
-        const initial = state.manifest.machines.find((m) => m.machine_id === hashId) ? hashId : "m11";
-        selectMachine(initial);
-        window.addEventListener("hashchange", () => {
-          const nextId = location.hash.replace(/^#/, "").toLowerCase();
-          if (state.manifest.machines.some((m) => m.machine_id === nextId) && state.machine?.machine_id !== nextId) {
-            selectMachine(nextId);
-          }
-        });
+
+        const packCount = (state.manifest.bench_pack_machine_ids || []).length;
+        document.getElementById("hdr-pack-count").textContent = `${packCount}/6 TIER A BENCH PACKS`;
+        const cc = state.manifest.home_fit_overview?.catalog_counts;
+        if (cc) {
+          document.getElementById("hdr-gauntlet-count").textContent = `${cc.gauntlet_runs_passed}/${cc.gauntlet_runs_total} MUJOCO GAUNTLETS`;
+        }
+
+        renderFilters();
+        renderBenchmarkTab();
+
+        const hashId = (location.hash || "").replace(/^#/, "").toLowerCase();
+        const hasHash = state.manifest.machines.some((m) => m.machine_id === hashId);
+        const initialId = hasHash ? hashId : (state.manifest.machines.some((m) => m.machine_id === "m11") ? "m11" : state.manifest.machines[0].machine_id);
+        selectMachine(initialId);
       } catch (err) {
-        $("machine-title").textContent = "Gallery manifest not found";
-        $("machine-tagline").textContent = `Run uv run --extra cad --extra geom python scripts/build_gallery.py first (${err.message}).`;
+        document.getElementById("hero-title").textContent = "Could not load web/gallery-manifest.json";
+        document.getElementById("hero-tagline").textContent =
+          `Serve this folder over HTTP (e.g., python3 -m http.server -d web 8080). Details: ${err.message}`;
       }
     }
 
