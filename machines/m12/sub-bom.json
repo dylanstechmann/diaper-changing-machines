@@ -15,12 +15,12 @@
     "ordinary_task_benchmarks_accepted_as_proof": false
   },
   "cad_bom_totals": {
-    "part_count": 86,
+    "part_count": 92,
     "printable_part_count": 19,
-    "cots_modeled_part_count": 24,
+    "cots_modeled_part_count": 30,
     "fabricated_part_count": 29,
     "soft_consumable_part_count": 14,
-    "total_estimated_mass_kg": 49.691
+    "total_estimated_mass_kg": 49.648
   },
   "groups": {
     "fabricated_structural": {
@@ -70,7 +70,7 @@
           "moving": false,
           "printable": false,
           "est_mass_kg": 8.1248,
-          "description": "Ribbed lightweight changing deck pan (840x460 mm nominal pad envelope)"
+          "description": "Ribbed lightweight changing deck pan (840x460 mm nominal pad envelope, aluminum_6061)"
         },
         {
           "name": "beam_bottom_cross_left",
@@ -468,9 +468,63 @@
       ]
     },
     "cots_hardware_and_drive": {
-      "part_count": 24,
-      "est_mass_kg": 8.434,
+      "part_count": 30,
+      "est_mass_kg": 8.391,
       "parts": [
+        {
+          "name": "transport_wheel_bracket_left",
+          "subsystem": "chassis",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0814,
+          "description": "Lower rear tilt-and-roll nursery transport wheel mounting plate (left)"
+        },
+        {
+          "name": "transport_wheel_bracket_right",
+          "subsystem": "chassis",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0814,
+          "description": "Lower rear tilt-and-roll nursery transport wheel mounting plate (right)"
+        },
+        {
+          "name": "transport_wheel_left",
+          "subsystem": "chassis",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.023,
+          "description": "Recessed rear tilt-and-roll nursery transport wheel (left, 2.5 mm floor clearance at rest)"
+        },
+        {
+          "name": "transport_wheel_right",
+          "subsystem": "chassis",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.023,
+          "description": "Recessed rear tilt-and-roll nursery transport wheel (right, 2.5 mm floor clearance at rest)"
+        },
+        {
+          "name": "wall_antitip_bracket_left",
+          "subsystem": "chassis",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1356,
+          "description": "Rear ASTM-F2057-style home nursery wall anti-tip tether bracket (left)"
+        },
+        {
+          "name": "wall_antitip_bracket_right",
+          "subsystem": "chassis",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1356,
+          "description": "Rear ASTM-F2057-style home nursery wall anti-tip tether bracket (right)"
+        },
         {
           "name": "m12_mag_follower_spring",
           "subsystem": "diaper_magazine_and_cradle",
@@ -564,20 +618,20 @@
         {
           "name": "parallel_base_torque_shaft_left",
           "subsystem": "parallel_frame",
-          "material": "steel",
+          "material": "aluminum_6061",
           "moving": true,
           "printable": false,
-          "est_mass_kg": 0.3237,
-          "description": "12 mm vertical drive shaft coupling base motor to 5-bar proximal arm (left)"
+          "est_mass_kg": 0.0619,
+          "description": "Hollow 12x8 mm 6061-T6 vertical torque tube coupling base motor to 5-bar proximal arm (left)"
         },
         {
           "name": "parallel_base_torque_shaft_right",
           "subsystem": "parallel_frame",
-          "material": "steel",
+          "material": "aluminum_6061",
           "moving": true,
           "printable": false,
-          "est_mass_kg": 0.3237,
-          "description": "12 mm vertical drive shaft coupling base motor to 5-bar proximal arm (right)"
+          "est_mass_kg": 0.0619,
+          "description": "Hollow 12x8 mm 6061-T6 vertical torque tube coupling base motor to 5-bar proximal arm (right)"
         },
         {
           "name": "parallel_shoulder_bearing_housing_left",
@@ -847,12 +901,17 @@
       "item": "Silicone tubing + barbed quick-disconnect manifold fittings",
       "qty_est": 3,
       "cad_modeled": false
+    },
+    {
+      "item": "5/16 in x 3 in rear wall anti-tip stud lag bolts + M8 tilt-wheel shoulder axles",
+      "qty_est": 4,
+      "cad_modeled": false
     }
   ],
   "assembly_sequence": [
-    "1. Assemble chassis frame, hollow rear actuator/blower pedestal, and pocketed structural bed deck.",
+    "1. Assemble chassis frame, ASTM-F2057 rear wall anti-tip brackets, recessed tilt-and-roll nursery wheels, hollow rear actuator/blower pedestal, and pocketed structural bed deck.",
     "2. Mount low-pressure blower scroll, mechanical <=5 kPa pressure-relief valve body, and 3-chamber Shore-30A silicone hip-lift bladders.",
-    "3. Install rear base-mounted NEMA shoulder motor brackets, flanged shaft couplers, and DXF 5-bar parallel links with clevis pins.",
+    "3. Install rear base-mounted NEMA-23 shoulder motors, hollow 12x8 mm 6061-T6 vertical torque tubes, flanged bearing housings, and DXF 5-bar parallel links with clevis pins.",
     "4. Attach ultra-light (<150 g B-Rep) foam-shrouded 8 N magnetic breakaway head, wipe-web cassette, and sealed under-bed waste bin."
   ],
   "serviceability_notes": "All motors sit behind the rear structural wall; silicone bladder pad wipes clean seamlessly and vents passively on power cut."

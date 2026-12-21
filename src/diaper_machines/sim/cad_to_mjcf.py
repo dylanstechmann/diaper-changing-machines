@@ -71,7 +71,7 @@ from diaper_machines.core.registry import get_builder, list_machine_ids
 
 SEAM_OVERLAP_M = 0.0015  # 1.5 mm overlap between adjacent decomposed convex slabs
 MAX_HULL_VERTICES = 64
-_STALE_REV_GRACE_S = 45.0
+_STALE_REV_GRACE_S = 180.0  # Keep immutable rev snapshots across saturated multi-process CI reads
 
 _ASSET_DIR_LOCKS_GUARD = threading.Lock()
 _ASSET_DIR_LOCKS: dict[Path, threading.Lock] = {}
@@ -1553,7 +1553,7 @@ def _build_kinematic_plan(machine_id: str, params: BaseMachineParams, builder: A
                 return "parallel_z_compliance"
             if pt.subsystem == "ultra_light_head":
                 return "ultralight_breakaway_head"
-            if pt.subsystem == "parallel_frame" and pt.moving:
+            if pt.subsystem == "parallel_frame" and pt.moving and not pt.name.startswith("parallel_base_torque_shaft_"):
                 return "parallel_frame_carriage"
             return root_name
 

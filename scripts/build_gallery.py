@@ -100,7 +100,7 @@ MACHINE_METADATA: dict[str, dict[str, str]] = {
         "archetype": "clean-sheet-non-humanoid",
         "archetype_label": "Soft-Pneumatic + 5-Bar",
         "short_name": "Pneumatic Parallel Frame",
-        "tagline": "Low-pressure (< 5 kPa relief) silicone hip-lift bladders paired with base-mounted 5-bar parallel linkage driving a < 150 g ultra-light head.",
+        "tagline": "Low-pressure (< 5 kPa relief) silicone hip-lift bladders paired with rear hollow 6061-T6 torque tubes driving a base-mounted 5-bar parallel linkage and 73 g breakaway head.",
     },
     "m13": {
         "archetype": "clean-sheet-non-humanoid",
@@ -248,6 +248,41 @@ def _export_glb(graph: Any, out_path: Path, *, include_keepout: bool, tolerance:
         tolerance=tolerance,
         angularTolerance=0.2,
     )
+
+
+def _export_exploded_glb(
+    mid: str,
+    builder: Any,
+    params: Any,
+    m_dir: Path,
+    *,
+    tolerance: float,
+) -> Path | None:
+    """Export an interactive G1–G6 exploded 3D GLB for every Tier A bench-pack machine."""
+    from diaper_machines.core import exploded as exp_mod
+    from diaper_machines.core.params import MachinePose
+
+    spec_map: dict[str, tuple[str, int]] = {
+        "m02": ("build_exploded_m02_graph", 2),
+        "m05": ("build_exploded_m05_graph", 2),
+        "m06": ("build_exploded_m06_graph", 3),
+        "m08": ("build_exploded_m08_graph", 0),
+        "m11": ("build_exploded_m11_graph", 0),
+        "m12": ("build_exploded_m12_graph", 0),
+        "m14": ("build_exploded_m14_graph", 0),
+    }
+    if mid not in spec_map:
+        return None
+    fn_name, phase_idx = spec_map[mid]
+    explode_fn = getattr(exp_mod, fn_name)
+    phases = builder.motion_cycle(params)
+    ph = phases[min(phase_idx, len(phases) - 1)]
+    base_pose = MachinePose(phase=ph.name, t=0.0, dof_values=dict(ph.start_pose))
+    base_graph = builder.build_assembly(params, base_pose)
+    exploded_graph = explode_fn(base_graph, scale=1.0)
+    out_path = m_dir / "exploded.glb"
+    _export_glb(exploded_graph, out_path, include_keepout=False, tolerance=tolerance)
+    return out_path
 
 
 def _bom_rows(graph: Any, hw: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
@@ -419,7 +454,7 @@ def _load_bench_pack_summary(root: Path, mid: str, out_dir: Path) -> dict[str, A
 
 
 def enrich_gallery_manifest(root: Path, out_dir: Path, manifest: dict[str, Any]) -> dict[str, Any]:
-    """Attach Home-Fit tiers, MuJoCo stability, 6 Tier A bench packs, and REF-H1/REF-H2 references."""
+    """Attach Home-Fit tiers, MuJoCo stability, all 7 Tier A bench packs, exploded GLB paths, and REF-H1/REF-H2 references."""
     hf_path = root / "machines" / "home-fit-summary.json"
     bm_path = root / "machines" / "benchmark-summary.json"
     hf = loads_strict_json(hf_path.read_text(encoding="utf-8"), source="machines/home-fit-summary.json")
@@ -456,6 +491,9 @@ def enrich_gallery_manifest(root: Path, out_dir: Path, manifest: dict[str, Any])
         entry["bench_pack"] = bp
         if bp is not None:
             bench_pack_ids.append(mid)
+            entry.setdefault("assets", {})["exploded_glb"] = f"assets/{mid}/exploded.glb"
+        elif "assets" in entry and "exploded_glb" in entry["assets"]:
+            del entry["assets"]["exploded_glb"]
 
     merged_ref_rows: list[dict[str, Any]] = []
     for ref_id in ("bare_humanoid", "humanoid_plus_m14_fixture"):
@@ -633,6 +671,8 @@ def build_gallery(
         keepout_glb = m_dir / "keepout.glb"
         _export_glb(keepout_graph, keepout_glb, include_keepout=True, tolerance=tolerance)
 
+        exploded_glb = _export_exploded_glb(mid, builder, params, m_dir, tolerance=tolerance)
+
         bom_rows, bom_summary = _bom_rows(nom_graph, hw)
         meta = MACHINE_METADATA.get(
             mid,
@@ -691,6 +731,7 @@ def build_gallery(
                 "assets": {
                     "default_glb": phase_records[default_phase_idx]["glb"],
                     "keepout_glb": keepout_glb.relative_to(out_dir).as_posix(),
+                    **({"exploded_glb": exploded_glb.relative_to(out_dir).as_posix()} if exploded_glb is not None else {}),
                     "keepout_phase_label": keepout_label,
                     "keepout_dof_values": keepout_dofs,
                     "views": views_rel,

@@ -1,9 +1,9 @@
 """Exploded subassembly CAD drawings and fail-closed bench-prototype fabrication pack exporter.
 
-Supports all six Tier A home bench-prototype packages (``M11`` Under-Bed Shuttle,
-``M14`` Zero-Electronics Cradle, ``M05`` WallMount FoldAway, ``M02`` Portable
-ChangePod, ``M08`` Zero-Electronics Mechanical Table, and ``M06`` Portable
-Carry-On TravelSuitcase):
+Supports all seven Tier A home bench-prototype packages (``M11`` Under-Bed Shuttle,
+``M12`` Soft-Pneumatic + 5-Bar Parallel, ``M14`` Zero-Electronics Cradle, ``M05``
+WallMount FoldAway, ``M02`` Portable ChangePod, ``M08`` Zero-Electronics Mechanical
+Table, and ``M06`` Portable Carry-On TravelSuitcase):
 - Partitions each machine's ``AssemblyGraph`` cleanly into 6 canonical functional
   subassemblies (``G1``..``G6``) with 100% part coverage and zero duplicates.
 - Renders exploded isometric/front/side and per-subassembly orthographic SVG+PNG drawings.
@@ -34,6 +34,7 @@ from diaper_machines.bench_pack_m02 import M02_SUBASSEMBLY_GROUPS, build_m02_ben
 from diaper_machines.bench_pack_m05 import M05_SUBASSEMBLY_GROUPS, build_m05_bench_pack
 from diaper_machines.bench_pack_m06 import M06_SUBASSEMBLY_GROUPS, build_m06_bench_pack
 from diaper_machines.bench_pack_m08 import M08_SUBASSEMBLY_GROUPS, build_m08_bench_pack
+from diaper_machines.bench_pack_m12 import M12_SUBASSEMBLY_GROUPS, build_m12_bench_pack
 from diaper_machines.bench_pack_m14 import M14_SUBASSEMBLY_GROUPS, build_m14_bench_pack
 from diaper_machines.core.collisions import aabb_of_shape
 from diaper_machines.core.exports import (
@@ -174,6 +175,24 @@ def classify_m06_part_group(part: PartNode) -> str:
     if sub == "assist_arm":
         return "G6"
     raise ValueError(f"Unclassified M06 part {name!r} (subsystem={sub!r})")
+
+
+def classify_m12_part_group(part: PartNode) -> str:
+    """Assign every M12 PartNode deterministically to exactly one subassembly group G1..G6."""
+    sub = part.subsystem
+    if sub == "chassis":
+        return "G1"
+    if sub == "bed_and_bolsters":
+        return "G2"
+    if sub == "pneumatic_bladders":
+        return "G3"
+    if sub in ("diaper_magazine_and_cradle", "peel_and_waste_bagger"):
+        return "G4"
+    if sub in ("parallel_drive_base", "parallel_frame"):
+        return "G5"
+    if sub in ("passive_safety", "ultra_light_head"):
+        return "G6"
+    raise ValueError(f"Unclassified M12 part {part.name!r} (subsystem={sub!r})")
 
 
 def _partition_subassemblies(
@@ -320,6 +339,16 @@ def partition_m06_subassemblies(graph: AssemblyGraph) -> dict[str, list[PartNode
 def build_exploded_m06_graph(graph: AssemblyGraph, *, scale: float = 1.0) -> AssemblyGraph:
     """Return a non-mutated exploded M06 AssemblyGraph separating G1..G6 and fanning outriggers & wings."""
     return _build_exploded_graph(graph, M06_SUBASSEMBLY_GROUPS, classify_m06_part_group, scale=scale)
+
+
+def partition_m12_subassemblies(graph: AssemblyGraph) -> dict[str, list[PartNode]]:
+    """Partition all M12 parts across G1..G6 and assert 100% coverage with zero duplicates."""
+    return _partition_subassemblies(graph, M12_SUBASSEMBLY_GROUPS, classify_m12_part_group, "M12")
+
+
+def build_exploded_m12_graph(graph: AssemblyGraph, *, scale: float = 1.0) -> AssemblyGraph:
+    """Return a non-mutated exploded M12 AssemblyGraph separating G1..G6 cleanly across X, Y, and Z."""
+    return _build_exploded_graph(graph, M12_SUBASSEMBLY_GROUPS, classify_m12_part_group, scale=scale)
 
 
 def _sha256_file(path: Path) -> str:
@@ -753,4 +782,29 @@ def export_m06_fabrication_pack(
             t=0.0,
             dof_values=dict(phases[3].start_pose),
         ),
+    )
+
+
+def export_m12_fabrication_pack(
+    *,
+    root: Path | None = None,
+    out_dir: Path | None = None,
+    diaper_mode: str = "standard_tabbed",
+    run_slicer_audit: bool = True,
+    render_subassembly_views: bool = True,
+) -> dict[str, Any]:
+    """Generate the complete fail-closed M12 Soft-Pneumatic + 5-Bar bench-prototype fabrication & drawing pack."""
+    return _export_bench_fabrication_pack(
+        machine_id="m12",
+        code="M12",
+        title_label="M12 Soft-Pneumatic + 5-Bar Parallel",
+        subtitle_extra="<=4.5 kPa | 73 g | 0.57 kg OH",
+        groups_spec=M12_SUBASSEMBLY_GROUPS,
+        classifier=classify_m12_part_group,
+        bench_pack_builder=build_m12_bench_pack,
+        root=root,
+        out_dir=out_dir,
+        diaper_mode=diaper_mode,
+        run_slicer_audit=run_slicer_audit,
+        render_subassembly_views=render_subassembly_views,
     )

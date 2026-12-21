@@ -111,7 +111,14 @@ class StdlibHomeFitAndHumanoidReferenceTests(unittest.TestCase):
         self.assertLessEqual(by_id["m06"]["gates"]["total_mass_kg"], 15.0)
         self.assertTrue(by_id["m06"]["gates"]["doorway_pass"])
 
-        # 6. Commercial machines stay Tier C / not_home_class
+        # 6. M12 hollow 6061-T6 rear torque tubes + rear wall anti-tip brackets + tilt wheels promote M12 to Tier A (7th Tier A champion)
+        self.assertEqual(by_id["m12"]["home_tier"], "Tier A")
+        self.assertEqual(by_id["m12"]["home_track"], "automated_home")
+        self.assertLessEqual(by_id["m12"]["gates"]["overhead_moving_mass_kg"], 0.75)
+        self.assertGreaterEqual(by_id["m12"]["home_stability_sim"]["tip_threshold_n"], 100.0)
+        self.assertTrue(by_id["m12"]["gates"]["doorway_pass"])
+
+        # 7. Commercial machines stay Tier C / not_home_class
         for cid in ("m04", "m07", "m10"):
             self.assertEqual(by_id[cid]["home_track"], "commercial_facility")
             self.assertEqual(by_id[cid]["home_tier"], "Tier C")

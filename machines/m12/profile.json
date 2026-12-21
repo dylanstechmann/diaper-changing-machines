@@ -47,23 +47,23 @@
       "manual_dof": 0,
       "joint_count": 4,
       "actuator_count": 3,
-      "bom_part_count": 86,
+      "bom_part_count": 92,
       "printable_part_count": 17,
       "connectivity_components": 1,
       "floor_clip_count": 0,
       "stowed_footprint_mm": [
         1081.0,
-        681.0,
+        719.5,
         1256.4
       ],
       "deployed_footprint_mm": [
         1081.0,
-        681.0,
+        719.5,
         1256.4
       ],
-      "total_estimated_mass_kg": 49.692,
-      "moving_mass_kg": 1.689,
-      "moving_mass_in_occupant_zone_kg": 1.689,
+      "total_estimated_mass_kg": 49.648,
+      "moving_mass_kg": 1.165,
+      "moving_mass_in_occupant_zone_kg": 0.57,
       "min_moving_clearance_mm": 2.2,
       "min_head_keepout_clearance_mm": 20.0,
       "min_torso_keepout_clearance_mm": 20.0
@@ -74,23 +74,23 @@
       "manual_dof": 0,
       "joint_count": 4,
       "actuator_count": 3,
-      "bom_part_count": 85,
+      "bom_part_count": 91,
       "printable_part_count": 18,
       "connectivity_components": 1,
       "floor_clip_count": 0,
       "stowed_footprint_mm": [
         1081.0,
-        681.0,
+        719.5,
         1256.4
       ],
       "deployed_footprint_mm": [
         1081.0,
-        681.0,
+        719.5,
         1256.4
       ],
-      "total_estimated_mass_kg": 49.694,
-      "moving_mass_kg": 1.691,
-      "moving_mass_in_occupant_zone_kg": 1.691,
+      "total_estimated_mass_kg": 49.65,
+      "moving_mass_kg": 1.167,
+      "moving_mass_in_occupant_zone_kg": 0.572,
       "min_moving_clearance_mm": 2.2,
       "min_head_keepout_clearance_mm": 20.0,
       "min_torso_keepout_clearance_mm": 20.0
@@ -116,8 +116,9 @@
       "mechanical_pneumatic_relief_valve_le_4.5kpa",
       "zero_rigid_joint_silicone_hip_lift_bladders",
       "ultra_light_foam_shrouded_head_73.0g_lt_150g",
-      "base_mounted_motors_zero_motor_mass_overhead",
-      "magnetic_breakaway_micro_wrist_and_upward_return_spring"
+      "base_mounted_motors_and_hollow_al_torque_tubes",
+      "magnetic_breakaway_micro_wrist_and_upward_return_spring",
+      "rear_astm_f2057_wall_antitip_brackets_and_tilt_wheels"
     ],
     "washdown_and_cassette_modularity": {
       "tier": "high",
@@ -143,10 +144,10 @@
   },
   "simulation_summary": {
     "mjcf_compiled": true,
-    "mjcf_bom_mass_kg": 49.6916,
-    "mjcf_compiled_mass_kg": 49.6916,
-    "mjcf_visual_geom_count": 44,
-    "mjcf_collision_geom_count": 112,
+    "mjcf_bom_mass_kg": 49.6479,
+    "mjcf_compiled_mass_kg": 49.6479,
+    "mjcf_visual_geom_count": 48,
+    "mjcf_collision_geom_count": 118,
     "mjcf_max_collision_hull_verts": 64,
     "mjcf_motors_off_settle_status": "pass",
     "mjcf_audit_status": "pass",
@@ -165,8 +166,8 @@
     "peak_simulated_phantom_shear_force_n": 0.0,
     "peak_simulated_bolster_force_n": 64.231,
     "peak_simulated_pinch_opposing_force_n": 0.0,
-    "peak_simulated_intrusion_obstacle_force_n": 4.689,
-    "peak_simulated_post_trip_obstacle_force_n": 1.202,
+    "peak_simulated_intrusion_obstacle_force_n": 4.69,
+    "peak_simulated_post_trip_obstacle_force_n": 1.207,
     "min_simulated_head_clearance_mm": 179.1,
     "min_simulated_torso_clearance_mm": 100.77,
     "power_loss_retraction_sim_verified": true,

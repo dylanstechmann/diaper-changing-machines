@@ -1133,12 +1133,12 @@
       <div class="brand-mark" aria-hidden="true">DCM</div>
       <div>
         <h1>Diaper-Changing Machines · 3D CAD &amp; Home-Fit Explorer</h1>
-        <p>14 Open-Source Non-Humanoid Studies · 6/6 Tier A Bench Packs · Analytical Humanoid Reference</p>
+        <p id="hdr-subtitle">14 Open-Source Non-Humanoid Studies · 7/7 Tier A Bench Packs · Analytical Humanoid Reference</p>
       </div>
     </div>
     <div class="topbar-right">
       <span class="pill warn">SIMULATION ONLY · NOT FOR LIVE USE</span>
-      <span class="pill ok" id="hdr-pack-count">6/6 TIER A BENCH PACKS</span>
+      <span class="pill ok" id="hdr-pack-count">7/7 TIER A BENCH PACKS</span>
       <span class="pill accent" id="hdr-gauntlet-count">42/42 MUJOCO GAUNTLETS</span>
       <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle color theme">
         <span class="for-dark">Dark Mode</span>
@@ -1173,7 +1173,7 @@
           </button>
           <button type="button" role="tab" id="tab-pack" aria-selected="false">
             Bench-Prototype Pack
-            <span class="tab-badge" id="tab-pack-badge">6/6 Tier A</span>
+            <span class="tab-badge" id="tab-pack-badge">7/7 Tier A</span>
           </button>
           <button type="button" role="tab" id="tab-bench" aria-selected="false">
             Portfolio &amp; Humanoid Benchmark
@@ -1200,6 +1200,7 @@
                 <div class="stage-overlay-top">
                   <div style="display:flex;gap:6px;flex-wrap:wrap;" id="stage-status-pills"></div>
                   <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" class="btn" id="btn-exploded" aria-pressed="false" hidden>Exploded 3D (G1–G6)</button>
                     <button type="button" class="btn" id="btn-keepout" aria-pressed="false">Keep-Out Overlay</button>
                     <button type="button" class="btn" id="btn-reset-cam">Reset View</button>
                   </div>
@@ -1208,9 +1209,9 @@
                   <span class="pill warn">LOCAL 3D GLB ASSET NOT MATERIALIZED</span>
                   <strong id="stage-fallback-title">Binary GLB previews under <code>web/assets/</code> are gitignored.</strong>
                   <span style="color:var(--muted);max-width:54ch;font-size:12.5px;">
-                    All metrics, Home-Fit stability telemetry, 6/6 Tier A bench-prototype dossiers, and BOM tables remain live. Materialize local 3D GLBs &amp; orthographic PNGs with:
+                    All metrics, Home-Fit stability telemetry, 7/7 Tier A bench-prototype dossiers, and BOM tables remain live. Materialize local 3D GLBs &amp; orthographic PNGs with:
                   </span>
-                  <pre>uv run --extra cad --extra geom python scripts/build_gallery.py --machines m11 m14 m05 m02 m08 m06</pre>
+                  <pre>uv run --extra cad --extra geom python scripts/build_gallery.py --machines m11 m12 m14 m05 m02 m08 m06</pre>
                 </div>
               </div>
               <div class="stage-bar">
@@ -1274,7 +1275,7 @@
           </div>
         </section>
 
-        <!-- TAB 2: BENCH-PROTOTYPE PACK (6/6 TIER A) -->
+        <!-- TAB 2: BENCH-PROTOTYPE PACK (7/7 TIER A) -->
         <section role="tabpanel" id="panel-pack" aria-labelledby="tab-pack" hidden="until-found">
           <div class="panel-inner" id="pack-content"></div>
         </section>
@@ -1424,6 +1425,7 @@
       selectedId: "m11",
       phaseIndex: 0,
       showKeepout: false,
+      showExploded: false,
       playTimer: null,
       bomSubsystem: "all",
       bomQuery: "",
@@ -1434,6 +1436,7 @@
     const phaseSlider = document.getElementById("phase-slider");
     const btnPlay = document.getElementById("btn-play");
     const btnKeepout = document.getElementById("btn-keepout");
+    const btnExploded = document.getElementById("btn-exploded");
 
     function esc(str) {
       return String(str ?? "")
@@ -1569,6 +1572,7 @@
       const m = getSelectedMachine();
       state.phaseIndex = Number.isInteger(m.default_phase_index) ? m.default_phase_index : 0;
       state.showKeepout = false;
+      state.showExploded = false;
       state.bomSubsystem = "all";
       state.bomQuery = "";
       document.getElementById("bom-search").value = "";
@@ -1631,10 +1635,14 @@
 
     function renderViewerStage(m) {
       const phases = m.phases || [];
+      const hasExploded = Boolean(m.bench_pack && m.assets?.exploded_glb);
+      if (!hasExploded) state.showExploded = false;
       phaseSlider.min = 0;
       phaseSlider.max = Math.max(0, phases.length - 1);
       phaseSlider.value = state.phaseIndex;
       btnKeepout.setAttribute("aria-pressed", state.showKeepout ? "true" : "false");
+      btnExploded.hidden = !hasExploded;
+      btnExploded.setAttribute("aria-pressed", state.showExploded ? "true" : "false");
 
       const statusPills = document.getElementById("stage-status-pills");
       const koMargin = m.keepout?.min_keepout_margin_mm;
@@ -1642,16 +1650,18 @@
         <span class="pill accent">${esc(m.diaper_mode)}</span>
         <span class="pill">Min Clearance: ${fmt(m.keepout?.min_moving_clearance_mm, 2)} mm</span>
         <span class="pill ok">Keep-Out Margin: +${fmt(koMargin, 1)} mm</span>
+        ${state.showExploded ? '<span class="pill violet">EXPLODED 3D · G1–G6</span>' : ""}
       `;
 
       const pillsHost = document.getElementById("phase-pills");
       pillsHost.innerHTML = phases.map((ph, idx) =>
-        `<button type="button" class="chip" data-pidx="${idx}" aria-pressed="${!state.showKeepout && idx === state.phaseIndex}">${idx + 1}. ${esc(ph.label)}</button>`
+        `<button type="button" class="chip" data-pidx="${idx}" aria-pressed="${!state.showKeepout && !state.showExploded && idx === state.phaseIndex}">${idx + 1}. ${esc(ph.label)}</button>`
       ).join("");
       pillsHost.querySelectorAll(".chip").forEach((btn) => {
         btn.addEventListener("click", () => {
           stopPlayback();
           state.showKeepout = false;
+          state.showExploded = false;
           state.phaseIndex = Number(btn.dataset.pidx);
           renderViewerStage(m);
         });
@@ -1660,7 +1670,10 @@
       let activeGlb = m.assets?.default_glb || "";
       let activeLabel = "";
       let activeDofs = {};
-      if (state.showKeepout && m.assets?.keepout_glb) {
+      if (state.showExploded && hasExploded) {
+        activeGlb = m.assets.exploded_glb;
+        activeLabel = `Exploded 3D Subassemblies (G1–G6) — Orbit & Zoom`;
+      } else if (state.showKeepout && m.assets?.keepout_glb) {
         activeGlb = m.assets.keepout_glb;
         activeLabel = `Keep-Out Envelope — ${m.assets.keepout_phase_label || "Working Pose"}`;
         activeDofs = m.assets.keepout_dof_values || {};
@@ -1671,10 +1684,17 @@
       }
 
       document.getElementById("phase-label").textContent = activeLabel;
-      const dofEntries = Object.entries(activeDofs);
-      document.getElementById("dof-strip").innerHTML = dofEntries.length
-        ? `<span style="font-weight:600;">Active Pose DOFs:</span>` + dofEntries.map(([k, v]) => `<span class="dof-chip">${esc(k)}=${esc(v)}</span>`).join("")
-        : `<span>Static / passive reference pose</span>`;
+      const dofHost = document.getElementById("dof-strip");
+      if (state.showExploded && hasExploded) {
+        const groups = m.bench_pack?.subassembly_groups || [];
+        dofHost.innerHTML = `<span style="font-weight:600;">Exploded Groups:</span>` +
+          groups.map((g) => `<span class="dof-chip">${esc(g.group_id)}: ${esc(g.title)}</span>`).join("");
+      } else {
+        const dofEntries = Object.entries(activeDofs);
+        dofHost.innerHTML = dofEntries.length
+          ? `<span style="font-weight:600;">Active Pose DOFs:</span>` + dofEntries.map(([k, v]) => `<span class="dof-chip">${esc(k)}=${esc(v)}</span>`).join("")
+          : `<span>Static / passive reference pose</span>`;
+      }
 
       if (activeGlb) loadGlb(activeGlb);
     }
@@ -1903,7 +1923,7 @@
             <div class="card-head">
               <div>
                 <h3 class="card-title">${esc(m.code)} ${esc(m.short_name)} — No Bench-Prototype Pack (${esc(m.home_fit?.home_tier || "Concept")})</h3>
-                <p class="card-sub">Full bench-prototype packages (exploded G1–G6 drawings, WC/RSS tolerance stack-ups, multi-layer CNC DXFs, and BTP-01..BTP-08 protocols) are authored for all 6/6 Tier A Home Champions.</p>
+                <p class="card-sub">Full bench-prototype packages (exploded G1–G6 drawings + interactive 3D exploded GLBs, WC/RSS tolerance stack-ups, multi-layer CNC DXFs, and BTP-01..BTP-08 protocols) are authored for all ${tierAIds.length}/${tierAIds.length} Tier A Home Champions.</p>
               </div>
               <span class="tier-tag ${tierClass(m.home_fit?.home_tier)}">${esc(m.home_fit?.home_tier || "—")}</span>
             </div>
@@ -1913,7 +1933,7 @@
                 <span class="mono">${failed.map((g) => esc(g)).join(" · ")}</span>
               </div>
             ` : ""}
-            <p style="margin:0 0 10px;font-weight:600;">Jump directly to any of the 6/6 Tier A Bench-Prototype Packages:</p>
+            <p style="margin:0 0 10px;font-weight:600;">Jump directly to any of the ${tierAIds.length}/${tierAIds.length} Tier A Bench-Prototype Packages:</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;" id="jump-tier-a">
               ${tierAIds.map((id) => {
                 const tm = state.manifest.machines.find((x) => x.machine_id === id);
@@ -1965,9 +1985,12 @@
           <div class="card-head">
             <div>
               <h3 class="card-title">Exploded Assembly &amp; Subassembly Drawings (G1–G6)</h3>
-              <p class="card-sub">Generated by <code>scripts/build_${esc(m.machine_id)}_bench_pack.py</code>; click any drawing to inspect full resolution.</p>
+              <p class="card-sub">Generated by <code>scripts/build_${esc(m.machine_id)}_bench_pack.py</code>; click any drawing to inspect full resolution or orbit the interactive exploded 3D model.</p>
             </div>
-            <span class="pill accent">6 Functional Subassemblies</span>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <span class="pill accent">6 Functional Subassemblies</span>
+              ${m.assets?.exploded_glb ? `<button type="button" class="btn primary" id="btn-launch-exploded-3d">Launch Interactive 3D Exploded View →</button>` : ""}
+            </div>
           </div>
           <div class="views-grid" id="pack-exploded-grid">
             ${expCards.map((c) => `
@@ -2161,6 +2184,17 @@
 
       wireViewCards(document.getElementById("pack-exploded-grid"));
       wireViewCards(document.getElementById("pack-sub-grid"));
+      const launchExpBtn = document.getElementById("btn-launch-exploded-3d");
+      if (launchExpBtn) {
+        launchExpBtn.addEventListener("click", () => {
+          stopPlayback();
+          state.showKeepout = false;
+          state.showExploded = true;
+          renderViewerStage(m);
+          selectTab(document.getElementById("tab-cad"));
+          document.querySelector(".stage-card")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      }
     }
 
     // --- 8. Render Tab 3: Portfolio Home-Fit & Humanoid Benchmark ---
@@ -2189,7 +2223,7 @@
               <h3 class="card-title">Full 14-Machine Residential Home-Fit Scorecard + Humanoid Analytical References</h3>
               <p class="card-sub">Click any non-humanoid machine row (M01–M14) to open its interactive 3D CAD &amp; engineering view.</p>
             </div>
-            <span class="pill accent">6/6 Tier A Bench Packs Complete</span>
+            <span class="pill accent">${(state.manifest.bench_pack_machine_ids || []).length}/${(ts.tier_a_automated_home || []).length + (ts.tier_a_zero_electronics_home || []).length} Tier A Bench Packs Complete</span>
           </div>
           <div tabindex="0" role="region" aria-labelledby="scorecard-caption" class="table-wrapper">
             <table class="data-table">
@@ -2263,8 +2297,8 @@
               <thead>
                 <tr>
                   <th>Engineering Axis</th>
-                  <th>Automated Home Track (M02, M05, M06, M11)</th>
-                  <th>Zero-Electronics Track (M08, M14)</th>
+                  <th>Automated Home Track (${esc((ts.tier_a_automated_home || []).join(", "))})</th>
+                  <th>Zero-Electronics Track (${esc((ts.tier_a_zero_electronics_home || []).join(", "))})</th>
                   <th>REF-H1 Bare Humanoid (Ref. Only)</th>
                   <th>REF-H2 Humanoid + M14 Fixture (Ref. Only)</th>
                 </tr>
@@ -2305,6 +2339,7 @@
     phaseSlider.addEventListener("input", (e) => {
       stopPlayback();
       state.showKeepout = false;
+      state.showExploded = false;
       state.phaseIndex = Number(e.target.value);
       const m = getSelectedMachine();
       if (m) renderViewerStage(m);
@@ -2318,6 +2353,7 @@
         return;
       }
       state.showKeepout = false;
+      state.showExploded = false;
       btnPlay.setAttribute("aria-pressed", "true");
       btnPlay.textContent = "Pause Cycle";
       state.playTimer = setInterval(() => {
@@ -2328,7 +2364,16 @@
 
     btnKeepout.addEventListener("click", () => {
       stopPlayback();
+      state.showExploded = false;
       state.showKeepout = !state.showKeepout;
+      const m = getSelectedMachine();
+      if (m) renderViewerStage(m);
+    });
+
+    btnExploded.addEventListener("click", () => {
+      stopPlayback();
+      state.showKeepout = false;
+      state.showExploded = !state.showExploded;
       const m = getSelectedMachine();
       if (m) renderViewerStage(m);
     });
@@ -2359,7 +2404,10 @@
         state.manifest = await res.json();
 
         const packCount = (state.manifest.bench_pack_machine_ids || []).length;
-        document.getElementById("hdr-pack-count").textContent = `${packCount}/6 TIER A BENCH PACKS`;
+        const tierACount = state.manifest.machines.filter((m) => m.home_fit?.home_tier === "Tier A").length || packCount;
+        document.getElementById("hdr-pack-count").textContent = `${packCount}/${tierACount} TIER A BENCH PACKS`;
+        document.getElementById("hdr-subtitle").textContent =
+          `${state.manifest.machine_count} Open-Source Non-Humanoid Studies · ${packCount}/${tierACount} Tier A Bench Packs · Analytical Humanoid Reference`;
         const cc = state.manifest.home_fit_overview?.catalog_counts;
         if (cc) {
           document.getElementById("hdr-gauntlet-count").textContent = `${cc.gauntlet_runs_passed}/${cc.gauntlet_runs_total} MUJOCO GAUNTLETS`;

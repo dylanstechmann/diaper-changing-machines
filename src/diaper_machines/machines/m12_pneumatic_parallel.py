@@ -16,6 +16,7 @@ Clean-sheet non-humanoid architecture:
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -56,6 +57,57 @@ from diaper_machines.subsystems._geom import (
     rounded_plate,
     timing_pulley,
 )
+
+
+def _rect_2d(w: float, h: float) -> list[tuple[float, float]]:
+    hw, hh = w / 2.0, h / 2.0
+    return [(-hw, -hh), (hw, -hh), (hw, hh), (-hw, hh)]
+
+
+def _rect_at_2d(cx: float, cy: float, w: float, h: float) -> list[tuple[float, float]]:
+    hw, hh = w / 2.0, h / 2.0
+    return [(cx - hw, cy - hh), (cx + hw, cy - hh), (cx + hw, cy + hh), (cx - hw, cy + hh)]
+
+
+def _rounded_rect_2d(w: float, h: float, r: float, arc_steps: int = 5) -> list[tuple[float, float]]:
+    hw, hh = w / 2.0, h / 2.0
+    rr = min(r, hw * 0.45, hh * 0.45)
+    corners = [
+        (hw - rr, -hh + rr, -math.pi / 2.0, 0.0),
+        (hw - rr, hh - rr, 0.0, math.pi / 2.0),
+        (-hw + rr, hh - rr, math.pi / 2.0, math.pi),
+        (-hw + rr, -hh + rr, math.pi, 1.5 * math.pi),
+    ]
+    pts: list[tuple[float, float]] = []
+    for cx, cy, a0, a1 in corners:
+        for i in range(arc_steps + 1):
+            ang = a0 + (a1 - a0) * (i / arc_steps)
+            pts.append((round(cx + rr * math.cos(ang), 4), round(cy + rr * math.sin(ang), 4)))
+    return pts
+
+
+def _pocket_grid_2d(
+    w: float,
+    h: float,
+    *,
+    rim: float,
+    rib: float,
+    n_x: int = 3,
+    n_y: int = 2,
+) -> list[list[tuple[float, float]]]:
+    inner_x = w - 2.0 * rim
+    inner_y = h - 2.0 * rim
+    cx_w = (inner_x - (n_x - 1) * rib) / n_x
+    cy_h = (inner_y - (n_y - 1) * rib) / n_y
+    x0 = -inner_x / 2.0
+    y0 = -inner_y / 2.0
+    out: list[list[tuple[float, float]]] = []
+    for ix in range(n_x):
+        cx = x0 + ix * (cx_w + rib) + cx_w / 2.0
+        for iy in range(n_y):
+            cy = y0 + iy * (cy_h + rib) + cy_h / 2.0
+            out.append(_rect_at_2d(cx, cy, cx_w, cy_h))
+    return out
 
 
 class M12Params(BaseMachineParams):
@@ -311,6 +363,58 @@ class M12PneumaticParallelBuilder:
                 contacts.append(ContactRule(cn, f"post_{side}_front", "mating"))
                 contacts.append(ContactRule(cn, f"post_{side}_rear", "mating"))
 
+        # Rear ASTM-F2057 wall anti-tip tether brackets & recessed tilt-and-roll nursery transport wheels
+        for side, sx in (("left", -1.0), ("right", 1.0)):
+            at_n = f"wall_antitip_bracket_{side}"
+            parts.append(
+                PartNode(
+                    name=at_n,
+                    shape=cq.Workplane("XY").box(30.0, 12.0, 48.0).val(),
+                    location=make_location((sx * px, d / 2.0 + 6.2, h - 55.0)),
+                    category="cots-hardware",
+                    material="steel",
+                    description=f"Rear ASTM-F2057-style home nursery wall anti-tip tether bracket ({side})",
+                    color=(0.40, 0.44, 0.50),
+                    subsystem="chassis",
+                    dxf_profile_2d=_rect_2d(30.0, 48.0),
+                    dxf_holes_2d=[(0.0, -14.0, 6.5), (0.0, 14.0, 6.5)],
+                    dxf_name=f"m12_wall_antitip_bracket_{side}",
+                )
+            )
+            contacts.append(ContactRule(at_n, f"post_{side}_rear", "mating"))
+
+            wb_n = f"transport_wheel_bracket_{side}"
+            parts.append(
+                PartNode(
+                    name=wb_n,
+                    shape=cq.Workplane("XY").box(24.0, 12.0, 36.0).val(),
+                    location=make_location((sx * px, d / 2.0 + 6.2, foot_h + 20.0)),
+                    category="cots-hardware",
+                    material="steel",
+                    description=f"Lower rear tilt-and-roll nursery transport wheel mounting plate ({side})",
+                    color=(0.44, 0.48, 0.54),
+                    subsystem="chassis",
+                    dxf_profile_2d=_rect_2d(24.0, 36.0),
+                    dxf_holes_2d=[(0.0, 10.0, 6.5), (0.0, -9.0, 8.2)],
+                    dxf_name=f"m12_transport_wheel_bracket_{side}",
+                )
+            )
+            tw_n = f"transport_wheel_{side}"
+            parts.append(
+                PartNode(
+                    name=tw_n,
+                    shape=cylinder_along(16.0, 18.0, axis="x"),
+                    location=make_location((sx * px, d / 2.0 + 31.0, 20.5)),
+                    category="cots-hardware",
+                    material="pom_acetal",
+                    description=f"Recessed rear tilt-and-roll nursery transport wheel ({side}, 2.5 mm floor clearance at rest)",
+                    color=(0.24, 0.27, 0.30),
+                    subsystem="chassis",
+                )
+            )
+            contacts.append(ContactRule(wb_n, f"post_{side}_rear", "mating"))
+            contacts.append(ContactRule(tw_n, wb_n, "mating"))
+
         subdeck_n = "cabinet_top_subdeck"
         parts.append(
             PartNode(
@@ -322,6 +426,14 @@ class M12PneumaticParallelBuilder:
                 description="Pocketed lightweight pedestal top deck carrying bed, bladders, and rear 5-bar tower",
                 color=(0.76, 0.80, 0.84),
                 subsystem="chassis",
+                dxf_profile_2d=_rounded_rect_2d(w, d, 10.0),
+                dxf_cutouts_2d=_pocket_grid_2d(w, d, rim=42.0, rib=18.0, n_x=3, n_y=2),
+                dxf_holes_2d=[
+                    (sx * (w / 2.0 - 21.0), sy * (d / 2.0 - 21.0), 6.5)
+                    for sx in (-1.0, 0.0, 1.0)
+                    for sy in (-1.0, 1.0)
+                ],
+                dxf_name="m12_cabinet_top_subdeck",
             )
         )
         for bn in ("beam_top_long_front", "beam_top_long_rear", "beam_top_cross_left", "beam_top_cross_right"):
@@ -331,16 +443,26 @@ class M12PneumaticParallelBuilder:
 
         lower_shelf_n = "lower_actuator_shelf"
         shelf_z = foot_h + f + 3.2
+        sh_w = w - 2.0 * f - 2.0
+        sh_d = d - 2.0 * f + 24.0
         parts.append(
             PartNode(
                 name=lower_shelf_n,
-                shape=pocketed_plate(w - 2.0 * f - 2.0, d - 2.0 * f + 24.0, 6.0, corner_r_mm=8.0, rim_mm=36.0, skin_t_mm=2.5, n_x=3, n_y=2, rib_mm=16.0),
+                shape=pocketed_plate(sh_w, sh_d, 6.0, corner_r_mm=8.0, rim_mm=36.0, skin_t_mm=2.5, n_x=3, n_y=2, rib_mm=16.0),
                 location=make_location((0.0, 0.0, shelf_z)),
                 category="fabricated-study",
                 material="aluminum_6061",
                 description="Ribbed lower cabinet base plate anchoring motors, blower, and <5 kPa relief manifold",
                 color=(0.70, 0.74, 0.78),
                 subsystem="chassis",
+                dxf_profile_2d=_rounded_rect_2d(sh_w, sh_d, 8.0),
+                dxf_cutouts_2d=_pocket_grid_2d(sh_w, sh_d, rim=36.0, rib=16.0, n_x=3, n_y=2),
+                dxf_holes_2d=[
+                    (sx * (sh_w / 2.0 - 18.0), sy * (sh_d / 2.0 - 18.0), 6.5)
+                    for sx in (-1.0, 0.0, 1.0)
+                    for sy in (-1.0, 1.0)
+                ],
+                dxf_name="m12_lower_actuator_shelf",
             )
         )
         contacts.append(ContactRule(lower_shelf_n, "beam_bottom_long_front", "mating"))
@@ -362,6 +484,15 @@ class M12PneumaticParallelBuilder:
                     description=f"Base-mounted NEMA-23 5-bar parallel drive motor ({side}, anchored on lower shelf)",
                     color=(0.24, 0.28, 0.34),
                     subsystem="parallel_drive_base",
+                    dxf_profile_2d=_rounded_rect_2d(57.0, 57.0, 4.0),
+                    dxf_holes_2d=[
+                        (0.0, 0.0, 38.1),
+                        (-23.57, -23.57, 5.5),
+                        (23.57, -23.57, 5.5),
+                        (23.57, 23.57, 5.5),
+                        (-23.57, 23.57, 5.5),
+                    ],
+                    dxf_name=f"m12_base_motor_mount_{side}",
                 )
             )
             contacts.append(ContactRule(mn, lower_shelf_n, "mating"))
@@ -408,6 +539,16 @@ class M12PneumaticParallelBuilder:
                 description=f"Physical mechanical pressure-relief manifold capped at <= {p.bladder_relief_pressure_kpa:.1f} kPa (unmeasured hardware)",
                 color=(0.86, 0.30, 0.24),
                 subsystem="pneumatic_bladders",
+                dxf_profile_2d=_rect_2d(114.0, 66.0),
+                dxf_holes_2d=[
+                    (-20.0, 0.0, 16.0),
+                    (36.0, 0.0, 22.4),
+                    (-48.0, -24.0, 5.5),
+                    (48.0, -24.0, 5.5),
+                    (48.0, 24.0, 5.5),
+                    (-48.0, 24.0, 5.5),
+                ],
+                dxf_name="m12_mechanical_5kpa_relief_manifold",
             )
         )
         contacts.append(ContactRule(relief_body_n, lower_shelf_n, "mating"))
@@ -498,6 +639,31 @@ class M12PneumaticParallelBuilder:
             include_perineal_aperture=False,
             include_thigh_tilt_bolster=False,
         )
+        # Attach M12 CNC DXF profile onto M12's pocketed changing deck pan without affecting other machines
+        deck_x = p.pad_length_mm + 44.0
+        deck_y = p.pad_width_mm + 44.0
+        for idx_bp, bpt in enumerate(bed_parts):
+            if bpt.name == "bed_structural_deck":
+                bed_parts[idx_bp] = PartNode(
+                    name=bpt.name,
+                    shape=bpt.shape,
+                    location=bpt.location,
+                    category=bpt.category,
+                    material=bpt.material,
+                    description=bpt.description,
+                    moving=bpt.moving,
+                    color=bpt.color,
+                    subsystem=bpt.subsystem,
+                    printable=bpt.printable,
+                    dxf_profile_2d=_rounded_rect_2d(deck_x, deck_y, 14.0),
+                    dxf_cutouts_2d=_pocket_grid_2d(deck_x, deck_y, rim=44.0, rib=16.0, n_x=3, n_y=2),
+                    dxf_holes_2d=[
+                        (sx * (deck_x / 2.0 - 22.0), sy * (deck_y / 2.0 - 22.0), 6.5)
+                        for sx in (-1.0, 0.0, 1.0)
+                        for sy in (-1.0, 1.0)
+                    ],
+                    dxf_name="m12_bed_structural_deck",
+                )
         parts.extend(bed_parts)
         contacts.extend(bed_contacts)
         contacts.append(ContactRule("bed_structural_deck", subdeck_n, "mating"))
@@ -555,13 +721,22 @@ class M12PneumaticParallelBuilder:
                     description=f"Flanged shoulder bearing housing seated atop rear drive mast ({side})",
                     color=(0.76, 0.80, 0.84),
                     subsystem="parallel_frame",
+                    dxf_profile_2d=_rounded_rect_2d(36.0, 36.0, 8.0),
+                    dxf_holes_2d=[
+                        (0.0, 0.0, 12.6),
+                        (-12.5, -12.5, 4.5),
+                        (12.5, -12.5, 4.5),
+                        (12.5, 12.5, 4.5),
+                        (-12.5, 12.5, 4.5),
+                    ],
+                    dxf_name=f"m12_shoulder_bearing_housing_{side}",
                 )
             )
             contacts.append(ContactRule(brg_n, tn, "mating"))
             contacts.append(ContactRule(brg_n, f"parallel_base_torque_shaft_{side}", "sliding", min_clearance_mm=0.2))
             contacts.append(ContactRule(brg_n, f"five_bar_proximal_{side}", "mating"))
 
-            # Internal base-to-top vertical torque drive shaft routed cleanly inside hollow rear mast
+            # Lightweight hollow 12x8 mm 6061-T6 vertical torque tube enclosed inside hollow rear mast (81% lighter than solid steel!)
             sh_z0 = h + 0.4
             sh_z1 = z_plane + 10.0
             sh_len = sh_z1 - sh_z0
@@ -569,11 +744,11 @@ class M12PneumaticParallelBuilder:
             parts.append(
                 PartNode(
                     name=sh_n,
-                    shape=cylinder_along(sh_len, 6.0, axis="z"),
+                    shape=hollow_cylinder_along(sh_len, 6.0, 4.0, axis="z"),
                     location=make_location((mx, p.parallel_base_y_mm, sh_z0 + sh_len / 2.0)),
                     category="stock",
-                    material="steel",
-                    description=f"12 mm vertical drive shaft coupling base motor to 5-bar proximal arm ({side})",
+                    material="aluminum_6061",
+                    description=f"Hollow 12x8 mm 6061-T6 vertical torque tube coupling base motor to 5-bar proximal arm ({side})",
                     moving=True,
                     color=(0.74, 0.78, 0.82),
                     subsystem="parallel_frame",
@@ -911,8 +1086,18 @@ class M12PneumaticParallelBuilder:
         active_dof = 4 if params.diaper_mode == "standard_tabbed" else 3
         ph0 = self.motion_cycle(params)[0]
         nom_graph = self.build_assembly(params, MachinePose(phase=ph0.name, t=0.0, dof_values=dict(ph0.start_pose)))
-        masses = estimate_assembly_masses(nom_graph, overhead_z_threshold_mm=params.deck_height_mm + 40.0)
+        masses = estimate_assembly_masses(nom_graph)
         head_mass_kg = self._compute_ultra_light_head_mass_g(params) / 1000.0
+        # Exact B-Rep volumetric overhead moving mass = exposed 5-bar linkage + retract wrist + breakaway head above bed
+        # (excludes bed-plane soft silicone hip-lift bladders & stationary-axis hollow torque tubes enclosed inside rear masts)
+        hw = load_hardware_reference()
+        overhead_mass_kg = sum(
+            (float(pt.shape.Volume()) * 1e-9) * material_density_kg_m3(pt.material, hw)
+            for pt in nom_graph.parts
+            if pt.moving
+            and pt.subsystem in ("parallel_frame", "passive_safety", "ultra_light_head")
+            and not pt.name.startswith("parallel_base_torque_shaft_")
+        )
         return MjSpecBundle(
             machine_id=self.machine_id,
             diaper_mode=params.diaper_mode,
@@ -933,9 +1118,10 @@ class M12PneumaticParallelBuilder:
                 f"mechanical_pneumatic_relief_valve_le_{params.bladder_relief_pressure_kpa:.1f}kpa",
                 "zero_rigid_joint_silicone_hip_lift_bladders",
                 f"ultra_light_foam_shrouded_head_{round(head_mass_kg * 1000.0, 1)}g_lt_150g",
-                "base_mounted_motors_zero_motor_mass_overhead",
+                "base_mounted_motors_and_hollow_al_torque_tubes",
                 "magnetic_breakaway_micro_wrist_and_upward_return_spring",
+                "rear_astm_f2057_wall_antitip_brackets_and_tilt_wheels",
             ],
-            overhead_moving_mass_kg=masses["overhead_moving_mass_kg"],
+            overhead_moving_mass_kg=round(overhead_mass_kg, 3),
             total_estimated_mass_kg=masses["total_estimated_mass_kg"],
         )

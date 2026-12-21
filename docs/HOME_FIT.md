@@ -8,9 +8,9 @@
 
 ## 1. Executive Summary (Two Residential Tracks Side-by-Side)
 
-- **Track 1 — Automated Hands-Free / Powered Home Champions (`Tier A`):** `M02, M05, M06, M11`
+- **Track 1 — Automated Hands-Free / Powered Home Champions (`Tier A`):** `M02, M05, M06, M11, M12`
 - **Track 2 — Zero-Electronics Home Caregiver Aids (`Tier A`):** `M08, M14`
-- **Conditional Home Fit (`Tier B`, 1–2 trade-offs):** `M01, M03, M12`
+- **Conditional Home Fit (`Tier B`, 1–2 trade-offs):** `M01, M03`
 - **Not Home-Class / Commercial / Unqualified Concept (`Tier C`):** `M04, M07, M09, M10, M13, REF-H1, REF-H2`
 - **Doorway Clearance (`<= 760 x 1980 mm`):** `9/14` machines pass standard interior doorways (`M08` upgraded from `847 mm` to `<= 760 mm` in Wave 7).
 - **Single-Person Carryable (`<= 23 kg` NIOSH lift benchmark):** `3/14` machines (`M06`, `M14`, `M02` — `M14` reduced from `26.64 kg` to `< 20 kg` in Wave 7).
@@ -19,7 +19,7 @@
 ## 2. Published Home-Fit Gate Rules (Zero Hidden Weights)
 
 - **Tier A (Home-Ready Candidate — Simulation Only):** Doorway PASS (`d_min <= 760 mm`), deployed area `<= 1.00 m^2`, household power compatible, overhead moving mass `<= 0.75 kg`, washdown `medium/high`, and dynamic MuJoCo bump/tip stability PASS (`tip >= 100 N` and caregiver edge-lean tilt `< 3.0 deg`, or wall-stud anchored).
-- **Tier B (Conditional Home Fit):** Passes doorway and household power, but carries one or more explicit trade-offs (e.g., overhead moving mass `> 0.75 kg` on `M01`/`M03`/`M12`, or `low` washdown modularity on `M03`).
+- **Tier B (Conditional Home Fit):** Passes doorway and household power, but carries one or more explicit trade-offs (e.g., overhead moving mass `> 0.75 kg` on `M01`/`M03`, or `low` washdown modularity on `M03`).
 - **Tier C (Not Home-Class):** Fails `760 mm` doorway, requires commercial multi-bay installation (`M04`, `M07`, `M10`), or is an unbuilt/unqualified humanoid concept (`REF-H1`, `REF-H2`).
 
 ## 3. Track 1 — Automated Powered Home Changers (Ranked by Tier, Overhead Mass & Footprint)
@@ -29,9 +29,9 @@
 | **M11** | Under-Bed 3-Cassette Shuttle | **Tier A** | PASS (680 mm) | 65.93 kg (<=80 kg (rollable)) | 0.88 m^2 | 120 V outlet | 5->4 / 0m | 0.000 kg | High | Slide 281 N / Tip 277 N (-X_rear) / Lean 0.00 deg | rear astm f2057 wall antitip brackets and tilt wheels |
 | **M06** | TravelSuitcase | **Tier A** | PASS (217 mm) | 12.44 kg (<=15 kg (1-hand)) | 0.62 m^2 | 12 V battery / 120 V | 4->3 / 3m | 0.433 kg | Medium | Slide 95 N / Tip 129 N (-Y_head) / Lean 0.01 deg | splayed legs and foldout telescoping outriggers |
 | **M02** | ChangePod | **Tier A** | PASS (233 mm) | 21.66 kg (<=23 kg (1-person)) | 0.48 m^2 | 12 V battery / 120 V | 5->4 / 2m | 0.463 kg | Medium | Slide 120 N / Tip 230 N (-X_rear) / Lean 0.00 deg | gravity anti slip feet |
+| **M12** | Pneumatic Parallel Frame | **Tier A** | PASS (720 mm) | 49.65 kg (<=55 kg (2-person)) | 0.78 m^2 | 120 V outlet | 4->3 / 0m | 0.570 kg | High | Slide 214 N / Tip 230 N (-X_rear) / Lean 0.00 deg | rear astm f2057 wall antitip brackets and tilt wheels |
 | **M05** | WallMount Foldaway | **Tier A** | PASS (151 mm) | 44.43 kg (<=55 kg (2-person)) | 0.69 m^2 | 120 V outlet | 4->3 / 1m | 0.713 kg | Medium | Wall-anchored: 662 N shear / 233 N/bolt pull-out (lean 0.00 deg) | wall stud french cleat rails |
 | **M03** | RoboNanny Bench | **Tier B** | PASS (681 mm) | 56.49 kg (<=80 kg (rollable)) | 0.83 m^2 | 120 V outlet | 10->8 / 0m | 1.331 kg | Low | Slide 274 N / Tip 273 N (+X_front) / Lean 0.00 deg | gravity anti slip feet; flags: overhead_moving_mass_gt_0.75kg, washdown_tier_low |
-| **M12** | Pneumatic Parallel Frame | **Tier B** | PASS (681 mm) | 49.69 kg (<=55 kg (2-person)) | 0.74 m^2 | 120 V outlet | 4->3 / 0m | 1.689 kg | High | Slide 218 N / Tip 230 N (-X_rear) / Lean 0.00 deg | gravity anti slip feet; flags: overhead_moving_mass_gt_0.75kg |
 | **M01** | Gantry-Changer | **Tier B** | PASS (641 mm) | 68.33 kg (<=80 kg (rollable)) | 0.94 m^2 | 120 V outlet | 5->4 / 0m | 7.643 kg | Medium | Slide 292 N / Tip 277 N (+X_front) / Lean 0.00 deg | gravity anti slip feet; flags: overhead_moving_mass_gt_0.75kg |
 | **M13** | Counterbalanced C-Arm | **Tier C** | FAIL (934 mm) | 67.30 kg (<=80 kg (rollable)) | 0.97 m^2 | 120 V outlet | 3->2 / 0m | 4.446 kg | High | Slide 278 N / Tip 402 N (-X_rear) / Lean 0.00 deg | gravity anti slip feet; flags: doorway_width_gt_760mm, overhead_moving_mass_gt_0.75kg |
 | **M09** | NeoPod Continuum | **Tier C** | FAIL (1068 mm) | 78.02 kg (<=80 kg (rollable)) | 1.25 m^2 | 120 V outlet | 6->4 / 1m | 11.975 kg | Medium | Slide 341 N / Tip 500 N (+X_front) / Lean 0.00 deg | gravity anti slip feet; flags: doorway_width_gt_760mm, deployed_area_gt_1.00m2, overhead_moving_mass_gt_0.75kg |

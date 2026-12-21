@@ -1,0 +1,792 @@
+{
+  "schema": "diaper-changing-machines/bench-prototype-pack/1",
+  "schema_version": 1,
+  "machine_id": "m12",
+  "code": "M12",
+  "display_name": "M12 Soft-Pneumatic Bladder Lifter + Base-Driven 5-Bar Parallel Frame",
+  "home_fit_tier": "Tier A",
+  "home_track": "automated_home",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "provenance": {
+    "project_framing": "personal_hobby_and_learning_ai_assisted_concept_study",
+    "analysis_origin": "agent_run_analytical_and_cad_study_pending_owner_review",
+    "source_config": "configs/m12.json",
+    "source_profile": "machines/m12/profile.json",
+    "source_sub_bom": "machines/m12/sub-bom.json",
+    "source_evidence": "machines/m12/subsystem-evidence.json"
+  },
+  "reconciled_bom_snapshot": {
+    "total_parts": 92,
+    "fabricated_parts": 29,
+    "printable_parts": 19,
+    "printable_stl_export_count": 17,
+    "cots_modeled_parts": 30,
+    "soft_consumable_parts": 14,
+    "total_estimated_mass_kg": 49.648,
+    "overhead_moving_mass_kg": 0.57,
+    "stowed_footprint_mm": [
+      1081.0,
+      719.5,
+      1256.4
+    ],
+    "deployed_footprint_mm": [
+      1081.0,
+      719.5,
+      1256.4
+    ],
+    "doorway_pass": true,
+    "mujoco_tip_threshold_n": 230.47,
+    "mujoco_slide_threshold_n": 214.45
+  },
+  "subassembly_groups": [
+    {
+      "group_id": "G1",
+      "title": "Pedestal Frame, Subdecks, Anti-Tip & Tilt Wheels",
+      "explode_offset_mm": [
+        0.0,
+        0.0,
+        -140.0
+      ],
+      "subsystems": [
+        "chassis"
+      ],
+      "notes": "35x35x3 mm 6061-T6 pedestal frame, pocketed top subdeck & lower actuator shelf, Shore-30A leveling feet, ASTM-F2057 rear wall anti-tip tether brackets, and recessed rear tilt-and-roll nursery wheels."
+    },
+    {
+      "group_id": "G2",
+      "title": "Contoured Changing Bed & Containment Bolsters",
+      "explode_offset_mm": [
+        0.0,
+        -130.0,
+        120.0
+      ],
+      "subsystems": [
+        "bed_and_bolsters"
+      ],
+      "notes": "Pocketed 6061-T6 changing deck pan, sealed POM perimeter drain curbs, seamless closed-cell PU foam washdown mattress, and tapered 92 mm side containment bolsters."
+    },
+    {
+      "group_id": "G3",
+      "title": "Blower, <5 kPa Relief Valve & Silicone Bladders",
+      "explode_offset_mm": [
+        -180.0,
+        0.0,
+        220.0
+      ],
+      "per_token_offset_mm": {
+        "blower": [
+          0.0,
+          0.0,
+          -340.0
+        ],
+        "relief": [
+          0.0,
+          0.0,
+          -340.0
+        ],
+        "quick_connect": [
+          0.0,
+          0.0,
+          -340.0
+        ],
+        "riser_tube": [
+          0.0,
+          0.0,
+          -240.0
+        ]
+      },
+      "subsystems": [
+        "pneumatic_bladders"
+      ],
+      "notes": "Zero-rigid-joint 3-chamber Shore-30A silicone hip-lift bladders (floated above bed) fed via riser tube from lower-shelf 12 V low-pressure blower and physical <= 4.5 kPa calibrated mechanical relief valve (fanned downward)."
+    },
+    {
+      "group_id": "G4",
+      "title": "Dual-Mode Diaper Magazine & Sealed Waste Pail",
+      "explode_offset_mm": [
+        0.0,
+        -250.0,
+        -240.0
+      ],
+      "per_token_offset_mm": {
+        "m12_mag_": [
+          -220.0,
+          0.0,
+          0.0
+        ],
+        "m12_waste_": [
+          220.0,
+          0.0,
+          0.0
+        ]
+      },
+      "subsystems": [
+        "diaper_magazine_and_cradle",
+        "peel_and_waste_bagger"
+      ],
+      "notes": "Lower-shelf pre-spread dual-mode diaper magazine (fanned -220 mm X) and removable baffled drop chute, compliant tab-peeler rockers, odor-seal interlock flap, twist-seal liner ring, and sealed waste pail (+220 mm X)."
+    },
+    {
+      "group_id": "G5",
+      "title": "Base Motors, Hollow 12x8 Tubes & 5-Bar Linkage",
+      "explode_offset_mm": [
+        0.0,
+        220.0,
+        150.0
+      ],
+      "per_token_offset_mm": {
+        "base_5bar_motor": [
+          0.0,
+          0.0,
+          -280.0
+        ]
+      },
+      "subsystems": [
+        "parallel_drive_base",
+        "parallel_frame"
+      ],
+      "notes": "Lower-shelf NEMA-23 motors & timing pulleys (fanned -280 mm Z), twin rear hollow drive masts, lightweight hollow 12x8 mm 6061-T6 torque tubes, shoulder bearing housings, 4 CNC 5-bar dogbone links, pins, and drive tendons."
+    },
+    {
+      "group_id": "G6",
+      "title": "Upward Retract, 8 N Breakaway & 73 g Head",
+      "explode_offset_mm": [
+        200.0,
+        -60.0,
+        280.0
+      ],
+      "subsystems": [
+        "passive_safety",
+        "ultra_light_head"
+      ],
+      "notes": "Passive upward return spring + hard-stop collar, calibrated 8 N magnetic breakaway micro-wrist, closed-cell PU foam protective bumper shroud, thin-wall PETG wipe-web tray, hollow POM spools, and silicone roller."
+    }
+  ],
+  "dxf_plate_catalog": [
+    {
+      "dxf_name": "m12_cabinet_top_subdeck",
+      "material": "aluminum_6061",
+      "thickness_mm": 12.0,
+      "process": "3-axis CNC mill (6 weight-relief pockets on INNER_CUTOUTS + 6 bolt holes)"
+    },
+    {
+      "dxf_name": "m12_lower_actuator_shelf",
+      "material": "aluminum_6061",
+      "thickness_mm": 6.0,
+      "process": "3-axis CNC mill (6 weight-relief pockets on INNER_CUTOUTS + 6 bolt holes)"
+    },
+    {
+      "dxf_name": "m12_bed_structural_deck",
+      "material": "aluminum_6061",
+      "thickness_mm": 14.0,
+      "process": "3-axis CNC mill (6 weight-relief pockets on INNER_CUTOUTS + 6 bolt holes)"
+    },
+    {
+      "dxf_name": "m12_mechanical_5kpa_relief_manifold",
+      "material": "aluminum_6061",
+      "thickness_mm": 78.0,
+      "process": "CNC mill manifold block (16 mm relief + 22.4 mm riser bores + 4 M5 holes)"
+    },
+    {
+      "dxf_name": "m12_5bar_proximal_left",
+      "material": "aluminum_6061",
+      "thickness_mm": 10.0,
+      "process": "Waterjet / CNC mill (215 mm 5-bar proximal dogbone + 12.5/8.5 mm bores)"
+    },
+    {
+      "dxf_name": "m12_5bar_proximal_right",
+      "material": "aluminum_6061",
+      "thickness_mm": 10.0,
+      "process": "Waterjet / CNC mill (215 mm 5-bar proximal dogbone + 12.5/8.5 mm bores)"
+    },
+    {
+      "dxf_name": "m12_5bar_distal_left",
+      "material": "aluminum_6061",
+      "thickness_mm": 8.0,
+      "process": "Waterjet / CNC mill (265 mm 5-bar distal dogbone + 8.5/8.5 mm bores)"
+    },
+    {
+      "dxf_name": "m12_5bar_distal_right",
+      "material": "aluminum_6061",
+      "thickness_mm": 8.0,
+      "process": "Waterjet / CNC mill (265 mm 5-bar distal dogbone + 8.5/8.5 mm bores)"
+    },
+    {
+      "dxf_name": "m12_shoulder_bearing_housing_left",
+      "material": "aluminum_6061",
+      "thickness_mm": 12.0,
+      "process": "CNC mill flanged shoulder bearing plate (12.6 mm bore + 4 M4 holes)"
+    },
+    {
+      "dxf_name": "m12_shoulder_bearing_housing_right",
+      "material": "aluminum_6061",
+      "thickness_mm": 12.0,
+      "process": "CNC mill flanged shoulder bearing plate (12.6 mm bore + 4 M4 holes)"
+    },
+    {
+      "dxf_name": "m12_base_motor_mount_left",
+      "material": "steel",
+      "thickness_mm": 10.0,
+      "process": "Laser / waterjet NEMA-23 motor flange plate (38.1 mm pilot + 4 M5 holes)"
+    },
+    {
+      "dxf_name": "m12_base_motor_mount_right",
+      "material": "steel",
+      "thickness_mm": 10.0,
+      "process": "Laser / waterjet NEMA-23 motor flange plate (38.1 mm pilot + 4 M5 holes)"
+    },
+    {
+      "dxf_name": "m12_wall_antitip_bracket_left",
+      "material": "steel",
+      "thickness_mm": 12.0,
+      "process": "Laser-cut steel ASTM-F2057 rear wall anti-tip tether bracket (2x M6 holes)"
+    },
+    {
+      "dxf_name": "m12_wall_antitip_bracket_right",
+      "material": "steel",
+      "thickness_mm": 12.0,
+      "process": "Laser-cut steel ASTM-F2057 rear wall anti-tip tether bracket (2x M6 holes)"
+    },
+    {
+      "dxf_name": "m12_transport_wheel_bracket_left",
+      "material": "steel",
+      "thickness_mm": 12.0,
+      "process": "Laser-cut steel tilt-wheel bracket (M6 + 8.2 mm axle bore)"
+    },
+    {
+      "dxf_name": "m12_transport_wheel_bracket_right",
+      "material": "steel",
+      "thickness_mm": 12.0,
+      "process": "Laser-cut steel tilt-wheel bracket (M6 + 8.2 mm axle bore)"
+    },
+    {
+      "dxf_name": "m12_waste_peel_rocker_front",
+      "material": "silicone_shore30a",
+      "thickness_mm": 24.0,
+      "process": "Molded / FDM compliant tab-peeler rocker (6.6 mm pivot bore)"
+    },
+    {
+      "dxf_name": "m12_waste_peel_rocker_rear",
+      "material": "silicone_shore30a",
+      "thickness_mm": 24.0,
+      "process": "Molded / FDM compliant tab-peeler rocker (6.6 mm pivot bore)"
+    }
+  ],
+  "tolerance_stackups": [
+    {
+      "stack_id": "TS-01",
+      "title": "Stowed Nursery Doorway Depth Margin (vs. 760.0 mm Standard 30-in Interior Doorway)",
+      "nominal_mm": 40.5,
+      "wc_plus_minus_mm": 4.8,
+      "rss_plus_minus_mm": 3.1914,
+      "wc_range_mm": [
+        35.7,
+        45.3
+      ],
+      "rss_range_mm": [
+        37.3086,
+        43.6914
+      ],
+      "min_acceptable_mm": 25.0,
+      "max_acceptable_mm": null,
+      "analytical_status": "pass",
+      "design_mitigation": "40.50 mm nominal clearance (35.70 mm WC min) allows rolling M12 straight through standard 760 mm interior doorways without disassembling the rear 5-bar masts.",
+      "contributors": [
+        {
+          "feature": "Standard 30-in residential interior doorway clear opening",
+          "sign": 1,
+          "nominal_mm": 760.0,
+          "tol_plus_minus_mm": 3.0,
+          "process": "Residential jamb"
+        },
+        {
+          "feature": "M12 structural pedestal frame depth (cabinet_depth_mm)",
+          "sign": -1,
+          "nominal_mm": 660.0,
+          "tol_plus_minus_mm": 0.8,
+          "process": "Saw-cut 6061 tube"
+        },
+        {
+          "feature": "Front Shore-30A leveling foot forward projection",
+          "sign": -1,
+          "nominal_mm": 10.5,
+          "tol_plus_minus_mm": 0.35,
+          "process": "Molded foot + mount"
+        },
+        {
+          "feature": "Rear tilt-and-roll wheel + bracket projection past rear post",
+          "sign": -1,
+          "nominal_mm": 49.0,
+          "tol_plus_minus_mm": 0.65,
+          "process": "Laser bracket + wheel"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-02",
+      "title": "Rear Mast 12.0 mm Hollow 6061-T6 Torque Tube to Shoulder Bearing Bore Radial Clearance",
+      "nominal_mm": 0.3,
+      "wc_plus_minus_mm": 0.115,
+      "rss_plus_minus_mm": 0.0723,
+      "wc_range_mm": [
+        0.185,
+        0.415
+      ],
+      "rss_range_mm": [
+        0.2277,
+        0.3723
+      ],
+      "min_acceptable_mm": 0.1,
+      "max_acceptable_mm": 0.5,
+      "analytical_status": "pass",
+      "design_mitigation": "0.300 mm nominal radial clearance (0.185..0.415 mm WC), or step-bore housing to 28.00 H7 for COTS 6001-2RS shielded ball bearings to eliminate radial lash at the 5-bar shoulder.",
+      "contributors": [
+        {
+          "feature": "Shoulder bearing housing bore radius (12.60 / 2)",
+          "sign": 1,
+          "nominal_mm": 6.3,
+          "tol_plus_minus_mm": 0.05,
+          "process": "CNC + ream"
+        },
+        {
+          "feature": "Hollow 12x8 mm 6061-T6 vertical torque tube outer radius (12.00 / 2)",
+          "sign": -1,
+          "nominal_mm": 6.0,
+          "tol_plus_minus_mm": 0.05,
+          "process": "Drawn 6061-T6 tube"
+        },
+        {
+          "feature": "Type III anodize & thermal growth over +-10 C nursery swing",
+          "sign": -1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 0.015,
+          "process": "Anodize + thermal"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-03",
+      "title": "5-Bar 8.0 mm Stainless Elbow & Wrist Pivot Pin to Reamed 8.50 mm Aluminum Link Bore Radial Fit",
+      "nominal_mm": 0.2522,
+      "wc_plus_minus_mm": 0.0545,
+      "rss_plus_minus_mm": 0.0502,
+      "wc_range_mm": [
+        0.1977,
+        0.3067
+      ],
+      "rss_range_mm": [
+        0.202,
+        0.3024
+      ],
+      "min_acceptable_mm": 0.05,
+      "max_acceptable_mm": 0.4,
+      "analytical_status": "pass",
+      "design_mitigation": "0.252 mm nominal radial clearance (0.198..0.307 mm WC), or counterbore link ends to 22.00 H7 for COTS 608-2RS flanged bearings + PTFE thrust washers to keep 5-bar backlash < 0.2 mm.",
+      "contributors": [
+        {
+          "feature": "CNC waterjet + reamed 8.50 mm link clevis bore radius",
+          "sign": 1,
+          "nominal_mm": 4.25,
+          "tol_plus_minus_mm": 0.05,
+          "process": "CNC + ream"
+        },
+        {
+          "feature": "Ground 8.00 mm h6 stainless elbow/wrist pivot pin radius (7.9955 / 2)",
+          "sign": -1,
+          "nominal_mm": 3.9978,
+          "tol_plus_minus_mm": 0.0045,
+          "process": "Ground h6 SS pin"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-04",
+      "title": "Mechanical 4.5 kPa Relief Valve Poppet Pre-Compression Calibration Margin (mm equiv. <= 5.0 kPa)",
+      "nominal_mm": 1.8,
+      "wc_plus_minus_mm": 1.1,
+      "rss_plus_minus_mm": 0.7906,
+      "wc_range_mm": [
+        0.7,
+        2.9
+      ],
+      "rss_range_mm": [
+        1.0094,
+        2.5906
+      ],
+      "min_acceptable_mm": 0.4,
+      "max_acceptable_mm": null,
+      "analytical_status": "pass",
+      "design_mitigation": "1.80 mm nominal (0.70 mm WC min = 0.175 kPa reserve below 5.0 kPa -> WC cracking <= 4.83 kPa); tamper-evident epoxy lock hex cap after BTP-04 manometer calibration.",
+      "contributors": [
+        {
+          "feature": "5.0 kPa hardware ceiling equivalent spring deflection (20.0 mm @ 0.25 kPa/mm)",
+          "sign": 1,
+          "nominal_mm": 20.0,
+          "tol_plus_minus_mm": 0.0,
+          "process": "Safety ceiling"
+        },
+        {
+          "feature": "Nominal 4.5 kPa calibrated brass poppet spring compression",
+          "sign": -1,
+          "nominal_mm": 18.0,
+          "tol_plus_minus_mm": 0.65,
+          "process": "DIN 2095 Grade 1 spring"
+        },
+        {
+          "feature": "Hex adjustment cap thread pitch & O-ring seat stiction allowance",
+          "sign": -1,
+          "nominal_mm": 0.2,
+          "tol_plus_minus_mm": 0.45,
+          "process": "Machined POM/brass"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-05",
+      "title": "8 N Magnetic Breakaway Micro-Wrist Upper-to-Lower POM Collar Radial Concentricity Clearance",
+      "nominal_mm": 0.25,
+      "wc_plus_minus_mm": 0.13,
+      "rss_plus_minus_mm": 0.0943,
+      "wc_range_mm": [
+        0.12,
+        0.38
+      ],
+      "rss_range_mm": [
+        0.1557,
+        0.3443
+      ],
+      "min_acceptable_mm": 0.08,
+      "max_acceptable_mm": 0.45,
+      "analytical_status": "pass",
+      "design_mitigation": "0.250 mm nominal radial clearance (0.12..0.38 mm WC) ensures snag-free magnetic shear/tilt decoupling at <= 8 N across eccentric contact angles.",
+      "contributors": [
+        {
+          "feature": "Lower POM breakaway seat outer pilot inner radius (10.75 mm)",
+          "sign": 1,
+          "nominal_mm": 10.75,
+          "tol_plus_minus_mm": 0.08,
+          "process": "FDM+ream/CNC POM"
+        },
+        {
+          "feature": "Calibrated N52 magnet ring outer radius (10.50 mm)",
+          "sign": -1,
+          "nominal_mm": 10.5,
+          "tol_plus_minus_mm": 0.05,
+          "process": "COTS sintered ring"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-06",
+      "title": "Ultra-Light (<150 g) Foam-Shrouded Head Vertical Reserve Above toddler_p95 Torso Keep-Out",
+      "nominal_mm": 19.65,
+      "wc_plus_minus_mm": 3.5,
+      "rss_plus_minus_mm": 2.0482,
+      "wc_range_mm": [
+        16.15,
+        23.15
+      ],
+      "rss_range_mm": [
+        17.6018,
+        21.6982
+      ],
+      "min_acceptable_mm": 12.0,
+      "max_acceptable_mm": null,
+      "analytical_status": "pass",
+      "design_mitigation": "19.65 mm nominal (16.15 mm WC min) reserve above the toddler_p95 torso keep-out envelope; mechanical upper hard-stop collar caps Z plunge independently of firmware.",
+      "contributors": [
+        {
+          "feature": "Nominal CAD B-Rep torso keep-out minimum clearance at 68 mm plunge",
+          "sign": 1,
+          "nominal_mm": 20.0,
+          "tol_plus_minus_mm": 0.6,
+          "process": "CAD verified sweep"
+        },
+        {
+          "feature": "5-bar cantilevered distal link elastic droop under 73 g head",
+          "sign": -1,
+          "nominal_mm": 0.35,
+          "tol_plus_minus_mm": 0.15,
+          "process": "Link compliance"
+        },
+        {
+          "feature": "Vertical Z compliance hard-stop collar & tendon zeroing tolerance",
+          "sign": -1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 1.25,
+          "process": "Hard stop + homing"
+        },
+        {
+          "feature": "Closed-cell PU mattress & silicone bladder thickness tolerance",
+          "sign": -1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 1.5,
+          "process": "Cast PU + silicone"
+        }
+      ]
+    }
+  ],
+  "structural_and_drive_calculations": {
+    "pneumatic_bladder_and_relief_valve": {
+      "bladder_3chamber_area_m2": 0.02184,
+      "inflated_air_volume_l": 0.524,
+      "relief_valve_setpoint_kpa": 4.5,
+      "hard_safety_ceiling_kpa": 5.0,
+      "max_distributed_lift_at_setpoint_n": 98.28,
+      "relief_orifice_dia_mm": 16.0,
+      "analytical_vent_flow_l_per_s": 10.8,
+      "analytical_power_loss_vent_time_s": 0.097,
+      "hardware_status": "unmeasured",
+      "source_options": {
+        "shop_diaphragm_compressor_200kpa_rejected": {
+          "stall_pressure_kpa": 200.0,
+          "fault_lift_force_n": 4368.0,
+          "safe_for_nursery_bladder": false,
+          "verdict": "REJECTED \u2014 200 kPa compressor can exert 4368 N / burst silicone bladders on single regulator failure"
+        },
+        "pwm_software_cap_no_mechanical_relief_rejected": {
+          "stall_pressure_kpa": 12.0,
+          "safe_for_nursery_bladder": false,
+          "verdict": "REJECTED \u2014 software-only blower PWM limit violates single-fault mechanical safety; stuck MOSFET over-pressurizes bladders"
+        },
+        "12v_centrifugal_blower_plus_4_5kpa_mechanical_relief_recommended": {
+          "blower_deadhead_kpa": 6.5,
+          "relief_setpoint_kpa": 4.5,
+          "vent_flow_l_per_s": 10.8,
+          "safe_for_nursery_bladder": true,
+          "verdict": "RECOMMENDED \u2014 inherently pressure-limited 12 V centrifugal blower (<= 6.5 kPa stall) paired with physical 4.5 kPa calibrated brass relief valve (\u00d816 mm orifice, 10.8 L/s -> ~0.10 s vent, unmeasured)"
+        }
+      }
+    },
+    "hollow_torque_tube_and_five_bar": {
+      "shaft_length_mm": 364.6,
+      "hollow_tube_od_id_mm": [
+        12.0,
+        8.0
+      ],
+      "polar_moment_j_mm4": 1633.6,
+      "stall_torque_assumption_nm": 5.0,
+      "hollow_shear_stress_at_stall_mpa": 18.36,
+      "hollow_6061_t6_shear_yield_sf": 8.71,
+      "working_twist_at_0_5nm_deg": 0.246,
+      "exposed_overhead_5bar_and_head_mass_kg": 0.57,
+      "combined_with_enclosed_hollow_tubes_kg": 0.694,
+      "hardware_status": "unmeasured",
+      "shaft_options": {
+        "solid_12mm_steel_shaft_pair_rejected": {
+          "pair_mass_kg": 0.647,
+          "combined_moving_mass_kg": 1.217,
+          "meets_tier_a_mass_target": false,
+          "verdict": "REJECTED \u2014 solid 12 mm steel shafts add 0.647 kg unnecessary mass/inertia (combined 1.217 kg > 0.75 kg cap)"
+        },
+        "hollow_12x8mm_6061_t6_torque_tube_pair_recommended": {
+          "pair_mass_kg": 0.124,
+          "mass_reduction_pct": 80.9,
+          "shear_yield_sf": 8.71,
+          "working_twist_deg": 0.246,
+          "combined_moving_mass_kg": 0.694,
+          "meets_tier_a_mass_target": true,
+          "verdict": "RECOMMENDED \u2014 hollow 12x8 mm 6061-T6 tubes cut shaft mass by 80.9% (0.124 kg pair, SF=8.7 at 5 N\u00b7m, 0.25 deg working twist; exposed overhead 0.570 kg and combined 0.694 kg both <= 0.75 kg Tier A cap)"
+        }
+      }
+    },
+    "ultralight_head_and_breakaway": {
+      "ultralight_head_brep_mass_g": 73.0,
+      "head_mass_cap_g": 150.0,
+      "magnetic_breakaway_nominal_n": 8.0,
+      "upward_return_spring_n": 18.0,
+      "net_passive_upward_retract_n": 16.65,
+      "worst_case_80mm_drop_energy_j": 0.0573,
+      "hardware_status": "unmeasured",
+      "head_options": {
+        "rigid_bolted_gantry_carriage_7_6kg_rejected": {
+          "moving_mass_kg": 7.643,
+          "drop_energy_80mm_j": 6.0,
+          "within_150g_ultralight_cap": false,
+          "verdict": "REJECTED \u2014 rigid 7.64 kg overhead gantry carriage stores 6.00 J (105x higher impact energy) and exceeds 0.75 kg home cap"
+        },
+        "foam_shrouded_73g_8n_breakaway_head_recommended": {
+          "moving_mass_kg": 0.073,
+          "drop_energy_80mm_j": 0.0573,
+          "within_150g_ultralight_cap": true,
+          "verdict": "RECOMMENDED \u2014 73.0 g PU-foam-shrouded breakaway head (< 150 g cap, 0.0573 J drop energy, +16.6 N upward spring retract, unmeasured)"
+        }
+      }
+    },
+    "nursery_stability_reference": {
+      "tip_threshold_n": 230.47,
+      "slide_threshold_n": 214.45,
+      "weakest_tip_direction": "-X_rear",
+      "edge_lean_max_tilt_deg": 0.0,
+      "hardware_status": "unmeasured"
+    },
+    "fastener_joints": [
+      {
+        "joint_id": "FJ-01",
+        "location": "35x35x3 mm 6061-T6 pedestal frame corners, top subdeck & pocketed bed pan",
+        "fastener": "M6x20 ISO 4762 A2-70 SHCS + corner gussets",
+        "qty": 44,
+        "governing_load_n": 556.6,
+        "per_bolt_working_shear_n": 69.6,
+        "analytical_safety_factor": 130.0,
+        "recommended_torque_nm": 6.5,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-02",
+        "location": "Rear ASTM-F2057 wall anti-tip tether brackets (2x) -> frame & nursery wood studs",
+        "fastener": "4x M6x20 SHCS to frame + 2x 5/16 in x 3 in lag screws into wood wall studs",
+        "qty": 6,
+        "governing_load_n": 250.0,
+        "per_bolt_working_shear_n": 125.0,
+        "analytical_safety_factor": 72.4,
+        "recommended_torque_nm": 6.5,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-03",
+        "location": "Base NEMA-23 motor mounts, rear 5-bar masts & shoulder bearing housings",
+        "fastener": "M5x16 / M4x14 ISO 4762 A2-70 SHCS + nyloc nuts",
+        "qty": 24,
+        "governing_load_n": 180.0,
+        "per_bolt_working_shear_n": 22.5,
+        "analytical_safety_factor": 284.0,
+        "recommended_torque_nm": 4.0,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-04",
+        "location": "Mechanical 4.5 kPa relief valve manifold & blower mount to lower actuator shelf",
+        "fastener": "M5x16 ISO 4762 A2-70 + elastomer vibration isolators",
+        "qty": 8,
+        "governing_load_n": 110.0,
+        "per_bolt_working_shear_n": 13.8,
+        "analytical_safety_factor": 463.0,
+        "recommended_torque_nm": 3.5,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-05",
+        "location": "Lower rear tilt-and-roll nursery transport wheel brackets (2x)",
+        "fastener": "M6x20 SHCS + M8 axle shoulder bolts",
+        "qty": 6,
+        "governing_load_n": 487.0,
+        "per_bolt_working_shear_n": 243.5,
+        "analytical_safety_factor": 37.1,
+        "recommended_torque_nm": 6.5,
+        "hardware_status": "unmeasured"
+      }
+    ]
+  },
+  "bench_test_protocol": [
+    {
+      "test_id": "BTP-01",
+      "title": "8 N Magnetic Micro-Wrist Breakaway & 5-Bar Opposing Pinch Force Characterization",
+      "maps_to_protective_function": "pinch_force_limit",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Calibrated 0-50 N S-beam load cell + Shore-30A compliance anvil + 1 kHz DAQ across 5-bar workspace.",
+      "procedure": [
+        "Drive 5-bar linkage and Z-plunge head into stationary load-cell anvil across central and boundary workspace poses (30 trials, axial & lateral oblique angles).",
+        "Verify N52 micro-wrist collar decouples cleanly without binding and measure post-decouple residual contact force."
+      ],
+      "acceptance_criteria": "Peak breakaway force <= 8.0 N nominal (<= 10.0 N worst-case across eccentric hits); post-decouple force <= 1.5 N; zero finger pinch along exposed 5-bar elbows."
+    },
+    {
+      "test_id": "BTP-02",
+      "title": "Power-Loss Passive Upward Head Spring Retraction & Gravity Bladder Deflation Drop Test",
+      "maps_to_protective_function": "power_loss_retraction",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "24 V / 12 V mains contactor kill-switch, 1 kHz linear encoder on Z-head, and 0-10 kPa digital manometer on 3-chamber bladders.",
+      "procedure": [
+        "Inflate 3-chamber silicone bladders to 4.5 kPa under 12.5 kg inert toddler mannequin and plunge 73 g head to full 68 mm working depth.",
+        "Abruptly open upstream power contactor (including shorted/open stepper winding fault cases) and record upward head retraction time and bladder pressure decay."
+      ],
+      "acceptance_criteria": "73 g head retracts passively upward to upper hard-stop in <= 0.40 s; silicone bladders vent smoothly to <= 0.5 kPa ambient in <= 0.50 s with zero downward plunge."
+    },
+    {
+      "test_id": "BTP-03",
+      "title": "Hardware E-Stop Dual-Channel Safety Relay & Blower Cutoff Latency",
+      "maps_to_protective_function": "e_stop_latency",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "4-channel oscilloscope probing mushroom E-stop NC contacts, safety relay coil, NEMA-23 drive bus, and 12 V centrifugal blower bus.",
+      "procedure": [
+        "Run 5-bar linkage at peak sweep speed with blower active and actuate physical E-stop independently of microcontroller firmware (firmware-halted fault included).",
+        "Measure time from switch opening to < 5% motor/blower bus current and full mechanical stop."
+      ],
+      "acceptance_criteria": "Safe-Torque-Off <= 25 ms; full mechanical stop <= 100 ms; simultaneous upward spring retract and blower vent initiated (BTP-02)."
+    },
+    {
+      "test_id": "BTP-04",
+      "title": "Mechanical <= 4.5 kPa Relief Valve Cracking/Reseat Hysteresis & Blocked-Line Fault Audit",
+      "maps_to_protective_function": "scald_pressure_cutoff",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Calibrated 0-15 kPa digital manometer (<= 0.05 kPa accuracy), mass flowmeter, silicone bladder burst rig, and K-type thermocouple.",
+      "procedure": [
+        "Run 100 inflation/relief cycles with blower locked at 100% duty (simulated stuck-ON MOSFET fault) and record cracking pressure, peak dynamic pressure, and reseat pressure.",
+        "Verify zero heated liquid spray hardware exists and measure blower air temperature rise over 30-minute continuous fault run."
+      ],
+      "acceptance_criteria": "Peak bladder manifold pressure strictly <= 4.85 kPa (< 5.0 kPa ceiling) even under stuck-ON blower fault; outlet air temp <= 35 C; silicone bladder burst margin >= 5x (> 25 kPa)."
+    },
+    {
+      "test_id": "BTP-05",
+      "title": "UV-C Emitter Non-Applicability Confirmation",
+      "maps_to_protective_function": "uv_shutter_interlock",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Physical BOM & wiring inspection checklist.",
+      "procedure": [
+        "Confirm zero UV-C LEDs, lamps, or germicidal emitters exist on the M12 prototype."
+      ],
+      "acceptance_criteria": "Confirmed zero UV-C emitters installed."
+    },
+    {
+      "test_id": "BTP-06",
+      "title": "Seamless Silicone Bladder Pad Washdown, Removable Wipe Head & Rear Mast Splash Isolation Audit",
+      "maps_to_protective_function": "sanitization_barrier",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Food-safe viscous UV fluorescent tracer simulant, blacklight inspection lamp, and IPX4 splash test nozzle.",
+      "procedure": [
+        "Apply viscous tracer simulant across 3-chamber silicone bladder seams and execute 10 inert-mannequin wipe-and-clean cycles.",
+        "Inspect lower-shelf NEMA-23 motors, blower intake, hollow rear mast interiors, and unclippable 73 g wipe cartridge for ingress or soiled back-feed."
+      ],
+      "acceptance_criteria": "Zero tracer ingress into lower motor/blower bay or hollow rear drive masts; foam-shrouded wipe head detaches tool-free at breakaway wrist for washdown."
+    },
+    {
+      "test_id": "BTP-07",
+      "title": "Hollow 12x8 mm 6061-T6 Torque-Tube Torsional Stiffness & 5-Bar Backlash Bench Audit",
+      "maps_to_protective_function": null,
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "0-10 N\u00b7m digital torque wrench, rotary optical encoder (0.05 deg), and dial indicator at 5-bar common wrist pin.",
+      "procedure": [
+        "Lock distal 5-bar shoulder and apply 5.0 N\u00b7m static proof torque to each hollow 12x8 mm 6061-T6 drive tube; record elastic twist and post-unload permanent set.",
+        "Measure wrist X/Y repeatability and peak elastic backlash across 50 workspace cycles."
+      ],
+      "acceptance_criteria": "Zero permanent twist after 5.0 N\u00b7m proof; working twist <= 0.35 deg at 0.5 N\u00b7m; 5-bar wrist repeatability <= 1.0 mm across workspace."
+    },
+    {
+      "test_id": "BTP-08",
+      "title": "2.5x Static Bed Proof Load (557 N), Doorway Roll-Through & 250 N Rear Wall Anti-Tip Pull Test",
+      "maps_to_protective_function": null,
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "557 N calibrated deadweights, 760 mm doorway clearance frame, 0-500 N pull gauge, digital inclinometer, and 2x 16-in OC wood wall-stud rig.",
+      "procedure": [
+        "Roll M12 on recessed rear tilt wheels through a 760 mm doorway frame; confirm level feet carry 100% static load with wheels >= 2 mm off floor.",
+        "Apply 557 N distributed across changing bed deck for 10 min; verify unanchored 100 N bump tilt < 3.0 deg and 250 N static forward pull on stud-anchored rear wall anti-tip brackets."
+      ],
+      "acceptance_criteria": "Clean 760 mm doorway passage; deck permanent set <= 0.10 mm; unanchored bump/lean tilt < 3.0 deg; anchored rear brackets hold 250 N for 60 s with zero pull-out."
+    }
+  ]
+}

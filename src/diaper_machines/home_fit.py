@@ -69,6 +69,7 @@ ANTITIP_OR_CLAMP_EQUIPPED_IDS: dict[str, str] = {
     "m05": "wall_stud_french_cleat_rails",
     "m06": "splayed_legs_and_foldout_telescoping_outriggers",
     "m11": "rear_astm_f2057_wall_antitip_brackets_and_tilt_wheels",
+    "m12": "rear_astm_f2057_wall_antitip_brackets_and_tilt_wheels",
     "m14": "rear_dresser_edge_retention_c_clamps",
 }
 
@@ -149,7 +150,7 @@ def _evaluate_stability_pass(mid: str, stab: dict[str, Any]) -> tuple[bool, str]
         passes = lean_ok and tip_n >= HOME_BUMP_STABILITY_MIN_N
         if mid == "m14":
             note = f"tip={tip_n:.0f} N, smooth_slide={slide_n:.0f} N (+ dresser C-clamps)"
-        elif mid == "m11":
+        elif mid in ("m11", "m12"):
             note = f"tip={tip_n:.0f} N, smooth_slide={slide_n:.0f} N (+ wall anti-tip brackets)"
         elif mid == "m06":
             note = f"tip={tip_n:.0f} N, smooth_slide={slide_n:.0f} N (+ splayed legs & fold-out outriggers)"
@@ -533,7 +534,7 @@ def render_home_fit_markdown(summary: dict[str, Any]) -> str:
         "## 2. Published Home-Fit Gate Rules (Zero Hidden Weights)",
         "",
         f"- **Tier A (Home-Ready Candidate — Simulation Only):** Doorway PASS (`d_min <= {th['doorway_min_dim_limit_mm']:.0f} mm`), deployed area `<= {th['nursery_standard_area_m2']:.2f} m^2`, household power compatible, overhead moving mass `<= {th['overhead_mass_home_cap_kg']:.2f} kg`, washdown `medium/high`, and dynamic MuJoCo bump/tip stability PASS (`tip >= {th['home_bump_stability_min_n']:.0f} N` and caregiver edge-lean tilt `< {th['edge_lean_max_tilt_deg']:.1f} deg`, or wall-stud anchored).",
-        "- **Tier B (Conditional Home Fit):** Passes doorway and household power, but carries one or more explicit trade-offs (e.g., overhead moving mass `> 0.75 kg` on `M01`/`M03`/`M12`, or `low` washdown modularity on `M03`).",
+        "- **Tier B (Conditional Home Fit):** Passes doorway and household power, but carries one or more explicit trade-offs (e.g., overhead moving mass `> 0.75 kg` on `M01`/`M03`, or `low` washdown modularity on `M03`).",
         "- **Tier C (Not Home-Class):** Fails `760 mm` doorway, requires commercial multi-bay installation (`M04`, `M07`, `M10`), or is an unbuilt/unqualified humanoid concept (`REF-H1`, `REF-H2`).",
         "",
         "## 3. Track 1 — Automated Powered Home Changers (Ranked by Tier, Overhead Mass & Footprint)",

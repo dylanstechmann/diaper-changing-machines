@@ -28,7 +28,7 @@ uv run --extra cad --extra geom diaper-cad build --machine m12
 
 Structured machine-readable artifacts: [`profile.json`](profile.json) | [`sub-bom.json`](sub-bom.json) | [`subsystem-evidence.json`](subsystem-evidence.json).
 
-- **Exact CAD BOM (`standard_tabbed` / `indexed_cassette`):** `86` / `85` solids (`49.69 kg` total; `1.689 kg` moving in occupant zone; `4 -> 3` active DOF, `0` manual DOF).
+- **Exact CAD BOM (`standard_tabbed` / `indexed_cassette`):** `92` / `91` solids (`49.65 kg` total; `0.570 kg` moving in occupant zone; `4 -> 3` active DOF, `0` manual DOF).
 - **MuJoCo 4.1.0 & Studio Verification (Simulation Only):** `3/3` phantom sizes (`18/18` scenarios PASS), `max 64v` convex collision hulls, available as Studio preset `m12` (`STUDIO_PRESET_MACHINES`). All 6 physical protective functions remain `unmeasured` on hardware.
 
 ### Modeled CAD Sub-BOM Breakdown (`standard_tabbed`)
@@ -37,9 +37,9 @@ Structured machine-readable artifacts: [`profile.json`](profile.json) | [`sub-bo
 |---|---:|---:|---|
 | Fabricated Structural (CNC / Sheet / Tube / Ply) | 29 | 37.606 | `bed_drain_rim_foot`, `bed_drain_rim_front`, `bed_drain_rim_head`, `bed_drain_rim_rear`, ... (+25 more) |
 | 3D-Printable Study Parts (PETG / POM, <=250 mm bed) | 19 | 1.400 | `m12_mag_escapement_shuttle`, `m12_mag_tab_retainer_finger_left`, `m12_mag_tab_retainer_finger_right`, `m12_waste_drop_chute_throat`, ... (+15 more) |
-| Modeled COTS Hardware, Bearings & Drives | 24 | 8.434 | `m12_mag_follower_spring`, `base_5bar_motor_left`, `base_5bar_motor_pulley_left`, `base_5bar_motor_pulley_right`, ... (+20 more) |
+| Modeled COTS Hardware, Bearings & Drives | 30 | 8.391 | `transport_wheel_bracket_left`, `transport_wheel_bracket_right`, `transport_wheel_left`, `transport_wheel_right`, ... (+26 more) |
 | Soft Contact, Elastomers & Consumables | 14 | 2.251 | `bed_containment_bolster_front`, `bed_containment_bolster_rear`, `bed_elastomer_mattress`, `foot_left_front`, ... (+10 more) |
-| **Total Modeled CAD Assembly** | **86** | **49.691** | Reconciled 100% with `profile.json` |
+| **Total Modeled CAD Assembly** | **92** | **49.648** | Reconciled 100% with `profile.json` |
 
 ### Unmodeled COTS Fastener & Hardware Schedule (`cad_modeled: false`)
 
@@ -50,12 +50,13 @@ Structured machine-readable artifacts: [`profile.json`](profile.json) | [`sub-bo
 | Stainless clevis pins + circlips (5-bar parallel clevis joints) | 6 | No (`cad_modeled: false`) |
 | 12V centrifugal low-pressure blower + <=5.0 kPa brass relief valve | 1 | No (`cad_modeled: false`) |
 | Silicone tubing + barbed quick-disconnect manifold fittings | 3 | No (`cad_modeled: false`) |
+| 5/16 in x 3 in rear wall anti-tip stud lag bolts + M8 tilt-wheel shoulder axles | 4 | No (`cad_modeled: false`) |
 
 ### Assembly Sequence & Serviceability
 
-- 1. Assemble chassis frame, hollow rear actuator/blower pedestal, and pocketed structural bed deck.
+- 1. Assemble chassis frame, ASTM-F2057 rear wall anti-tip brackets, recessed tilt-and-roll nursery wheels, hollow rear actuator/blower pedestal, and pocketed structural bed deck.
 - 2. Mount low-pressure blower scroll, mechanical <=5 kPa pressure-relief valve body, and 3-chamber Shore-30A silicone hip-lift bladders.
-- 3. Install rear base-mounted NEMA shoulder motor brackets, flanged shaft couplers, and DXF 5-bar parallel links with clevis pins.
+- 3. Install rear base-mounted NEMA-23 shoulder motors, hollow 12x8 mm 6061-T6 vertical torque tubes, flanged bearing housings, and DXF 5-bar parallel links with clevis pins.
 - 4. Attach ultra-light (<150 g B-Rep) foam-shrouded 8 N magnetic breakaway head, wipe-web cassette, and sealed under-bed waste bin.
 - **Serviceability:** All motors sit behind the rear structural wall; silicone bladder pad wipes clean seamlessly and vents passively on power cut.
 

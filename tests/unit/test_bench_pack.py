@@ -36,6 +36,10 @@ from diaper_machines.bench_pack_m08 import (  # noqa: E402
     render_m08_bench_pack_markdown,
     validate_m08_bench_pack,
 )
+from diaper_machines.bench_pack_m12 import (  # noqa: E402
+    render_m12_bench_pack_markdown,
+    validate_m12_bench_pack,
+)
 from diaper_machines.bench_pack_m14 import (  # noqa: E402
     render_m14_bench_pack_markdown,
     validate_m14_bench_pack,
@@ -373,6 +377,62 @@ class StdlibM11BenchPackTests(unittest.TestCase):
         bad_curr["bench_test_protocol"][0]["apparatus"] = "$180 IATA sizer"
         with self.assertRaises(SchemaValidationError):
             validate_m06_bench_pack(bad_curr)
+
+    def test_checked_in_m12_bench_pack_reconciles_and_enforces_honesty(self):
+        json_path = ROOT / "machines" / "m12" / "bench-prototype-pack.json"
+        md_path = ROOT / "docs" / "M12_BENCH_PROTOTYPE.md"
+        self.assertTrue(json_path.is_file(), "Missing machines/m12/bench-prototype-pack.json")
+        self.assertTrue(md_path.is_file(), "Missing docs/M12_BENCH_PROTOTYPE.md")
+
+        data = loads_strict_json(json_path.read_text(encoding="utf-8"), source="machines/m12/bench-prototype-pack.json")
+        validate_m12_bench_pack(data, root=ROOT)
+        self.assertEqual(data["schema"], BENCH_PACK_SCHEMA)
+        self.assertEqual(data["machine_id"], "m12")
+        self.assertEqual(data["status_boundary"], REQUIRED_STATUS_BOUNDARY)
+        self.assertEqual(md_path.read_text(encoding="utf-8"), render_m12_bench_pack_markdown(data))
+
+        self.assertEqual(len(data["tolerance_stackups"]), 6)
+        for st in data["tolerance_stackups"]:
+            self.assertEqual(st["analytical_status"], "pass", f"M12 {st['stack_id']} did not pass WC bounds")
+
+        loads = data["structural_and_drive_calculations"]
+        pneu = loads["pneumatic_bladder_and_relief_valve"]["source_options"]
+        self.assertFalse(pneu["shop_diaphragm_compressor_200kpa_rejected"]["safe_for_nursery_bladder"])
+        self.assertFalse(pneu["pwm_software_cap_no_mechanical_relief_rejected"]["safe_for_nursery_bladder"])
+        self.assertTrue(pneu["12v_centrifugal_blower_plus_4_5kpa_mechanical_relief_recommended"]["safe_for_nursery_bladder"])
+        shafts = loads["hollow_torque_tube_and_five_bar"]["shaft_options"]
+        self.assertFalse(shafts["solid_12mm_steel_shaft_pair_rejected"]["meets_tier_a_mass_target"])
+        self.assertTrue(shafts["hollow_12x8mm_6061_t6_torque_tube_pair_recommended"]["meets_tier_a_mass_target"])
+        heads = loads["ultralight_head_and_breakaway"]["head_options"]
+        self.assertFalse(heads["rigid_bolted_gantry_carriage_7_6kg_rejected"]["within_150g_ultralight_cap"])
+        self.assertTrue(heads["foam_shrouded_73g_8n_breakaway_head_recommended"]["within_150g_ultralight_cap"])
+
+        mapped = {btp["maps_to_protective_function"] for btp in data["bench_test_protocol"] if btp["maps_to_protective_function"]}
+        self.assertEqual(mapped, set(REQUIRED_PROTECTIVE_FUNCTIONS))
+        for btp in data["bench_test_protocol"]:
+            self.assertEqual(btp["hardware_status"], "unmeasured")
+            self.assertEqual(btp["bench_measurements"], [])
+
+        # Negative tampering tests
+        bad_pneu = copy.deepcopy(data)
+        bad_pneu["structural_and_drive_calculations"]["pneumatic_bladder_and_relief_valve"]["source_options"]["shop_diaphragm_compressor_200kpa_rejected"]["safe_for_nursery_bladder"] = True
+        with self.assertRaises(SchemaValidationError):
+            validate_m12_bench_pack(bad_pneu)
+
+        bad_shaft = copy.deepcopy(data)
+        bad_shaft["structural_and_drive_calculations"]["hollow_torque_tube_and_five_bar"]["shaft_options"]["solid_12mm_steel_shaft_pair_rejected"]["meets_tier_a_mass_target"] = True
+        with self.assertRaises(SchemaValidationError):
+            validate_m12_bench_pack(bad_shaft)
+
+        bad_meas = copy.deepcopy(data)
+        bad_meas["bench_test_protocol"][0]["hardware_status"] = "measured"
+        with self.assertRaises(SchemaValidationError):
+            validate_m12_bench_pack(bad_meas)
+
+        bad_curr = copy.deepcopy(data)
+        bad_curr["bench_test_protocol"][0]["apparatus"] = "$150 manometer"
+        with self.assertRaises(SchemaValidationError):
+            validate_m12_bench_pack(bad_curr)
 
 
 if __name__ == "__main__":

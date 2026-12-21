@@ -156,7 +156,7 @@ def build_humanoid_failure_mode_matrix(m11_mass_kg: float, m14_mass_kg: float) -
         },
         {
             "axis": "Overhead Moving Mass Over Occupant",
-            "automated_home_track": "0.000 kg on M11 (under-bed); 0.43–0.71 kg on M06/M02/M05; 1.69 kg on M12",
+            "automated_home_track": "0.000 kg on M11 (under-bed); 0.43–0.71 kg on M06/M02/M12/M05 (all <= 0.75 kg Tier A)",
             "zero_electronics_home_track": "0.000 kg (M14 and M08 have zero powered overhead links)",
             "humanoid_bare_ref": (
                 f"~{arm_pair:.2f} kg bilateral arms suspended over pad + {anthro['torso_mass_kg']:.2f} kg torso "
