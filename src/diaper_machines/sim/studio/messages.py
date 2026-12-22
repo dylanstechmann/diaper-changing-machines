@@ -58,6 +58,8 @@ class MachinePresetSnapshot(messages.Snapshot):
     intrusion_obstacle: bool = False
     leg_wiggle: bool = False
     cycle_running: bool = True
+    impedance_mode: bool = False
+    flexcomp_cloth: bool = False
 
 
 @dataclasses.dataclass(frozen=True)
@@ -69,7 +71,11 @@ class InjectFaultEvent(messages.Event):
     - ``"toggle_intrusion"``: spawn/remove physical intrusion obstacle & reload.
     - ``"toggle_leg_wiggle"``: enable/disable synthetic phantom hip/knee disturbances.
     - ``"toggle_cycle"``: pause/resume automated cycle motion controller.
-    - ``"clear_faults_reset"``: restore actuator power, remove obstacle, and reset pose.
+    - ``"toggle_impedance"``: enable/disable software contact-force admittance yield layer.
+    - ``"toggle_flexcomp"``: enable/disable MuJoCo 4.1.0 ``<flexcomp>`` cloth pad & reload.
+    - ``"stuck_blower"``: toggle M12 100% stuck-ON blower fault against 4.5 kPa relief valve.
+    - ``"motor_stall"``: toggle frozen-firmware mechanical stall jam (hardware fail-safes armed).
+    - ``"clear_faults_reset"``: restore actuator power, remove obstacles/faults, and reset pose.
     """
 
     action: str = "clear_faults_reset"
@@ -91,6 +97,10 @@ class SafetyTelemetrySnapshot(messages.Snapshot):
     power_loss_active: bool = False
     intrusion_obstacle_active: bool = False
     leg_wiggle_active: bool = False
+    impedance_mode_active: bool = False
+    flexcomp_cloth_active: bool = False
+    stuck_blower_active: bool = False
+    motor_stall_active: bool = False
     nan_free: bool = True
     breakaway_tripped: bool = False
     breakaway_trip_force_n: float = 0.0
@@ -100,6 +110,11 @@ class SafetyTelemetrySnapshot(messages.Snapshot):
     peak_obstacle_normal_n: float = 0.0
     bed_support_normal_n: float = 0.0
     pinch_force_n: float = 0.0
+    bladder_pressure_kpa: float = 0.0
+    peak_bladder_pressure_kpa: float = 0.0
+    relief_valve_vented: bool = False
+    impedance_yield_mm: float = 0.0
+    max_impedance_yield_mm: float = 0.0
     head_clearance_mm: float = 500.0
     torso_clearance_mm: float = 500.0
     min_head_clearance_mm: float = 500.0
@@ -109,3 +124,5 @@ class SafetyTelemetrySnapshot(messages.Snapshot):
     trace_obstacle_force_n: tuple[float, ...] = ()
     trace_head_clearance_mm: tuple[float, ...] = ()
     trace_torso_clearance_mm: tuple[float, ...] = ()
+    trace_bladder_kpa: tuple[float, ...] = ()
+    trace_impedance_yield_mm: tuple[float, ...] = ()

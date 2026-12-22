@@ -26,7 +26,15 @@ except ImportError:
 
 from diaper_machines.core.params import project_root
 from diaper_machines.sim.cad_to_mjcf import CompiledMachineAsset, compile_machine_mjcf
+from diaper_machines.sim.closed_loop_control import (
+    ImpedanceAdmittanceController,
+    ImpedanceConfig,
+    M12_RELIEF_CRACK_KPA,
+    PRIMARY_APPROACH_ACTUATOR,
+    PneumaticReliefManifoldModel,
+)
 from diaper_machines.sim.gauntlets import (
+    _act_id,
     _apply_leg_wiggle_disturbance,
     _compute_dynamic_intrusion_obstacle_pos,
     _jnt_dof_adr,
@@ -52,6 +60,10 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
     leg_wiggle: bool = False
     cycle_running: bool = True
     power_loss_active: bool = False
+    impedance_mode: bool = False
+    flexcomp_cloth: bool = False
+    stuck_blower_active: bool = False
+    motor_stall_active: bool = False
     cycle_period_s: float = 2.4
     telemetry_stride: int = 5
 
@@ -60,6 +72,12 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
     _current_scene_meta: PhantomSceneMetadata | None = None
     _current_rig_cfg: SafetyMonitorConfig | None = None
     _monitor: SafetyMonitorRig | None = None
+    _impedance: ImpedanceAdmittanceController | None = None
+    _manifold: PneumaticReliefManifoldModel | None = None
+    _last_bladder_kpa: float = 0.0
+    _last_yield_mm: float = 0.0
+    _trace_bladder_kpa: list[float] | None = None
+    _trace_impedance_yield_mm: list[float] | None = None
     _saved_gainprm: np.ndarray | None = None
     _saved_biasprm: np.ndarray | None = None
     _reset_requested: bool = False
@@ -82,19 +100,22 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
         """Build the composed MjSpec scene for the active machine preset & fault state."""
         root = project_root()
         asset = self._get_compiled_asset()
+        need_obstacle = self.intrusion_obstacle or self.motor_stall_active
         obs_pos = (
             _compute_dynamic_intrusion_obstacle_pos(asset, phantom_size=self.phantom_size, root=root)
-            if self.intrusion_obstacle
+            if need_obstacle
             else None
         )
         spec, scene_meta = build_phantom_scene(
             asset,
             phantom_size=self.phantom_size,
+            enable_flexcomp_pad=self.flexcomp_cloth,
+            timestep=0.001 if self.flexcomp_cloth else 0.002,
             root=root,
         )
         rig_cfg = SafetyMonitorConfig(
             enforce_non_masked_bitmasks=True,
-            enable_intrusion_obstacle=self.intrusion_obstacle,
+            enable_intrusion_obstacle=need_obstacle,
             intrusion_obstacle_pos_m=obs_pos,
             intrusion_obstacle_half_extents_m=get_intrusion_obstacle_half_extents(self.machine_id),
             enable_breakaway_trip=True,
@@ -118,6 +139,20 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
             record_trace=True,
             max_trace_points=300,
         )
+        self._impedance = ImpedanceAdmittanceController(
+            self.machine_id,
+            ImpedanceConfig(enabled=self.impedance_mode),
+        )
+        crack_kpa = (
+            float(self._current_asset.bladder_pressure_cap_kpa)
+            if self._current_asset.bladder_pressure_cap_kpa is not None
+            else M12_RELIEF_CRACK_KPA
+        )
+        self._manifold = PneumaticReliefManifoldModel(crack_pressure_kpa=crack_kpa)
+        self._last_bladder_kpa = 0.0
+        self._last_yield_mm = 0.0
+        self._trace_bladder_kpa = []
+        self._trace_impedance_yield_mm = []
         self._step_counter = 0
         if self.power_loss_active and model.nu > 0:
             model.actuator_gainprm[:, :] = 0.0
@@ -157,8 +192,17 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
                 power_loss_active=self.power_loss_active,
                 intrusion_obstacle_active=self.intrusion_obstacle,
                 leg_wiggle_active=self.leg_wiggle,
+                impedance_mode_active=self.impedance_mode,
+                flexcomp_cloth_active=self.flexcomp_cloth,
+                stuck_blower_active=self.stuck_blower_active,
+                motor_stall_active=self.motor_stall_active,
             )
         last = mon.last_step
+        man = self._manifold
+        imp = self._impedance
+        n_trace = len(mon.trace_time)
+        t_bl = tuple((self._trace_bladder_kpa or [])[-n_trace:]) if n_trace > 0 else ()
+        t_ym = tuple((self._trace_impedance_yield_mm or [])[-n_trace:]) if n_trace > 0 else ()
         return studio_messages.SafetyTelemetrySnapshot(
             machine_id=self.machine_id,
             diaper_mode=self.diaper_mode,
@@ -172,6 +216,10 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
             power_loss_active=self.power_loss_active,
             intrusion_obstacle_active=self.intrusion_obstacle,
             leg_wiggle_active=self.leg_wiggle,
+            impedance_mode_active=self.impedance_mode,
+            flexcomp_cloth_active=self.flexcomp_cloth,
+            stuck_blower_active=self.stuck_blower_active,
+            motor_stall_active=self.motor_stall_active,
             nan_free=bool(mon.nan_free),
             breakaway_tripped=bool(mon.breakaway_tripped),
             breakaway_trip_force_n=float(mon.breakaway_trip_force_n),
@@ -181,6 +229,11 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
             peak_obstacle_normal_n=float(mon.peak_obstacle_contact_normal_n),
             bed_support_normal_n=float(last.get("bed_support_normal_n", 0.0)),
             pinch_force_n=float(last.get("pinch_force_n", 0.0)),
+            bladder_pressure_kpa=round(float(man.pressure_kpa), 3) if man is not None else 0.0,
+            peak_bladder_pressure_kpa=round(float(man.peak_pressure_kpa), 3) if man is not None else 0.0,
+            relief_valve_vented=bool(man.relief_vented) if man is not None else False,
+            impedance_yield_mm=round(float(self._last_yield_mm), 2),
+            max_impedance_yield_mm=round(float(imp.max_yield_m * 1000.0), 2) if imp is not None else 0.0,
             head_clearance_mm=float(last["head_clearance_mm"])
             if last.get("head_clearance_mm") is not None
             else 500.0,
@@ -198,6 +251,8 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
             trace_obstacle_force_n=tuple(mon.trace_obstacle_force_n),
             trace_head_clearance_mm=tuple(mon.trace_head_clearance_mm),
             trace_torso_clearance_mm=tuple(mon.trace_torso_clearance_mm),
+            trace_bladder_kpa=t_bl,
+            trace_impedance_yield_mm=t_ym,
         )
 
     @messages.handler
@@ -230,6 +285,7 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
             or snapshot.diaper_mode != self.diaper_mode
             or snapshot.phantom_size != self.phantom_size
             or snapshot.intrusion_obstacle != self.intrusion_obstacle
+            or snapshot.flexcomp_cloth != self.flexcomp_cloth
         )
         self.machine_id = snapshot.machine_id
         self.diaper_mode = snapshot.diaper_mode
@@ -237,8 +293,14 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
         self.intrusion_obstacle = snapshot.intrusion_obstacle
         self.leg_wiggle = snapshot.leg_wiggle
         self.cycle_running = snapshot.cycle_running
+        self.impedance_mode = snapshot.impedance_mode
+        self.flexcomp_cloth = snapshot.flexcomp_cloth
+        if self._impedance is not None:
+            self._impedance.config = ImpedanceConfig(enabled=self.impedance_mode)
         if needs_rebuild:
             self.power_loss_active = False
+            self.stuck_blower_active = False
+            self.motor_stall_active = False
             self._reset_requested = True
             self.handle.reload()
 
@@ -247,6 +309,8 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
         action = event.action
         if action == "power_loss":
             self.power_loss_active = True
+            self.stuck_blower_active = False
+            self.motor_stall_active = False
             if self._handle is not None and self.handle.model is not None and self.handle.data is not None:
                 self._apply_power_loss_state(self.handle.model, self.handle.data)
         elif action == "toggle_intrusion":
@@ -258,10 +322,34 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
             self.leg_wiggle = not self.leg_wiggle
         elif action == "toggle_cycle":
             self.cycle_running = not self.cycle_running
+        elif action == "toggle_impedance":
+            self.impedance_mode = not self.impedance_mode
+            if self._impedance is not None:
+                self._impedance.config = ImpedanceConfig(enabled=self.impedance_mode)
+                if not self.impedance_mode:
+                    self._impedance.reset()
+                    self._last_yield_mm = 0.0
+        elif action == "toggle_flexcomp":
+            self.flexcomp_cloth = not self.flexcomp_cloth
+            self._reset_requested = True
+            self.handle.reload()
+        elif action == "stuck_blower":
+            self.stuck_blower_active = not self.stuck_blower_active
+            if self.stuck_blower_active:
+                self.power_loss_active = False
+        elif action == "motor_stall":
+            self.motor_stall_active = not self.motor_stall_active
+            if self.motor_stall_active:
+                self.power_loss_active = False
+                self.intrusion_obstacle = True
+            self._reset_requested = True
+            self.handle.reload()
         elif action == "clear_faults_reset":
             self.power_loss_active = False
             self.intrusion_obstacle = False
             self.leg_wiggle = False
+            self.stuck_blower_active = False
+            self.motor_stall_active = False
             self.cycle_running = True
             self._reset_requested = True
             self.handle.reload()
@@ -269,9 +357,15 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
     @messages.handler
     def on_pre_step(self, event: messages.PreStepEvent) -> None:
         model, data = event.model, event.data
+        dt = float(model.opt.timestep)
         data.qfrc_applied[:] = 0.0
         self._apply_power_loss_state(model, data)
+        if self._impedance is not None and not self.power_loss_active:
+            self._impedance.config = ImpedanceConfig(enabled=self.impedance_mode and not self.motor_stall_active)
+            self._impedance.configure_model_impedance(model, power_cut=False)
 
+        yield_mm = 0.0
+        blower_duty = 0.0
         if not self.power_loss_active:
             t_mod = float(data.time) % max(self.cycle_period_s, 0.5)
             mode = "nominal_cycle" if self.cycle_running else "powered_hold"
@@ -281,8 +375,33 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
                 t_mod,
                 self.cycle_period_s,
                 mode=mode,
-                intrusion_drive=self.intrusion_obstacle,
+                intrusion_drive=self.intrusion_obstacle or self.motor_stall_active,
             )
+            if self.stuck_blower_active and self.machine_id == "m12":
+                b_aid = _act_id(model, "low_pressure_blower")
+                if b_aid >= 0:
+                    ctrl_cmd[b_aid] = float(model.actuator_ctrlrange[b_aid, 1])
+                    blower_duty = 1.0
+            elif self.machine_id == "m12":
+                b_aid = _act_id(model, "low_pressure_blower")
+                if b_aid >= 0:
+                    hi = max(float(model.actuator_ctrlrange[b_aid, 1]), 1e-6)
+                    blower_duty = max(0.0, min(1.0, float(ctrl_cmd[b_aid]) / hi))
+
+            if self.motor_stall_active and self.machine_id in PRIMARY_APPROACH_ACTUATOR:
+                act_name, _, _, stall_target = PRIMARY_APPROACH_ACTUATOR[self.machine_id]
+                s_aid = _act_id(model, act_name)
+                if s_aid >= 0:
+                    lo, hi = float(model.actuator_ctrlrange[s_aid, 0]), float(model.actuator_ctrlrange[s_aid, 1])
+                    ctrl_cmd[s_aid] = max(lo, min(hi, stall_target))
+            elif self.impedance_mode and self._impedance is not None and self._monitor is not None:
+                last = self._monitor.last_step
+                contact_n = max(
+                    float(last.get("obstacle_normal_n", 0.0)),
+                    float(last.get("effector_normal_n", 0.0)),
+                )
+                ctrl_cmd, yield_mm = self._impedance.apply(model, ctrl_cmd, contact_n, dt)
+
             if model.nu > 0:
                 data.ctrl[:] = ctrl_cmd
             for jname, tau in manual_qfrc.items():
@@ -291,6 +410,17 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
                     data.qfrc_applied[d_adr] += float(tau)
         elif model.nu > 0:
             data.ctrl[:] = 0.0
+
+        self._last_yield_mm = float(yield_mm)
+        if self._manifold is not None and self.machine_id == "m12":
+            self._last_bladder_kpa = self._manifold.step(
+                blower_duty=blower_duty,
+                stuck_on=self.stuck_blower_active,
+                power_cut=self.power_loss_active,
+                dt=dt,
+            )
+        else:
+            self._last_bladder_kpa = 0.0
 
         if self.leg_wiggle and self._current_scene_meta is not None:
             _apply_leg_wiggle_disturbance(
@@ -307,6 +437,15 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
             self._install_runtime_monitor(event.model, event.data)
         if self._monitor is not None:
             self._monitor.sample_substep(event.model, event.data)
+            if self._trace_bladder_kpa is None:
+                self._trace_bladder_kpa = []
+            if self._trace_impedance_yield_mm is None:
+                self._trace_impedance_yield_mm = []
+            self._trace_bladder_kpa.append(float(self._last_bladder_kpa))
+            self._trace_impedance_yield_mm.append(float(self._last_yield_mm))
+            if len(self._trace_bladder_kpa) > self._monitor.max_trace_points:
+                self._trace_bladder_kpa = self._trace_bladder_kpa[-self._monitor.max_trace_points :]
+                self._trace_impedance_yield_mm = self._trace_impedance_yield_mm[-self._monitor.max_trace_points :]
         self._step_counter += 1
         if self._handle is not None and (self._step_counter % max(1, self.telemetry_stride) == 0):
             self.handle.send_to_viewer(self._build_telemetry_snapshot(event.data))

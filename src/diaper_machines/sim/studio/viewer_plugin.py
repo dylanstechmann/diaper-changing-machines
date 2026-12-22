@@ -39,6 +39,8 @@ class DiaperMachineViewerPlugin(plugin.ViewerPlugin):
     intrusion_obstacle: bool = False
     leg_wiggle: bool = False
     cycle_running: bool = True
+    impedance_mode: bool = False
+    flexcomp_cloth: bool = False
     telemetry: studio_messages.SafetyTelemetrySnapshot = studio_messages.SafetyTelemetrySnapshot()
     history_state: sim_history.SimHistorySnapshot = sim_history.SimHistorySnapshot()
 
@@ -53,6 +55,8 @@ class DiaperMachineViewerPlugin(plugin.ViewerPlugin):
         self.intrusion_obstacle = snapshot.intrusion_obstacle_active
         self.leg_wiggle = snapshot.leg_wiggle_active
         self.cycle_running = snapshot.cycle_running
+        self.impedance_mode = snapshot.impedance_mode_active
+        self.flexcomp_cloth = snapshot.flexcomp_cloth_active
 
     @messages.handler
     def on_sim_history(self, snapshot: sim_history.SimHistorySnapshot) -> None:
@@ -69,6 +73,8 @@ class DiaperMachineViewerPlugin(plugin.ViewerPlugin):
                 intrusion_obstacle=self.intrusion_obstacle,
                 leg_wiggle=self.leg_wiggle,
                 cycle_running=self.cycle_running,
+                impedance_mode=self.impedance_mode,
+                flexcomp_cloth=self.flexcomp_cloth,
             )
         )
 
@@ -169,6 +175,32 @@ class DiaperMachineViewerPlugin(plugin.ViewerPlugin):
 
                 imgui.TableNextRow()
                 imgui.TableNextColumn()
+                imp_label = "Impedance Yield: ON###ImpedanceBtn" if t.impedance_mode_active else "Impedance Yield: OFF###ImpedanceBtn"
+                if imgui.Button(imp_label, imgui.Vec2(-1.0, 0.0)):
+                    self._send_fault("toggle_impedance")
+                imgui.SetItemTooltip("Software virtual damping + admittance yield (> 1.5 N).\nLayered strictly above hardware fail-safes.")
+
+                imgui.TableNextColumn()
+                flx_label = "FlexComp Cloth: ON###FlexCompBtn" if t.flexcomp_cloth_active else "FlexComp Cloth: OFF###FlexCompBtn"
+                if imgui.Button(flx_label, imgui.Vec2(-1.0, 0.0)):
+                    self._send_fault("toggle_flexcomp")
+                imgui.SetItemTooltip("Toggles MuJoCo 4.1.0 deformable <flexcomp>\n2D cloth diaper pad (discrete integrator).")
+
+                imgui.TableNextRow()
+                imgui.TableNextColumn()
+                sb_label = "Stuck Blower ACTIVE###StuckBlowerBtn" if t.stuck_blower_active else "Stuck Blower (M12)###StuckBlowerBtn"
+                if imgui.Button(sb_label, imgui.Vec2(-1.0, 0.0)):
+                    self._send_fault("stuck_blower")
+                imgui.SetItemTooltip("Commands M12 blower 100% ON continuously to verify\nmechanical 4.5 kPa relief valve clamps pressure < 5 kPa.")
+
+                imgui.TableNextColumn()
+                ms_label = "Motor Stall ACTIVE###MotorStallBtn" if t.motor_stall_active else "Inject Motor Stall###MotorStallBtn"
+                if imgui.Button(ms_label, imgui.Vec2(-1.0, 0.0)):
+                    self._send_fault("motor_stall")
+                imgui.SetItemTooltip("Frozen-firmware saturated drive jam into obstacle\n(verifies hardware current ceiling + magnetic breakaway).")
+
+                imgui.TableNextRow()
+                imgui.TableNextColumn()
                 if imgui.Button("Clear Faults & Reset###ResetSceneBtn", imgui.Vec2(-1.0, 0.0)):
                     self._send_fault("clear_faults_reset")
 
@@ -194,10 +226,15 @@ class DiaperMachineViewerPlugin(plugin.ViewerPlugin):
             f"Bed Support: {t.bed_support_normal_n:.1f} N | Pinch: {t.pinch_force_n:.1f} N | "
             f"Min Keep-Out Head/Torso: {t.min_head_clearance_mm:.1f} / {t.min_torso_clearance_mm:.1f} mm"
         )
+        relief_str = "VENTING" if t.relief_valve_vented else "Sealed"
+        imgui.TextUnformatted(
+            f"Bladder Manometer: {t.bladder_pressure_kpa:.2f} kPa (peak {t.peak_bladder_pressure_kpa:.2f} < 5.0, {relief_str}) | "
+            f"Impedance Yield: {t.impedance_yield_mm:.1f} mm (max {t.max_impedance_yield_mm:.1f} mm)"
+        )
 
         xs = list(t.trace_time)
         if len(xs) >= 2:
-            if implot.BeginPlot("Contact Forces (N)###ContactForcePlot", imgui.Vec2(-1.0, 155.0)):
+            if implot.BeginPlot("Contact Forces (N)###ContactForcePlot", imgui.Vec2(-1.0, 145.0)):
                 try:
                     implot.SetupAxes("Time (s)", "Force (N)")
                     implot.PlotLine("Effector->Phantom", xs, list(t.trace_effector_force_n))
@@ -205,13 +242,22 @@ class DiaperMachineViewerPlugin(plugin.ViewerPlugin):
                 finally:
                     implot.EndPlot()
 
-            if implot.BeginPlot("Keep-Out Clearances (mm)###KeepOutPlot", imgui.Vec2(-1.0, 155.0)):
+            if implot.BeginPlot("Keep-Out Clearances (mm)###KeepOutPlot", imgui.Vec2(-1.0, 145.0)):
                 try:
                     implot.SetupAxes("Time (s)", "Clearance (mm)")
                     implot.PlotLine("Head Clearance", xs, list(t.trace_head_clearance_mm))
                     implot.PlotLine("Torso Clearance", xs, list(t.trace_torso_clearance_mm))
                 finally:
                     implot.EndPlot()
+
+            if len(t.trace_bladder_kpa) == len(xs) and len(t.trace_impedance_yield_mm) == len(xs):
+                if implot.BeginPlot("Manometer (<5 kPa) & Impedance Yield (mm)###ManometerImpedancePlot", imgui.Vec2(-1.0, 145.0)):
+                    try:
+                        implot.SetupAxes("Time (s)", "kPa / mm")
+                        implot.PlotLine("Bladder Pressure (kPa)", xs, list(t.trace_bladder_kpa))
+                        implot.PlotLine("Impedance Yield (mm)", xs, list(t.trace_impedance_yield_mm))
+                    finally:
+                        implot.EndPlot()
 
     def build_sim_history_gui(self) -> None:
         h = self.history_state

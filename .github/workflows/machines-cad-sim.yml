@@ -73,6 +73,7 @@ jobs:
           PYTHONPATH=src python3 -m diaper_machines.home_fit --check
           PYTHONPATH=src python3 -m diaper_machines.bench_pack --check
           PYTHONPATH=src python3 -m diaper_machines.safety_wiring --check
+          PYTHONPATH=src python3 -m diaper_machines.closed_loop_ledger --check
           PYTHONPATH=src python3 -m diaper_machines.benchmark.compare --check
       - name: Run secrets-guard scan across tracked files
         run: python3 .claude/skills/secrets-guard/scripts/scan_secrets.py --worktree

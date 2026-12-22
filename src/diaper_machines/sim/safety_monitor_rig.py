@@ -464,6 +464,17 @@ class SafetyMonitorRig:
         for cid in range(int(data.ncon)):
             con = data.contact[cid]
             g1, g2 = int(con.geom1), int(con.geom2)
+            # MuJoCo 4.1 <flexcomp> contacts set one geom index to -1 and populate con.flex[0/1] >= 0.
+            # Guard against negative indexing into model.geom_bodyid[-1]!
+            if g1 < 0 or g2 < 0:
+                valid_g = g1 if g1 >= 0 else g2
+                if valid_g >= 0:
+                    other_b = int(model.geom_bodyid[valid_g])
+                    if other_b in self.phantom_bids:
+                        self._fbuf.fill(0.0)
+                        mujoco.mj_contactForce(model, data, cid, self._fbuf)
+                        diaper_norm_now += abs(float(self._fbuf[0]))
+                continue
             b1, b2 = int(model.geom_bodyid[g1]), int(model.geom_bodyid[g2])
             self._fbuf.fill(0.0)
             mujoco.mj_contactForce(model, data, cid, self._fbuf)

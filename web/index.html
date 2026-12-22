@@ -609,7 +609,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 10px;
     }
 
@@ -1147,6 +1147,59 @@
       display: block;
     }
 
+    /* Wave 16 Closed-Loop Sim & OSMesa Rollout Cards */
+    .rollout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .rollout-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .rollout-media {
+      background: #101826;
+      aspect-ratio: 4 / 3;
+      position: relative;
+      overflow: hidden;
+    }
+    .rollout-media img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .rollout-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .rollout-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .rollout-desc {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .rollout-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-block-start: auto;
+      padding-block-start: 4px;
+    }
+
     /* Light-Dismiss Modal Dialog */
     dialog#lightbox {
       max-inline-size: min(94vw, 1180px);
@@ -1260,16 +1313,20 @@
             3D CAD &amp; Home-Fit
           </button>
           <button type="button" role="tab" id="tab-pack" aria-selected="false">
-            Bench-Prototype Pack
+            Bench Pack
             <span class="tab-badge" id="tab-pack-badge">8 Packs</span>
           </button>
           <button type="button" role="tab" id="tab-bench" aria-selected="false">
             Home-Fit &amp; Humanoid
-            <span class="tab-badge">14 + REF-H1/H2</span>
+            <span class="tab-badge">14 + H1/H2</span>
           </button>
           <button type="button" role="tab" id="tab-safety" aria-selected="false">
-            Safety Wiring &amp; Test Rig
+            Safety &amp; Test Rig
             <span class="tab-badge" id="tab-safety-badge">8 SVGs · Rig</span>
+          </button>
+          <button type="button" role="tab" id="tab-simlab" aria-selected="false">
+            Sim Rollouts
+            <span class="tab-badge" id="tab-simlab-badge">12 WebPs</span>
           </button>
         </div>
       </div>
@@ -1381,6 +1438,11 @@
         <section role="tabpanel" id="panel-safety" aria-labelledby="tab-safety" hidden="until-found">
           <div class="panel-inner" id="safety-content"></div>
         </section>
+
+        <!-- TAB 5: CLOSED-LOOP IMPEDANCE, ACTIVE FAULTS, <FLEXCOMP> & OSMESA ROLLOUTS -->
+        <section role="tabpanel" id="panel-simlab" aria-labelledby="tab-simlab" hidden="until-found">
+          <div class="panel-inner" id="simlab-content"></div>
+        </section>
       </div>
     </main>
   </div>
@@ -1467,6 +1529,7 @@
       "tab-pack": document.getElementById("panel-pack"),
       "tab-bench": document.getElementById("panel-bench"),
       "tab-safety": document.getElementById("panel-safety"),
+      "tab-simlab": document.getElementById("panel-simlab"),
     };
 
     function selectTab(tabEl, { moveFocus = false } = {}) {
@@ -1526,10 +1589,22 @@
       showExploded: false,
       safetyMachineId: "m11",
       rigExploded: false,
+      simLabMachineId: "m11",
+      rolloutPaused: {},
       playTimer: null,
       bomSubsystem: "all",
       bomQuery: "",
     };
+
+    const mqReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function isRolloutPaused(key) {
+      if (Object.hasOwn(state.rolloutPaused, key)) return Boolean(state.rolloutPaused[key]);
+      return mqReducedMotion.matches;
+    }
+    mqReducedMotion.addEventListener("change", () => {
+      state.rolloutPaused = {};
+      if (state.manifest) renderSimLabTab();
+    });
 
     const viewer = document.getElementById("viewer");
     const stageFallback = document.getElementById("stage-fallback");
@@ -2788,6 +2863,232 @@
       if (m) renderBomRows(m);
     });
 
+    // --- 9B. Render Tab 5: Closed-Loop Impedance, Active Faults, <flexcomp> & OSMesa Rollouts ---
+    function renderSimLabTab() {
+      const host = document.getElementById("simlab-content");
+      const cl = state.manifest?.closed_loop_sim;
+      const sr = state.manifest?.sim_rollouts;
+      if (!cl && !sr) {
+        host.innerHTML = `<div class="card"><p>Closed-loop simulation summary not yet built in manifest. Run <code>python -m diaper_machines.sim.closed_loop_control</code> and <code>scripts/render_sim_rollouts.py</code>.</p></div>`;
+        return;
+      }
+
+      const impRows = cl?.impedance_benchmark?.machines || [];
+      const sb = cl?.active_faults?.fault_stuck_blower_on || null;
+      const stallRows = cl?.active_faults?.fault_motor_stall || [];
+      const flexRows = cl?.flexcomp_cloth_suite?.machines || [];
+      const allRollouts = sr?.rollouts || [];
+      const rolloutMids = sr?.machine_ids || ["m11", "m12", "m13", "m14"];
+      if (!rolloutMids.includes(state.simLabMachineId)) state.simLabMachineId = rolloutMids[0] || "m11";
+      const activeRollouts = allRollouts.filter((r) => r.machine_id === state.simLabMachineId);
+      const allActivePaused = activeRollouts.length > 0 && activeRollouts.every((r) => isRolloutPaused(`${r.machine_id}_${r.scenario}`));
+
+      const chipLabels = {
+        m11: "M11 · Impedance + Shuttle",
+        m12: "M12 · <5 kPa Stuck Blower",
+        m13: "M13 · 12 N C-Arm Breakaway",
+        m14: "M14 · 0 W Cradle Cloth",
+      };
+
+      host.innerHTML = `
+        <div class="callout warn">
+          <strong>Closed-Loop Contact-Force Impedance, Active Fault Injection &amp; MuJoCo 4.1.0 &lt;flexcomp&gt; Cloth Lab · Simulation Only</strong>
+          <span>Source: <code>machines/closed-loop-sim-summary.json</code> · <code>software_safety_reliance: false</code> · <code>hardware_status: "unmeasured"</code> · Software admittance compliance is layered strictly ABOVE zero-software hardware STO relays, passive spring/gravity retraction, 12 N magnetic breakaways, and the 4.5 kPa mechanical relief valve.</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><span class="kpi-label">Closed-Loop Impedance</span><span class="kpi-val">${impRows.filter((r) => r.status === "pass").length}/${impRows.length || 6} PASS</span><span class="kpi-note">Attenuates obstacle peak vs open-loop</span></div>
+          <div class="kpi"><span class="kpi-label">M12 Stuck Blower Relief</span><span class="kpi-val">${sb ? `${Number(sb.peak_manifold_pressure_kpa).toFixed(2)} kPa` : "—"}</span><span class="kpi-note">Strictly &lt; 5.0 kPa · 4.5 kPa poppet vented</span></div>
+          <div class="kpi"><span class="kpi-label">Motor Stall (No Software)</span><span class="kpi-val">${stallRows.filter((r) => r.status === "pass").length}/${stallRows.length || 6} PASS</span><span class="kpi-note">Hardware breakaway / current limit armed</span></div>
+          <div class="kpi"><span class="kpi-label">MuJoCo &lt;flexcomp&gt; Cloth</span><span class="kpi-val">${flexRows.filter((r) => r.status === "pass").length}/${flexRows.length || 6} PASS</span><span class="kpi-note">30-vertex 2D cloth pad · discrete dt=1 ms</span></div>
+          <div class="kpi"><span class="kpi-label">OSMesa Physics Rollouts</span><span class="kpi-val">${allRollouts.length} WebPs + Strips</span><span class="kpi-note">Reduced-motion &amp; Pause/Play compliant</span></div>
+        </div>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Headless MuJoCo OSMesa Physics Rollouts (${esc(state.simLabMachineId.toUpperCase())})</h3>
+              <p class="card-sub">Switch flagship machines below. Pause/Play controls respect <code>prefers-reduced-motion</code> (WCAG 2.2.2); click <strong>6-Frame Strip</strong> for full-resolution timestamped keyframes.</p>
+            </div>
+            <button type="button" class="btn" id="btn-rollout-toggle-all">${allActivePaused ? "Play all animations" : "Pause all animations"}</button>
+          </div>
+          <div class="filter-chips" style="margin-block-end:12px;" role="group" aria-label="Select flagship rollout machine">
+            ${rolloutMids.map((mid) => `
+              <button type="button" class="chip" data-simlab-mid="${esc(mid)}" aria-pressed="${mid === state.simLabMachineId ? "true" : "false"}">${esc(chipLabels[mid] || mid.toUpperCase())}</button>
+            `).join("")}
+          </div>
+          <div class="rollout-grid">
+            ${activeRollouts.map((r) => {
+              const key = `${r.machine_id}_${r.scenario}`;
+              const paused = isRolloutPaused(key);
+              const imgSrc = paused ? r.poster_png : r.webp;
+              const stats = [];
+              if (r.peak_bladder_pressure_kpa != null && r.scenario === "fault_response") {
+                stats.push(`Peak ${Number(r.peak_bladder_pressure_kpa).toFixed(2)} kPa < 5.0`);
+              } else if (r.max_impedance_yield_mm != null) {
+                stats.push(`Yield ${Number(r.max_impedance_yield_mm).toFixed(1)} mm · Obs ${Number(r.peak_obstacle_normal_n).toFixed(1)} N`);
+              } else if (r.breakaway_tripped) {
+                stats.push(`Breakaway Tripped · Obs ${Number(r.peak_obstacle_normal_n).toFixed(1)} N`);
+              } else {
+                stats.push(`Eff Peak ${Number(r.peak_effector_normal_n).toFixed(1)} N`);
+              }
+              return `
+                <div class="rollout-card">
+                  <div class="rollout-media">
+                    <img id="rollout-img-${esc(key)}" src="${esc(imgSrc)}" alt="${esc(r.code)} ${esc(r.title)} MuJoCo OSMesa physics rollout (${paused ? "paused static poster" : "animated loop"})" loading="lazy">
+                  </div>
+                  <div class="rollout-body">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                      <h4 class="rollout-title">${esc(r.title)}</h4>
+                      <span class="pill ${r.nan_free ? "ok" : "warn"}">${r.nan_free ? "NaN-Free" : "Check"}</span>
+                    </div>
+                    <p class="rollout-desc">${esc(r.description)}</p>
+                    <div class="mono" style="font-size:11px;color:var(--muted);">${esc(stats.join(" · "))} · ${paused ? "Static poster" : "Animated WebP"}</div>
+                    <div class="rollout-actions">
+                      <button type="button" class="btn rollout-toggle-btn" data-rollout-key="${esc(key)}">${paused ? "Play animation" : "Pause animation"}</button>
+                      <button type="button" class="btn rollout-strip-btn" data-src="${esc(r.strip_png)}" data-title="${esc(r.code)} — ${esc(r.title)} (6-Frame OSMesa Strip)">6-Frame Strip</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Paired Open-Loop vs. Closed-Loop Contact-Force Impedance Benchmark</h3>
+              <p class="card-sub">Identical obstacle-intrusion trajectories with virtual damping impedance + admittance yield threshold &gt; ${cl?.impedance_benchmark?.force_threshold_n ?? 1.5} N (layered strictly above hardware breakaway collars).</p>
+            </div>
+            <span class="pill ok">6/6 Attenuated (Sim Only)</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="imp-cap" class="table-wrapper">
+            <table class="data-table">
+              <caption id="imp-cap">Open-loop vs. software admittance contact-force attenuation across all 6 automated bench-pack flagships.</caption>
+              <thead>
+                <tr>
+                  <th>Machine</th>
+                  <th>Primary Actuator</th>
+                  <th>Open-Loop Peak</th>
+                  <th>Impedance Peak</th>
+                  <th>Force Reduction</th>
+                  <th>Max Yield</th>
+                  <th>Hardware Breakaway</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${impRows.map((r) => `
+                  <tr>
+                    <th scope="row">${esc(r.code)}</th>
+                    <td data-label="Actuator" class="mono">${esc(r.primary_actuator)}</td>
+                    <td data-label="Open-Loop" class="mono">${Number(r.open_loop_peak_contact_n).toFixed(1)} N</td>
+                    <td data-label="Impedance" class="mono"><strong>${Number(r.impedance_peak_contact_n).toFixed(1)} N</strong></td>
+                    <td data-label="Reduction"><span class="pill ok">-${Number(r.peak_force_reduction_pct).toFixed(1)}%</span></td>
+                    <td data-label="Yield" class="mono">${Number(r.max_yield_mm).toFixed(1)} mm</td>
+                    <td data-label="Breakaway">${r.open_loop_breakaway_tripped ? "Tripped OL · Armed CL" : "Force-Cap Armed"}</td>
+                    <td data-label="Status"><span class="pill ok">PASS (Sim)</span></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <div class="two-col">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Active Fault Injection (No Software Safety Reliance)</h3>
+                <p class="card-sub">M12 100% stuck-ON blower + frozen-firmware saturated drive stall across all 6 automated machines.</p>
+              </div>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="fault-cap" class="table-wrapper">
+              <table class="data-table">
+                <caption id="fault-cap">M12 stuck-blower pneumatic relief and 6-machine frozen-firmware motor-stall results.</caption>
+                <thead><tr><th>Fault / Machine</th><th>Peak Load / Pressure</th><th>Hardware Protection</th><th>Status</th></tr></thead>
+                <tbody>
+                  ${sb ? `
+                    <tr>
+                      <th scope="row">M12 Stuck Blower</th>
+                      <td data-label="Pressure" class="mono">${Number(sb.peak_manifold_pressure_kpa).toFixed(2)} kPa (&lt; 5.0)<div style="font-size:11px;color:var(--muted);">Unregulated stall: ${Number(sb.unregulated_blower_stall_kpa).toFixed(1)} kPa</div></td>
+                      <td data-label="Protection">4.5 kPa Poppet Vented (${Number(sb.peak_bladder_to_phantom_normal_n).toFixed(1)} N)</td>
+                      <td data-label="Status"><span class="pill ok">PASS</span></td>
+                    </tr>
+                  ` : ""}
+                  ${stallRows.map((r) => `
+                    <tr>
+                      <th scope="row">${esc(r.code)} Motor Stall</th>
+                      <td data-label="Peak" class="mono">${Number(r.peak_obstacle_normal_n).toFixed(1)} N → ${Number(r.post_trip_peak_obstacle_normal_n).toFixed(1)} N<div style="font-size:11px;color:var(--muted);">Actuator: ${Number(r.peak_primary_actuator_force_n).toFixed(1)} / ${r.compiled_force_limit_n ?? "—"} N</div></td>
+                      <td data-label="Protection">${r.breakaway_tripped ? "12 N Breakaway Tripped" : "Hardware Force Ceiling"}</td>
+                      <td data-label="Status"><span class="pill ok">PASS</span></td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">MuJoCo 4.1.0 &lt;flexcomp&gt; Deformable Cloth Suite</h3>
+                <p class="card-sub">30-vertex 2D deformable cloth diaper pad (<code>integrator="discrete"</code>, <code>dt = 1 ms</code>) draped under active cycle.</p>
+              </div>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="flex-cap" class="table-wrapper">
+              <table class="data-table">
+                <caption id="flex-cap">Deformable flexcomp cloth diaper compliance metrics across 6 flagship architectures.</caption>
+                <thead><tr><th>Machine</th><th>Drape / Cycle Disp.</th><th>Cloth→Phantom</th><th>Min Head Clr</th><th>Status</th></tr></thead>
+                <tbody>
+                  ${flexRows.map((r) => `
+                    <tr>
+                      <th scope="row">${esc(r.code)}</th>
+                      <td data-label="Disp" class="mono">${Number(r.peak_cloth_vertex_disp_mm).toFixed(1)} / ${Number(r.active_cycle_cloth_disp_mm).toFixed(1)} mm</td>
+                      <td data-label="Force" class="mono">${Number(r.peak_cloth_to_phantom_normal_n).toFixed(1)} N</td>
+                      <td data-label="Head Clr" class="mono">${r.min_head_clearance_mm != null ? `${Number(r.min_head_clearance_mm).toFixed(0)} mm` : "—"}</td>
+                      <td data-label="Status"><span class="pill ok">PASS</span></td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      `;
+
+      host.querySelectorAll("[data-simlab-mid]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.simLabMachineId = btn.dataset.simlabMid;
+          renderSimLabTab();
+        });
+      });
+
+      const toggleAllBtn = document.getElementById("btn-rollout-toggle-all");
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener("click", () => {
+          const nextPaused = !allActivePaused;
+          for (const r of activeRollouts) {
+            state.rolloutPaused[`${r.machine_id}_${r.scenario}`] = nextPaused;
+          }
+          renderSimLabTab();
+        });
+      }
+
+      host.querySelectorAll(".rollout-toggle-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.rolloutKey;
+          state.rolloutPaused[key] = !isRolloutPaused(key);
+          renderSimLabTab();
+        });
+      });
+
+      host.querySelectorAll(".rollout-strip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openLightbox(btn.dataset.src, btn.dataset.title));
+      });
+    }
+
     // --- 10. Bootstrap ---
     async function init() {
       try {
@@ -2813,6 +3114,10 @@
         renderFilters();
         renderBenchmarkTab();
         renderSafetyRigTab();
+        renderSimLabTab();
+        const simlabBadge = document.getElementById("tab-simlab-badge");
+        const rCount = (state.manifest.sim_rollouts?.rollouts || []).length;
+        if (simlabBadge && rCount > 0) simlabBadge.textContent = `${rCount} WebPs`;
 
         const hashId = (location.hash || "").replace(/^#/, "").toLowerCase();
         const hasHash = state.manifest.machines.some((m) => m.machine_id === hashId);

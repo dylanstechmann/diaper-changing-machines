@@ -662,6 +662,17 @@ def enrich_gallery_manifest(root: Path, out_dir: Path, manifest: dict[str, Any])
     if sw_rig is not None:
         manifest["safety_wiring_and_test_rig"] = sw_rig
 
+    cl_path = root / "machines" / "closed-loop-sim-summary.json"
+    if cl_path.is_file():
+        manifest["closed_loop_sim"] = loads_strict_json(
+            cl_path.read_text(encoding="utf-8"), source="machines/closed-loop-sim-summary.json"
+        )
+    rollout_idx_path = out_dir / "assets" / "rollouts" / "rollouts-index.json"
+    if rollout_idx_path.is_file():
+        manifest["sim_rollouts"] = loads_strict_json(
+            rollout_idx_path.read_text(encoding="utf-8"), source="web/assets/rollouts/rollouts-index.json"
+        )
+
     validate_no_host_paths(manifest, source="web/gallery-manifest.json")
     _assert_no_currency(manifest, "web/gallery-manifest.json")
     return manifest
