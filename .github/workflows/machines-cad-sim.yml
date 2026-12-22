@@ -25,6 +25,7 @@ on:
       - 'web/gallery-manifest.json'
       - 'web/schematics/**'
       - '.github/workflows/machines-cad-sim.yml'
+      - '.github/workflows/pages-web-explorer.yml'
   push:
     branches: [main]
     paths:
@@ -50,6 +51,7 @@ on:
       - 'web/gallery-manifest.json'
       - 'web/schematics/**'
       - '.github/workflows/machines-cad-sim.yml'
+      - '.github/workflows/pages-web-explorer.yml'
   workflow_dispatch:
 
 permissions:
@@ -75,6 +77,7 @@ jobs:
           PYTHONPATH=src python3 -m diaper_machines.safety_wiring --check
           PYTHONPATH=src python3 -m diaper_machines.closed_loop_ledger --check
           PYTHONPATH=src python3 -m diaper_machines.benchmark.compare --check
+          python3 scripts/verify_web_bundle.py
       - name: Run secrets-guard scan across tracked files
         run: python3 .claude/skills/secrets-guard/scripts/scan_secrets.py --worktree
 
