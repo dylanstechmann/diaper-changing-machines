@@ -1669,9 +1669,9 @@ def _build_kinematic_plan(machine_id: str, params: BaseMachineParams, builder: A
                         "axis_cad": rad_axis_cad,
                         "range": [0.0, r_max_m],
                         # Outward return spring retracts radial plunge back to 0 on power loss!
-                        "stiffness": 280.0,
-                        "springref": -0.08,
-                        "damping": 14.0,
+                        "stiffness": 180.0,
+                        "springref": -0.06,
+                        "damping": 12.0,
                         "armature": 0.03,
                     }
                 ],
@@ -1679,7 +1679,7 @@ def _build_kinematic_plan(machine_id: str, params: BaseMachineParams, builder: A
                     "name": "radial_spring_drive",
                     "joint": "carm_radial_r",
                     "kind": "position",
-                    "kp": 360.0,
+                    "kp": 650.0,
                     "kv": 45.0,
                     "forcerange": [-55.0, 55.0],
                     "ctrlrange": [0.0, r_max_m],
@@ -1746,7 +1746,7 @@ def _build_kinematic_plan(machine_id: str, params: BaseMachineParams, builder: A
                 ("carm_breakaway_head", "carm_orbital_arc"),
             ],
             power_loss_retract_joints=[("carm_orbital_theta", -1), ("carm_radial_r", -1)],
-            intrusion_target_cad_mm=(cx, 0.0, h + 210.0),
+            intrusion_target_cad_mm=(cx, 35.0, h + 275.0),
             has_magnetic_breakaway=True,
             breakaway_threshold_n=12.0,
         )

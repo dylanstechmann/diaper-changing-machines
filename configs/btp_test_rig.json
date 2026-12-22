@@ -8,8 +8,8 @@
     "human_review_required": true,
     "ordinary_task_benchmarks_accepted_as_proof": false
   },
-  "inner_span_y_mm": 530.0,
-  "clamp_jaw_min_span_y_mm": 480.0,
+  "inner_span_y_mm": 620.0,
+  "clamp_jaw_min_span_y_mm": 330.0,
   "clamp_jaw_max_span_y_mm": 680.0,
   "rail_span_x_mm": 600.0,
   "bridge_clear_height_mm": 460.0,
@@ -25,5 +25,5 @@
   "proof_load_target_n": 557.0,
   "antitip_pull_target_n": 250.0,
   "mannequin_reference_mass_kg": 12.5,
-  "supported_target_machines": ["m11", "m12", "m14"]
+  "supported_target_machines": ["m11", "m12", "m14", "m05", "m02", "m08", "m06", "m13"]
 }

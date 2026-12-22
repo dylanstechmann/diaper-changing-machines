@@ -28,18 +28,18 @@ uv run --extra cad --extra geom diaper-cad build --machine m13
 
 Structured machine-readable artifacts: [`profile.json`](profile.json) | [`sub-bom.json`](sub-bom.json) | [`subsystem-evidence.json`](subsystem-evidence.json).
 
-- **Exact CAD BOM (`standard_tabbed` / `indexed_cassette`):** `96` / `95` solids (`67.30 kg` total; `4.446 kg` moving in occupant zone; `3 -> 2` active DOF, `0` manual DOF).
-- **MuJoCo 4.1.0 & Studio Verification (Simulation Only):** `3/3` phantom sizes (`18/18` scenarios PASS), `max 64v` convex collision hulls, available as Studio preset `m13` (`STUDIO_PRESET_MACHINES`). All 6 physical protective functions remain `unmeasured` on hardware.
+- **Exact CAD BOM (`standard_tabbed` / `indexed_cassette`):** `102` / `101` solids (`59.92 kg` total; `3.916 kg` moving in occupant zone; `3 -> 2` active DOF, `0` manual DOF).
+- **MuJoCo 4.1.0 & Studio Verification (Simulation Only):** `0/3` phantom sizes (`15/18` scenarios PASS), `max 64v` convex collision hulls, available as Studio preset `m13` (`STUDIO_PRESET_MACHINES`). All 6 physical protective functions remain `unmeasured` on hardware.
 
 ### Modeled CAD Sub-BOM Breakdown (`standard_tabbed`)
 
 | Procurement / Fabrication Bucket | Modeled Solids | Est. Mass (kg) | Sample Key Components |
 |---|---:|---:|---|
-| Fabricated Structural (CNC / Sheet / Tube / Ply) | 29 | 37.210 | `bed_drain_rim_foot`, `bed_drain_rim_front`, `bed_drain_rim_head`, `bed_drain_rim_rear`, ... (+25 more) |
+| Fabricated Structural (CNC / Sheet / Tube / Ply) | 29 | 34.793 | `bed_drain_rim_foot`, `bed_drain_rim_front`, `bed_drain_rim_head`, `bed_drain_rim_rear`, ... (+25 more) |
 | 3D-Printable Study Parts (PETG / POM, <=250 mm bed) | 26 | 1.641 | `carm_trunnion_roller_1`, `carm_trunnion_roller_2`, `carm_trunnion_roller_3`, `carm_trunnion_roller_4`, ... (+22 more) |
-| Modeled COTS Hardware, Bearings & Drives | 30 | 26.702 | `carm_rear_counterweight`, `carm_orbital_drive_motor`, `carm_orbital_drive_pulley`, `carm_orbital_motor_bracket`, ... (+26 more) |
-| Soft Contact, Elastomers & Consumables | 11 | 1.747 | `bed_containment_bolster_front`, `bed_containment_bolster_rear`, `bed_elastomer_mattress`, `carm_rear_park_detent_bumper`, ... (+7 more) |
-| **Total Modeled CAD Assembly** | **96** | **67.300** | Reconciled 100% with `profile.json` |
+| Modeled COTS Hardware, Bearings & Drives | 36 | 21.825 | `carm_rear_counterweight`, `carm_orbital_drive_motor`, `carm_orbital_drive_pulley`, `carm_orbital_motor_bracket`, ... (+32 more) |
+| Soft Contact, Elastomers & Consumables | 11 | 1.658 | `bed_containment_bolster_front`, `bed_containment_bolster_rear`, `bed_elastomer_mattress`, `carm_rear_park_detent_bumper`, ... (+7 more) |
+| **Total Modeled CAD Assembly** | **102** | **59.917** | Reconciled 100% with `profile.json` |
 
 ### Unmodeled COTS Fastener & Hardware Schedule (`cad_modeled: false`)
 

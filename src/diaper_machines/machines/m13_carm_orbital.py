@@ -15,9 +15,11 @@ Clean-sheet non-humanoid inspired by medical C-arm orbital geometry:
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 from typing import Any
 
+import cadquery as cq
 from pydantic import Field, model_validator
 
 from diaper_machines.core.params import (
@@ -57,21 +59,72 @@ from diaper_machines.subsystems._geom import (
 )
 
 
+def _rect_2d(w: float, h: float) -> list[tuple[float, float]]:
+    hw, hh = w / 2.0, h / 2.0
+    return [(-hw, -hh), (hw, -hh), (hw, hh), (-hw, hh)]
+
+
+def _rect_at_2d(cx: float, cy: float, w: float, h: float) -> list[tuple[float, float]]:
+    hw, hh = w / 2.0, h / 2.0
+    return [(cx - hw, cy - hh), (cx + hw, cy - hh), (cx + hw, cy + hh), (cx - hw, cy + hh)]
+
+
+def _rounded_rect_2d(w: float, h: float, r: float, arc_steps: int = 5) -> list[tuple[float, float]]:
+    hw, hh = w / 2.0, h / 2.0
+    rr = min(r, hw * 0.45, hh * 0.45)
+    corners = [
+        (hw - rr, -hh + rr, -math.pi / 2.0, 0.0),
+        (hw - rr, hh - rr, 0.0, math.pi / 2.0),
+        (-hw + rr, hh - rr, math.pi / 2.0, math.pi),
+        (-hw + rr, -hh + rr, math.pi, 1.5 * math.pi),
+    ]
+    pts: list[tuple[float, float]] = []
+    for cx, cy, a0, a1 in corners:
+        for i in range(arc_steps + 1):
+            ang = a0 + (a1 - a0) * (i / arc_steps)
+            pts.append((round(cx + rr * math.cos(ang), 4), round(cy + rr * math.sin(ang), 4)))
+    return pts
+
+
+def _pocket_grid_2d(
+    w: float,
+    h: float,
+    *,
+    rim: float,
+    rib: float,
+    n_x: int = 3,
+    n_y: int = 2,
+) -> list[list[tuple[float, float]]]:
+    inner_x = w - 2.0 * rim
+    inner_y = h - 2.0 * rim
+    cx_w = (inner_x - (n_x - 1) * rib) / n_x
+    cy_h = (inner_y - (n_y - 1) * rib) / n_y
+    x0 = -inner_x / 2.0
+    y0 = -inner_y / 2.0
+    out: list[list[tuple[float, float]]] = []
+    for ix in range(n_x):
+        for iy in range(n_y):
+            pcx = x0 + ix * (cx_w + rib) + cx_w / 2.0
+            pcy = y0 + iy * (cy_h + rib) + cy_h / 2.0
+            out.append(_rect_at_2d(pcx, pcy, cx_w, cy_h))
+    return out
+
+
 class M13Params(BaseMachineParams):
     cabinet_width_mm: float = Field(default=1020.0, ge=900.0, le=1260.0)
-    cabinet_depth_mm: float = Field(default=620.0, ge=540.0, le=740.0)
+    cabinet_depth_mm: float = Field(default=530.0, ge=520.0, le=740.0)
     deck_height_mm: float = Field(default=860.0, ge=780.0, le=940.0)
     frame_tube_mm: float = Field(default=35.0, ge=25.0, le=50.0)
     frame_wall_mm: float = Field(default=3.0, ge=2.0, le=6.0)
     pad_length_mm: float = Field(default=820.0, ge=760.0, le=940.0)
     pad_width_mm: float = Field(default=460.0, ge=420.0, le=540.0)
     carm_plane_x_mm: float = Field(default=175.0, ge=115.0, le=260.0)
-    arc_radius_mm: float = Field(default=445.0, ge=380.0, le=520.0)
+    arc_radius_mm: float = Field(default=365.0, ge=350.0, le=520.0)
     arc_span_deg: float = Field(default=140.0, ge=115.0, le=160.0)
     orbital_park_deg: float = Field(default=-52.0, ge=-65.0, le=-35.0)
     orbital_work_max_deg: float = Field(default=20.0, ge=5.0, le=35.0)
-    radial_stroke_max_mm: float = Field(default=72.0, ge=20.0, le=120.0)
-    counterweight_thickness_mm: float = Field(default=62.0, ge=10.0, le=120.0)
+    radial_stroke_max_mm: float = Field(default=56.0, ge=20.0, le=120.0)
+    counterweight_thickness_mm: float = Field(default=68.0, ge=10.0, le=120.0)
     max_motor_torque_nm: float = Field(default=28.0, ge=8.0, le=45.0)
 
     @model_validator(mode="after")
@@ -239,7 +292,7 @@ class M13CArmOrbitalBuilder:
                 parts.append(
                     PartNode(
                         name=fn,
-                        shape=cylinder_along(foot_h, 28.0, axis="z"),
+                        shape=cylinder_along(foot_h, 24.0, axis="z"),
                         location=make_location((sx * px, sy * py, foot_h / 2.0)),
                         category="elastomer-study",
                         material="silicone_shore30a",
@@ -297,6 +350,60 @@ class M13CArmOrbitalBuilder:
                 contacts.append(ContactRule(cn, f"post_{side}_front", "mating"))
                 contacts.append(ContactRule(cn, f"post_{side}_rear", "mating"))
 
+        # Rear ASTM-F2057 wall anti-tip tether brackets & left-end recessed tilt-and-roll nursery transport wheels
+        # (Wheels on left end allow lengthwise rolling through 760 mm interior doorways with zero Y-depth growth!)
+        for side, sx in (("left", -1.0), ("right", 1.0)):
+            at_n = f"wall_antitip_bracket_{side}"
+            parts.append(
+                PartNode(
+                    name=at_n,
+                    shape=cq.Workplane("XY").box(30.0, 12.0, 48.0).val(),
+                    location=make_location((sx * px, d / 2.0 + 6.2, h - 55.0)),
+                    category="cots-hardware",
+                    material="steel",
+                    description=f"Rear ASTM-F2057-style home nursery wall anti-tip tether bracket ({side})",
+                    color=(0.40, 0.44, 0.50),
+                    subsystem="chassis",
+                    dxf_profile_2d=_rect_2d(30.0, 48.0),
+                    dxf_holes_2d=[(0.0, -14.0, 6.5), (0.0, 14.0, 6.5)],
+                    dxf_name=f"m13_wall_antitip_bracket_{side}",
+                )
+            )
+            contacts.append(ContactRule(at_n, f"post_{side}_rear", "mating"))
+
+        for side_y, sy in (("front", -1.0), ("rear", 1.0)):
+            wb_n = f"transport_wheel_bracket_{side_y}"
+            parts.append(
+                PartNode(
+                    name=wb_n,
+                    shape=cq.Workplane("XY").box(12.0, 24.0, 36.0).val(),
+                    location=make_location((-w / 2.0 - 6.2, sy * py, foot_h + 20.0)),
+                    category="cots-hardware",
+                    material="steel",
+                    description=f"Left-end tilt-and-roll nursery transport wheel mounting plate ({side_y})",
+                    color=(0.44, 0.48, 0.54),
+                    subsystem="chassis",
+                    dxf_profile_2d=_rect_2d(24.0, 36.0),
+                    dxf_holes_2d=[(0.0, 10.0, 6.5), (0.0, -9.0, 8.2)],
+                    dxf_name=f"m13_transport_wheel_bracket_{side_y}",
+                )
+            )
+            tw_n = f"transport_wheel_{side_y}"
+            parts.append(
+                PartNode(
+                    name=tw_n,
+                    shape=cylinder_along(16.0, 18.0, axis="y"),
+                    location=make_location((-w / 2.0 - 31.0, sy * py, 20.5)),
+                    category="cots-hardware",
+                    material="pom_acetal",
+                    description=f"Recessed left-end tilt-and-roll doorway transport wheel ({side_y}, 2.5 mm floor clearance at rest)",
+                    color=(0.24, 0.27, 0.30),
+                    subsystem="chassis",
+                )
+            )
+            contacts.append(ContactRule(wb_n, f"post_left_{side_y}", "mating"))
+            contacts.append(ContactRule(tw_n, wb_n, "mating"))
+
         subdeck_n = "cabinet_top_subdeck"
         parts.append(
             PartNode(
@@ -308,6 +415,14 @@ class M13CArmOrbitalBuilder:
                 description="Pocketed lightweight pedestal top sub-deck supporting normalized changing bed",
                 color=(0.76, 0.80, 0.84),
                 subsystem="chassis",
+                dxf_profile_2d=_rounded_rect_2d(w, d, 10.0),
+                dxf_cutouts_2d=_pocket_grid_2d(w, d, rim=42.0, rib=18.0, n_x=3, n_y=2),
+                dxf_holes_2d=[
+                    (sx * (w / 2.0 - 21.0), sy * (d / 2.0 - 21.0), 6.5)
+                    for sx in (-1.0, 0.0, 1.0)
+                    for sy in (-1.0, 1.0)
+                ],
+                dxf_name="m13_cabinet_top_subdeck",
             )
         )
         for bn in ("beam_top_long_front", "beam_top_long_rear", "beam_top_cross_left", "beam_top_cross_right"):
@@ -315,19 +430,28 @@ class M13CArmOrbitalBuilder:
         for pn in ("post_left_front", "post_left_rear", "post_right_front", "post_right_rear"):
             contacts.append(ContactRule(subdeck_n, pn, "mating"))
 
-        # Left-bay lower service shelf (X in [-470, +40] -> leaves X = 175 mm counterweight pocket 100% unobstructed!)
+        # Left-bay lower service shelf (X in [-470, +30] -> leaves X = 175 mm counterweight pocket 100% unobstructed!)
         shelf_z = foot_h + f + 3.2
+        shelf_d = d - 2.0 * f + 24.0
         shelf_n = "lower_left_service_shelf"
         parts.append(
             PartNode(
                 name=shelf_n,
-                shape=pocketed_plate(500.0, d - 2.0 * f + 24.0, 6.0, corner_r_mm=8.0, rim_mm=34.0, skin_t_mm=2.5, n_x=2, n_y=2, rib_mm=16.0),
+                shape=pocketed_plate(500.0, shelf_d, 6.0, corner_r_mm=8.0, rim_mm=34.0, skin_t_mm=2.5, n_x=2, n_y=2, rib_mm=16.0),
                 location=make_location((-220.0, 0.0, shelf_z)),
                 category="fabricated-study",
                 material="aluminum_6061",
                 description="Ribbed left lower cabinet shelf keeping right-rear C-arm counterweight arc clear",
                 color=(0.70, 0.74, 0.78),
                 subsystem="chassis",
+                dxf_profile_2d=_rounded_rect_2d(500.0, shelf_d, 8.0),
+                dxf_cutouts_2d=_pocket_grid_2d(500.0, shelf_d, rim=34.0, rib=16.0, n_x=2, n_y=2),
+                dxf_holes_2d=[
+                    (sx * 225.0, sy * (shelf_d / 2.0 - 16.0), 6.5)
+                    for sx in (-1.0, 1.0)
+                    for sy in (-1.0, 1.0)
+                ],
+                dxf_name="m13_lower_left_service_shelf",
             )
         )
         contacts.append(ContactRule(shelf_n, "beam_bottom_long_front", "mating"))
@@ -368,11 +492,35 @@ class M13CArmOrbitalBuilder:
             include_perineal_aperture=False,
             include_thigh_tilt_bolster=False,
         )
+        deck_x = p.pad_length_mm + 44.0
+        deck_y = p.pad_width_mm + 44.0
+        for idx_bp, bpt in enumerate(bed_parts):
+            if bpt.name == "bed_structural_deck":
+                bed_parts[idx_bp] = PartNode(
+                    name=bpt.name,
+                    shape=bpt.shape,
+                    location=bpt.location,
+                    category=bpt.category,
+                    material=bpt.material,
+                    description=bpt.description,
+                    moving=bpt.moving,
+                    color=bpt.color,
+                    subsystem=bpt.subsystem,
+                    printable=bpt.printable,
+                    dxf_profile_2d=_rounded_rect_2d(deck_x, deck_y, 14.0),
+                    dxf_cutouts_2d=_pocket_grid_2d(deck_x, deck_y, rim=44.0, rib=16.0, n_x=3, n_y=2),
+                    dxf_holes_2d=[
+                        (sx * (deck_x / 2.0 - 22.0), sy * (deck_y / 2.0 - 22.0), 6.5)
+                        for sx in (-1.0, 0.0, 1.0)
+                        for sy in (-1.0, 1.0)
+                    ],
+                    dxf_name="m13_bed_structural_deck",
+                )
         parts.extend(bed_parts)
         contacts.extend(bed_contacts)
         contacts.append(ContactRule("bed_structural_deck", subdeck_n, "mating"))
 
-        # --- 2. Stationary Rear Orbital Pedestal Bearing Stanchion (Anchored to Floor + Tied to Chassis) ---
+        # --- 2. Compact Doorway-Passing Rear Orbital Pedestal Bearing Stanchion ---
         drv = self._drive(p)
         cx = p.carm_plane_x_mm
         cz = h + 85.0  # 945 mm (pelvis orbital axis)
@@ -381,37 +529,47 @@ class M13CArmOrbitalBuilder:
         bearing_y = by
         bearing_z = cz + bz
 
-        # Floor plinth extending from rear bottom beam out beneath stationary rear C-arm pedestal
-        # Column sits well behind outer rail + sweeping counterweight (ped_y_col = bearing_y + 115.0 -> front face bearing_y + 78.0)
-        ped_y_col = bearing_y + 115.0
+        # Compact 60x60x5 steel stanchion sits behind outer rail (R+18) and sweeping counterweight
+        # while keeping total stowed & operational Y depth <= 740 mm (< 760 mm residential doorway!)
+        col_w = 60.0
+        ped_y_col = bearing_y + 72.0
         ped_tie_n = "carm_pedestal_floor_plinth"
         tie_y0 = py - f / 2.0
-        tie_y1 = ped_y_col + 55.0
+        tie_y1 = ped_y_col + 34.0
+        plinth_len_y = tie_y1 - tie_y0
         parts.append(
             PartNode(
                 name=ped_tie_n,
-                shape=rounded_plate(180.0, tie_y1 - tie_y0, foot_h, corner_r_mm=10.0),
+                shape=rounded_plate(180.0, plinth_len_y, foot_h, corner_r_mm=10.0),
                 location=make_location((cx, 0.5 * (tie_y0 + tie_y1), foot_h / 2.0)),
                 category="fabricated-study",
                 material="steel",
-                description="Weighted floor plinth tying stationary rear C-arm pedestal to table frame",
+                description="Compact weighted floor plinth tying stationary rear C-arm pedestal to table frame (<=760 mm doorway envelope)",
                 color=(0.30, 0.34, 0.40),
                 subsystem="carm_pedestal",
+                dxf_profile_2d=_rounded_rect_2d(180.0, plinth_len_y, 10.0),
+                dxf_holes_2d=[
+                    (-65.0, -plinth_len_y / 2.0 + 18.0, 8.5),
+                    (65.0, -plinth_len_y / 2.0 + 18.0, 8.5),
+                    (-65.0, plinth_len_y / 2.0 - 28.0, 8.5),
+                    (65.0, plinth_len_y / 2.0 - 28.0, 8.5),
+                ],
+                dxf_name="m13_pedestal_floor_plinth",
             )
         )
         contacts.append(ContactRule(ped_tie_n, "beam_bottom_long_rear", "mating"))
 
-        # Single stationary rear C-arm pedestal stanchion column
+        # Single stationary rear C-arm pedestal stanchion column (60x60x5 mm structural steel tube)
         col_h = bearing_z + 55.0 - foot_h
         col_n = "carm_rear_pedestal_column"
         parts.append(
             PartNode(
                 name=col_n,
-                shape=hollow_tube(col_h, 74.0, 5.0, axis="z"),
+                shape=hollow_tube(col_h, col_w, 5.0, axis="z"),
                 location=make_location((cx, ped_y_col, foot_h + col_h / 2.0)),
                 category="stock",
                 material="steel",
-                description="Single stationary rear pedestal column supporting orbital C-arm bearing",
+                description="Compact stationary 60x60x5 mm rear pedestal column supporting orbital C-arm bearing",
                 color=(0.40, 0.46, 0.54),
                 subsystem="carm_pedestal",
             )
@@ -424,13 +582,16 @@ class M13CArmOrbitalBuilder:
             parts.append(
                 PartNode(
                     name=gus_n,
-                    shape=box_solid(16.0, 74.0, 90.0),
-                    location=make_location((cx + sx * 45.2, ped_y_col, foot_h + 45.2)),
+                    shape=box_solid(14.0, col_w, 90.0),
+                    location=make_location((cx + sx * (col_w / 2.0 + 7.2), ped_y_col, foot_h + 45.2)),
                     category="fabricated-study",
                     material="steel",
                     description=f"Pedestal column floor-plinth reinforcement gusset ({side})",
                     color=(0.36, 0.42, 0.48),
                     subsystem="carm_pedestal",
+                    dxf_profile_2d=_rect_2d(col_w, 90.0),
+                    dxf_holes_2d=[(0.0, -25.0, 8.5), (0.0, 25.0, 8.5)],
+                    dxf_name=f"m13_pedestal_gusset_{side}",
                 )
             )
             contacts.append(ContactRule(gus_n, col_n, "mating"))
@@ -442,12 +603,21 @@ class M13CArmOrbitalBuilder:
             PartNode(
                 name=mot_brk_n,
                 shape=box_solid(30.0, 68.0, 10.0),
-                location=make_location((cx - 52.2, ped_y_col, mot_z - 37.8)),
+                location=make_location((cx - (col_w / 2.0 + 15.2), ped_y_col, mot_z - 37.8)),
                 category="fabricated-study",
                 material="steel",
                 description="Left-side pedestal NEMA-23 orbital drive motor mounting bracket",
                 color=(0.36, 0.42, 0.48),
                 subsystem="carm_pedestal",
+                dxf_profile_2d=_rect_2d(68.0, 68.0),
+                dxf_holes_2d=[
+                    (0.0, 0.0, 38.2),
+                    (-23.57, -23.57, 5.5),
+                    (23.57, -23.57, 5.5),
+                    (23.57, 23.57, 5.5),
+                    (-23.57, 23.57, 5.5),
+                ],
+                dxf_name="m13_orbital_motor_bracket",
             )
         )
         contacts.append(ContactRule(mot_brk_n, col_n, "mating"))
@@ -457,7 +627,7 @@ class M13CArmOrbitalBuilder:
             PartNode(
                 name=mot_n,
                 shape=flanged_motor_mount(57.0, 56.0, 8.0, 22.0, axis="x"),
-                location=make_location((cx - 64.0, ped_y_col, mot_z)),
+                location=make_location((cx - (col_w / 2.0 + 27.0), ped_y_col, mot_z)),
                 category="cots-hardware",
                 material="steel",
                 description="Rear pedestal NEMA-23 orbital belt drive motor",
@@ -472,7 +642,7 @@ class M13CArmOrbitalBuilder:
             PartNode(
                 name=mpul_n,
                 shape=timing_pulley(32.0, 14.0, 8.2, axis="x"),
-                location=make_location((cx - 52.0, ped_y_col, mot_z)),
+                location=make_location((cx - (col_w / 2.0 + 15.0), ped_y_col, mot_z)),
                 category="cots-hardware",
                 material="aluminum_6061",
                 description="Flanged HTD drive timing pulley on pedestal orbital motor shaft",
@@ -483,11 +653,14 @@ class M13CArmOrbitalBuilder:
         contacts.append(ContactRule(mpul_n, mot_n, "sliding", min_clearance_mm=0.05))
 
         # Twin side cheek plates of the stationary C-arm orbital trunnion bearing butted flush onto front face of column!
-        # Column front face sits at ped_y_col - 37.0 = bearing_y + 78.0; cheeks span y in [bearing_y - 38.0, bearing_y + 77.6]
-        cheek_y0 = bearing_y - 38.0
-        cheek_y1 = ped_y_col - 37.4
+        cheek_y0 = bearing_y - 36.0
+        cheek_y1 = ped_y_col - col_w / 2.0 - 0.4
         cheek_len_y = cheek_y1 - cheek_y0
         cheek_yc = 0.5 * (cheek_y0 + cheek_y1)
+        cheek_holes_2d: list[tuple[float, float, float]] = []
+        for r_off, dphi in ((-28.0, -4.5), (-28.0, 4.5), (28.0, -4.5), (28.0, 4.5)):
+            ry_h, rz_h = drv.yz_point(bearing_phi + dphi, p.arc_radius_mm + r_off)
+            cheek_holes_2d.append((round(ry_h - cheek_yc, 3), round(cz + rz_h - bearing_z, 3), 8.2))
         for side, sx in (("left", -1.0), ("right", 1.0)):
             chk_n = f"carm_trunnion_cheek_{side}"
             parts.append(
@@ -500,6 +673,9 @@ class M13CArmOrbitalBuilder:
                     description=f"Stationary orbital C-arm roller bearing trunnion cheek ({side})",
                     color=(0.24, 0.52, 0.78),
                     subsystem="carm_pedestal",
+                    dxf_profile_2d=_rounded_rect_2d(cheek_len_y, 114.0, 10.0),
+                    dxf_holes_2d=cheek_holes_2d,
+                    dxf_name=f"m13_trunnion_cheek_{side}",
                 )
             )
             contacts.append(ContactRule(chk_n, col_n, "mating"))
@@ -571,12 +747,12 @@ class M13CArmOrbitalBuilder:
         contacts.append(ContactRule(tpul_n, tpul_boss_n, "sliding", min_clearance_mm=0.05))
         contacts.append(ContactRule(tpul_n, "carm_trunnion_cheek_left", "mating"))
 
-        # Rear elastomer park detent bumper cap seated flush atop 74x74 pedestal column walls
+        # Rear elastomer park detent bumper cap seated flush atop 60x60 pedestal column walls
         det_n = "carm_rear_park_detent_bumper"
         parts.append(
             PartNode(
                 name=det_n,
-                shape=rounded_plate(74.0, 74.0, 20.0, corner_r_mm=8.0),
+                shape=rounded_plate(col_w, col_w, 20.0, corner_r_mm=8.0),
                 location=make_location((cx, ped_y_col, bearing_z + 55.2 + 10.0)),
                 category="elastomer-study",
                 material="silicone_shore30a",
@@ -594,6 +770,9 @@ class M13CArmOrbitalBuilder:
         carm_origin = make_location((cx, 0.0, cz), rot_axis=(1.0, 0.0, 0.0), rot_deg=theta_deg)
 
         arc_shape, arc_poly = drv.build_arc_rail_solid(thickness_x_mm=28.0, start_phi_deg=-p.arc_span_deg, end_phi_deg=0.0)
+        arc_tip_h = drv.yz_point(-3.5, p.arc_radius_mm)
+        arc_tail_h = drv.yz_point(-p.arc_span_deg + 3.5, p.arc_radius_mm)
+        arc_mid_h = drv.yz_point(-p.arc_span_deg * 0.5, p.arc_radius_mm)
         arc_n = "carm_curved_orbital_rail"
         parts.append(
             PartNode(
@@ -607,7 +786,11 @@ class M13CArmOrbitalBuilder:
                 color=(0.86, 0.90, 0.94),
                 subsystem="carm_orbital",
                 dxf_profile_2d=arc_poly,
-                dxf_holes_2d=[],
+                dxf_holes_2d=[
+                    (round(arc_tip_h[0], 3), round(arc_tip_h[1], 3), 6.5),
+                    (round(arc_mid_h[0], 3), round(arc_mid_h[1], 3), 6.5),
+                    (round(arc_tail_h[0], 3), round(arc_tail_h[1], 3), 8.5),
+                ],
                 dxf_name="m13_carm_curved_rail",
             )
         )
@@ -615,19 +798,18 @@ class M13CArmOrbitalBuilder:
         contacts.append(ContactRule(arc_n, "carm_trunnion_cheek_right", "sliding", min_clearance_mm=0.5))
 
         # Weighted steel rear counterweight bolted FLUSH onto the tail face of the curved C-arm (zero overlap!)
-        # In local frame at cw_phi: rail lies on -Y side (increasing phi), so +Y extends past the tail cleanly!
         cw_phi = -p.arc_span_deg
         cw_y, cw_z = drv.yz_point(cw_phi, p.arc_radius_mm)
         cw_loc = compose_locations(
             carm_origin,
             make_location((0.0, cw_y, cw_z), rot_axis=(1.0, 0.0, 0.0), rot_deg=cw_phi),
-            make_location((0.0, 42.4, 0.0)),
+            make_location((0.0, 40.4, 0.0)),
         )
         cw_n = "carm_rear_counterweight"
         parts.append(
             PartNode(
                 name=cw_n,
-                shape=rounded_plate(p.counterweight_thickness_mm, 84.0, 110.0, corner_r_mm=10.0),
+                shape=rounded_plate(p.counterweight_thickness_mm, 80.0, 90.0, corner_r_mm=10.0),
                 location=cw_loc,
                 category="fabricated-study",
                 material="steel",
@@ -635,6 +817,9 @@ class M13CArmOrbitalBuilder:
                 moving=True,
                 color=(0.24, 0.28, 0.34),
                 subsystem="carm_orbital",
+                dxf_profile_2d=_rounded_rect_2d(80.0, 90.0, 10.0),
+                dxf_holes_2d=[(-20.0, -24.0, 8.5), (20.0, -24.0, 8.5), (-20.0, 24.0, 8.5), (20.0, 24.0, 8.5)],
+                dxf_name="m13_rear_counterweight_plate",
             )
         )
         contacts.append(ContactRule(cw_n, arc_n, "mating"))
@@ -716,6 +901,9 @@ class M13CArmOrbitalBuilder:
                 moving=True,
                 color=(0.88, 0.90, 0.94),
                 subsystem="carm_radial_head",
+                dxf_profile_2d=_rounded_rect_2d(144.0, 108.0, 10.0),
+                dxf_holes_2d=[(-48.0, -34.0, 5.5), (48.0, -34.0, 5.5), (48.0, 34.0, 5.5), (-48.0, 34.0, 5.5)],
+                dxf_name="m13_head_carrier_plate",
             )
         )
         contacts.append(ContactRule(head_plate_n, "carm_breakaway_lower_seat_collar", "mating"))
@@ -806,6 +994,7 @@ class M13CArmOrbitalBuilder:
                 "two_primary_dof_curved_contour_tracking",
                 "spring_limited_radial_plunge_with_magnetic_breakaway",
                 "open_front_caregiver_access_no_overhead_gantry",
+                "rear_astm_f2057_wall_antitip_brackets_and_doorway_tilt_wheels",
             ],
             overhead_moving_mass_kg=masses["overhead_moving_mass_kg"],
             total_estimated_mass_kg=masses["total_estimated_mass_kg"],

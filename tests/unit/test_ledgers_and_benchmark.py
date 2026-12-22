@@ -279,7 +279,7 @@ class StdlibLedgerAndBenchmarkTests(unittest.TestCase):
             gm = loads_strict_json(gm_text, source="web/gallery-manifest.json")
             validate_no_host_paths(gm, source="web/gallery-manifest.json")
             self.assertEqual(gm["machine_count"], 14)
-            self.assertEqual(gm.get("bench_pack_machine_ids"), ["m02", "m05", "m06", "m08", "m11", "m12", "m14"])
+            self.assertEqual(gm.get("bench_pack_machine_ids"), ["m02", "m05", "m06", "m08", "m11", "m12", "m13", "m14"])
             gm_by_id = {m["machine_id"]: m for m in gm["machines"]}
             for row in existing["machines"]:
                 mid = row["machine_id"]
@@ -289,13 +289,13 @@ class StdlibLedgerAndBenchmarkTests(unittest.TestCase):
                     f"web/gallery-manifest.json part count out of sync for {mid}",
                 )
                 self.assertIn("home_fit", gm_by_id[mid])
-                if mid in ("m02", "m05", "m06", "m08", "m11", "m12", "m14"):
+                if mid in ("m02", "m05", "m06", "m08", "m11", "m12", "m13", "m14"):
                     bp = gm_by_id[mid].get("bench_pack")
-                    self.assertIsInstance(bp, dict, f"Missing bench_pack in gallery manifest for Tier A {mid}")
+                    self.assertIsInstance(bp, dict, f"Missing bench_pack in gallery manifest for {mid}")
                     self.assertEqual(
                         gm_by_id[mid].get("assets", {}).get("exploded_glb"),
                         f"assets/{mid}/exploded.glb",
-                        f"Missing exploded_glb in gallery manifest for Tier A {mid}",
+                        f"Missing exploded_glb in gallery manifest for {mid}",
                     )
                     for btp in bp["bench_test_protocol"]:
                         self.assertEqual(btp["hardware_status"], "unmeasured")
@@ -307,12 +307,15 @@ class StdlibLedgerAndBenchmarkTests(unittest.TestCase):
             self.assertEqual({r["code"] for r in hr.get("rows", [])}, {"REF-H1", "REF-H2"})
             self.assertEqual(len(hr.get("comparison_matrix", [])), 8)
             sw_rig = gm.get("safety_wiring_and_test_rig", {})
-            self.assertEqual(sw_rig.get("schematic_machine_ids"), ["m11", "m12", "m14"])
+            self.assertEqual(
+                set(sw_rig.get("schematic_machine_ids", [])),
+                {"m02", "m05", "m06", "m08", "m11", "m12", "m13", "m14"},
+            )
             self.assertTrue(sw_rig.get("simulation_rehearsal_only"))
             self.assertEqual(sw_rig.get("hardware_status"), "unmeasured")
             self.assertEqual(sw_rig.get("test_rig", {}).get("assets", {}).get("assembled_glb"), "assets/test_rig/rig_assembled.glb")
             self.assertEqual(sw_rig.get("test_rig", {}).get("assets", {}).get("exploded_glb"), "assets/test_rig/rig_exploded.glb")
-            self.assertEqual(sw_rig.get("mujoco_virtual_rehearsals", {}).get("passed_checks"), 9)
+            self.assertEqual(sw_rig.get("mujoco_virtual_rehearsals", {}).get("passed_checks"), 24)
 
     def test_forbidden_path_regex_unit_cases_and_full_repo_scan(self):
         # Negative cases that MUST be caught

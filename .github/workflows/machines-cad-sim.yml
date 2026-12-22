@@ -16,6 +16,7 @@ on:
       - 'docs/M08_BENCH_PROTOTYPE.md'
       - 'docs/M06_BENCH_PROTOTYPE.md'
       - 'docs/M12_BENCH_PROTOTYPE.md'
+      - 'docs/M13_BENCH_PROTOTYPE.md'
       - 'docs/SAFETY_WIRING_AND_TEST_RIG.md'
       - 'src/**'
       - 'scripts/**'
@@ -40,6 +41,7 @@ on:
       - 'docs/M08_BENCH_PROTOTYPE.md'
       - 'docs/M06_BENCH_PROTOTYPE.md'
       - 'docs/M12_BENCH_PROTOTYPE.md'
+      - 'docs/M13_BENCH_PROTOTYPE.md'
       - 'docs/SAFETY_WIRING_AND_TEST_RIG.md'
       - 'src/**'
       - 'scripts/**'
@@ -64,7 +66,7 @@ jobs:
           persist-credentials: false
       - name: Run zero-dependency stdlib unit tests
         run: python3 -m unittest discover -s tests/unit -v
-      - name: Validate all 14 machine ledgers, sub-BOMs, Home-Fit, all 7 Tier A bench packs (M11/M12/M14/M05/M02/M08/M06), safety schematics, and benchmark parity (stdlib-only)
+      - name: Validate all 14 machine ledgers, sub-BOMs, Home-Fit, all 8 bench packs (7 Tier A + M13), 8/8 safety schematics, and benchmark parity (stdlib-only)
         run: |
           PYTHONPATH=src python3 -m diaper_machines.ledger --check
           PYTHONPATH=src python3 -m diaper_machines.sub_bom --check

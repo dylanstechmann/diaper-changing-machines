@@ -55,19 +55,29 @@ from diaper_machines.test_rig.btp_rig_cad import (
 )
 
 BTP_TEST_RIG_SUMMARY_SCHEMA = "diaper-changing-machines/btp-test-rig-summary/1"
-FLAGSHIP_RIG_MACHINES: tuple[str, ...] = ("m11", "m12", "m14")
+FLAGSHIP_RIG_MACHINES: tuple[str, ...] = ("m11", "m12", "m14", "m05", "m02", "m08", "m06", "m13")
 
-# BTP-02 target retraction settling windows from docs/M{11,12,14}_BENCH_PROTOTYPE.md
+# BTP-02 target retraction settling windows from docs/M*_BENCH_PROTOTYPE.md
 _BTP02_MAX_RETRACT_TIME_S: dict[str, float] = {
     "m11": 0.50,
     "m12": 0.40,
     "m14": 0.40,
+    "m05": 0.60,
+    "m02": 0.60,
+    "m08": 0.65,
+    "m06": 0.60,
+    "m13": 0.75,
 }
 
 _BTP02_EXPECTED_DIRECTION: dict[str, str] = {
     "m11": "downward_gravity_plus_return_spring",
     "m12": "upward_return_spring_plus_passive_bladder_vent",
     "m14": "passive_spring_return_to_neutral_rest",
+    "m05": "passive_upward_scara_spring_retract_clear_of_deck",
+    "m02": "passive_upward_track_arm_spring_retract",
+    "m08": "passive_gravity_spring_return_bolster_to_0deg",
+    "m06": "passive_upward_suitcase_arm_spring_retract",
+    "m13": "counterweight_passive_rear_detent_swing_and_radial_retract",
 }
 
 
@@ -213,12 +223,14 @@ def _run_btp07_08_proof_load_rehearsal(
     proof_load_total_n: float = 557.0,
     root: Path | None = None,
 ) -> dict[str, Any]:
-    """Apply 557 N (2.5x working load) total vertical proof load on floating-base deck via R5 saddle."""
+    """Apply 557 N (2.5x working load) total vertical proof load on floating-base deck (or M05 wall-stud French-cleat weld)."""
+    mid = asset.machine_id.lower()
+    is_wall_mounted = mid == "m05"
     model, data, info = _build_floating_base_scene(
         asset,
         floor_mu=HOME_FLOOR_MU_SILICONE,
         phantom_size="toddler_p95",
-        weld_to_wall=False,
+        weld_to_wall=is_wall_mounted,
         root=root,
     )
     root_bid = int(info["root_bid"])
@@ -269,14 +281,50 @@ def _run_btp07_08_proof_load_rehearsal(
         max_tilt_deg = max(max_tilt_deg, tilt)
         max_slip_mm = max(max_slip_mm, slip_mm)
 
-    passed = bool(nan_free and max_tilt_deg < 3.0 and max_slip_mm < 5.0)
+    extra_wall: dict[str, Any] = {}
+    wall_ok = True
+    if is_wall_mounted:
+        mujoco.mj_forward(model, data)
+        weld_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_EQUALITY, str(info["weld_name"]))
+        eq_rows = [
+            i
+            for i in range(int(data.nefc))
+            if int(data.efc_type[i]) == int(mujoco.mjtConstraint.mjCNSTR_EQUALITY) and int(data.efc_id[i]) == weld_id
+        ]
+        weld_f = np.zeros(6, dtype=np.float64)
+        for k, row_idx in enumerate(eq_rows[:6]):
+            weld_f[k] = float(data.efc_force[row_idx])
+        from diaper_machines.machines.m05_wallmount_foldaway import M05Params
+
+        m05_p = M05Params()
+        cleat_dz_m = (1405.0 - (m05_p.cabinet_bottom_z_mm + 48.0)) * 0.001
+        total_shear_n = float(abs(weld_f[2]))
+        overturning_nm = float(abs(weld_f[4]))
+        analytic_shear_n = float(info["total_loaded_mass_kg"] * 9.81 + extra_down_n)
+        err_pct = 100.0 * abs(total_shear_n - analytic_shear_n) / max(1.0, analytic_shear_n)
+        per_upper_bolt_pull_n = (overturning_nm / max(0.30, cleat_dz_m)) / 2.0
+        wall_ok = err_pct <= 2.5
+        extra_wall = {
+            "wall_mount_proof_mode": "french_cleat_wall_stud_weld",
+            "sim_wall_vertical_shear_n": round(total_shear_n, 2),
+            "analytic_wall_vertical_shear_n": round(analytic_shear_n, 2),
+            "shear_equilibrium_error_pct": round(err_pct, 2),
+            "sim_per_upper_lag_bolt_pullout_n": round(per_upper_bolt_pull_n, 2),
+        }
+
+    passed = bool(nan_free and max_tilt_deg < 3.0 and max_slip_mm < 5.0 and wall_ok)
     return {
         "test_id": "BTP-07/BTP-08",
-        "rig_module": "R5 (Module D 557 N Proof-Load Saddle)",
+        "rig_module": (
+            "R5 (Module D 557 N Wall-Stud French-Cleat Proof Rig)"
+            if is_wall_mounted
+            else "R5 (Module D 557 N Proof-Load Saddle)"
+        ),
         "applied_total_vertical_load_n": round(proof_load_total_n, 1),
         "sim_max_chassis_tilt_deg": round(max_tilt_deg, 4),
         "sim_max_horizontal_slip_mm": round(max_slip_mm, 3),
         "nan_free": nan_free,
+        **extra_wall,
         "rehearsal_status": "pass" if passed else "fail",
         "simulation_rehearsal_only": True,
         "hardware_status": "unmeasured",

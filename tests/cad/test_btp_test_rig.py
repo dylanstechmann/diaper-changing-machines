@@ -29,7 +29,7 @@ def test_btp_test_rig_geometry_connectivity_and_multi_machine_deck_fit():
     assert conn["floor_clips"] == []
 
     deck_fit = check_rig_deck_fit(params, ROOT)
-    assert set(deck_fit.keys()) == {"m11", "m12", "m14"}
+    assert set(deck_fit.keys()) == {"m11", "m12", "m14", "m05", "m02", "m08", "m06", "m13"}
     for mid, info in deck_fit.items():
         assert info["fit_pass"], f"BTP test rig failed deck fit on {mid}: {info}"
 

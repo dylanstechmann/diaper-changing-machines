@@ -35,6 +35,7 @@ from diaper_machines.bench_pack_m05 import M05_SUBASSEMBLY_GROUPS, build_m05_ben
 from diaper_machines.bench_pack_m06 import M06_SUBASSEMBLY_GROUPS, build_m06_bench_pack
 from diaper_machines.bench_pack_m08 import M08_SUBASSEMBLY_GROUPS, build_m08_bench_pack
 from diaper_machines.bench_pack_m12 import M12_SUBASSEMBLY_GROUPS, build_m12_bench_pack
+from diaper_machines.bench_pack_m13 import M13_SUBASSEMBLY_GROUPS, build_m13_bench_pack
 from diaper_machines.bench_pack_m14 import M14_SUBASSEMBLY_GROUPS, build_m14_bench_pack
 from diaper_machines.core.collisions import aabb_of_shape
 from diaper_machines.core.exports import (
@@ -195,6 +196,24 @@ def classify_m12_part_group(part: PartNode) -> str:
     raise ValueError(f"Unclassified M12 part {part.name!r} (subsystem={sub!r})")
 
 
+def classify_m13_part_group(part: PartNode) -> str:
+    """Assign every M13 PartNode deterministically to exactly one subassembly group G1..G6."""
+    sub = part.subsystem
+    if sub == "chassis":
+        return "G1"
+    if sub == "bed_and_bolsters":
+        return "G2"
+    if sub in ("diaper_magazine_and_cradle", "peel_and_waste_bagger"):
+        return "G3"
+    if sub == "carm_pedestal":
+        return "G4"
+    if sub == "carm_orbital":
+        return "G5"
+    if sub in ("carm_radial_head", "passive_safety", "wipe_web_cassette"):
+        return "G6"
+    raise ValueError(f"Unclassified M13 part {part.name!r} (subsystem={sub!r})")
+
+
 def _partition_subassemblies(
     graph: AssemblyGraph,
     groups_spec: tuple[dict[str, Any], ...],
@@ -349,6 +368,16 @@ def partition_m12_subassemblies(graph: AssemblyGraph) -> dict[str, list[PartNode
 def build_exploded_m12_graph(graph: AssemblyGraph, *, scale: float = 1.0) -> AssemblyGraph:
     """Return a non-mutated exploded M12 AssemblyGraph separating G1..G6 cleanly across X, Y, and Z."""
     return _build_exploded_graph(graph, M12_SUBASSEMBLY_GROUPS, classify_m12_part_group, scale=scale)
+
+
+def partition_m13_subassemblies(graph: AssemblyGraph) -> dict[str, list[PartNode]]:
+    """Partition all M13 parts across G1..G6 and assert 100% coverage with zero duplicates."""
+    return _partition_subassemblies(graph, M13_SUBASSEMBLY_GROUPS, classify_m13_part_group, "M13")
+
+
+def build_exploded_m13_graph(graph: AssemblyGraph, *, scale: float = 1.0) -> AssemblyGraph:
+    """Return a non-mutated exploded M13 AssemblyGraph separating G1..G6 cleanly across X, Y, and Z."""
+    return _build_exploded_graph(graph, M13_SUBASSEMBLY_GROUPS, classify_m13_part_group, scale=scale)
 
 
 def _sha256_file(path: Path) -> str:
@@ -802,6 +831,31 @@ def export_m12_fabrication_pack(
         groups_spec=M12_SUBASSEMBLY_GROUPS,
         classifier=classify_m12_part_group,
         bench_pack_builder=build_m12_bench_pack,
+        root=root,
+        out_dir=out_dir,
+        diaper_mode=diaper_mode,
+        run_slicer_audit=run_slicer_audit,
+        render_subassembly_views=render_subassembly_views,
+    )
+
+
+def export_m13_fabrication_pack(
+    *,
+    root: Path | None = None,
+    out_dir: Path | None = None,
+    diaper_mode: str = "standard_tabbed",
+    run_slicer_audit: bool = True,
+    render_subassembly_views: bool = True,
+) -> dict[str, Any]:
+    """Generate the complete fail-closed M13 2-DOF Counterbalanced C-Arm bench-prototype fabrication & drawing pack."""
+    return _export_bench_fabrication_pack(
+        machine_id="m13",
+        code="M13",
+        title_label="M13 Counterbalanced 2-DOF Orbital C-Arm",
+        subtitle_extra="741 mm | Rear Detent | Tier B",
+        groups_spec=M13_SUBASSEMBLY_GROUPS,
+        classifier=classify_m13_part_group,
+        bench_pack_builder=build_m13_bench_pack,
         root=root,
         out_dir=out_dir,
         diaper_mode=diaper_mode,

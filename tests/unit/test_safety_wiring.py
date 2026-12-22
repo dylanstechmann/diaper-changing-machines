@@ -38,7 +38,8 @@ class StdlibSafetyWiringAndTestRigTests(unittest.TestCase):
         res = check_safety_wiring_artifacts(ROOT)
         self.assertEqual(res["status"], "verified")
         self.assertEqual(set(res["machines"].keys()), set(SAFETY_SCHEMATIC_MACHINES))
-        self.assertEqual(res["virtual_rehearsals"], "9/9")
+        self.assertEqual(len(SAFETY_SCHEMATIC_MACHINES), 8)
+        self.assertEqual(res["virtual_rehearsals"], "24/24")
 
         for mid in SAFETY_SCHEMATIC_MACHINES:
             jp = ROOT / "machines" / mid / "safety-wiring.json"

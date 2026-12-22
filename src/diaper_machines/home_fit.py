@@ -70,6 +70,7 @@ ANTITIP_OR_CLAMP_EQUIPPED_IDS: dict[str, str] = {
     "m06": "splayed_legs_and_foldout_telescoping_outriggers",
     "m11": "rear_astm_f2057_wall_antitip_brackets_and_tilt_wheels",
     "m12": "rear_astm_f2057_wall_antitip_brackets_and_tilt_wheels",
+    "m13": "rear_astm_f2057_wall_antitip_brackets_and_doorway_tilt_wheels",
     "m14": "rear_dresser_edge_retention_c_clamps",
 }
 
@@ -150,7 +151,7 @@ def _evaluate_stability_pass(mid: str, stab: dict[str, Any]) -> tuple[bool, str]
         passes = lean_ok and tip_n >= HOME_BUMP_STABILITY_MIN_N
         if mid == "m14":
             note = f"tip={tip_n:.0f} N, smooth_slide={slide_n:.0f} N (+ dresser C-clamps)"
-        elif mid in ("m11", "m12"):
+        elif mid in ("m11", "m12", "m13"):
             note = f"tip={tip_n:.0f} N, smooth_slide={slide_n:.0f} N (+ wall anti-tip brackets)"
         elif mid == "m06":
             note = f"tip={tip_n:.0f} N, smooth_slide={slide_n:.0f} N (+ splayed legs & fold-out outriggers)"

@@ -117,8 +117,8 @@ def _verify_dxf_layers(dxf_path: Path) -> dict[str, Any]:
 
 
 class BTPTestRigParams(BaseModel):
-    inner_span_y_mm: float = Field(default=530.0, ge=490.0, le=700.0)
-    clamp_jaw_min_span_y_mm: float = Field(default=480.0, ge=440.0, le=520.0)
+    inner_span_y_mm: float = Field(default=620.0, ge=490.0, le=700.0)
+    clamp_jaw_min_span_y_mm: float = Field(default=330.0, ge=300.0, le=520.0)
     clamp_jaw_max_span_y_mm: float = Field(default=680.0, ge=540.0, le=760.0)
     rail_span_x_mm: float = Field(default=600.0, ge=500.0, le=800.0)
     bridge_clear_height_mm: float = Field(default=460.0, ge=380.0, le=560.0)
@@ -134,7 +134,9 @@ class BTPTestRigParams(BaseModel):
     proof_load_target_n: float = Field(default=557.0, ge=400.0, le=700.0)
     antitip_pull_target_n: float = Field(default=250.0, ge=150.0, le=400.0)
     mannequin_reference_mass_kg: float = Field(default=12.5, ge=5.0, le=16.0)
-    supported_target_machines: list[str] = Field(default_factory=lambda: ["m11", "m12", "m14"])
+    supported_target_machines: list[str] = Field(
+        default_factory=lambda: ["m11", "m12", "m14", "m05", "m02", "m08", "m06", "m13"]
+    )
 
 
 BTP_RIG_SUBASSEMBLY_GROUPS: tuple[dict[str, Any], ...] = (
@@ -144,7 +146,7 @@ BTP_RIG_SUBASSEMBLY_GROUPS: tuple[dict[str, Any], ...] = (
         "explode_offset_mm": [0.0, 0.0, -90.0],
         "subsystems": ["rig_bridge_frame"],
         "maps_to_btp": ["BTP-01", "BTP-02", "BTP-07", "BTP-08"],
-        "notes": "3030 vertical columns, 2020 twin overhead slide rails, 4 CNC 6061-T6 corner gussets, and 4 non-marring Shore-30A deck C-clamp jaws spanning M11/M12/M14.",
+        "notes": "3030 vertical columns, 2020 twin overhead slide rails, 4 CNC 6061-T6 corner gussets, 4 non-marring Shore-30A deck C-clamp jaws, and 4 reversible stepped PETG narrow-deck spacer blocks spanning all 8 machines (330-680 mm: M06..M08).",
     },
     {
         "group_id": "R2",
@@ -198,28 +200,67 @@ def load_btp_rig_params(root: Path | None = None, patch: dict[str, Any] | None =
 
 
 def check_rig_deck_fit(params: BTPTestRigParams, root: Path | None = None) -> dict[str, dict[str, Any]]:
-    """Analytically verify bridge Y-span, X-rail travel, and Z-clearance against M11, M12, and M14 configs."""
+    """Analytically verify bridge Y-span, X-rail travel, and Z-clearance across all 8 bench-pack machines."""
     base = root or project_root()
     fit: dict[str, dict[str, Any]] = {}
     for mid in params.supported_target_machines:
         cfg = json.loads((base / "configs" / f"{mid}.json").read_text(encoding="utf-8"))
-        pad_w = float(cfg["pad_width_mm"])
-        deck_w = float(cfg.get("cradle_width_mm", pad_w + 44.0))
-        target_x = float(cfg.get("aperture_center_x_mm", cfg.get("parallel_center_x_mm", 90.0)))
-        bolster_or_plunge_z = 355.0 if mid == "m12" else 110.0
+        if "pad_width_mm" in cfg:
+            pad_w = float(cfg["pad_width_mm"])
+            deck_w = float(cfg.get("cradle_width_mm", pad_w + 44.0))
+        elif mid == "m05":
+            pad_w = float(cfg["table_depth_mm"]) - 40.0
+            deck_w = float(cfg["table_depth_mm"])
+        elif mid == "m02":
+            pad_w = float(cfg["pod_width_mm"]) - 20.0
+            deck_w = float(cfg["pod_width_mm"])
+        elif mid == "m08":
+            pad_w = float(cfg["belt_width_mm"])
+            deck_w = float(cfg["table_width_mm"])
+        elif mid == "m06":
+            pad_w = float(cfg["shell_width_mm"]) - 22.0
+            deck_w = float(cfg["shell_width_mm"])
+        else:
+            pad_w = 460.0
+            deck_w = 504.0
+
+        if mid == "m02":
+            target_x = 0.5 * (float(cfg["track_x_min_mm"]) + float(cfg["track_x_max_mm"]))
+        elif mid == "m06":
+            target_x = 120.0
+        elif mid == "m13":
+            target_x = float(cfg["carm_plane_x_mm"])
+        else:
+            target_x = float(cfg.get("aperture_center_x_mm", cfg.get("parallel_center_x_mm", 90.0)))
+
+        if mid == "m12":
+            bolster_or_plunge_z = 355.0
+        elif mid == "m13":
+            bolster_or_plunge_z = float(cfg["arc_radius_mm"])
+        elif mid == "m05":
+            bolster_or_plunge_z = float(cfg["arm_work_z_mm"]) - float(cfg["hinge_z_mm"])
+        elif mid in ("m02", "m06"):
+            bolster_or_plunge_z = float(cfg["arm_deploy_rise_mm"])
+        elif mid == "m08":
+            bolster_or_plunge_z = 120.0
+        else:
+            bolster_or_plunge_z = 110.0
+
         y_clear_mm = round(params.inner_span_y_mm - deck_w, 2)
         x_half_rail = params.rail_span_x_mm / 2.0 - 50.0
         x_margin_mm = round(x_half_rail - abs(target_x), 2)
         z_margin_mm = round(params.bridge_clear_height_mm - bolster_or_plunge_z, 2)
         clamp_ok = params.clamp_jaw_min_span_y_mm <= deck_w <= params.clamp_jaw_max_span_y_mm
+        uses_narrow_spacer = deck_w < 460.0
         fit[mid] = {
-            "pad_width_mm": pad_w,
-            "structural_deck_width_mm": deck_w,
-            "target_zone_x_mm": target_x,
+            "pad_width_mm": round(pad_w, 2),
+            "structural_deck_width_mm": round(deck_w, 2),
+            "target_zone_x_mm": round(target_x, 2),
             "bridge_y_clearance_mm": y_clear_mm,
             "rail_x_travel_margin_mm": x_margin_mm,
             "bridge_z_clearance_mm": z_margin_mm,
             "clamp_jaw_range_fit": clamp_ok,
+            "uses_narrow_deck_spacer": uses_narrow_spacer,
             "fit_pass": bool(y_clear_mm >= 20.0 and x_margin_mm >= 40.0 and z_margin_mm >= 80.0 and clamp_ok),
         }
     return fit
@@ -283,7 +324,20 @@ def build_btp_test_rig(params: BTPTestRigParams | None = None) -> AssemblyGraph:
                     color=_COL_PETG,
                     shape=box_solid(42.0, 26.0, 24.0),
                     location=make_location((cx, sy * (half_y - u / 2.0 - 13.0), sill_z0 + 12.0)),
-                    description=f"Adjustable deck-edge screw-clamp jaw ({side} {end}, 480-680 mm span)",
+                    description=f"Adjustable deck-edge screw-clamp jaw ({side} {end}, 330-680 mm span with spacers)",
+                )
+            )
+            parts.append(
+                PartNode(
+                    name=f"rig_narrow_deck_spacer_{side}_{end}",
+                    subsystem="rig_bridge_frame",
+                    category="printable-study",
+                    material="petg",
+                    printable=True,
+                    color=_COL_POM,
+                    shape=box_solid(36.0, 24.0, 20.0),
+                    location=make_location((cx, sy * (half_y - u / 2.0 - 38.0), sill_z0 + 12.0)),
+                    description=f"Reversible stepped narrow-deck clamp spacer ({side} {end}, adapts 620 mm bridge to M02/M06)",
                 )
             )
             parts.append(
@@ -1008,7 +1062,7 @@ def export_btp_test_rig_pack(
             direction,
             svg_p,
             title=f"BTP-01..08 Bench Test Rig — {vname.title()} View",
-            subtitle=f"SIMULATION ONLY | {len(nom_graph.parts)} Solids | Fits M11/M12/M14 (530 mm Y)",
+            subtitle=f"SIMULATION ONLY | {len(nom_graph.parts)} Solids | Fits 8/8 Machines ({params.inner_span_y_mm:.0f} mm Y)",
         )
         if svg_p.is_file():
             svg_p.unlink()

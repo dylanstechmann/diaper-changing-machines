@@ -15,17 +15,17 @@
     "ordinary_task_benchmarks_accepted_as_proof": false
   },
   "cad_bom_totals": {
-    "part_count": 96,
+    "part_count": 102,
     "printable_part_count": 26,
-    "cots_modeled_part_count": 30,
+    "cots_modeled_part_count": 36,
     "fabricated_part_count": 29,
     "soft_consumable_part_count": 11,
-    "total_estimated_mass_kg": 67.3
+    "total_estimated_mass_kg": 59.917
   },
   "groups": {
     "fabricated_structural": {
       "part_count": 29,
-      "est_mass_kg": 37.21,
+      "est_mass_kg": 34.793,
       "parts": [
         {
           "name": "bed_drain_rim_foot",
@@ -70,7 +70,7 @@
           "moving": false,
           "printable": false,
           "est_mass_kg": 7.9734,
-          "description": "Ribbed lightweight changing deck pan (820x460 mm nominal pad envelope)"
+          "description": "Ribbed lightweight changing deck pan (820x460 mm nominal pad envelope, aluminum_6061)"
         },
         {
           "name": "carm_curved_orbital_rail",
@@ -78,8 +78,8 @@
           "material": "aluminum_6061",
           "moving": true,
           "printable": false,
-          "est_mass_kg": 2.9502,
-          "description": "Counterbalanced curved C-arm orbital arc rail (R=445 mm, span=140 deg)"
+          "est_mass_kg": 2.4198,
+          "description": "Counterbalanced curved C-arm orbital arc rail (R=365 mm, span=140 deg)"
         },
         {
           "name": "carm_trunnion_cheek_left",
@@ -87,7 +87,7 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "est_mass_kg": 0.352,
+          "est_mass_kg": 0.235,
           "description": "Stationary orbital C-arm roller bearing trunnion cheek (left)"
         },
         {
@@ -96,7 +96,7 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "est_mass_kg": 0.352,
+          "est_mass_kg": 0.235,
           "description": "Stationary orbital C-arm roller bearing trunnion cheek (right)"
         },
         {
@@ -114,7 +114,7 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "est_mass_kg": 0.5702,
+          "est_mass_kg": 0.4769,
           "description": "Pedestal bottom cross tube (left)"
         },
         {
@@ -123,7 +123,7 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "est_mass_kg": 0.5702,
+          "est_mass_kg": 0.4769,
           "description": "Pedestal bottom cross tube (right)"
         },
         {
@@ -150,7 +150,7 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "est_mass_kg": 0.5702,
+          "est_mass_kg": 0.4769,
           "description": "Pedestal top cross tube (left)"
         },
         {
@@ -159,7 +159,7 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "est_mass_kg": 0.5702,
+          "est_mass_kg": 0.4769,
           "description": "Pedestal top cross tube (right)"
         },
         {
@@ -186,7 +186,7 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "est_mass_kg": 9.1546,
+          "est_mass_kg": 8.1486,
           "description": "Pocketed lightweight pedestal top sub-deck supporting normalized changing bed"
         },
         {
@@ -195,7 +195,7 @@
           "material": "aluminum_6061",
           "moving": false,
           "printable": false,
-          "est_mass_kg": 2.1707,
+          "est_mass_kg": 1.8966,
           "description": "Ribbed left lower cabinet shelf keeping right-rear C-arm counterweight arc clear"
         },
         {
@@ -371,7 +371,7 @@
           "subsystem": "diaper_magazine_and_cradle",
           "material": "silicone_shore30a",
           "moving": false,
-          "printable": true,
+          "printable": false,
           "est_mass_kg": 0.0044,
           "description": "Compliant friction retention lip for loose standard tabbed diapers (left)"
         },
@@ -380,7 +380,7 @@
           "subsystem": "diaper_magazine_and_cradle",
           "material": "silicone_shore30a",
           "moving": false,
-          "printable": true,
+          "printable": false,
           "est_mass_kg": 0.0044,
           "description": "Compliant friction retention lip for loose standard tabbed diapers (right)"
         },
@@ -531,8 +531,8 @@
       ]
     },
     "cots_hardware_and_drive": {
-      "part_count": 30,
-      "est_mass_kg": 26.702,
+      "part_count": 36,
+      "est_mass_kg": 21.825,
       "parts": [
         {
           "name": "carm_rear_counterweight",
@@ -540,7 +540,7 @@
           "material": "steel",
           "moving": true,
           "printable": false,
-          "est_mass_kg": 4.3244,
+          "est_mass_kg": 3.7021,
           "description": "Steel rear orbital counterweight ensuring passive rear-detent retraction on power loss"
         },
         {
@@ -576,8 +576,8 @@
           "material": "steel",
           "moving": false,
           "printable": false,
-          "est_mass_kg": 7.6233,
-          "description": "Weighted floor plinth tying stationary rear C-arm pedestal to table frame"
+          "est_mass_kg": 5.392,
+          "description": "Compact weighted floor plinth tying stationary rear C-arm pedestal to table frame (<=760 mm doorway envelope)"
         },
         {
           "name": "carm_pedestal_gusset_left",
@@ -585,7 +585,7 @@
           "material": "steel",
           "moving": false,
           "printable": false,
-          "est_mass_kg": 0.8365,
+          "est_mass_kg": 0.5935,
           "description": "Pedestal column floor-plinth reinforcement gusset (left)"
         },
         {
@@ -594,7 +594,7 @@
           "material": "steel",
           "moving": false,
           "printable": false,
-          "est_mass_kg": 0.8365,
+          "est_mass_kg": 0.5935,
           "description": "Pedestal column floor-plinth reinforcement gusset (right)"
         },
         {
@@ -603,8 +603,8 @@
           "material": "steel",
           "moving": false,
           "printable": false,
-          "est_mass_kg": 10.2395,
-          "description": "Single stationary rear pedestal column supporting orbital C-arm bearing"
+          "est_mass_kg": 8.2221,
+          "description": "Compact stationary 60x60x5 mm rear pedestal column supporting orbital C-arm bearing"
         },
         {
           "name": "carm_trunnion_bearing_cap_1_left",
@@ -704,6 +704,60 @@
           "printable": false,
           "est_mass_kg": 0.2762,
           "description": "20 mm spring-limited radial plunge shaft (DOF #2, L=112.0 mm)"
+        },
+        {
+          "name": "transport_wheel_bracket_front",
+          "subsystem": "chassis",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0814,
+          "description": "Left-end tilt-and-roll nursery transport wheel mounting plate (front)"
+        },
+        {
+          "name": "transport_wheel_bracket_rear",
+          "subsystem": "chassis",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0814,
+          "description": "Left-end tilt-and-roll nursery transport wheel mounting plate (rear)"
+        },
+        {
+          "name": "transport_wheel_front",
+          "subsystem": "chassis",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.023,
+          "description": "Recessed left-end tilt-and-roll doorway transport wheel (front, 2.5 mm floor clearance at rest)"
+        },
+        {
+          "name": "transport_wheel_rear",
+          "subsystem": "chassis",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.023,
+          "description": "Recessed left-end tilt-and-roll doorway transport wheel (rear, 2.5 mm floor clearance at rest)"
+        },
+        {
+          "name": "wall_antitip_bracket_left",
+          "subsystem": "chassis",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1356,
+          "description": "Rear ASTM-F2057-style home nursery wall anti-tip tether bracket (left)"
+        },
+        {
+          "name": "wall_antitip_bracket_right",
+          "subsystem": "chassis",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1356,
+          "description": "Rear ASTM-F2057-style home nursery wall anti-tip tether bracket (right)"
         },
         {
           "name": "m13_mag_follower_spring",
@@ -808,7 +862,7 @@
     },
     "soft_contact_and_consumables": {
       "part_count": 11,
-      "est_mass_kg": 1.747,
+      "est_mass_kg": 1.658,
       "parts": [
         {
           "name": "bed_containment_bolster_front",
@@ -843,7 +897,7 @@
           "material": "silicone_shore30a",
           "moving": false,
           "printable": false,
-          "est_mass_kg": 0.1198,
+          "est_mass_kg": 0.0778,
           "description": "Passive rear park detent elastomer bumper cap stopping power-loss return swing"
         },
         {
@@ -852,7 +906,7 @@
           "material": "silicone_shore30a",
           "moving": false,
           "printable": false,
-          "est_mass_kg": 0.0441,
+          "est_mass_kg": 0.0324,
           "description": "Anti-slip leveling foot (left_front)"
         },
         {
@@ -861,7 +915,7 @@
           "material": "silicone_shore30a",
           "moving": false,
           "printable": false,
-          "est_mass_kg": 0.0441,
+          "est_mass_kg": 0.0324,
           "description": "Anti-slip leveling foot (left_rear)"
         },
         {
@@ -870,7 +924,7 @@
           "material": "silicone_shore30a",
           "moving": false,
           "printable": false,
-          "est_mass_kg": 0.0441,
+          "est_mass_kg": 0.0324,
           "description": "Anti-slip leveling foot (right_front)"
         },
         {
@@ -879,7 +933,7 @@
           "material": "silicone_shore30a",
           "moving": false,
           "printable": false,
-          "est_mass_kg": 0.0441,
+          "est_mass_kg": 0.0324,
           "description": "Anti-slip leveling foot (right_rear)"
         },
         {

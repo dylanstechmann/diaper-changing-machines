@@ -10,9 +10,9 @@
 
 - **Track 1 — Automated Hands-Free / Powered Home Champions (`Tier A`):** `M02, M05, M06, M11, M12`
 - **Track 2 — Zero-Electronics Home Caregiver Aids (`Tier A`):** `M08, M14`
-- **Conditional Home Fit (`Tier B`, 1–2 trade-offs):** `M01, M03`
-- **Not Home-Class / Commercial / Unqualified Concept (`Tier C`):** `M04, M07, M09, M10, M13, REF-H1, REF-H2`
-- **Doorway Clearance (`<= 760 x 1980 mm`):** `9/14` machines pass standard interior doorways (`M08` upgraded from `847 mm` to `<= 760 mm` in Wave 7).
+- **Conditional Home Fit (`Tier B`, 1–2 trade-offs):** `M01, M03, M13`
+- **Not Home-Class / Commercial / Unqualified Concept (`Tier C`):** `M04, M07, M09, M10, REF-H1, REF-H2`
+- **Doorway Clearance (`<= 760 x 1980 mm`):** `10/14` machines pass standard interior doorways (`M08` upgraded from `847 mm` to `<= 760 mm` in Wave 7).
 - **Single-Person Carryable (`<= 23 kg` NIOSH lift benchmark):** `3/14` machines (`M06`, `M14`, `M02` — `M14` reduced from `26.64 kg` to `< 20 kg` in Wave 7).
 - **Floating-Base MuJoCo 4.1.0 Home Stability Coverage:** `11/14` home-plausible machines evaluated under `toddler_p95` (`12.5 kg`) load for smooth-floor slide (`mu = 0.40`), pure geometric tip-over (`mu = 2.50`), `100 N` down + `50 N` lateral caregiver edge-lean, and `M05` French-cleat wall-stud reactions.
 
@@ -32,8 +32,8 @@
 | **M12** | Pneumatic Parallel Frame | **Tier A** | PASS (720 mm) | 49.65 kg (<=55 kg (2-person)) | 0.78 m^2 | 120 V outlet | 4->3 / 0m | 0.570 kg | High | Slide 214 N / Tip 230 N (-X_rear) / Lean 0.00 deg | rear astm f2057 wall antitip brackets and tilt wheels |
 | **M05** | WallMount Foldaway | **Tier A** | PASS (151 mm) | 44.43 kg (<=55 kg (2-person)) | 0.69 m^2 | 120 V outlet | 4->3 / 1m | 0.713 kg | Medium | Wall-anchored: 662 N shear / 233 N/bolt pull-out (lean 0.00 deg) | wall stud french cleat rails |
 | **M03** | RoboNanny Bench | **Tier B** | PASS (681 mm) | 56.49 kg (<=80 kg (rollable)) | 0.83 m^2 | 120 V outlet | 10->8 / 0m | 1.331 kg | Low | Slide 274 N / Tip 273 N (+X_front) / Lean 0.00 deg | gravity anti slip feet; flags: overhead_moving_mass_gt_0.75kg, washdown_tier_low |
+| **M13** | Counterbalanced C-Arm | **Tier B** | PASS (741 mm) | 59.92 kg (<=80 kg (rollable)) | 0.80 m^2 | 120 V outlet | 3->2 / 0m | 3.916 kg | High | Slide 267 N / Tip 289 N (-X_rear) / Lean 0.00 deg | rear astm f2057 wall antitip brackets and doorway tilt wheels; flags: overhead_moving_mass_gt_0.75kg |
 | **M01** | Gantry-Changer | **Tier B** | PASS (641 mm) | 68.33 kg (<=80 kg (rollable)) | 0.94 m^2 | 120 V outlet | 5->4 / 0m | 7.643 kg | Medium | Slide 292 N / Tip 277 N (+X_front) / Lean 0.00 deg | gravity anti slip feet; flags: overhead_moving_mass_gt_0.75kg |
-| **M13** | Counterbalanced C-Arm | **Tier C** | FAIL (934 mm) | 67.30 kg (<=80 kg (rollable)) | 0.97 m^2 | 120 V outlet | 3->2 / 0m | 4.446 kg | High | Slide 278 N / Tip 402 N (-X_rear) / Lean 0.00 deg | gravity anti slip feet; flags: doorway_width_gt_760mm, overhead_moving_mass_gt_0.75kg |
 | **M09** | NeoPod Continuum | **Tier C** | FAIL (1068 mm) | 78.02 kg (<=80 kg (rollable)) | 1.25 m^2 | 120 V outlet | 6->4 / 1m | 11.975 kg | Medium | Slide 341 N / Tip 500 N (+X_front) / Lean 0.00 deg | gravity anti slip feet; flags: doorway_width_gt_760mm, deployed_area_gt_1.00m2, overhead_moving_mass_gt_0.75kg |
 
 ## 4. Track 2 — Zero-Electronics Caregiver Home Aids (`0` Motors, `0 W`)

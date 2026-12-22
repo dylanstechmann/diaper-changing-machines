@@ -269,6 +269,7 @@ def _export_exploded_glb(
         "m08": ("build_exploded_m08_graph", 0),
         "m11": ("build_exploded_m11_graph", 0),
         "m12": ("build_exploded_m12_graph", 0),
+        "m13": ("build_exploded_m13_graph", 0),
         "m14": ("build_exploded_m14_graph", 0),
     }
     if mid not in spec_map:
@@ -527,7 +528,7 @@ def _load_safety_wiring_and_test_rig_summary(root: Path, out_dir: Path) -> dict[
             shutil.copy2(src, rig_assets_dir / f"{key}.png")
 
     schematics: dict[str, Any] = {}
-    for mid in ("m11", "m12", "m14"):
+    for mid in ("m11", "m12", "m14", "m05", "m02", "m08", "m06", "m13"):
         sw_path = root / "machines" / mid / "safety-wiring.json"
         if not sw_path.is_file():
             continue

@@ -34,7 +34,7 @@ Columns report exact volumetric CadQuery B-Rep geometry and verified MuJoCo 4.1.
 | **M10** | Conveyor Tunnel (Linear Conveyor Tunnel) | 5 -> 4 active / 1 manual | 7.118 | 3430x1346x1586 | 138 / 137 | 0.00 / 0.00 / 35.42 | Upward (spring return) (sim verified) | High (cassette) | 3/3 phantom sizes (18/18 scenarios) | Powered / very high complexity |
 | **M11** | Under-Bed 3-Cassette Shuttle (Clean-Sheet Flagship) | 5 -> 4 active / 0 manual | 0.000 | 1301x680x968 | 151 / 151 | 0.00 / 120.40 / 77.17 | Downward (gravity + spring) (sim verified) | High (cassette) | 3/3 phantom sizes (18/18 scenarios) | Powered / medium complexity |
 | **M12** | Pneumatic Parallel Frame (Soft-Pneumatic + 5-Bar) | 4 -> 3 active / 0 manual | 0.570 | 1081x720x1256 | 92 / 91 | 0.00 / 64.23 / 4.69 | Upward spring + bladder vent (sim verified) | High (cassette) | 3/3 phantom sizes (18/18 scenarios) | Powered / medium complexity |
-| **M13** | Counterbalanced C-Arm (2-DOF Orbital C-Arm) | 3 -> 2 active / 0 manual | 4.446 | 1041x934x1300 | 96 / 95 | 0.00 / 0.00 / 4.97 | Rear counterweight detent (sim verified) | High (cassette) | 3/3 phantom sizes (18/18 scenarios) | Powered / medium complexity |
+| **M13** | Counterbalanced C-Arm (2-DOF Orbital C-Arm) | 3 -> 2 active / 0 manual | 3.916 | 1076x741x1251 | 102 / 101 | 0.00 / 0.00 / 24.45 | Rear counterweight detent (sim verified) | High (cassette) | 3/3 phantom sizes (18/18 scenarios) | Powered / medium complexity |
 | **M14** | Mechanical Assist Cradle (Zero-Electronics) | 0 -> 0 active / 3 manual | 0.000 | 1029x528x336 | 85 / 85 | 0.00 / 13.00 / 23.58 | Passive spring (0 motors) (sim verified) | High (cassette) | 3/3 phantom sizes (18/18 scenarios) | 0-electronics / low complexity |
 | **REF-H1** | *Bare Humanoid* (Descriptive Ref) | Anthro-01 class: 123 joints / 128 DOF / 416 Hill actuators (Pocket Pal: concept only, 0 whole-body sim) | ~7.68 kg bilateral arms suspended over pad (+ 84.27 kg bipedal body / 18.62 kg torso beside table) | 600x450x1700 mm standing envelope (plus separate changing table) | Anthro-01 model: 104 bodies / 416 muscles / 110 sensors (no physical BOM; BG-001..BG-015 unresolved) | n/a (descriptive) | Limp collapse / brake lock over pad | Low | n/a (not simulated in this repo) | Powered / very high complexity |
 | **REF-H2** | *Humanoid + M14 Fixture* (Descriptive Ref) | Same Anthro-01 class (128 DOF / 416 actuators) + M14 passive cradle (0 active / 3 manual DOF); mirrors M22 passive laundry folding board | Retains ~7.68 kg overhead humanoid arms (M14 adds 0.0 kg overhead moving mass; 19.72 kg static tabletop cradle) | Humanoid (600x450x1700 mm) + M14 tabletop cradle (1029x528x336 mm) | Anthro-01 class model + 85 M14 mechanical fixture solids | n/a (descriptive) | M14 safe; humanoid arms un-retracted | Medium | n/a for humanoid (M14 fixture alone passed 3/3 phantom sizes / 18/18 scenarios) | Powered / very high complexity |
@@ -57,7 +57,7 @@ Every machine `M01`–`M14` is parametrically validated in CadQuery across both 
 | **M10** | 5 | 4 | -1 | 138 | 137 | 159.31 | 31 | PASS / PASS |
 | **M11** | 5 | 4 | -1 | 151 | 151 | 65.93 | 41 | PASS / PASS |
 | **M12** | 4 | 3 | -1 | 92 | 91 | 49.65 | 17 | PASS / PASS |
-| **M13** | 3 | 2 | -1 | 96 | 95 | 67.30 | 24 | PASS / PASS |
+| **M13** | 3 | 2 | -1 | 102 | 101 | 59.92 | 24 | PASS / PASS |
 | **M14** | 0 | 0 | 0 | 85 | 85 | 19.72 | 26 | PASS / PASS |
 
 ## 4. MuJoCo 4.1.0 Fail-Closed Gauntlet & Audit Breakdown
@@ -78,7 +78,7 @@ All 14 machines compile into `<= 64`-vertex convex collision hulls (`group="3"`)
 | **M10** | Full (3/3 sizes) | 64 | PASS / PASS | 0.00 / 0.00 | 35.42 / 14.17 | 0.00 | 312.3 / 213.4 | PASS (retracted away) | PASS (breakaway <= 12 N) |
 | **M11** | Full (3/3 sizes) | 64 | PASS / PASS | 0.00 / 120.40 | 77.17 / 0.00 | 0.00 | 149.6 / 144.7 | PASS (retracted away) | PASS (breakaway <= 10 N) |
 | **M12** | Full (3/3 sizes) | 64 | PASS / PASS | 0.00 / 64.23 | 4.69 / 1.21 | 0.00 | 179.1 / 100.8 | PASS (retracted away) | PASS (breakaway <= 8 N) |
-| **M13** | Full (3/3 sizes) | 64 | PASS / PASS | 0.00 / 0.00 | 4.97 / 1.78 | 0.00 | 298.6 / 182.4 | PASS (retracted away) | PASS (breakaway <= 12 N) |
+| **M13** | Full (3/3 sizes) | 64 | PASS / PASS | 0.00 / 0.00 | 24.45 / 10.21 | 0.00 | 256.2 / 104.5 | PASS (retracted away) | PASS (breakaway <= 12 N) |
 | **M14** | Full (3/3 sizes) | 64 | PASS / PASS | 0.00 / 13.00 | 23.58 / 0.00 | 0.00 | 281.4 / 219.7 | PASS (retracted away) | PASS (passive force cap) |
 
 ## 5. Why Purpose-Built Non-Humanoids Diverge from Humanoid Baselines

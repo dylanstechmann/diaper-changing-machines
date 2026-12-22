@@ -1221,12 +1221,12 @@
       <div class="brand-mark" aria-hidden="true">DCM</div>
       <div>
         <h1>Diaper-Changing Machines · 3D CAD &amp; Home-Fit Explorer</h1>
-        <p id="hdr-subtitle">14 Open-Source Non-Humanoid Studies · 7/7 Tier A Bench Packs · Analytical Humanoid Reference</p>
+        <p id="hdr-subtitle">14 Open-Source Non-Humanoid Studies · 8 Bench Packs (7 Tier A + M13) · Analytical Humanoid Reference</p>
       </div>
     </div>
     <div class="topbar-right">
       <span class="pill warn">SIMULATION ONLY · NOT FOR LIVE USE</span>
-      <span class="pill ok" id="hdr-pack-count">7/7 TIER A BENCH PACKS</span>
+      <span class="pill ok" id="hdr-pack-count">8 BENCH PACKS (7 TIER A + M13)</span>
       <span class="pill accent" id="hdr-gauntlet-count">42/42 MUJOCO GAUNTLETS</span>
       <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle color theme">
         <span class="for-dark">Dark Mode</span>
@@ -1261,7 +1261,7 @@
           </button>
           <button type="button" role="tab" id="tab-pack" aria-selected="false">
             Bench-Prototype Pack
-            <span class="tab-badge" id="tab-pack-badge">7/7 Tier A</span>
+            <span class="tab-badge" id="tab-pack-badge">8 Packs</span>
           </button>
           <button type="button" role="tab" id="tab-bench" aria-selected="false">
             Home-Fit &amp; Humanoid
@@ -1269,7 +1269,7 @@
           </button>
           <button type="button" role="tab" id="tab-safety" aria-selected="false">
             Safety Wiring &amp; Test Rig
-            <span class="tab-badge">3 SVGs · Rig</span>
+            <span class="tab-badge" id="tab-safety-badge">8 SVGs · Rig</span>
           </button>
         </div>
       </div>
@@ -1681,7 +1681,7 @@
       renderViewerStage(m);
       renderCadDetails(m);
       renderBenchPackTab(m);
-      if (["m11", "m12", "m14"].includes(mid)) {
+      if (["m11", "m12", "m14", "m05", "m02", "m08", "m06", "m13"].includes(mid)) {
         state.safetyMachineId = mid;
         renderSafetyRigTab();
       }
@@ -2327,7 +2327,7 @@
               <h3 class="card-title">Full 14-Machine Residential Home-Fit Scorecard + Humanoid Analytical References</h3>
               <p class="card-sub">Click any non-humanoid machine row (M01–M14) to open its interactive 3D CAD &amp; engineering view.</p>
             </div>
-            <span class="pill accent">${(state.manifest.bench_pack_machine_ids || []).length}/${(ts.tier_a_automated_home || []).length + (ts.tier_a_zero_electronics_home || []).length} Tier A Bench Packs Complete</span>
+            <span class="pill accent">${(state.manifest.bench_pack_machine_ids || []).length} Bench Packs (7/7 Tier A + M13 Tier B)</span>
           </div>
           <div tabindex="0" role="region" aria-labelledby="scorecard-caption" class="table-wrapper">
             <table class="data-table">
@@ -2443,7 +2443,7 @@
         return;
       }
       const schematics = swRig.schematics || {};
-      const ids = swRig.schematic_machine_ids || ["m11", "m12", "m14"];
+      const ids = swRig.schematic_machine_ids || ["m11", "m12", "m14", "m05", "m02", "m08", "m06", "m13"];
       if (!schematics[state.safetyMachineId]) state.safetyMachineId = ids[0] || "m11";
       const nl = schematics[state.safetyMachineId];
       const rig = swRig.test_rig || {};
@@ -2451,9 +2451,14 @@
       const mReh = rehearsals.machines?.[state.safetyMachineId]?.rehearsals || {};
 
       const switcherLabels = {
-        m11: "M11 · 24 V STO + 40 °C Thermal Fuse",
-        m12: "M12 · 12 V STO + 4.5 kPa Brass Relief",
-        m14: "M14 · 0 W Mechanical Interlocks",
+        m11: "M11 · 24 V STO + Thermal",
+        m12: "M12 · 12 V STO + 4.5 kPa",
+        m14: "M14 · 0 W Cradle",
+        m05: "M05 · Wall 90° Interlock",
+        m02: "M02 · 12 V Pod + BMS",
+        m08: "M08 · 0 W 4-Bar Table",
+        m06: "M06 · <100 Wh Suitcase",
+        m13: "M13 · C-Arm Counterweight",
       };
 
       const rigViews = [
@@ -2470,10 +2475,10 @@
         </div>
 
         <div class="kpi-grid">
-          <div class="kpi"><span class="kpi-label">Flagship Schematics</span><span class="kpi-val">${ids.length} Vector SVGs</span><span class="kpi-note">M11, M12, M14 · 0 firmware in safety loop</span></div>
-          <div class="kpi"><span class="kpi-label">BTP Test-Rig Solids</span><span class="kpi-val">${rig.part_count ?? 72} solids</span><span class="kpi-note">${fmt(rig.portable_rig_mass_kg, 1)} kg portable rig · fits M11/M12/M14</span></div>
-          <div class="kpi"><span class="kpi-label">Rig Fabrication Files</span><span class="kpi-val">${rig.dxf_plate_count ?? 9} DXFs · ${rig.printable_stl_count ?? 18} STLs</span><span class="kpi-note">100% PrusaSlicer manifold verified</span></div>
-          <div class="kpi"><span class="kpi-label">MuJoCo Virtual Rehearsals</span><span class="kpi-val">${rehearsals.passed_checks ?? 9}/${rehearsals.total_checks ?? 9} PASS (Sim)</span><span class="kpi-note">Non-mutating MjSpec · hardware unmeasured</span></div>
+          <div class="kpi"><span class="kpi-label">Safety Schematics</span><span class="kpi-val">${ids.length}/8 Vector SVGs</span><span class="kpi-note">7 Tier A + M13 · 0 firmware in safety loop</span></div>
+          <div class="kpi"><span class="kpi-label">BTP Test-Rig Solids</span><span class="kpi-val">${rig.part_count ?? 76} solids</span><span class="kpi-note">${fmt(rig.portable_rig_mass_kg, 1)} kg portable rig · fits 8/8 machines</span></div>
+          <div class="kpi"><span class="kpi-label">Rig Fabrication Files</span><span class="kpi-val">${rig.dxf_plate_count ?? 9} DXFs · ${rig.printable_stl_count ?? 22} STLs</span><span class="kpi-note">100% PrusaSlicer manifold verified</span></div>
+          <div class="kpi"><span class="kpi-label">MuJoCo Virtual Rehearsals</span><span class="kpi-val">${rehearsals.passed_checks ?? 24}/${rehearsals.total_checks ?? 24} PASS (Sim)</span><span class="kpi-note">Non-mutating MjSpec · hardware unmeasured</span></div>
           <div class="kpi"><span class="kpi-label">Single-Fault FMEA</span><span class="kpi-val">${(nl.single_fault_fmea || []).length} scenarios (${esc(nl.code)})</span><span class="kpi-note">firmware_required: false across 100%</span></div>
         </div>
 
@@ -2481,7 +2486,7 @@
           <div class="card-head">
             <div>
               <h3 class="card-title">${esc(nl.code)} Hardware-First Safety Schematic &amp; Single-Fault FMEA</h3>
-              <p class="card-sub">Switch between M11, M12, and M14 architectures; click the crisp vector SVG schematic to zoom full screen.</p>
+              <p class="card-sub">Switch across all 8 bench-prototype architectures (7 Tier A + Tier B M13); click the crisp vector SVG schematic to zoom full screen.</p>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;" id="safety-machine-switcher" role="group" aria-label="Select flagship safety schematic">
               ${ids.map((id) => `<button type="button" class="chip" data-sw-mid="${esc(id)}" aria-pressed="${id === state.safetyMachineId}">${esc(switcherLabels[id] || id.toUpperCase())}</button>`).join("")}
@@ -2575,7 +2580,7 @@
           <div class="card-head" style="padding:14px 16px 0;margin-block-end:10px;">
             <div>
               <h3 class="card-title">Universal Open-Source BTP-01..08 Bench-Test Qualification Rig (R1–R6)</h3>
-              <p class="card-sub">Single 3030/2020 clamp-on test bridge (530 mm clear Y span) fitting M11 (+26 mm), M12 (+26 mm), and M14 (+30 mm).</p>
+              <p class="card-sub">Single 3030/2020 clamp-on test bridge (620 mm clear Y span, 330–680 mm jaw range with stepped narrow spacers) fitting all 8 bench-pack machines (M06 342 mm through M08 580 mm).</p>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button type="button" class="btn" id="btn-rig-exploded" aria-pressed="${state.rigExploded ? "true" : "false"}">Exploded 3D (R1–R6)</button>
@@ -2663,7 +2668,9 @@
                     rehHtml = `<span class="pill ok">SIM PASS</span> <span class="mono" style="font-size:11px;">t90=${fmt(r2.sim_90pct_retract_time_s, 3)} s (&lt;= ${fmt(r2.target_max_retract_time_s, 2)} s), post-cut ${fmt(r2.sim_post_cut_peak_contact_n, 2)} N</span>`;
                   } else if ((row.test_id === "BTP-07" || row.test_id === "BTP-08") && mReh.btp_07_08_proof_load_557n) {
                     const r3 = mReh.btp_07_08_proof_load_557n;
-                    rehHtml = `<span class="pill ok">SIM PASS</span> <span class="mono" style="font-size:11px;">557 N tilt ${fmt(r3.sim_max_chassis_tilt_deg, 3)}°, slip ${fmt(r3.sim_max_horizontal_slip_mm, 2)} mm</span>`;
+                    rehHtml = r3.wall_mount_proof_mode === "french_cleat_wall_stud_weld"
+                      ? `<span class="pill ok">SIM PASS</span> <span class="mono" style="font-size:11px;">Wall shear ${fmt(r3.sim_wall_vertical_shear_n, 1)} N (err ${fmt(r3.shear_equilibrium_error_pct, 2)}%), ${fmt(r3.sim_per_upper_lag_bolt_pullout_n, 1)} N/bolt</span>`
+                      : `<span class="pill ok">SIM PASS</span> <span class="mono" style="font-size:11px;">557 N tilt ${fmt(r3.sim_max_chassis_tilt_deg, 3)}°, slip ${fmt(r3.sim_max_horizontal_slip_mm, 2)} mm</span>`;
                   }
                   return `
                     <tr>
@@ -2790,9 +2797,14 @@
 
         const packCount = (state.manifest.bench_pack_machine_ids || []).length;
         const tierACount = state.manifest.machines.filter((m) => m.home_fit?.home_tier === "Tier A").length || packCount;
-        document.getElementById("hdr-pack-count").textContent = `${packCount}/${tierACount} TIER A BENCH PACKS`;
+        const extraPacks = Math.max(0, packCount - tierACount);
+        const packLabel = extraPacks > 0 ? `${packCount} Bench Packs (${tierACount} Tier A + ${extraPacks} Tier B)` : `${packCount}/${tierACount} Tier A Bench Packs`;
+        document.getElementById("hdr-pack-count").textContent = extraPacks > 0 ? `${packCount} BENCH PACKS (${tierACount} TIER A + M13)` : `${packCount}/${tierACount} TIER A BENCH PACKS`;
         document.getElementById("hdr-subtitle").textContent =
-          `${state.manifest.machine_count} Open-Source Non-Humanoid Studies · ${packCount}/${tierACount} Tier A Bench Packs · Analytical Humanoid Reference`;
+          `${state.manifest.machine_count} Open-Source Non-Humanoid Studies · ${packLabel} · Analytical Humanoid Reference`;
+        const safetyBadge = document.getElementById("tab-safety-badge");
+        const safetyCount = (state.manifest.safety_wiring?.machine_ids || []).length || 8;
+        if (safetyBadge) safetyBadge.textContent = `${safetyCount} SVGs · Rig`;
         const cc = state.manifest.home_fit_overview?.catalog_counts;
         if (cc) {
           document.getElementById("hdr-gauntlet-count").textContent = `${cc.gauntlet_runs_passed}/${cc.gauntlet_runs_total} MUJOCO GAUNTLETS`;

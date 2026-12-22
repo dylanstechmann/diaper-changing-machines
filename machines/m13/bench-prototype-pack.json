@@ -1,0 +1,731 @@
+{
+  "schema": "diaper-changing-machines/bench-prototype-pack/1",
+  "schema_version": 1,
+  "machine_id": "m13",
+  "code": "M13",
+  "display_name": "M13 Counterbalanced 2-DOF C-Arm Orbital Arc Changer",
+  "home_fit_tier": "Tier B",
+  "home_track": "automated_home",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "provenance": {
+    "project_framing": "personal_hobby_and_learning_ai_assisted_concept_study",
+    "analysis_origin": "agent_run_analytical_and_cad_study_pending_owner_review",
+    "source_config": "configs/m13.json",
+    "source_profile": "machines/m13/profile.json",
+    "source_sub_bom": "machines/m13/sub-bom.json",
+    "source_evidence": "machines/m13/subsystem-evidence.json"
+  },
+  "reconciled_bom_snapshot": {
+    "total_parts": 102,
+    "fabricated_parts": 29,
+    "printable_parts": 26,
+    "printable_stl_export_count": 24,
+    "cots_modeled_parts": 36,
+    "soft_consumable_parts": 11,
+    "total_estimated_mass_kg": 59.917,
+    "overhead_moving_mass_kg": 3.916,
+    "stowed_footprint_mm": [
+      1075.5,
+      741.1,
+      1250.9
+    ],
+    "deployed_footprint_mm": [
+      1075.5,
+      741.1,
+      1250.9
+    ],
+    "doorway_pass": true,
+    "mujoco_tip_threshold_n": 289.06,
+    "mujoco_slide_threshold_n": 267.19
+  },
+  "subassembly_groups": [
+    {
+      "group_id": "G1",
+      "title": "Pedestal Frame, Subdecks, Anti-Tip & Doorway Tilt Wheels",
+      "explode_offset_mm": [
+        0.0,
+        0.0,
+        -140.0
+      ],
+      "subsystems": [
+        "chassis"
+      ],
+      "notes": "35x35x3 mm 6061-T6 compact 530 mm pedestal frame, pocketed top subdeck & left service shelf, Shore-30A feet, rear ASTM-F2057 wall anti-tip brackets, and left-end lengthwise doorway tilt wheels."
+    },
+    {
+      "group_id": "G2",
+      "title": "Seamless Contoured Changing Bed & Containment Bolsters",
+      "explode_offset_mm": [
+        0.0,
+        -140.0,
+        130.0
+      ],
+      "subsystems": [
+        "bed_and_bolsters"
+      ],
+      "notes": "Pocketed 6061-T6 changing deck pan, sealed POM perimeter drain curbs, seamless closed-cell PU foam washdown mattress, and tapered 92 mm side containment bolsters."
+    },
+    {
+      "group_id": "G3",
+      "title": "Lower-Bay Diaper Magazine & Removable Sealed Waste Pail",
+      "explode_offset_mm": [
+        -120.0,
+        -220.0,
+        -230.0
+      ],
+      "per_token_offset_mm": {
+        "m13_mag_": [
+          -160.0,
+          0.0,
+          0.0
+        ],
+        "m13_waste_": [
+          160.0,
+          0.0,
+          0.0
+        ]
+      },
+      "subsystems": [
+        "diaper_magazine_and_cradle",
+        "peel_and_waste_bagger"
+      ],
+      "notes": "Left-bay pre-spread dual-mode diaper magazine (-160 mm X fan) and removable baffled drop chute, compliant tab-peeler rockers, odor-seal interlock flap, twist-seal liner ring, and sealed waste pail (+160 mm X fan), keeping right-bay counterweight pocket open."
+    },
+    {
+      "group_id": "G4",
+      "title": "Compact Rear Orbital Pedestal, HTD Drive & Trunnion Rollers",
+      "explode_offset_mm": [
+        0.0,
+        220.0,
+        0.0
+      ],
+      "subsystems": [
+        "carm_pedestal"
+      ],
+      "notes": "Compact 60x60x5 mm steel rear stanchion + weighted floor plinth (<=760 mm total depth), NEMA-23 backdrivable HTD belt drive, twin CNC aluminum trunnion cheeks, 4 POM guide rollers, and Shore-30A rear park detent bumper."
+    },
+    {
+      "group_id": "G5",
+      "title": "Curved 6061-T6 Orbital C-Arm Rail & Steel Counterweight",
+      "explode_offset_mm": [
+        180.0,
+        140.0,
+        220.0
+      ],
+      "subsystems": [
+        "carm_orbital"
+      ],
+      "notes": "Constant-curvature R=365 mm (140 deg span) 6061-T6 curved orbital rail (DXF-exported profile) mated flush to laminated steel rear counterweight guaranteeing strictly negative passive gravity return torque."
+    },
+    {
+      "group_id": "G6",
+      "title": "Radial Plunge Head, 12 N Breakaway & Wipe-Web Cassette",
+      "explode_offset_mm": [
+        220.0,
+        -140.0,
+        240.0
+      ],
+      "subsystems": [
+        "carm_radial_head",
+        "passive_safety",
+        "wipe_web_cassette"
+      ],
+      "notes": "Bored POM radial linear guide, outward passive return spring + hard-stop collar, 20 mm radial shaft, calibrated 12 N N52 magnetic breakaway collar, quick-release compact wipe-web cassette, and dual-mode tab effector."
+    }
+  ],
+  "dxf_plate_catalog": [
+    {
+      "dxf_name": "m13_carm_curved_rail",
+      "material": "aluminum_6061",
+      "thickness_mm": 28.0,
+      "process": "Waterjet / 3-axis CNC mill (R=365 mm, 140 deg curved orbital arc + 3 mounting holes)"
+    },
+    {
+      "dxf_name": "m13_cabinet_top_subdeck",
+      "material": "aluminum_6061",
+      "thickness_mm": 12.0,
+      "process": "3-axis CNC mill (6 weight-relief pockets on INNER_CUTOUTS + 6 bolt holes)"
+    },
+    {
+      "dxf_name": "m13_lower_left_service_shelf",
+      "material": "aluminum_6061",
+      "thickness_mm": 6.0,
+      "process": "3-axis CNC mill (4 weight-relief pockets on INNER_CUTOUTS + 4 bolt holes)"
+    },
+    {
+      "dxf_name": "m13_bed_structural_deck",
+      "material": "aluminum_6061",
+      "thickness_mm": 14.0,
+      "process": "3-axis CNC mill (6 weight-relief pockets on INNER_CUTOUTS + 6 bolt holes)"
+    },
+    {
+      "dxf_name": "m13_pedestal_floor_plinth",
+      "material": "steel",
+      "thickness_mm": 16.0,
+      "process": "Laser / waterjet compact steel floor plinth (4x M8 stanchion/frame holes)"
+    },
+    {
+      "dxf_name": "m13_pedestal_gusset_left",
+      "material": "steel",
+      "thickness_mm": 14.0,
+      "process": "Laser-cut steel stanchion base gusset (left, 2x M8 holes)"
+    },
+    {
+      "dxf_name": "m13_pedestal_gusset_right",
+      "material": "steel",
+      "thickness_mm": 14.0,
+      "process": "Laser-cut steel stanchion base gusset (right, 2x M8 holes)"
+    },
+    {
+      "dxf_name": "m13_orbital_motor_bracket",
+      "material": "steel",
+      "thickness_mm": 10.0,
+      "process": "Laser-cut NEMA-23 orbital drive flange plate (38.2 mm pilot + 4x M5 holes)"
+    },
+    {
+      "dxf_name": "m13_trunnion_cheek_left",
+      "material": "aluminum_6061",
+      "thickness_mm": 10.0,
+      "process": "CNC mill trunnion cheek plate (left, 4x 8.2 mm roller axle holes)"
+    },
+    {
+      "dxf_name": "m13_trunnion_cheek_right",
+      "material": "aluminum_6061",
+      "thickness_mm": 10.0,
+      "process": "CNC mill trunnion cheek plate (right, 4x 8.2 mm roller axle holes)"
+    },
+    {
+      "dxf_name": "m13_rear_counterweight_plate",
+      "material": "steel",
+      "thickness_mm": 68.0,
+      "process": "Waterjet laminated steel counterweight stack (80x90 mm + 4x M8 tie-bolt holes)"
+    },
+    {
+      "dxf_name": "m13_head_carrier_plate",
+      "material": "aluminum_6061",
+      "thickness_mm": 10.0,
+      "process": "CNC mill radial breakaway toolhead plate (4x M5 holes)"
+    },
+    {
+      "dxf_name": "m13_wall_antitip_bracket_left",
+      "material": "steel",
+      "thickness_mm": 12.0,
+      "process": "Laser-cut steel ASTM-F2057 rear wall anti-tip tether bracket (2x M6 holes)"
+    },
+    {
+      "dxf_name": "m13_wall_antitip_bracket_right",
+      "material": "steel",
+      "thickness_mm": 12.0,
+      "process": "Laser-cut steel ASTM-F2057 rear wall anti-tip tether bracket (2x M6 holes)"
+    },
+    {
+      "dxf_name": "m13_transport_wheel_bracket_front",
+      "material": "steel",
+      "thickness_mm": 12.0,
+      "process": "Laser-cut left-end doorway tilt-wheel bracket (front, M6 + 8.2 mm axle)"
+    },
+    {
+      "dxf_name": "m13_transport_wheel_bracket_rear",
+      "material": "steel",
+      "thickness_mm": 12.0,
+      "process": "Laser-cut left-end doorway tilt-wheel bracket (rear, M6 + 8.2 mm axle)"
+    },
+    {
+      "dxf_name": "m13_waste_peel_rocker_front",
+      "material": "silicone_shore30a",
+      "thickness_mm": 24.0,
+      "process": "Molded / FDM compliant tab-peeler rocker (front, 6.6 mm pivot bore)"
+    },
+    {
+      "dxf_name": "m13_waste_peel_rocker_rear",
+      "material": "silicone_shore30a",
+      "thickness_mm": 24.0,
+      "process": "Molded / FDM compliant tab-peeler rocker (rear, 6.6 mm pivot bore)"
+    },
+    {
+      "dxf_name": "carm_wipe_oneway_ratchet_wheel",
+      "material": "pom_acetal",
+      "thickness_mm": 6.0,
+      "process": "CNC / laser 14-tooth one-way anti-backfeed ratchet wheel"
+    },
+    {
+      "dxf_name": "carm_wipe_ratchet_pawl",
+      "material": "pom_acetal",
+      "thickness_mm": 6.0,
+      "process": "CNC / laser anti-reverse wipe-web ratchet pawl"
+    }
+  ],
+  "tolerance_stackups": [
+    {
+      "stack_id": "TS-01",
+      "title": "Compact Doorway Depth Margin (vs. 760.0 mm Standard 30-in Interior Doorway)",
+      "nominal_mm": 18.89,
+      "wc_plus_minus_mm": 4.75,
+      "rss_plus_minus_mm": 3.2608,
+      "wc_range_mm": [
+        14.14,
+        23.64
+      ],
+      "rss_range_mm": [
+        15.6292,
+        22.1508
+      ],
+      "min_acceptable_mm": 10.0,
+      "max_acceptable_mm": null,
+      "analytical_status": "pass",
+      "design_mitigation": "18.89 mm nominal doorway clearance (14.14 mm WC min) allows rolling M13 lengthwise on left-end tilt wheels straight through 760 mm interior doorways without removing the orbital C-arm.",
+      "contributors": [
+        {
+          "feature": "Standard 30-in residential interior doorway clear opening",
+          "sign": 1,
+          "nominal_mm": 760.0,
+          "tol_plus_minus_mm": 3.0,
+          "process": "Residential jamb"
+        },
+        {
+          "feature": "Front leveling foot outer Y projection (-Y from deck center)",
+          "sign": -1,
+          "nominal_mm": 271.5,
+          "tol_plus_minus_mm": 0.65,
+          "process": "Frame + leveling foot"
+        },
+        {
+          "feature": "Compact rear orbital pedestal plinth outer Y projection (+Y)",
+          "sign": -1,
+          "nominal_mm": 469.61,
+          "tol_plus_minus_mm": 1.1,
+          "process": "Laser plinth + stanchion"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-02",
+      "title": "Curved C-Arm Rail Radial Running Clearance Across Paired POM Trunnion Guide Rollers",
+      "nominal_mm": 0.8,
+      "wc_plus_minus_mm": 0.62,
+      "rss_plus_minus_mm": 0.3308,
+      "wc_range_mm": [
+        0.18,
+        1.42
+      ],
+      "rss_range_mm": [
+        0.4692,
+        1.1308
+      ],
+      "min_acceptable_mm": 0.1,
+      "max_acceptable_mm": 1.6,
+      "analytical_status": "pass",
+      "design_mitigation": "0.80 mm nominal adjusted running play (0.18..1.42 mm WC); mount outer roller axles on +-1.5 mm eccentric bushings to dial zero-rattle low-friction rolling for BTP-07.",
+      "contributors": [
+        {
+          "feature": "Inner-to-outer roller radial pitch span (2x 28.0 mm)",
+          "sign": 1,
+          "nominal_mm": 56.0,
+          "tol_plus_minus_mm": 0.15,
+          "process": "CNC trunnion cheeks"
+        },
+        {
+          "feature": "Two POM guide roller radii (2x 8.00 mm)",
+          "sign": -1,
+          "nominal_mm": 16.0,
+          "tol_plus_minus_mm": 0.12,
+          "process": "Turned/CNC POM"
+        },
+        {
+          "feature": "Curved 6061-T6 orbital rail radial width (36.00 mm)",
+          "sign": -1,
+          "nominal_mm": 36.0,
+          "tol_plus_minus_mm": 0.25,
+          "process": "Waterjet + finish mill"
+        },
+        {
+          "feature": "Eccentric outer roller preload bushing adjustment allowance",
+          "sign": -1,
+          "nominal_mm": 3.2,
+          "tol_plus_minus_mm": 0.1,
+          "process": "Eccentric adjuster"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-03",
+      "title": "Trunnion Cheek Axial Gap Around 28.0 mm Curved C-Arm Rail (With 0.75 mm PTFE Thrust Pads)",
+      "nominal_mm": 0.5,
+      "wc_plus_minus_mm": 0.46,
+      "rss_plus_minus_mm": 0.2807,
+      "wc_range_mm": [
+        0.04,
+        0.96
+      ],
+      "rss_range_mm": [
+        0.2193,
+        0.7807
+      ],
+      "min_acceptable_mm": 0.02,
+      "max_acceptable_mm": 1.1,
+      "analytical_status": "pass",
+      "design_mitigation": "0.50 mm nominal axial running clearance (0.04..0.96 mm WC); shim cheek spacer stack with 0.1 mm stainless peel shims so rail glides freely without lateral binding.",
+      "contributors": [
+        {
+          "feature": "Inner spacing between left/right CNC trunnion cheeks",
+          "sign": 1,
+          "nominal_mm": 30.0,
+          "tol_plus_minus_mm": 0.2,
+          "process": "Precision spacers"
+        },
+        {
+          "feature": "Curved 6061-T6 orbital rail axial thickness (28.0 mm)",
+          "sign": -1,
+          "nominal_mm": 28.0,
+          "tol_plus_minus_mm": 0.18,
+          "process": "6061-T6 plate stock"
+        },
+        {
+          "feature": "Two 0.75 mm PTFE side thrust wear strips (2x 0.75 mm)",
+          "sign": -1,
+          "nominal_mm": 1.5,
+          "tol_plus_minus_mm": 0.08,
+          "process": "Skived PTFE"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-04",
+      "title": "Radial Plunge 20.0 mm Steel Shaft to Bored 20.5 mm POM Guide Housing Radial Clearance",
+      "nominal_mm": 0.2532,
+      "wc_plus_minus_mm": 0.0785,
+      "rss_plus_minus_mm": 0.0615,
+      "wc_range_mm": [
+        0.1747,
+        0.3317
+      ],
+      "rss_range_mm": [
+        0.1917,
+        0.3147
+      ],
+      "min_acceptable_mm": 0.08,
+      "max_acceptable_mm": 0.45,
+      "analytical_status": "pass",
+      "design_mitigation": "0.253 mm nominal radial clearance (0.175..0.332 mm WC), or press-fit COTS LM20UU linear ball bushing to ensure smooth passive outward spring return.",
+      "contributors": [
+        {
+          "feature": "POM radial guide bore radius (20.50 / 2)",
+          "sign": 1,
+          "nominal_mm": 10.25,
+          "tol_plus_minus_mm": 0.06,
+          "process": "FDM+ream/CNC POM"
+        },
+        {
+          "feature": "Hardened 20.0 mm h6 shaft radius (19.9935 / 2)",
+          "sign": -1,
+          "nominal_mm": 9.9968,
+          "tol_plus_minus_mm": 0.0065,
+          "process": "Precision ground h6"
+        },
+        {
+          "feature": "POM thermal expansion over +-10 C nursery swing",
+          "sign": -1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 0.012,
+          "process": "Thermal"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-05",
+      "title": "12 N Radial Magnetic Breakaway Collar Upper-to-Lower Seat Concentricity Clearance",
+      "nominal_mm": 0.25,
+      "wc_plus_minus_mm": 0.13,
+      "rss_plus_minus_mm": 0.0943,
+      "wc_range_mm": [
+        0.12,
+        0.38
+      ],
+      "rss_range_mm": [
+        0.1557,
+        0.3443
+      ],
+      "min_acceptable_mm": 0.08,
+      "max_acceptable_mm": 0.45,
+      "analytical_status": "pass",
+      "design_mitigation": "0.250 mm nominal radial clearance (0.12..0.38 mm WC) ensures snag-free magnetic shear/tilt decoupling at <= 12 N across oblique radial/orbital hits.",
+      "contributors": [
+        {
+          "feature": "Lower POM breakaway seat pilot inner radius (24.25 mm)",
+          "sign": 1,
+          "nominal_mm": 24.25,
+          "tol_plus_minus_mm": 0.08,
+          "process": "CNC/FDM+ream POM"
+        },
+        {
+          "feature": "Upper aluminum flange detent spigot radius (24.00 mm)",
+          "sign": -1,
+          "nominal_mm": 24.0,
+          "tol_plus_minus_mm": 0.05,
+          "process": "CNC 6061-T6"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-06",
+      "title": "Sweeping Steel Counterweight Clearance to Rear 60x60 Pedestal Column Front Face (+20 deg Max Orbit)",
+      "nominal_mm": 30.51,
+      "wc_plus_minus_mm": 2.0,
+      "rss_plus_minus_mm": 1.4422,
+      "wc_range_mm": [
+        28.51,
+        32.51
+      ],
+      "rss_range_mm": [
+        29.0678,
+        31.9522
+      ],
+      "min_acceptable_mm": 20.0,
+      "max_acceptable_mm": null,
+      "analytical_status": "pass",
+      "design_mitigation": "30.51 mm nominal clearance (28.51 mm WC min) prevents counterweight grazing the compact pedestal stanchion across the entire [-52, +20] deg orbital sweep.",
+      "contributors": [
+        {
+          "feature": "Rear pedestal column front face Y position (bearing_y + 42.0)",
+          "sign": 1,
+          "nominal_mm": 405.61,
+          "tol_plus_minus_mm": 0.8,
+          "process": "Welded/bolted column"
+        },
+        {
+          "feature": "Sweeping 80x90 mm counterweight max +Y envelope at +20 deg",
+          "sign": -1,
+          "nominal_mm": 375.1,
+          "tol_plus_minus_mm": 1.2,
+          "process": "Machined CW + arc"
+        }
+      ]
+    }
+  ],
+  "structural_and_drive_calculations": {
+    "orbital_counterbalance_and_drive": {
+      "arc_radius_mm": 365.0,
+      "arc_span_deg": 140.0,
+      "orbital_range_deg": [
+        -52.0,
+        20.0
+      ],
+      "brep_arc_rail_mass_kg": 2.42,
+      "brep_counterweight_mass_kg": 3.702,
+      "brep_radial_head_mass_kg": 1.496,
+      "net_gravity_torque_range_nm": [
+        -15.273,
+        -6.076
+      ],
+      "peak_drive_torque_nm": 15.273,
+      "motor_torque_ceiling_nm": 28.0,
+      "drive_torque_safety_factor": 1.83,
+      "passive_rear_return_verified": true,
+      "trunnion_engagement_margin_deg": 25.0,
+      "hardware_status": "unmeasured",
+      "drive_and_balance_options": {
+        "uncounterweighted_active_brake_rejected": {
+          "passive_rear_return_safe": false,
+          "verdict": "REJECTED \u2014 removing the rear counterweight leaves positive forward gravity torque over the bed on brake/power loss"
+        },
+        "self_locking_worm_gearbox_rejected": {
+          "passive_rear_return_safe": false,
+          "verdict": "REJECTED \u2014 self-locking worm gear prevents passive counterweight swing to rear park detent on power cut"
+        },
+        "steel_counterweight_plus_backdrivable_htd_belt_recommended": {
+          "passive_rear_return_safe": true,
+          "verdict": "RECOMMENDED \u2014 3.70 kg steel tail counterweight + backdrivable HTD belt sustains strictly negative gravity torque [-15.27, -6.08] N\u00b7m (SF=1.83 vs. 28 N\u00b7m motor ceiling, unmeasured)"
+        }
+      }
+    },
+    "curved_rail_and_honest_tier_audit": {
+      "rail_section_mm": [
+        28.0,
+        36.0
+      ],
+      "rail_inertia_ix_mm4": 108864.0,
+      "cantilever_bending_stress_mpa": 1.85,
+      "rail_6061_t6_yield_sf": 149.1,
+      "honest_overhead_moving_mass_kg": 3.916,
+      "tier_a_overhead_mass_cap_kg": 0.75,
+      "honest_home_fit_tier": "Tier B",
+      "tier_classification_note": "Honest Tier B classification: M13 passes the <= 760 mm residential doorway gate (741.1 mm) and >= 100 N stability gate, while its counterbalanced overhead orbital C-arm rail + head mass (3.916 kg) exceeds the strict 0.75 kg Tier A overhead cap.",
+      "hardware_status": "unmeasured"
+    },
+    "nursery_stability_reference": {
+      "tip_threshold_n": 289.06,
+      "slide_threshold_n": 267.19,
+      "weakest_tip_direction": "-X_rear",
+      "edge_lean_max_tilt_deg": 0.0,
+      "hardware_status": "unmeasured"
+    },
+    "fastener_joints": [
+      {
+        "joint_id": "FJ-01",
+        "location": "35x35x3 mm 6061-T6 pedestal frame corners, top subdeck & pocketed bed pan",
+        "fastener": "M6x20 ISO 4762 A2-70 SHCS + corner gussets",
+        "qty": 44,
+        "governing_load_n": 556.6,
+        "per_bolt_working_shear_n": 69.6,
+        "analytical_safety_factor": 130.0,
+        "recommended_torque_nm": 6.5,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-02",
+        "location": "Compact 60x60x5 mm rear orbital stanchion, floor plinth & side gussets",
+        "fastener": "M8x25 ISO 4762 A2-70 SHCS + lock washers",
+        "qty": 12,
+        "governing_load_n": 380.0,
+        "per_bolt_working_shear_n": 47.5,
+        "analytical_safety_factor": 338.5,
+        "recommended_torque_nm": 15.0,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-03",
+        "location": "Trunnion roller cheek plates (2x), 4x POM roller axles & NEMA-23 HTD mount",
+        "fastener": "M8 shoulder axles (4x) + M6x20 / M5x16 A2-70 SHCS",
+        "qty": 16,
+        "governing_load_n": 260.0,
+        "per_bolt_working_shear_n": 65.0,
+        "analytical_safety_factor": 247.4,
+        "recommended_torque_nm": 12.0,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-04",
+        "location": "Steel rear counterweight tail plates bolted to curved C-arm orbital rail",
+        "fastener": "4x M8x90 ISO 4762 Grade 10.9 SHCS + Nord-Lock washers",
+        "qty": 4,
+        "governing_load_n": 108.9,
+        "per_bolt_working_shear_n": 27.2,
+        "analytical_safety_factor": 1028.0,
+        "recommended_torque_nm": 22.0,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-05",
+        "location": "Rear ASTM-F2057 wall anti-tip brackets (2x) & left-end doorway tilt-wheel brackets (2x)",
+        "fastener": "8x M6x20 SHCS + 2x 5/16 in x 3 in wood-stud lag screws + 2x M8 wheel axles",
+        "qty": 12,
+        "governing_load_n": 587.8,
+        "per_bolt_working_shear_n": 293.9,
+        "analytical_safety_factor": 30.8,
+        "recommended_torque_nm": 6.5,
+        "hardware_status": "unmeasured"
+      }
+    ]
+  },
+  "bench_test_protocol": [
+    {
+      "test_id": "BTP-01",
+      "title": "12 N Magnetic Breakaway Collar & Spring-Limited Radial Head Pinch Force Characterization",
+      "maps_to_protective_function": "pinch_force_limit",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Calibrated 0-50 N S-beam load cell + Shore-30A compliance anvil + 1 kHz DAQ across orbital [-52, +20] deg sweep.",
+      "procedure": [
+        "Drive radial plunge head into stationary load-cell anvil across parked, zenith, and +20 deg forward orbital angles (30 trials).",
+        "Verify N52 magnetic breakaway collar decouples smoothly without radial shaft binding and measure post-decouple residual load."
+      ],
+      "acceptance_criteria": "Peak breakaway force <= 12.0 N nominal (<= 15.0 N worst-case across orbital angles); post-decouple residual force <= 2.0 N."
+    },
+    {
+      "test_id": "BTP-02",
+      "title": "Power-Loss Passive Rear Counterweight Detent Swing & Radial Spring Retraction Timing",
+      "maps_to_protective_function": "power_loss_retraction",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "24 V mains contactor kill-switch, R3 dual optical timing gate, rotary orbital encoder, and Shore-30A bumper impact accelerometer.",
+      "procedure": [
+        "Position C-arm at maximum forward working angle (+20 deg) with radial shaft extended to 56 mm over inert 12.5 kg mannequin.",
+        "Abruptly open 24 V bus contactor (including shorted stepper phase fault) and record passive counterweight return time into rear detent bumper."
+      ],
+      "acceptance_criteria": "Radial head retracts outward and curved C-arm passively swings clear to rear park detent in <= 0.75 s with zero forward fall onto changing bed."
+    },
+    {
+      "test_id": "BTP-03",
+      "title": "Hardware E-Stop Dual-Channel 24 V STO Safety Relay & Orbital Drive Bus Cutoff Latency",
+      "maps_to_protective_function": "e_stop_latency",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "4-channel oscilloscope probing mushroom E-stop NC1/NC2 contacts, KSAFE1 relay coil, and switched 24 V orbital/radial bus.",
+      "procedure": [
+        "Actuate physical mushroom E-stop mid-orbit with MCU halted in a continuous step-pulse loop.",
+        "Measure switch-open to < 5% motor bus current latency and verify passive counterweight retraction initiates automatically."
+      ],
+      "acceptance_criteria": "Electrical STO <= 25 ms independent of MCU firmware; full mechanical transition to passive rear-detent return verified."
+    },
+    {
+      "test_id": "BTP-04",
+      "title": "Non-Pressurized Damp Wipe Cartridge Confirmation & Zero-Heater Audit",
+      "maps_to_protective_function": "scald_pressure_cutoff",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Physical BOM audit + Type-K thermocouple on NEMA-23 rear pedestal motor after 30-min duty cycle.",
+      "procedure": [
+        "Confirm zero heated water reservoirs or pressurized fluid spray nozzles exist on the M13 prototype.",
+        "Verify rear pedestal motor housing remains isolated behind trunnion shroud and exterior touch surfaces <= 40 C."
+      ],
+      "acceptance_criteria": "Confirmed zero scald/pressurized-spray paths; accessible frame touch surfaces <= 40 C."
+    },
+    {
+      "test_id": "BTP-05",
+      "title": "UV-C Emitter Non-Applicability Confirmation",
+      "maps_to_protective_function": "uv_shutter_interlock",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Physical BOM & wiring inspection checklist.",
+      "procedure": [
+        "Confirm zero UV-C LEDs, lamps, or germicidal emitters exist on the M13 prototype."
+      ],
+      "acceptance_criteria": "Confirmed zero UV-C emitters installed."
+    },
+    {
+      "test_id": "BTP-06",
+      "title": "Seamless Bed Washdown, Quick-Release C-Arm Wipe Head & Rear Pedestal Splash Isolation",
+      "maps_to_protective_function": "sanitization_barrier",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Food-safe viscous UV fluorescent tracer simulant, blacklight inspection lamp, and IPX4 splash nozzle.",
+      "procedure": [
+        "Execute 10 inert-mannequin orbital wipe cycles with viscous tracer simulant and inspect POM trunnion rollers, rear NEMA-23 drive, and wipe cassette.",
+        "Verify tool-free detachment of wipe-web cassette from radial breakaway carrier for washdown."
+      ],
+      "acceptance_criteria": "Zero tracer ingress into rear NEMA-23 motor/trunnion bearings; zero soiled wipe back-feed across 14-tooth ratchet."
+    },
+    {
+      "test_id": "BTP-07",
+      "title": "Curved 6061-T6 Orbital Rail Trunnion Roller Preload, Counterweight Torque Margin & Bumper Endurance",
+      "maps_to_protective_function": null,
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "0-30 N\u00b7m digital torque gauge on trunnion pulley, feeler gauges, and 2,000-cycle rear-detent drop counter.",
+      "procedure": [
+        "Measure static breakaway rolling drag of curved orbital rail through POM trunnion rollers across full [-52, +20] deg sweep.",
+        "Verify counterweight net negative torque overcomes trunnion friction by >= 3x margin and inspect Shore-30A rear bumper after 2,000 simulated power-cut returns."
+      ],
+      "acceptance_criteria": "Trunnion drag <= 30% of minimum net gravity return torque; zero rail galling or bumper tearing after 2,000 return cycles."
+    },
+    {
+      "test_id": "BTP-08",
+      "title": "2.5x Static Bed Proof Load (557 N), 760 mm Doorway Roll-Through & 250 N Rear Wall Anti-Tip Pull Test",
+      "maps_to_protective_function": null,
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "557 N calibrated deadweights, 760 mm interior doorway frame, 0-500 N pull gauge, digital inclinometer, and 16-in OC stud rig.",
+      "procedure": [
+        "Tilt M13 onto left-end recessed transport wheels and roll lengthwise straight through a 760 mm doorway frame without removing the orbital C-arm.",
+        "Apply 557 N distributed across changing bed for 10 min; verify unanchored 100 N bump tilt < 3.0 deg and 250 N static pull on stud-anchored rear ASTM-F2057 brackets."
+      ],
+      "acceptance_criteria": "Clean 760 mm doorway passage (741 mm Y width); deck permanent set <= 0.10 mm; unanchored bump tilt < 3.0 deg; rear wall brackets hold 250 N for 60 s with zero pull-out."
+    }
+  ]
+}

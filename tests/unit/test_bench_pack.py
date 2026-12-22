@@ -40,6 +40,10 @@ from diaper_machines.bench_pack_m12 import (  # noqa: E402
     render_m12_bench_pack_markdown,
     validate_m12_bench_pack,
 )
+from diaper_machines.bench_pack_m13 import (  # noqa: E402
+    render_m13_bench_pack_markdown,
+    validate_m13_bench_pack,
+)
 from diaper_machines.bench_pack_m14 import (  # noqa: E402
     render_m14_bench_pack_markdown,
     validate_m14_bench_pack,
@@ -433,6 +437,59 @@ class StdlibM11BenchPackTests(unittest.TestCase):
         bad_curr["bench_test_protocol"][0]["apparatus"] = "$150 manometer"
         with self.assertRaises(SchemaValidationError):
             validate_m12_bench_pack(bad_curr)
+
+    def test_checked_in_m13_bench_pack_reconciles_and_enforces_honesty(self):
+        json_path = ROOT / "machines" / "m13" / "bench-prototype-pack.json"
+        md_path = ROOT / "docs" / "M13_BENCH_PROTOTYPE.md"
+        self.assertTrue(json_path.is_file(), "Missing machines/m13/bench-prototype-pack.json")
+        self.assertTrue(md_path.is_file(), "Missing docs/M13_BENCH_PROTOTYPE.md")
+
+        data = loads_strict_json(json_path.read_text(encoding="utf-8"), source="machines/m13/bench-prototype-pack.json")
+        validate_m13_bench_pack(data, root=ROOT)
+        self.assertEqual(data["schema"], BENCH_PACK_SCHEMA)
+        self.assertEqual(data["machine_id"], "m13")
+        self.assertEqual(data["home_fit_tier"], "Tier B")
+        self.assertEqual(data["status_boundary"], REQUIRED_STATUS_BOUNDARY)
+        self.assertEqual(md_path.read_text(encoding="utf-8"), render_m13_bench_pack_markdown(data))
+
+        self.assertEqual(len(data["tolerance_stackups"]), 6)
+        for st in data["tolerance_stackups"]:
+            self.assertEqual(st["analytical_status"], "pass", f"M13 {st['stack_id']} did not pass WC bounds")
+
+        loads = data["structural_and_drive_calculations"]
+        cb = loads["orbital_counterbalance_and_drive"]
+        self.assertTrue(cb["passive_rear_return_verified"])
+        dopts = cb["drive_and_balance_options"]
+        self.assertFalse(dopts["uncounterweighted_active_brake_rejected"]["passive_rear_return_safe"])
+        self.assertFalse(dopts["self_locking_worm_gearbox_rejected"]["passive_rear_return_safe"])
+        self.assertTrue(dopts["steel_counterweight_plus_backdrivable_htd_belt_recommended"]["passive_rear_return_safe"])
+
+        mapped = {btp["maps_to_protective_function"] for btp in data["bench_test_protocol"] if btp["maps_to_protective_function"]}
+        self.assertEqual(mapped, set(REQUIRED_PROTECTIVE_FUNCTIONS))
+        for btp in data["bench_test_protocol"]:
+            self.assertEqual(btp["hardware_status"], "unmeasured")
+            self.assertEqual(btp["bench_measurements"], [])
+
+        # Negative tampering tests
+        bad_worm = copy.deepcopy(data)
+        bad_worm["structural_and_drive_calculations"]["orbital_counterbalance_and_drive"]["drive_and_balance_options"]["self_locking_worm_gearbox_rejected"]["passive_rear_return_safe"] = True
+        with self.assertRaises(SchemaValidationError):
+            validate_m13_bench_pack(bad_worm)
+
+        bad_tier = copy.deepcopy(data)
+        bad_tier["home_fit_tier"] = "Tier A"
+        with self.assertRaises(SchemaValidationError):
+            validate_m13_bench_pack(bad_tier)
+
+        bad_meas = copy.deepcopy(data)
+        bad_meas["bench_test_protocol"][0]["hardware_status"] = "measured"
+        with self.assertRaises(SchemaValidationError):
+            validate_m13_bench_pack(bad_meas)
+
+        bad_curr = copy.deepcopy(data)
+        bad_curr["bench_test_protocol"][0]["apparatus"] = "$220 torque gauge"
+        with self.assertRaises(SchemaValidationError):
+            validate_m13_bench_pack(bad_curr)
 
 
 if __name__ == "__main__":

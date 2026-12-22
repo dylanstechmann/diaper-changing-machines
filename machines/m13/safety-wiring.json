@@ -1,0 +1,442 @@
+{
+  "schema": "diaper-changing-machines/safety-wiring-netlist/1",
+  "schema_version": 1,
+  "machine_id": "m13",
+  "code": "M13",
+  "display_name": "M13 Counterbalanced 2-DOF C-Arm Orbital Arc Changer",
+  "architecture_class": "dual_channel_24v_sto_plus_gravity_counterbalance_detent",
+  "schematic_svg_path": "web/schematics/m13_safety_schematic.svg",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "hardware_status": "unmeasured",
+  "bench_measurements": [],
+  "power_domains": [
+    {
+      "domain_id": "DOM-AC-IN",
+      "name": "120 V AC Residential GFCI -> 24 V DC Class-II PSU",
+      "nominal_rating": "120 V AC GFCI + 5 A inlet fuse -> UL Class-II 24 V 10 A supply",
+      "safety_isolated": true,
+      "notes": "Zero AC mains wiring on moving C-arm or bed deck."
+    },
+    {
+      "domain_id": "DOM-24V-SAFE",
+      "name": "Switched 24 V DC Hardware-STO Orbital & Radial Drive Bus",
+      "nominal_rating": "24 V DC, 8 A fuse, cut <= 25 ms by dual-NC E-stop + force-guided safety relay",
+      "safety_isolated": true,
+      "notes": "De-energizing orbital drive immediately hands control to passive negative-torque steel counterweight."
+    },
+    {
+      "domain_id": "DOM-GRAV-CB",
+      "name": "Passive Steel Counterweight & Radial Breakaway Mechanical Loop",
+      "nominal_rating": "Strictly negative gravity torque across [-52, +20] deg -> Shore-30A rear detent bumper; <= 12 N N52 radial breakaway",
+      "safety_isolated": true,
+      "notes": "Power loss passively swings C-arm clear rearward into its detent while radial spring retracts head outward."
+    },
+    {
+      "domain_id": "DOM-5V-LOGIC",
+      "name": "Isolated 5 V DC Non-Safety 2-DOF Motion Controller",
+      "nominal_rating": "5 V DC, 2 A isolated buck (orbital & radial Step/Dir only)",
+      "safety_isolated": false,
+      "notes": "Strictly non-safety: firmware cannot hold orbital drive energized or defeat counterweight return / 12 N breakaway."
+    }
+  ],
+  "components": [
+    {
+      "id": "GFCI1",
+      "label": "120 V AC GFCI + 24 V PSU",
+      "domain": "DOM-AC-IN",
+      "safety_role": "power_source",
+      "spec": "120 V AC GFCI + 5 A fuse + enclosed Class-II 24 V 10 A PSU",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "ESTOP1",
+      "label": "Dual-NC Mushroom E-Stop",
+      "domain": "DOM-24V-SAFE",
+      "safety_role": "hardware_cutoff",
+      "spec": "2x positive-opening NC contacts (CH1 + CH2), latching twist-release",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "KSAFE1",
+      "label": "Force-Guided Safety Relay",
+      "domain": "DOM-24V-SAFE",
+      "safety_role": "hardware_cutoff",
+      "spec": "24 V dual-channel force-guided STO relay (<= 25 ms cut)",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "DRV_OB",
+      "label": "Rear Pedestal NEMA-23 Drive",
+      "domain": "DOM-24V-SAFE",
+      "safety_role": "actuator",
+      "spec": "Non-self-locking HTD belt orbital drive + radial plunge driver",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "CW_DET",
+      "label": "Steel Counterweight + Detent",
+      "domain": "DOM-GRAV-CB",
+      "safety_role": "passive_mechanical",
+      "spec": "Weighted tail slug guaranteeing tau_net < -0.25 N\u00b7m into Shore-30A rear bumper",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "MAG12",
+      "label": "12 N N52 Breakaway + Spring",
+      "domain": "DOM-GRAV-CB",
+      "safety_role": "passive_mechanical",
+      "spec": "Radial head 12 N magnetic decouple + outward retraction spring",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "ANTIP2",
+      "label": "Wall Anti-Tip + Tilt Wheels",
+      "domain": "DOM-GRAV-CB",
+      "safety_role": "passive_mechanical",
+      "spec": "2x rear ASTM-F2057 wall brackets + left-end tilt wheels (741 mm doorway)",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "MCU1",
+      "label": "5 V 2-DOF Motion MCU",
+      "domain": "DOM-5V-LOGIC",
+      "safety_role": "logic_non_safety",
+      "spec": "Isolated 5 V controller emitting optocoupled Step/Dir only",
+      "hardware_status": "unmeasured"
+    }
+  ],
+  "nets": [
+    {
+      "net_id": "NET-M13-AC-IN",
+      "from": "GFCI1",
+      "to": "ESTOP1",
+      "medium": "16 AWG + 8 A fuse",
+      "rating": "24 V DC / 8 A",
+      "channel": "DC_IN",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M13-ESTOP-CH1",
+      "from": "ESTOP1",
+      "to": "KSAFE1",
+      "medium": "20 AWG NC1 loop",
+      "rating": "24 V DC / 0.2 A",
+      "channel": "CH1",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M13-ESTOP-CH2",
+      "from": "ESTOP1",
+      "to": "KSAFE1",
+      "medium": "20 AWG NC2 loop",
+      "rating": "24 V DC / 0.2 A",
+      "channel": "CH2",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M13-24V-SW",
+      "from": "KSAFE1",
+      "to": "DRV_OB",
+      "medium": "14 AWG switched STO bus",
+      "rating": "24 V DC / 8 A (<= 25 ms)",
+      "channel": "STO_BUS",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M13-GRAV-DETENT",
+      "from": "CW_DET",
+      "to": "Rear Park Bumper",
+      "medium": "Negative gravity torque arc",
+      "rating": "tau_net < -0.25 N\u00b7m (<= 0.75 s)",
+      "channel": "MECH_RET",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M13-MECH-BREAKAWAY",
+      "from": "DRV_OB",
+      "to": "MAG12",
+      "medium": "Radial plunge + 12 N N52 collar",
+      "rating": "<= 12.0 N decouple",
+      "channel": "MECH",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M13-WALL-ANTITIP",
+      "from": "ANTIP2",
+      "to": "Nursery Wall Studs",
+      "medium": "2x ASTM-F2057 steel brackets",
+      "rating": ">= 250 N pull, 741 mm width",
+      "channel": "STRUCT",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M13-LOGIC-CTRL",
+      "from": "MCU1",
+      "to": "DRV_OB",
+      "medium": "24 AWG optocoupled Step/Dir",
+      "rating": "5 V DC logic",
+      "channel": "LOGIC",
+      "safety_critical": false,
+      "bypassable_by_firmware": true
+    }
+  ],
+  "test_points": [
+    {
+      "tp_id": "TP1",
+      "signal": "ESTOP1 CH1/CH2 NC Loop",
+      "instrument": "Oscilloscope CH1",
+      "expected_range": "24 V -> 0 V (< 2 ms)",
+      "maps_to_btp": "BTP-03"
+    },
+    {
+      "tp_id": "TP2",
+      "signal": "KSAFE1 Safety Relay Coil",
+      "instrument": "Oscilloscope CH2",
+      "expected_range": "24 V -> 0 V on E-stop open",
+      "maps_to_btp": "BTP-03"
+    },
+    {
+      "tp_id": "TP3",
+      "signal": "Switched 24 V Orbital & Radial Bus",
+      "instrument": "Oscilloscope CH3",
+      "expected_range": "24 V -> < 1 V in <= 25 ms",
+      "maps_to_btp": "BTP-02, BTP-03"
+    },
+    {
+      "tp_id": "TP4",
+      "signal": "Orbital Motor Shunt & R3 Retract Gate",
+      "instrument": "Oscilloscope CH4 + R3 Gate",
+      "expected_range": "< 5% current; rear-detent swing <= 0.75 s",
+      "maps_to_btp": "BTP-02, BTP-03"
+    },
+    {
+      "tp_id": "TP5",
+      "signal": "R2 S-Beam 12 N Radial Breakaway Anvil",
+      "instrument": "1 kHz Strain DAQ",
+      "expected_range": "<= 12.0 N nom decouple; residual <= 2.0 N",
+      "maps_to_btp": "BTP-01"
+    },
+    {
+      "tp_id": "TP6",
+      "signal": "Trunnion Drag Torque & Zero-Heater Audit",
+      "instrument": "Torque Gauge + BOM Check",
+      "expected_range": "Drag < 30% net gravity margin; 0 heaters",
+      "maps_to_btp": "BTP-04, BTP-07"
+    }
+  ],
+  "single_fault_fmea": [
+    {
+      "fault_id": "FMEA-M13-01",
+      "fault_mode": "Mid-cycle AC mains loss at max forward orbital angle (+20 deg)",
+      "affected_domain": "DOM-GRAV-CB",
+      "hardware_mitigation": "Non-self-locking HTD belt drive freewheels; steel rear counterweight exerts strictly negative gravity torque swinging arc into rear Shore-30A bumper.",
+      "firmware_required": false,
+      "safe_state": "C-arm parked rearward + radial head retracted outward <= 0.75 s.",
+      "verification_btp": "BTP-02",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M13-02",
+      "fault_mode": "MCU lockup driving radial head into obstruction",
+      "affected_domain": "DOM-5V-LOGIC",
+      "hardware_mitigation": "Calibrated 12 N N52 magnetic breakaway decouples wipe head immediately; ESTOP1 + KSAFE1 cut 24 V independently.",
+      "firmware_required": false,
+      "safe_state": "Head decoupled <= 12 N; STO <= 25 ms.",
+      "verification_btp": "BTP-01, BTP-03",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M13-03",
+      "fault_mode": "Single safety relay contact welded closed",
+      "affected_domain": "DOM-24V-SAFE",
+      "hardware_mitigation": "Dual-channel force-guided KSAFE1 opens redundant series contactor and latches restart off.",
+      "firmware_required": false,
+      "safe_state": "24 V orbital & radial bus interrupted.",
+      "verification_btp": "BTP-03",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M13-04",
+      "fault_mode": "Orbital belt snap during sweep",
+      "affected_domain": "DOM-GRAV-CB",
+      "hardware_mitigation": "Unloaded curved rail swings passively rearward under counterweight gravity into elastomer detent bumper.",
+      "firmware_required": false,
+      "safe_state": "Passive rear park; zero forward fall onto bed.",
+      "verification_btp": "BTP-02, BTP-07",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M13-05",
+      "fault_mode": "Elevated trunnion roller friction from debris/wear",
+      "affected_domain": "DOM-GRAV-CB",
+      "hardware_mitigation": "Counterweight margin sized > 3x rolling friction; BTP-07 verifies free gravity return at +20 deg.",
+      "firmware_required": false,
+      "safe_state": "Guaranteed passive return torque < -0.25 N\u00b7m.",
+      "verification_btp": "BTP-07",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M13-06",
+      "fault_mode": "Caregiver bump or 250 N pull on compact pedestal",
+      "affected_domain": "DOM-GRAV-CB",
+      "hardware_mitigation": "Twin rear ASTM-F2057 wall anti-tip brackets anchored to wood studs + weighted steel pedestal plinth.",
+      "firmware_required": false,
+      "safe_state": "Zero tip-over; 741 mm doorway roll-through.",
+      "verification_btp": "BTP-08",
+      "hardware_status": "unmeasured"
+    }
+  ],
+  "rejected_safety_antipatterns": [
+    {
+      "pattern_id": "REJ-M13-WORM-DRIVE",
+      "description": "Self-locking worm gearbox on orbital C-arm trunnion",
+      "reason": "REJECTED \u2014 blocks passive counterweight gravity return on power loss; replaced by backdrivable HTD belt."
+    },
+    {
+      "pattern_id": "REJ-M13-ACTIVE-BAL",
+      "description": "Removing rear steel counterweight and relying on motor holding brake",
+      "reason": "REJECTED \u2014 brake failure drops heavy C-arm forward over changing bed."
+    },
+    {
+      "pattern_id": "REJ-M13-SW-ESTOP",
+      "description": "Firmware-polled E-stop without force-guided dual-channel STO relay",
+      "reason": "REJECTED \u2014 frozen MCU leaves 24 V orbital motor energized."
+    }
+  ],
+  "btp_traceability": [
+    {
+      "test_id": "BTP-01",
+      "title": "12 N Magnetic Breakaway Collar & Spring-Limited Radial Head Pinch Force Characterization",
+      "maps_to_protective_function": "pinch_force_limit",
+      "rig_module": "R2 (Module A S-Beam 0-50 N Anvil)",
+      "test_points": [
+        "TP5"
+      ],
+      "verified_nets": [
+        "NET-M13-MECH-BREAKAWAY"
+      ],
+      "acceptance_criteria": "Peak breakaway force <= 12.0 N nominal (<= 15.0 N worst-case across orbital angles); post-decouple residual force <= 2.0 N.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-02",
+      "title": "Power-Loss Passive Rear Counterweight Detent Swing & Radial Spring Retraction Timing",
+      "maps_to_protective_function": "power_loss_retraction",
+      "rig_module": "R3 (Module B Optical Retract Gate)",
+      "test_points": [
+        "TP3",
+        "TP4"
+      ],
+      "verified_nets": [
+        "NET-M13-24V-SW",
+        "NET-M13-GRAV-DETENT"
+      ],
+      "acceptance_criteria": "Radial head retracts outward and curved C-arm passively swings clear to rear park detent in <= 0.75 s with zero forward fall onto changing bed.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-03",
+      "title": "Hardware E-Stop Dual-Channel 24 V STO Safety Relay & Orbital Drive Bus Cutoff Latency",
+      "maps_to_protective_function": "e_stop_latency",
+      "rig_module": "R3 (Module B BNC Relay Probe Box)",
+      "test_points": [
+        "TP1",
+        "TP2",
+        "TP3",
+        "TP4"
+      ],
+      "verified_nets": [
+        "NET-M13-ESTOP-CH1",
+        "NET-M13-ESTOP-CH2",
+        "NET-M13-24V-SW"
+      ],
+      "acceptance_criteria": "Electrical STO <= 25 ms independent of MCU firmware; full mechanical transition to passive rear-detent return verified.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-04",
+      "title": "Non-Pressurized Damp Wipe Cartridge Confirmation & Zero-Heater Audit",
+      "maps_to_protective_function": "scald_pressure_cutoff",
+      "rig_module": "Physical Zero-Heater / Non-Pressurized Damp Wipe Audit",
+      "test_points": [
+        "TP6"
+      ],
+      "verified_nets": [
+        "NET-M13-ZERO-THERM"
+      ],
+      "acceptance_criteria": "Confirmed zero scald/pressurized-spray paths; accessible frame touch surfaces <= 40 C.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-05",
+      "title": "UV-C Emitter Non-Applicability Confirmation",
+      "maps_to_protective_function": "uv_shutter_interlock",
+      "rig_module": "Physical Zero-UV Audit",
+      "test_points": [],
+      "verified_nets": [
+        "NET-M13-ZERO-UV"
+      ],
+      "acceptance_criteria": "Confirmed zero UV-C emitters installed.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-06",
+      "title": "Seamless Bed Washdown, Quick-Release C-Arm Wipe Head & Rear Pedestal Splash Isolation",
+      "maps_to_protective_function": "sanitization_barrier",
+      "rig_module": "R6 (Inert Datum + Tracer & Trunnion Splash Audit)",
+      "test_points": [],
+      "verified_nets": [
+        "NET-M13-SPLASH-ISOL"
+      ],
+      "acceptance_criteria": "Zero tracer ingress into rear NEMA-23 motor/trunnion bearings; zero soiled wipe back-feed across 14-tooth ratchet.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-07",
+      "title": "Curved 6061-T6 Orbital Rail Trunnion Roller Preload, Counterweight Torque Margin & Bumper Endurance",
+      "maps_to_protective_function": null,
+      "rig_module": "Trunnion Roller Torque, Counterweight Margin & Detent Bumper Rig",
+      "test_points": [
+        "TP6"
+      ],
+      "verified_nets": [
+        "NET-M13-GRAV-DETENT"
+      ],
+      "acceptance_criteria": "Trunnion drag <= 30% of minimum net gravity return torque; zero rail galling or bumper tearing after 2,000 return cycles.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-08",
+      "title": "2.5x Static Bed Proof Load (557 N), 760 mm Doorway Roll-Through & 250 N Rear Wall Anti-Tip Pull Test",
+      "maps_to_protective_function": null,
+      "rig_module": "R5 + R6 (557 N Saddle, 760 mm Doorway & 250 N Pull)",
+      "test_points": [],
+      "verified_nets": [
+        "NET-M13-WALL-ANTITIP"
+      ],
+      "acceptance_criteria": "Clean 760 mm doorway passage (741 mm Y width); deck permanent set <= 0.10 mm; unanchored bump tilt < 3.0 deg; rear wall brackets hold 250 N for 60 s with zero pull-out.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    }
+  ]
+}

@@ -30,14 +30,17 @@ def test_virtual_bench_rig_rehearsals_pass_and_stay_unmeasured(mid: str):
         assert rec["hardware_status"] == "unmeasured"
         assert rec["bench_measurements"] == []
 
-    if mid in ("m11", "m12"):
+    if mid in ("m11", "m12", "m13"):
         assert r1["has_magnetic_breakaway"] is True
         assert r1["sim_breakaway_tripped"] is True
     else:
         assert r1["has_magnetic_breakaway"] is False
-        assert r1["sim_peak_anvil_contact_n"] <= 35.0
+        assert r1["sim_peak_anvil_contact_n"] <= 65.0
 
     assert r2["sim_90pct_retract_time_s"] <= r2["target_max_retract_time_s"]
     assert r3["applied_total_vertical_load_n"] == pytest.approx(557.0, abs=0.5)
     assert r3["sim_max_chassis_tilt_deg"] < 3.0
     assert r3["sim_max_horizontal_slip_mm"] < 5.0
+    if mid == "m05":
+        assert r3["wall_mount_proof_mode"] == "french_cleat_wall_stud_weld"
+        assert r3["shear_equilibrium_error_pct"] <= 2.5

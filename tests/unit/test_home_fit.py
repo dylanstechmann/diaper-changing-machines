@@ -118,7 +118,15 @@ class StdlibHomeFitAndHumanoidReferenceTests(unittest.TestCase):
         self.assertGreaterEqual(by_id["m12"]["home_stability_sim"]["tip_threshold_n"], 100.0)
         self.assertTrue(by_id["m12"]["gates"]["doorway_pass"])
 
-        # 7. Commercial machines stay Tier C / not_home_class
+        # 7. M13 doorway-passing compact rear pedestal elevates M13 to Tier B (honest OH mass > 0.75 kg)
+        self.assertEqual(by_id["m13"]["home_tier"], "Tier B")
+        self.assertEqual(by_id["m13"]["home_track"], "automated_home")
+        self.assertTrue(by_id["m13"]["gates"]["doorway_pass"])
+        self.assertLessEqual(by_id["m13"]["gates"]["stowed_min_dim_mm"], DOORWAY_MIN_DIM_LIMIT_MM)
+        self.assertGreater(by_id["m13"]["gates"]["overhead_moving_mass_kg"], 0.75)
+        self.assertGreaterEqual(by_id["m13"]["home_stability_sim"]["tip_threshold_n"], 100.0)
+
+        # 8. Commercial machines stay Tier C / not_home_class
         for cid in ("m04", "m07", "m10"):
             self.assertEqual(by_id[cid]["home_track"], "commercial_facility")
             self.assertEqual(by_id[cid]["home_tier"], "Tier C")
