@@ -121,7 +121,7 @@ def render_single_rollout(
     root: Path | None = None,
 ) -> dict[str, Any]:
     """Run one MuJoCo physics rollout and save animated WebP, static poster PNG, and 6-frame strip PNG."""
-    base_root = root or project_root()
+    base_root = root or ROOT
     mid = machine_id.strip().lower()
     asset = compile_machine_mjcf(mid, root=base_root, diaper_mode="standard_tabbed")
 
@@ -375,7 +375,7 @@ def render_all_rollouts(
     out_dir: Path | None = None,
     root: Path | None = None,
 ) -> dict[str, Any]:
-    base_root = root or project_root()
+    base_root = root or ROOT
     target_dir = out_dir or (base_root / "web" / "assets" / "rollouts")
     target_dir.mkdir(parents=True, exist_ok=True)
     items: list[dict[str, Any]] = []

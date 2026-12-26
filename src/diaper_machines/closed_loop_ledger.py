@@ -15,9 +15,9 @@ from pathlib import Path
 from typing import Any
 
 from diaper_machines import STATUS_BOUNDARY
-from diaper_machines.home_fit import FORBIDDEN_CURRENCY_RE
 from diaper_machines.ledger import (
     loads_strict_json,
+    validate_no_currency,
     validate_no_host_paths,
     validate_status_boundary,
 )
@@ -31,19 +31,6 @@ IMPEDANCE_MACHINES: tuple[str, ...] = ("m11", "m12", "m13", "m02", "m05", "m06")
 FLEXCOMP_MACHINES: tuple[str, ...] = ("m11", "m12", "m13", "m14", "m02", "m05")
 
 
-def _assert_no_currency(obj: Any, source: str) -> None:
-    if isinstance(obj, str):
-        m = FORBIDDEN_CURRENCY_RE.search(obj)
-        if m:
-            raise ValueError(f"{source}: forbidden currency/pricing string {m.group(0)!r}")
-    elif isinstance(obj, dict):
-        for k, v in obj.items():
-            _assert_no_currency(v, f"{source}.{k}")
-    elif isinstance(obj, list):
-        for i, item in enumerate(obj):
-            _assert_no_currency(item, f"{source}[{i}]")
-
-
 def validate_closed_loop_sim_summary(data: dict[str, Any]) -> None:
     """Strictly validate ``machines/closed-loop-sim-summary.json`` without MuJoCo."""
     if not isinstance(data, dict):
@@ -54,7 +41,7 @@ def validate_closed_loop_sim_summary(data: dict[str, Any]) -> None:
         )
     validate_status_boundary(data.get("status_boundary", {}))
     validate_no_host_paths(data, source="closed-loop-sim-summary")
-    _assert_no_currency(data, source="closed-loop-sim-summary")
+    validate_no_currency(data, source="closed-loop-sim-summary")
 
     if data.get("hardware_status") != "unmeasured":
         raise ValueError("closed-loop-sim-summary must declare hardware_status='unmeasured'")

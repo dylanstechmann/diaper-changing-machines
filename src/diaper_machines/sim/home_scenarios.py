@@ -354,9 +354,9 @@ def run_wall_anchor_probe_m05(
     for k, row_idx in enumerate(eq_rows[:6]):
         weld_f[k] = float(data.efc_force[row_idx])
 
-    from diaper_machines.machines.m05_wallmount_foldaway import M05Params
+    from diaper_machines.machines.m05_wallmount_foldaway import M05WallMountBuilder
 
-    m05_p = M05Params()
+    m05_p = M05WallMountBuilder().load_params(root or project_root())
     cleat_dz_m = (1405.0 - (m05_p.cabinet_bottom_z_mm + 48.0)) * 0.001
     total_shear_n = float(abs(weld_f[2]))
     outward_pull_n = float(abs(weld_f[0]))

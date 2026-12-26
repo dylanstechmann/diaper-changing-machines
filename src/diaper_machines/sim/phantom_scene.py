@@ -543,6 +543,7 @@ def build_diaper_subspec(
 def _attach_flexcomp_cloth_pad(
     scene_spec: mujoco.MjSpec,
     pos_m: tuple[float, float, float],
+    quat: list[float] | None = None,
 ) -> None:
     """Attach an optional MuJoCo 4.1.0 deformable 2D ``<flexcomp>`` cloth/pad layer
     for soft-contact compliance studies (uses ``integrator="discrete"`` per MuJoCo rules)."""
@@ -563,10 +564,13 @@ def _attach_flexcomp_cloth_pad(
     """
     flex_spec = mujoco.MjSpec.from_string(flex_xml)
     # Attach to a static worldbody frame (zero joints on parent body per MuJoCo flexcomp rule!)
-    frame = scene_spec.worldbody.add_frame(
-        name="flexcomp_pad_frame",
-        pos=[float(pos_m[0]), float(pos_m[1]), float(pos_m[2])],
-    )
+    frame_kwargs: dict[str, Any] = {
+        "name": "flexcomp_pad_frame",
+        "pos": [float(pos_m[0]), float(pos_m[1]), float(pos_m[2])],
+    }
+    if quat is not None:
+        frame_kwargs["quat"] = [float(v) for v in quat]
+    frame = scene_spec.worldbody.add_frame(**frame_kwargs)
     scene_spec.attach(flex_spec, frame=frame, prefix="flex_")
 
 
@@ -752,7 +756,11 @@ def build_phantom_scene(
     # 4. Attach optional MuJoCo 4.1.0 deformable flexcomp cloth pad study variant
     flex_extra_z = 0.0
     if enable_flexcomp_pad:
-        _attach_flexcomp_cloth_pad(scene, (px, py, diaper_z + float(d_info["core_thickness_m"]) * 0.5 + 0.006))
+        _attach_flexcomp_cloth_pad(
+            scene,
+            (px, py, diaper_z + float(d_info["core_thickness_m"]) * 0.5 + 0.006),
+            quat=yaw_quat,
+        )
         flex_extra_z = 0.010
 
     # 5. Compute natural hip flexion if a thigh bolster rises above resting supine thigh bottom

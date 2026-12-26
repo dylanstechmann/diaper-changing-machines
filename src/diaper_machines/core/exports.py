@@ -180,6 +180,16 @@ def run_prusaslicer_info(stl_path: Path) -> dict[str, Any]:
         facets = 0
 
     passed = completed.returncode == 0 and is_manifold and volume > 0.0 and facets > 0
+
+    def _opt_float(key: str) -> float | None:
+        raw = parsed.get(key)
+        if raw is None:
+            return None
+        try:
+            return float(raw)
+        except ValueError:
+            return None
+
     return {
         "path": str(stl_path),
         "tool": "prusa-slicer",
@@ -188,9 +198,9 @@ def run_prusaslicer_info(stl_path: Path) -> dict[str, Any]:
         "manifold": is_manifold,
         "volume_mm3": round(volume, 4),
         "number_of_facets": facets,
-        "size_x_mm": float(parsed["size_x"]) if "size_x" in parsed else None,
-        "size_y_mm": float(parsed["size_y"]) if "size_y" in parsed else None,
-        "size_z_mm": float(parsed["size_z"]) if "size_z" in parsed else None,
+        "size_x_mm": _opt_float("size_x"),
+        "size_y_mm": _opt_float("size_y"),
+        "size_z_mm": _opt_float("size_z"),
         "status": "pass" if passed else "fail",
     }
 
@@ -333,7 +343,7 @@ def export_build_artifacts(
                     audit["part"] = part.name
                     audit["path"] = stl_path.relative_to(root).as_posix()
                     slicer_records.append(audit)
-                    if audit["status"] == "fail":
+                    if audit["status"] != "pass":
                         slicer_passed = False
 
             if part.dxf_profile_2d:

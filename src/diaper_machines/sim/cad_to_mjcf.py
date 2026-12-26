@@ -19,7 +19,7 @@ Key invariants enforced on every compiled machine:
 - Exact volumetric mass & principal inertia tensors matched to BOM material
   densities (no ``<compiler settotalmass/>``, no invisible ballast geoms).
 - Realistic articulated bodies, return springs, dampers, calibrated magnetic
-  breakaway equality welds (M01, M12, M13, M04, M07, M10), gas-strut spatial
+  breakaway equality welds (M01, M03, M04, M07, M10, M11, M12, M13), gas-strut spatial
   tendon counterbalances (M05, M09), continuum & parallel spatial tendons
   (M09, M12), ``< 5 kPa`` force-capped pneumatic bladder actuation (M12), and
   force/touch sensors in ``group="4"``.
@@ -84,8 +84,13 @@ def _asset_dir_publish_lock(asset_dir: Path):
     resolved = asset_dir.resolve()
     with _ASSET_DIR_LOCKS_GUARD:
         tlock = _ASSET_DIR_LOCKS.setdefault(resolved, threading.Lock())
-    lock_root = Path(tempfile.gettempdir()) / "diaper_machines_mjcf_locks"
-    lock_root.mkdir(parents=True, exist_ok=True)
+    uid_tag = os.getuid() if hasattr(os, "getuid") else "user"
+    lock_root = Path(tempfile.gettempdir()) / f"diaper_machines_mjcf_locks_{uid_tag}"
+    lock_root.mkdir(parents=True, exist_ok=True, mode=0o700)
+    try:
+        os.chmod(lock_root, 0o700)
+    except OSError:
+        pass
     digest = hashlib.sha256(str(resolved).encode("utf-8")).hexdigest()[:24]
     lock_path = lock_root / f"{digest}.lock"
     with tlock:

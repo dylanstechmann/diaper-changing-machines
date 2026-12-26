@@ -4,8 +4,8 @@
 1. Regenerates & validates ``machines/m11/bench-prototype-pack.json`` and
    ``docs/M11_BENCH_PROTOTYPE.md``.
 2. Exports exploded isometric/front/side SVG+PNG drawings, 6 subassembly
-   isometric drawings, full + subassembly STEP files, 15 multi-layer R2010
-   CNC/laser DXF files, all 43 PrusaSlicer-verified printable STLs, CSV cut &
+   isometric drawings, full + subassembly STEP files, 18 multi-layer R2010
+   CNC/laser DXF files, all 41 PrusaSlicer-verified printable STLs, CSV cut &
    fastener lists, and ``pack_manifest.json`` under ``builds/m11_bench_pack/``.
 
 Status boundary: personal hobby & AI-assisted simulation-only study

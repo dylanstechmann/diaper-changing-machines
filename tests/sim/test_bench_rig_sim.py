@@ -1,4 +1,4 @@
-"""MuJoCo 4.1.0 non-mutating virtual bench-rig rehearsal tests for M11, M12, and M14."""
+"""MuJoCo 4.1.0 non-mutating virtual bench-rig rehearsal tests for all 8 bench-pack machines (M02, M05, M06, M08, M11, M12, M13, M14)."""
 
 from __future__ import annotations
 

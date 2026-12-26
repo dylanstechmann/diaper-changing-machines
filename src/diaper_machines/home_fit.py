@@ -36,8 +36,10 @@ from diaper_machines.benchmark.humanoid_reference import (
 )
 from diaper_machines.ledger import (
     EXPECTED_MACHINE_IDS,
+    FORBIDDEN_CURRENCY_RE,
     loads_strict_json,
     validate_all_machine_ledgers,
+    validate_no_currency as _check_no_currency,
     validate_no_host_paths,
     write_json_clean,
 )
@@ -74,24 +76,8 @@ ANTITIP_OR_CLAMP_EQUIPPED_IDS: dict[str, str] = {
     "m14": "rear_dresser_edge_retention_c_clamps",
 }
 
-FORBIDDEN_CURRENCY_RE = re.compile(r"(\$[0-9]|\bUSD\b|\bEUR\b|\bGBP\b)", re.IGNORECASE)
-
-
 def _repo_root() -> Path:
     return Path(__file__).resolve().parents[2]
-
-
-def _check_no_currency(obj: Any, source: str) -> None:
-    if isinstance(obj, str):
-        m = FORBIDDEN_CURRENCY_RE.search(obj)
-        if m:
-            raise SchemaValidationError(f"{source}: currency/pricing string forbidden ({m.group(0)!r})")
-    elif isinstance(obj, dict):
-        for k, v in obj.items():
-            _check_no_currency(v, f"{source}.{k}")
-    elif isinstance(obj, list):
-        for i, item in enumerate(obj):
-            _check_no_currency(item, f"{source}[{i}]")
 
 
 def _classify_mass_tier(mass_kg: float) -> str:
@@ -624,6 +610,7 @@ def render_home_fit_markdown(summary: dict[str, Any]) -> str:
 
     by_id = {r["machine_id"]: r for r in machines}
     m11 = by_id["m11"]
+    m12 = by_id["m12"]
     m05 = by_id["m05"]
     m02 = by_id["m02"]
     m14 = by_id["m14"]
@@ -636,11 +623,12 @@ def render_home_fit_markdown(summary: dict[str, Any]) -> str:
             "## 6. Home Takeaway: Picking the Right Architecture for a Real House",
             "",
             f"1. **Best Hands-Free Automated Nursery Station (`M11`, {m11['home_tier']}):** Only motorized machine with **`{m11['gates']['overhead_moving_mass_kg']:.3f} kg` overhead moving mass**, `{m11['gates']['stowed_min_dim_mm']:.1f} mm` doorway clearance, `{m11['gates']['deployed_area_m2']:.2f} m^2` dresser footprint, `{m11['home_stability_sim']['tip_threshold_n']:.0f} N` lateral tip threshold, rear wall anti-tip brackets, recessed tilt-and-roll nursery transport wheels, and slide-out dishwasher-safe washdown cassettes.",
-            f"2. **Best Space-Saving Small-Room Automated Option (`M05`, {m05['home_tier']}):** Folds flat to **`{m05['gates']['stowed_min_dim_mm']:.0f} mm` (`6 in`)** against a wall on stud-mounted French cleats (`{m05['home_stability_sim']['total_vertical_shear_n']:.0f} N` total vertical shear / `{m05['home_stability_sim']['per_upper_lag_bolt_pullout_n']:.0f} N` per upper lag bolt across 2 studs under `toddler_p95` + `100 N` front-edge lean in MuJoCo).",
-            f"3. **Best Portable Powered Tabletop Option (`M02`, {m02['home_tier']}):** **`{m02['gates']['total_mass_kg']:.2f} kg`** single-person carryable clamshell (`{m02['gates']['deployed_area_m2']:.2f} m^2`, `12 V` battery bay, `{m02['gates']['overhead_moving_mass_kg']:.3f} kg` overhead arm mass, `{m02['home_stability_sim']['tip_threshold_n']:.0f} N` tip threshold).",
-            f"4. **Best Zero-Electronics Tabletop Aid & Humanoid Benchmark Fixture (`M14`, {m14['home_tier']}):** **`{m14['gates']['total_mass_kg']:.2f} kg`** single-person carryable tabletop cradle with `0` motors, `{m14['gates']['overhead_moving_mass_kg']:.3f} kg` overhead mass, `<= 8.5 N` spring wrap-wings, foot-treadle Bowden wipe-web ratchet, `{m14['home_stability_sim']['tip_threshold_n']:.0f} N` tip threshold, and twin rear dresser-edge anti-slide clamps.",
-            f"5. **Best Zero-Electronics Standalone Changing Table (`M08`, {m08['home_tier']}):** Purely mechanical wooden table with `{m08['gates']['stowed_min_dim_mm']:.1f} mm <= 760 mm` doorway clearance, `{m08['gates']['overhead_moving_mass_kg']:.3f} kg` overhead mass, `{m08['home_stability_sim']['tip_threshold_n']:.0f} N` tip threshold, Grashof 4-bar pedal bolster, and 16-tooth ratchet belt.",
-            f"6. **Best Ultra-Portable IATA Carry-On Automated Option (`M06`, {m06['home_tier']}):** Stows inside `{m06['gates']['stowed_footprint_mm'][0]:.1f} x {m06['gates']['stowed_footprint_mm'][1]:.1f} x {m06['gates']['stowed_footprint_mm'][2]:.1f} mm` (`<= 560 x 360 x 230 mm` IATA carry-on) at **`{m06['gates']['total_mass_kg']:.2f} kg`** (`<= 15 kg` one-hand carry) and deploys `-14 deg` splayed legs with fold-out telescoping Y-stabilizer outriggers (`{m06['gates']['deployed_area_m2']:.2f} m^2`) lifting its MuJoCo tip threshold from `46.9 N` to **`{m06['home_stability_sim']['tip_threshold_n']:.1f} N`** (`{m06['home_stability_sim']['weakest_tip_direction']}`).",
+            f"2. **Best Compliant Soft-Pneumatic Nursery Station (`M12`, {m12['home_tier']}):** Combines low-pressure (`< 5 kPa` poppet-relieved) hip stabilization bladders with a base-driven 5-bar linkage (`{m12['gates']['overhead_moving_mass_kg']:.3f} kg` overhead moving mass, `{m12['gates']['stowed_min_dim_mm']:.1f} mm` doorway clearance, `{m12['gates']['deployed_area_m2']:.2f} m^2` footprint, `{m12['home_stability_sim']['tip_threshold_n']:.0f} N` lateral tip threshold, and `12 V` / `4S2P` dual-channel STO safety interlocks).",
+            f"3. **Best Space-Saving Small-Room Automated Option (`M05`, {m05['home_tier']}):** Folds flat to **`{m05['gates']['stowed_min_dim_mm']:.0f} mm` (`6 in`)** against a wall on stud-mounted French cleats (`{m05['home_stability_sim']['total_vertical_shear_n']:.0f} N` total vertical shear / `{m05['home_stability_sim']['per_upper_lag_bolt_pullout_n']:.0f} N` per upper lag bolt across 2 studs under `toddler_p95` + `100 N` front-edge lean in MuJoCo).",
+            f"4. **Best Portable Powered Tabletop Option (`M02`, {m02['home_tier']}):** **`{m02['gates']['total_mass_kg']:.2f} kg`** single-person carryable clamshell (`{m02['gates']['deployed_area_m2']:.2f} m^2`, `12 V` battery bay, `{m02['gates']['overhead_moving_mass_kg']:.3f} kg` overhead arm mass, `{m02['home_stability_sim']['tip_threshold_n']:.0f} N` tip threshold).",
+            f"5. **Best Zero-Electronics Tabletop Aid & Humanoid Benchmark Fixture (`M14`, {m14['home_tier']}):** **`{m14['gates']['total_mass_kg']:.2f} kg`** single-person carryable tabletop cradle with `0` motors, `{m14['gates']['overhead_moving_mass_kg']:.3f} kg` overhead mass, `<= 8.5 N` spring wrap-wings, foot-treadle Bowden wipe-web ratchet, `{m14['home_stability_sim']['tip_threshold_n']:.0f} N` tip threshold, and twin rear dresser-edge anti-slide clamps.",
+            f"6. **Best Zero-Electronics Standalone Changing Table (`M08`, {m08['home_tier']}):** Purely mechanical wooden table with `{m08['gates']['stowed_min_dim_mm']:.1f} mm <= 760 mm` doorway clearance, `{m08['gates']['overhead_moving_mass_kg']:.3f} kg` overhead mass, `{m08['home_stability_sim']['tip_threshold_n']:.0f} N` tip threshold, Grashof 4-bar pedal bolster, and 16-tooth ratchet belt.",
+            f"7. **Best Ultra-Portable IATA Carry-On Automated Option (`M06`, {m06['home_tier']}):** Stows inside `{m06['gates']['stowed_footprint_mm'][0]:.1f} x {m06['gates']['stowed_footprint_mm'][1]:.1f} x {m06['gates']['stowed_footprint_mm'][2]:.1f} mm` (`<= 560 x 360 x 230 mm` IATA carry-on) at **`{m06['gates']['total_mass_kg']:.2f} kg`** (`<= 15 kg` one-hand carry) and deploys `-14 deg` splayed legs with fold-out telescoping Y-stabilizer outriggers (`{m06['gates']['deployed_area_m2']:.2f} m^2`) lifting its MuJoCo tip threshold from `46.9 N` to **`{m06['home_stability_sim']['tip_threshold_n']:.1f} N`** (`{m06['home_stability_sim']['weakest_tip_direction']}`).",
             "",
             "## 7. Verification Command",
             "",

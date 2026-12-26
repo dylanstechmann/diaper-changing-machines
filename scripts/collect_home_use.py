@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Collect floating-base MuJoCo 4.1.0 home-use stability & wall-anchor telemetry
-across all home-plausible machines in ONE Python process, write
-``builds/home_use_telemetry.json``, and optionally regenerate ``machines/home-fit-summary.json``
-and ``docs/HOME_FIT.md``.
+across all home-plausible machines in ONE Python process and write
+``builds/home_use_telemetry.json`` (consumed by ``python3 -m diaper_machines.home_fit --write``).
 
 Status boundary: strictly simulation-only agent-run analyses pending owner review.
 """

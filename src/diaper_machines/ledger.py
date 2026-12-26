@@ -144,6 +144,33 @@ def find_host_path_leaks(obj: Any, *, prefix: str = "$") -> list[str]:
     return leaks
 
 
+# Rejects currency/pricing tokens so hobby studies stay free of speculative BOM prices.
+FORBIDDEN_CURRENCY_RE = re.compile(r"(\$[0-9]|\bUSD\b|\bEUR\b|\bGBP\b)", re.IGNORECASE)
+
+
+def find_currency_leaks(obj: Any, *, prefix: str = "$") -> list[str]:
+    """Recursively scan a string or parsed JSON structure for forbidden currency/pricing tokens."""
+    leaks: list[str] = []
+    if isinstance(obj, str):
+        for match in FORBIDDEN_CURRENCY_RE.finditer(obj):
+            leaks.append(f"{prefix}: matched {match.group(0)!r}")
+    elif isinstance(obj, dict):
+        for key, value in obj.items():
+            leaks.extend(find_currency_leaks(value, prefix=f"{prefix}.{key}"))
+    elif isinstance(obj, (list, tuple)):
+        for idx, item in enumerate(obj):
+            leaks.extend(find_currency_leaks(item, prefix=f"{prefix}[{idx}]"))
+    return leaks
+
+
+def validate_no_currency(obj: Any, source: str = "<input>") -> None:
+    """Raise ``SchemaValidationError`` if any currency/pricing token is detected."""
+    leaks = find_currency_leaks(obj, prefix=source)
+    if leaks:
+        sample = "; ".join(leaks[:5])
+        raise SchemaValidationError(f"{source}: forbidden currency/pricing string ({sample})")
+
+
 def validate_no_host_paths(obj: Any, *, source: str = "<input>") -> None:
     """Raise ``SchemaValidationError`` if any absolute/host path leak is detected."""
     leaks = find_host_path_leaks(obj, prefix=source)

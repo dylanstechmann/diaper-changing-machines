@@ -60,6 +60,26 @@ class WebBundleAndWorkflowTests(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 mod.verify_web_bundle(root=ROOT, web_dir=wdir, strict_assets=True, check_workflows=False)
 
+            # Sibling prefix-bypass path (../web-other/x.js) must fail closed even if file exists
+            sibling = Path(td) / "web-other"
+            sibling.mkdir()
+            (sibling / "leak.js").write_text("console.log(1);", encoding="utf-8")
+            (wdir / "index.html").write_text(
+                '<!doctype html><script src="../web-other/leak.js"></script>',
+                encoding="utf-8",
+            )
+            with self.assertRaises(FileNotFoundError):
+                mod.verify_web_bundle(root=ROOT, web_dir=wdir, strict_assets=False, check_workflows=False)
+
+            # Missing/incomplete sim_rollouts in gallery-manifest.json must fail closed
+            shutil.copy2(ROOT / "web" / "index.html", wdir / "index.html")
+            import json
+            m_data = json.loads((wdir / "gallery-manifest.json").read_text(encoding="utf-8"))
+            m_data["sim_rollouts"] = {"rollouts": []}
+            (wdir / "gallery-manifest.json").write_text(json.dumps(m_data), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                mod.verify_web_bundle(root=ROOT, web_dir=wdir, strict_assets=False, check_workflows=False)
+
 
 if __name__ == "__main__":
     unittest.main()

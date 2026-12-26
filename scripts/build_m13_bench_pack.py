@@ -4,7 +4,7 @@
 1. Regenerates & validates ``machines/m13/bench-prototype-pack.json`` and
    ``docs/M13_BENCH_PROTOTYPE.md``.
 2. Exports exploded isometric/front/side SVG+PNG drawings, 6 subassembly
-   isometric drawings, 7 STEP files, 16 multi-layer R2010 CNC/laser DXF files
+   isometric drawings, 7 STEP files, 20 multi-layer R2010 CNC/laser DXF files
    (including ``m13_carm_curved_rail.dxf``), all PrusaSlicer-verified printable
    STLs, CSV cut & fastener schedules, and ``pack_manifest.json`` under
    ``builds/m13_bench_pack/``.

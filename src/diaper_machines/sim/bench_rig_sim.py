@@ -1,15 +1,16 @@
-"""Non-mutating MuJoCo 4.1.0 Virtual Bench-Rig Rehearsals for M11, M12, and M14.
+"""Non-mutating MuJoCo 4.1.0 Virtual Bench-Rig Rehearsals for all 8 Bench-Pack Machines.
 
-Executes simulated digital rehearsals of three core BTP qualification procedures
+Covers ``M11``, ``M12``, ``M14``, ``M05``, ``M02``, ``M08``, ``M06``, and ``M13`` by
+executing simulated digital rehearsals of three core BTP qualification procedures
 using the compiled machine MJCF assets WITHOUT mutating canonical ``model.xml`` files:
 1. ``BTP-01`` Breakaway / Pinch Anvil Rehearsal (S-beam compliance anvil placed in
-   the active perineal stroke verifying magnetic breakaway trip on M11/M12 or passive
-   spring ceiling on M14).
+   the active perineal stroke verifying magnetic breakaway trip on M11/M12/M13, passive
+   spring ceiling on M08/M14, or motorized force-capped ceiling on M02/M05/M06).
 2. ``BTP-02`` Power-Loss / Release Retraction Timing Rehearsal (true zero-gain/zero-bias
    power cut measuring simulated settling time to 90% passive retraction travel).
 3. ``BTP-07/08`` 557 N (2.5x) Distributed Static Proof-Load Stability Rehearsal
-   (floating-base scene loaded to 557 N total vertical deck force via the R5 saddle,
-   verifying chassis tilt < 3.0 deg and horizontal slip < 5.0 mm).
+   (floating-base scene — or wall-stud French-cleat weld on M05 — loaded to 557 N total
+   vertical deck force via the R5 saddle, verifying chassis tilt < 3.0 deg and slip < 5.0 mm).
 
 HONESTY BOUNDARY:
 Every output carries ``simulation_rehearsal_only: true``, ``hardware_status: "unmeasured"``,
@@ -174,7 +175,10 @@ def _run_btp02_timed_retract_rehearsal(
         q0 = q_at_cut[jname]
         q_final = post_cut_trace[-1][1][jname]
         signed_disp = (q_final - q0) * float(expected_sign)
-        moved_safe = signed_disp > 0.004
+        j_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, jname)
+        is_hinge = j_id >= 0 and int(model.jnt_type[j_id]) == int(mujoco.mjtJoint.mjJNT_HINGE)
+        retract_thresh = 0.025 if is_hinge else 0.005
+        moved_safe = signed_disp > retract_thresh
         if not moved_safe:
             all_retracted = False
         target_90 = 0.90 * signed_disp
@@ -241,9 +245,9 @@ def _run_btp07_08_proof_load_rehearsal(
     pel_x, pel_y = float(info["pelvis_xy_m"][0]), float(info["pelvis_xy_m"][1])
     bed_z = float(info["bed_z_m"])
 
-    # The settled toddler_p95 phantom (~12.5 kg = ~122.6 N) is already on the bed; add the remaining
+    # The settled toddler_p95 phantom is already on the bed; add the remaining
     # downward distributed R5 proof-load force smoothly to reach 557.0 N total vertical deck load.
-    phantom_weight_n = 12.5 * 9.81
+    phantom_weight_n = float(info["meta"].phantom_mass_kg) * 9.81
     extra_down_n = max(0.0, proof_load_total_n - phantom_weight_n)
 
     dt = float(model.opt.timestep)
@@ -294,9 +298,9 @@ def _run_btp07_08_proof_load_rehearsal(
         weld_f = np.zeros(6, dtype=np.float64)
         for k, row_idx in enumerate(eq_rows[:6]):
             weld_f[k] = float(data.efc_force[row_idx])
-        from diaper_machines.machines.m05_wallmount_foldaway import M05Params
+        from diaper_machines.machines.m05_wallmount_foldaway import M05WallMountBuilder
 
-        m05_p = M05Params()
+        m05_p = M05WallMountBuilder().load_params(root or project_root())
         cleat_dz_m = (1405.0 - (m05_p.cabinet_bottom_z_mm + 48.0)) * 0.001
         total_shear_n = float(abs(weld_f[2]))
         overturning_nm = float(abs(weld_f[4]))

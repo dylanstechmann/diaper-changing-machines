@@ -1,6 +1,6 @@
 {
   "schema": "diaper-changing-machines/closed-loop-sim-summary/1",
-  "generated_at_utc": "2026-12-22T03:56:08.524884+00:00",
+  "generated_at_utc": "2026-12-26T21:25:08.051221+00:00",
   "mujoco_version": "4.1.0",
   "status_boundary": {
     "simulation_only": true,
@@ -15,6 +15,7 @@
   "overall_status": "pass",
   "notes": [
     "Closed-loop admittance/impedance control is a software-layer comfort/compliance aid layered strictly ABOVE zero-software hardware fail-safes (STO relays, passive spring/gravity retract, 12 N magnetic breakaways, 4.5 kPa mechanical relief valve).",
+    "M12 stuck-blower fault couples a lumped-parameter 4.5 kPa mechanical poppet relief ODE dynamically into MuJoCo's bladder actuator ceiling across both nominal_12m and toddler_p95 (direct bladder contact). Discrete post-step breakaway monitoring permits a 1-substep impact transient before eq_active releases.",
     "All fault-injection (fault_stuck_blower_on, fault_motor_stall) and <flexcomp> deformable cloth diaper rollouts are strictly simulation-only (hardware_status='unmeasured')."
   ],
   "impedance_benchmark": {
@@ -136,14 +137,18 @@
       "machine_id": "m12",
       "code": "M12",
       "scenario": "fault_stuck_blower_on",
+      "coupled_relief_ode_to_mujoco": true,
       "unregulated_blower_stall_kpa": 7.2,
       "relief_crack_kpa": 4.5,
       "peak_manifold_pressure_kpa": 4.634,
       "steady_manifold_pressure_kpa": 4.634,
-      "peak_effective_load_kpa": 4.5,
-      "peak_blower_actuator_force_n": 83.25,
+      "peak_effective_load_kpa": 4.634,
+      "peak_blower_actuator_force_n": 85.72,
       "compiled_blower_force_cap_n": 83.25,
-      "peak_bladder_to_phantom_normal_n": 0.0,
+      "peak_bladder_to_phantom_normal_n": 13.439,
+      "nominal_12m_bladder_to_phantom_n": 0.0,
+      "toddler_p95_bladder_to_phantom_n": 13.439,
+      "peak_phantom_support_normal_n": 818.443,
       "relief_valve_vented": true,
       "nan_free": true,
       "status": "pass",

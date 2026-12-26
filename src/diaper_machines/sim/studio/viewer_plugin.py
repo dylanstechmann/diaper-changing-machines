@@ -26,6 +26,7 @@ except ImportError:
 
 DIAPER_MODES = ("standard_tabbed", "indexed_cassette")
 PHANTOM_SIZES = ("newborn_p05", "nominal_12m", "toddler_p95")
+IMPEDANCE_SUPPORTED_MACHINES = frozenset({"m11", "m12", "m13", "m02", "m05", "m06"})
 
 
 class DiaperMachineViewerPlugin(plugin.ViewerPlugin):
@@ -173,12 +174,19 @@ class DiaperMachineViewerPlugin(plugin.ViewerPlugin):
                 if imgui.Button(cyc_label, imgui.Vec2(-1.0, 0.0)):
                     self._send_fault("toggle_cycle")
 
+                can_impedance = t.machine_id in IMPEDANCE_SUPPORTED_MACHINES
+                can_stuck_blower = t.machine_id == "m12"
+
                 imgui.TableNextRow()
                 imgui.TableNextColumn()
-                imp_label = "Impedance Yield: ON###ImpedanceBtn" if t.impedance_mode_active else "Impedance Yield: OFF###ImpedanceBtn"
-                if imgui.Button(imp_label, imgui.Vec2(-1.0, 0.0)):
-                    self._send_fault("toggle_impedance")
-                imgui.SetItemTooltip("Software virtual damping + admittance yield (> 1.5 N).\nLayered strictly above hardware fail-safes.")
+                imgui.BeginDisabled(not can_impedance)
+                try:
+                    imp_label = "Impedance Yield: ON###ImpedanceBtn" if t.impedance_mode_active else "Impedance Yield: OFF###ImpedanceBtn"
+                    if imgui.Button(imp_label, imgui.Vec2(-1.0, 0.0)):
+                        self._send_fault("toggle_impedance")
+                finally:
+                    imgui.EndDisabled()
+                imgui.SetItemTooltip("Software virtual damping + admittance yield (> 1.5 N).\nSupported on automated flagships (M11, M12, M13, M02, M05, M06).")
 
                 imgui.TableNextColumn()
                 flx_label = "FlexComp Cloth: ON###FlexCompBtn" if t.flexcomp_cloth_active else "FlexComp Cloth: OFF###FlexCompBtn"
@@ -188,16 +196,24 @@ class DiaperMachineViewerPlugin(plugin.ViewerPlugin):
 
                 imgui.TableNextRow()
                 imgui.TableNextColumn()
-                sb_label = "Stuck Blower ACTIVE###StuckBlowerBtn" if t.stuck_blower_active else "Stuck Blower (M12)###StuckBlowerBtn"
-                if imgui.Button(sb_label, imgui.Vec2(-1.0, 0.0)):
-                    self._send_fault("stuck_blower")
-                imgui.SetItemTooltip("Commands M12 blower 100% ON continuously to verify\nmechanical 4.5 kPa relief valve clamps pressure < 5 kPa.")
+                imgui.BeginDisabled(not can_stuck_blower)
+                try:
+                    sb_label = "Stuck Blower ACTIVE###StuckBlowerBtn" if t.stuck_blower_active else "Stuck Blower (M12)###StuckBlowerBtn"
+                    if imgui.Button(sb_label, imgui.Vec2(-1.0, 0.0)):
+                        self._send_fault("stuck_blower")
+                finally:
+                    imgui.EndDisabled()
+                imgui.SetItemTooltip("M12 only: commands blower 100% ON continuously to verify\nmechanical 4.5 kPa relief valve clamps pressure < 5 kPa.")
 
                 imgui.TableNextColumn()
-                ms_label = "Motor Stall ACTIVE###MotorStallBtn" if t.motor_stall_active else "Inject Motor Stall###MotorStallBtn"
-                if imgui.Button(ms_label, imgui.Vec2(-1.0, 0.0)):
-                    self._send_fault("motor_stall")
-                imgui.SetItemTooltip("Frozen-firmware saturated drive jam into obstacle\n(verifies hardware current ceiling + magnetic breakaway).")
+                imgui.BeginDisabled(not can_impedance)
+                try:
+                    ms_label = "Motor Stall ACTIVE###MotorStallBtn" if t.motor_stall_active else "Inject Motor Stall###MotorStallBtn"
+                    if imgui.Button(ms_label, imgui.Vec2(-1.0, 0.0)):
+                        self._send_fault("motor_stall")
+                finally:
+                    imgui.EndDisabled()
+                imgui.SetItemTooltip("Automated flagships only: frozen-firmware saturated drive jam\n(verifies hardware current ceiling + magnetic breakaway).")
 
                 imgui.TableNextRow()
                 imgui.TableNextColumn()

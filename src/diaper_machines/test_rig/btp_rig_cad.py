@@ -1,8 +1,8 @@
 """Parametric CadQuery B-Rep builder for the Universal BTP-01..BTP-08 Bench-Test Rig.
 
-One modular 2020/3030 aluminum extrusion clamp-on bridge fixture adapts cleanly across
-M11 (under-bed shuttle), M12 (soft-pneumatic + 5-bar), and M14 (zero-electronics cradle),
-all of which share a nominal 460 mm changing pad width (~504 mm structural deck).
+One modular 2020/3030 aluminum extrusion clamp-on bridge fixture (620 mm clear Y span
+with 4 reversible stepped PETG narrow-deck clamp spacers) adapts cleanly across all 8
+bench-pack machines (M06 342 mm through M08 580 mm, including wall-mounted M05 and M13).
 
 Six canonical functional subassemblies (R1..R6):
 - R1: Universal 3030/2020 Extrusion Clamp-On Bridge & Non-Marring Deck Jaws
@@ -869,7 +869,7 @@ def build_btp_test_rig(params: BTPTestRigParams | None = None) -> AssemblyGraph:
             dxf_name="btp_rig_antitip_pull_clevis",
             dxf_profile_2d=_rect_2d(64.0, 58.0),
             dxf_holes_2d=[(-20.0, -18.0, 6.6), (20.0, -18.0, 6.6), (0.0, 14.0, 12.4)],
-            description="Laser-cut 10 mm steel 250 N horizontal anti-tip pull-scale clevis bracket (BTP-08)",
+            description="Machined 30 mm steel 250 N horizontal anti-tip pull-scale clevis block (BTP-08)",
         )
     )
     parts.append(
@@ -1157,8 +1157,8 @@ def export_btp_test_rig_pack(
         bb = aabb_of_shape(part.shape)
         dims = [round(bb[3] - bb[0], 2), round(bb[4] - bb[1], 2), round(bb[5] - bb[2], 2)]
         slicer_info = run_prusaslicer_info(stl_p) if run_slicer_audit else {"status": "skipped"}
-        if run_slicer_audit and slicer_info.get("status") == "fail":
-            slicer_failures.append(part.name)
+        if run_slicer_audit and slicer_info.get("status") != "pass":
+            slicer_failures.append(f"{part.name}:{slicer_info.get('status', 'unknown')}")
         stl_records.append(
             {
                 "part": part.name,
@@ -1170,7 +1170,10 @@ def export_btp_test_rig_pack(
             }
         )
     if slicer_failures:
-        raise RuntimeError(f"Fail-closed PrusaSlicer audit failed on BTP rig STLs: {slicer_failures}")
+        for fab_dir in (step_dir, dxf_dir, stl_dir):
+            if fab_dir.exists():
+                shutil.rmtree(fab_dir, ignore_errors=True)
+        raise RuntimeError(f"Fail-closed PrusaSlicer audit failed on BTP rig STLs (fabrication exports purged): {slicer_failures}")
 
     cut_csv = bom_dir / "btp_rig_cut_list.csv"
     with cut_csv.open("w", encoding="utf-8", newline="") as fh:

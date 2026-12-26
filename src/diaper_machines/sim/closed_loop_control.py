@@ -409,15 +409,14 @@ def run_impedance_benchmark(
     }
 
 
-def run_fault_stuck_blower_on(
+def _run_m12_stuck_blower_for_phantom(
+    asset: CompiledMachineAsset,
     *,
-    phantom_size: str = "nominal_12m",
-    root: Path | None = None,
+    phantom_size: str,
+    base_root: Path,
 ) -> dict[str, Any]:
-    """Inject a continuous 100% stuck-ON blower fault on M12 and verify passive
-    mechanical 4.5 kPa relief valve clamps manifold pressure strictly < 5.0 kPa."""
-    base_root = root or project_root()
-    asset = compile_machine_mjcf("m12", root=base_root, diaper_mode="standard_tabbed")
+    """Run one M12 stuck-blower pass with the 4.5 kPa relief ODE physically coupled into MuJoCo's
+    bladder actuator force limit (lifting the static 83.25 N cap so the relief valve genuinely bounds force)."""
     spec, scene_meta = build_phantom_scene(asset, phantom_size=phantom_size, root=base_root)
     rig_cfg = SafetyMonitorConfig(enforce_non_masked_bitmasks=True, enable_breakaway_trip=True)
     attach_safety_monitor_rig(spec, asset, scene_meta, rig_cfg)
@@ -435,7 +434,8 @@ def run_fault_stuck_blower_on(
     if blower_aid < 0:
         raise RuntimeError("M12 compiled MJCF missing 'low_pressure_blower' actuator")
     blower_hi_ctrl = float(model.actuator_ctrlrange[blower_aid, 1])
-    blower_force_cap_n = float(model.actuator_forcerange[blower_aid, 1])
+    compiled_force_cap_n = float(model.actuator_forcerange[blower_aid, 1])
+    model.actuator_forcelimited[blower_aid] = 1
 
     dt = float(model.opt.timestep)
     t_settle = 0.25
@@ -454,12 +454,17 @@ def run_fault_stuck_blower_on(
 
         if not settle_done:
             data.ctrl[:] = 0.0
-            manifold.step(blower_duty=0.0, stuck_on=False, power_cut=False, dt=dt)
+            p_kpa = manifold.step(blower_duty=0.0, stuck_on=False, power_cut=False, dt=dt)
         else:
-            # Fault: blower stuck continuously at 100% ON!
+            # Fault: blower stuck continuously at 100% ON (unregulated stall 7.2 kPa -> 133.2 N without relief)
             data.ctrl[:] = 0.0
             data.ctrl[blower_aid] = blower_hi_ctrl
-            manifold.step(blower_duty=1.0, stuck_on=True, power_cut=False, dt=dt)
+            p_kpa = manifold.step(blower_duty=1.0, stuck_on=True, power_cut=False, dt=dt)
+
+        # Physically couple manifold pressure ODE into MuJoCo's bladder actuator ceiling
+        coupled_cap_n = max(1.0, p_kpa * 1000.0 * M12_BLADDER_EFFECTIVE_AREA_M2)
+        model.actuator_forcerange[blower_aid, 0] = 0.0
+        model.actuator_forcerange[blower_aid, 1] = coupled_cap_n
 
         mujoco.mj_step(model, data)
         snap = monitor.sample_substep(model, data)
@@ -474,34 +479,78 @@ def run_fault_stuck_blower_on(
     summary = monitor.summary()
     failures: list[str] = []
     if not bitmask_audit["passed"]:
-        failures.append("bitmask_audit_failed")
+        failures.append(f"{phantom_size}:bitmask_audit_failed")
     if not summary["nan_free"]:
-        failures.append("non_finite_state")
+        failures.append(f"{phantom_size}:non_finite_state")
     if manifold.peak_pressure_kpa >= 5.0:
-        failures.append(f"manifold_pressure_exceeded_5kpa:{manifold.peak_pressure_kpa:.3f}")
+        failures.append(f"{phantom_size}:manifold_pressure_exceeded_5kpa:{manifold.peak_pressure_kpa:.3f}")
     if not manifold.relief_vented:
-        failures.append("relief_valve_never_vented")
+        failures.append(f"{phantom_size}:relief_valve_never_vented")
     if peak_effective_load_kpa >= 5.0:
-        failures.append(f"effective_load_pressure_exceeded_5kpa:{peak_effective_load_kpa:.3f}")
+        failures.append(f"{phantom_size}:effective_load_pressure_exceeded_5kpa:{peak_effective_load_kpa:.3f}")
     if summary["peak_bolster_to_phantom_normal_n"] > 95.0:
-        failures.append(f"excessive_bladder_contact_force:{summary['peak_bolster_to_phantom_normal_n']:.2f}N")
+        failures.append(f"{phantom_size}:excessive_bladder_contact_force:{summary['peak_bolster_to_phantom_normal_n']:.2f}N")
     if summary["min_pelvis_z_m"] is not None and summary["min_pelvis_z_m"] < asset.bed_top_z_m - 0.12:
-        failures.append("phantom_dropped_below_bed")
+        failures.append(f"{phantom_size}:phantom_dropped_below_bed")
+
+    return {
+        "phantom_size": phantom_size,
+        "crack_kpa": manifold.crack_pressure_kpa,
+        "peak_manifold_pressure_kpa": round(manifold.peak_pressure_kpa, 3),
+        "steady_manifold_pressure_kpa": round(manifold.pressure_kpa, 3),
+        "peak_effective_load_kpa": round(peak_effective_load_kpa, 3),
+        "peak_blower_actuator_force_n": round(peak_blower_act_n, 2),
+        "compiled_blower_force_cap_n": round(compiled_force_cap_n, 2),
+        "peak_bladder_to_phantom_normal_n": summary["peak_bolster_to_phantom_normal_n"],
+        "peak_phantom_support_normal_n": summary["peak_phantom_support_normal_n"],
+        "relief_valve_vented": bool(manifold.relief_vented),
+        "nan_free": bool(summary["nan_free"]),
+        "failures": failures,
+    }
+
+
+def run_fault_stuck_blower_on(
+    *,
+    phantom_size: str = "nominal_12m",
+    root: Path | None = None,
+) -> dict[str, Any]:
+    """Inject a continuous 100% stuck-ON blower fault on M12 across both ``nominal_12m``
+    and ``toddler_p95`` (exercising direct bladder-to-phantom contact) with the 4.5 kPa
+    lumped-parameter mechanical poppet relief ODE physically coupled into MuJoCo."""
+    base_root = root or project_root()
+    asset = compile_machine_mjcf("m12", root=base_root, diaper_mode="standard_tabbed")
+    nom = _run_m12_stuck_blower_for_phantom(asset, phantom_size=phantom_size, base_root=base_root)
+    tod = (
+        nom
+        if phantom_size == "toddler_p95"
+        else _run_m12_stuck_blower_for_phantom(asset, phantom_size="toddler_p95", base_root=base_root)
+    )
+    failures = list(nom["failures"]) + ([] if tod is nom else list(tod["failures"]))
+    if tod["peak_bladder_to_phantom_normal_n"] <= 0.0:
+        failures.append("toddler_p95:expected_direct_bladder_contact_not_observed")
 
     return {
         "machine_id": "m12",
         "code": "M12",
         "scenario": "fault_stuck_blower_on",
+        "coupled_relief_ode_to_mujoco": True,
         "unregulated_blower_stall_kpa": M12_UNREGULATED_BLOWER_STALL_KPA,
-        "relief_crack_kpa": manifold.crack_pressure_kpa,
-        "peak_manifold_pressure_kpa": round(manifold.peak_pressure_kpa, 3),
-        "steady_manifold_pressure_kpa": round(manifold.pressure_kpa, 3),
-        "peak_effective_load_kpa": round(peak_effective_load_kpa, 3),
-        "peak_blower_actuator_force_n": round(peak_blower_act_n, 2),
-        "compiled_blower_force_cap_n": round(blower_force_cap_n, 2),
-        "peak_bladder_to_phantom_normal_n": summary["peak_bolster_to_phantom_normal_n"],
-        "relief_valve_vented": bool(manifold.relief_vented),
-        "nan_free": bool(summary["nan_free"]),
+        "relief_crack_kpa": nom["crack_kpa"],
+        "peak_manifold_pressure_kpa": max(nom["peak_manifold_pressure_kpa"], tod["peak_manifold_pressure_kpa"]),
+        "steady_manifold_pressure_kpa": nom["steady_manifold_pressure_kpa"],
+        "peak_effective_load_kpa": max(nom["peak_effective_load_kpa"], tod["peak_effective_load_kpa"]),
+        "peak_blower_actuator_force_n": max(nom["peak_blower_actuator_force_n"], tod["peak_blower_actuator_force_n"]),
+        "compiled_blower_force_cap_n": nom["compiled_blower_force_cap_n"],
+        "peak_bladder_to_phantom_normal_n": round(
+            max(float(nom["peak_bladder_to_phantom_normal_n"]), float(tod["peak_bladder_to_phantom_normal_n"])), 3
+        ),
+        "nominal_12m_bladder_to_phantom_n": nom["peak_bladder_to_phantom_normal_n"],
+        "toddler_p95_bladder_to_phantom_n": tod["peak_bladder_to_phantom_normal_n"],
+        "peak_phantom_support_normal_n": round(
+            max(float(nom["peak_phantom_support_normal_n"]), float(tod["peak_phantom_support_normal_n"])), 3
+        ),
+        "relief_valve_vented": bool(nom["relief_valve_vented"] and tod["relief_valve_vented"]),
+        "nan_free": bool(nom["nan_free"] and tod["nan_free"]),
         "status": "pass" if not failures else "fail",
         "failures": failures,
     }
@@ -626,6 +675,10 @@ def run_fault_motor_stall(
         if asset.breakaway_welds:
             if not summary["breakaway_tripped"]:
                 failures.append("breakaway_did_not_trip_during_stall")
+            if summary["peak_obstacle_contact_normal_n"] > 125.0:
+                failures.append(
+                    f"pre_trip_stall_impact_excessive:{summary['peak_obstacle_contact_normal_n']:.2f}N"
+                )
             if summary["post_trip_peak_obstacle_normal_n"] > 35.0:
                 failures.append(
                     f"post_trip_stall_force_high:{summary['post_trip_peak_obstacle_normal_n']:.2f}N"
@@ -841,6 +894,7 @@ def build_and_write_closed_loop_sim_summary(
         "overall_status": "pass" if all_ok else "fail",
         "notes": [
             "Closed-loop admittance/impedance control is a software-layer comfort/compliance aid layered strictly ABOVE zero-software hardware fail-safes (STO relays, passive spring/gravity retract, 12 N magnetic breakaways, 4.5 kPa mechanical relief valve).",
+            "M12 stuck-blower fault couples a lumped-parameter 4.5 kPa mechanical poppet relief ODE dynamically into MuJoCo's bladder actuator ceiling across both nominal_12m and toddler_p95 (direct bladder contact). Discrete post-step breakaway monitoring permits a 1-substep impact transient before eq_active releases.",
             "All fault-injection (fault_stuck_blower_on, fault_motor_stall) and <flexcomp> deformable cloth diaper rollouts are strictly simulation-only (hardware_status='unmeasured').",
         ],
         "impedance_benchmark": impedance,
@@ -850,6 +904,22 @@ def build_and_write_closed_loop_sim_summary(
         },
         "flexcomp_cloth_suite": flexcomp,
     }
+    if not all_ok:
+        detail_lines: list[str] = []
+        for r in impedance["machines"]:
+            if r["status"] != "pass":
+                detail_lines.append(f"impedance[{r['machine_id']}]: {r['failures']}")
+        if stuck_blower["status"] != "pass":
+            detail_lines.append(f"stuck_blower[m12]: {stuck_blower['failures']}")
+        for r in motor_stalls:
+            if r["status"] != "pass":
+                detail_lines.append(f"motor_stall[{r['machine_id']}]: {r['failures']}")
+        for r in flexcomp["machines"]:
+            if r["status"] != "pass":
+                detail_lines.append(f"flexcomp[{r['machine_id']}]: {r['failures']}")
+        raise RuntimeError(
+            "Closed-loop simulation summary failed checks (not written): " + "; ".join(detail_lines)
+        )
     validate_closed_loop_sim_summary(payload)
     if write:
         out_path = base_root / "machines" / "closed-loop-sim-summary.json"

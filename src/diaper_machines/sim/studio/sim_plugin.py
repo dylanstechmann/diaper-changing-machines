@@ -12,6 +12,7 @@ directly by ``studiod.py`` / ``viewer.py --plugins=... --hot_reload=all``.
 
 from __future__ import annotations
 
+from collections import deque
 import math
 
 import mujoco
@@ -76,10 +77,14 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
     _manifold: PneumaticReliefManifoldModel | None = None
     _last_bladder_kpa: float = 0.0
     _last_yield_mm: float = 0.0
-    _trace_bladder_kpa: list[float] | None = None
-    _trace_impedance_yield_mm: list[float] | None = None
+    _trace_bladder_kpa: deque[float] | None = None
+    _trace_impedance_yield_mm: deque[float] | None = None
     _saved_gainprm: np.ndarray | None = None
     _saved_biasprm: np.ndarray | None = None
+    _applied_power_loss: bool | None = None
+    _applied_impedance_enabled: bool | None = None
+    _intrusion_spawned_for_stall: bool = False
+    _stall_start_time_s: float = 0.0
     _reset_requested: bool = False
     _step_counter: int = 0
 
@@ -151,16 +156,27 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
         self._manifold = PneumaticReliefManifoldModel(crack_pressure_kpa=crack_kpa)
         self._last_bladder_kpa = 0.0
         self._last_yield_mm = 0.0
-        self._trace_bladder_kpa = []
-        self._trace_impedance_yield_mm = []
+        self._trace_bladder_kpa = deque(maxlen=self._monitor.max_trace_points)
+        self._trace_impedance_yield_mm = deque(maxlen=self._monitor.max_trace_points)
+        self._applied_power_loss = None
+        self._applied_impedance_enabled = None
+        self._stall_start_time_s = float(data.time)
         self._step_counter = 0
-        if self.power_loss_active and model.nu > 0:
-            model.actuator_gainprm[:, :] = 0.0
-            model.actuator_biasprm[:, :] = 0.0
-            data.ctrl[:] = 0.0
+        self._sync_actuator_gains(model, data)
 
-    def _apply_power_loss_state(self, model: mujoco.MjModel, data: mujoco.MjData) -> None:
+    def _sync_actuator_gains(self, model: mujoco.MjModel, data: mujoco.MjData) -> None:
+        """Apply power-loss or virtual-impedance actuator gain updates only on state transitions."""
         if model.nu <= 0:
+            return
+        eff_imp = bool(
+            self.impedance_mode
+            and not self.power_loss_active
+            and not self.motor_stall_active
+            and self.machine_id in PRIMARY_APPROACH_ACTUATOR
+        )
+        if self._applied_power_loss == self.power_loss_active and self._applied_impedance_enabled == eff_imp:
+            if self.power_loss_active:
+                data.ctrl[:] = 0.0
             return
         if self.power_loss_active:
             model.actuator_gainprm[:, :] = 0.0
@@ -170,6 +186,14 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
             if self._saved_gainprm.shape == model.actuator_gainprm.shape:
                 model.actuator_gainprm[:, :] = self._saved_gainprm
                 model.actuator_biasprm[:, :] = self._saved_biasprm
+            if self._impedance is not None:
+                self._impedance.config = ImpedanceConfig(enabled=eff_imp)
+                self._impedance.configure_model_impedance(model, power_cut=False)
+        self._applied_power_loss = self.power_loss_active
+        self._applied_impedance_enabled = eff_imp
+
+    def _apply_power_loss_state(self, model: mujoco.MjModel, data: mujoco.MjData) -> None:
+        self._sync_actuator_gains(model, data)
 
     def _build_telemetry_snapshot(self, data: mujoco.MjData) -> studio_messages.SafetyTelemetrySnapshot:
         mon = self._monitor
@@ -201,8 +225,8 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
         man = self._manifold
         imp = self._impedance
         n_trace = len(mon.trace_time)
-        t_bl = tuple((self._trace_bladder_kpa or [])[-n_trace:]) if n_trace > 0 else ()
-        t_ym = tuple((self._trace_impedance_yield_mm or [])[-n_trace:]) if n_trace > 0 else ()
+        t_bl = tuple(list(self._trace_bladder_kpa or ())[-n_trace:]) if n_trace > 0 else ()
+        t_ym = tuple(list(self._trace_impedance_yield_mm or ())[-n_trace:]) if n_trace > 0 else ()
         return studio_messages.SafetyTelemetrySnapshot(
             machine_id=self.machine_id,
             diaper_mode=self.diaper_mode,
@@ -315,6 +339,9 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
                 self._apply_power_loss_state(self.handle.model, self.handle.data)
         elif action == "toggle_intrusion":
             self.intrusion_obstacle = not self.intrusion_obstacle
+            if not self.intrusion_obstacle:
+                self.motor_stall_active = False
+                self._intrusion_spawned_for_stall = False
             self.power_loss_active = False
             self._reset_requested = True
             self.handle.reload()
@@ -323,6 +350,9 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
         elif action == "toggle_cycle":
             self.cycle_running = not self.cycle_running
         elif action == "toggle_impedance":
+            if self.machine_id not in PRIMARY_APPROACH_ACTUATOR:
+                self.impedance_mode = False
+                return
             self.impedance_mode = not self.impedance_mode
             if self._impedance is not None:
                 self._impedance.config = ImpedanceConfig(enabled=self.impedance_mode)
@@ -334,19 +364,31 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
             self._reset_requested = True
             self.handle.reload()
         elif action == "stuck_blower":
+            if self.machine_id != "m12":
+                self.stuck_blower_active = False
+                return
             self.stuck_blower_active = not self.stuck_blower_active
             if self.stuck_blower_active:
                 self.power_loss_active = False
         elif action == "motor_stall":
+            if self.machine_id not in PRIMARY_APPROACH_ACTUATOR:
+                self.motor_stall_active = False
+                return
             self.motor_stall_active = not self.motor_stall_active
             if self.motor_stall_active:
                 self.power_loss_active = False
-                self.intrusion_obstacle = True
+                if not self.intrusion_obstacle:
+                    self._intrusion_spawned_for_stall = True
+                    self.intrusion_obstacle = True
+            elif self._intrusion_spawned_for_stall:
+                self.intrusion_obstacle = False
+                self._intrusion_spawned_for_stall = False
             self._reset_requested = True
             self.handle.reload()
         elif action == "clear_faults_reset":
             self.power_loss_active = False
             self.intrusion_obstacle = False
+            self._intrusion_spawned_for_stall = False
             self.leg_wiggle = False
             self.stuck_blower_active = False
             self.motor_stall_active = False
@@ -359,10 +401,7 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
         model, data = event.model, event.data
         dt = float(model.opt.timestep)
         data.qfrc_applied[:] = 0.0
-        self._apply_power_loss_state(model, data)
-        if self._impedance is not None and not self.power_loss_active:
-            self._impedance.config = ImpedanceConfig(enabled=self.impedance_mode and not self.motor_stall_active)
-            self._impedance.configure_model_impedance(model, power_cut=False)
+        self._sync_actuator_gains(model, data)
 
         yield_mm = 0.0
         blower_duty = 0.0
@@ -392,8 +431,11 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
                 act_name, _, _, stall_target = PRIMARY_APPROACH_ACTUATOR[self.machine_id]
                 s_aid = _act_id(model, act_name)
                 if s_aid >= 0:
+                    # Smooth ramp into continuous stall target (matching closed_loop_control.py)
+                    t_since = max(0.0, float(data.time) - self._stall_start_time_s)
+                    alpha = min(1.0, t_since / 0.45)
                     lo, hi = float(model.actuator_ctrlrange[s_aid, 0]), float(model.actuator_ctrlrange[s_aid, 1])
-                    ctrl_cmd[s_aid] = max(lo, min(hi, stall_target))
+                    ctrl_cmd[s_aid] = max(lo, min(hi, stall_target * alpha))
             elif self.impedance_mode and self._impedance is not None and self._monitor is not None:
                 last = self._monitor.last_step
                 contact_n = max(
@@ -436,16 +478,14 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
         if self._monitor is None:
             self._install_runtime_monitor(event.model, event.data)
         if self._monitor is not None:
-            self._monitor.sample_substep(event.model, event.data)
-            if self._trace_bladder_kpa is None:
-                self._trace_bladder_kpa = []
-            if self._trace_impedance_yield_mm is None:
-                self._trace_impedance_yield_mm = []
-            self._trace_bladder_kpa.append(float(self._last_bladder_kpa))
-            self._trace_impedance_yield_mm.append(float(self._last_yield_mm))
-            if len(self._trace_bladder_kpa) > self._monitor.max_trace_points:
-                self._trace_bladder_kpa = self._trace_bladder_kpa[-self._monitor.max_trace_points :]
-                self._trace_impedance_yield_mm = self._trace_impedance_yield_mm[-self._monitor.max_trace_points :]
+            snap = self._monitor.sample_substep(event.model, event.data)
+            if snap.get("nan_free", False):
+                if self._trace_bladder_kpa is None:
+                    self._trace_bladder_kpa = deque(maxlen=self._monitor.max_trace_points)
+                if self._trace_impedance_yield_mm is None:
+                    self._trace_impedance_yield_mm = deque(maxlen=self._monitor.max_trace_points)
+                self._trace_bladder_kpa.append(float(self._last_bladder_kpa))
+                self._trace_impedance_yield_mm.append(float(self._last_yield_mm))
         self._step_counter += 1
         if self._handle is not None and (self._step_counter % max(1, self.telemetry_stride) == 0):
             self.handle.send_to_viewer(self._build_telemetry_snapshot(event.data))

@@ -166,6 +166,8 @@ def build_machine(
             )
 
     if nominal_graph is not None:
+        # Write parameters.json before artifact hashing so it is hashed & listed in report["artifacts"]
+        write_json(directory / "parameters.json", report["parameters"])
         # Pick up to 3 illustrative key motion phases for inspection renders
         phase_graphs: dict[str, Any] = {}
         if len(phases) >= 3:
@@ -227,7 +229,8 @@ def build_machine(
     )
 
     validate_build_report(report)
-    write_json(directory / "parameters.json", report["parameters"])
+    if not (directory / "parameters.json").is_file():
+        write_json(directory / "parameters.json", report["parameters"])
     write_json(directory / "report.json", report)
     write_json(base / "builds" / builder.machine_id / "latest.json", {"build_id": build_id})
     return report

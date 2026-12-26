@@ -26,8 +26,11 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
 from diaper_machines import STATUS_BOUNDARY  # noqa: E402
-from diaper_machines.home_fit import FORBIDDEN_CURRENCY_RE  # noqa: E402
-from diaper_machines.ledger import loads_strict_json, validate_no_host_paths  # noqa: E402
+from diaper_machines.ledger import (  # noqa: E402
+    loads_strict_json,
+    validate_no_currency,
+    validate_no_host_paths,
+)
 
 MACHINE_METADATA: dict[str, dict[str, str]] = {
     "m01": {
@@ -256,26 +259,31 @@ def _export_exploded_glb(
     params: Any,
     m_dir: Path,
     *,
+    root: Path,
     tolerance: float,
 ) -> Path | None:
-    """Export an interactive G1–G6 exploded 3D GLB for every Tier A bench-pack machine."""
+    """Export interactive G1–G6 exploded 3D GLB and ensure bench-pack PNGs exist even on clean checkouts."""
     from diaper_machines.core import exploded as exp_mod
-    from diaper_machines.core.params import MachinePose
+    from diaper_machines.core.exports import ORTHO_VIEWS, render_orthographic_view
+    from diaper_machines.core.params import AssemblyGraph, MachinePose
 
-    spec_map: dict[str, tuple[str, int]] = {
-        "m02": ("build_exploded_m02_graph", 2),
-        "m05": ("build_exploded_m05_graph", 2),
-        "m06": ("build_exploded_m06_graph", 3),
-        "m08": ("build_exploded_m08_graph", 0),
-        "m11": ("build_exploded_m11_graph", 0),
-        "m12": ("build_exploded_m12_graph", 0),
-        "m13": ("build_exploded_m13_graph", 0),
-        "m14": ("build_exploded_m14_graph", 0),
+    spec_map: dict[str, tuple[str, str, str, int]] = {
+        "m02": ("build_exploded_m02_graph", "classify_m02_part_group", "M02_SUBASSEMBLY_GROUPS", 2),
+        "m05": ("build_exploded_m05_graph", "classify_m05_part_group", "M05_SUBASSEMBLY_GROUPS", 2),
+        "m06": ("build_exploded_m06_graph", "classify_m06_part_group", "M06_SUBASSEMBLY_GROUPS", 3),
+        "m08": ("build_exploded_m08_graph", "classify_m08_part_group", "M08_SUBASSEMBLY_GROUPS", 0),
+        "m11": ("build_exploded_m11_graph", "classify_m11_part_group", "M11_SUBASSEMBLY_GROUPS", 0),
+        "m12": ("build_exploded_m12_graph", "classify_m12_part_group", "M12_SUBASSEMBLY_GROUPS", 0),
+        "m13": ("build_exploded_m13_graph", "classify_m13_part_group", "M13_SUBASSEMBLY_GROUPS", 0),
+        "m14": ("build_exploded_m14_graph", "classify_m14_part_group", "M14_SUBASSEMBLY_GROUPS", 0),
     }
     if mid not in spec_map:
         return None
-    fn_name, phase_idx = spec_map[mid]
+    fn_name, cls_name, groups_name, phase_idx = spec_map[mid]
     explode_fn = getattr(exp_mod, fn_name)
+    classifier = getattr(exp_mod, cls_name)
+    groups_spec = getattr(exp_mod, groups_name)
+
     phases = builder.motion_cycle(params)
     ph = phases[min(phase_idx, len(phases) - 1)]
     base_pose = MachinePose(phase=ph.name, t=0.0, dof_values=dict(ph.start_pose))
@@ -283,6 +291,63 @@ def _export_exploded_glb(
     exploded_graph = explode_fn(base_graph, scale=1.0)
     out_path = m_dir / "exploded.glb"
     _export_glb(exploded_graph, out_path, include_keepout=False, tolerance=tolerance)
+
+    # Ensure all 3 exploded views + 6 subassembly G1..G6 PNGs exist in web/assets/<mid>/
+    # even on clean checkouts (such as GitHub Pages CI) where builds/<mid>_bench_pack/ is absent.
+    drawings_src = root / "builds" / f"{mid}_bench_pack" / "drawings"
+    exploded_compound: Any | None = None
+    for vname in ("isometric", "front", "side"):
+        dst_png = m_dir / f"exploded_{vname}.png"
+        src_png = drawings_src / f"{mid}_exploded_{vname}.png"
+        if src_png.is_file():
+            shutil.copy2(src_png, dst_png)
+        else:
+            if exploded_compound is None:
+                exploded_compound = exploded_graph.to_compound()
+            svg_p = m_dir / f"exploded_{vname}.svg"
+            render_orthographic_view(
+                exploded_compound,
+                ORTHO_VIEWS[vname],
+                svg_p,
+                title=f"{mid.upper()} Exploded (G1-G6) - {vname}",
+                subtitle="SIMULATION ONLY - NOT FOR MANUFACTURING RELEASE",
+            )
+            if svg_p.is_file():
+                svg_p.unlink()
+
+    grouped: dict[str, list[Any]] | None = None
+    group_titles = {g["group_id"]: g["title"] for g in groups_spec}
+    for gid in ("G1", "G2", "G3", "G4", "G5", "G6"):
+        dst_png = m_dir / f"{gid}_isometric.png"
+        src_png = drawings_src / f"{mid}_{gid}_isometric.png"
+        if src_png.is_file():
+            shutil.copy2(src_png, dst_png)
+        else:
+            if grouped is None:
+                grouped = {g["group_id"]: [] for g in groups_spec}
+                for part in base_graph.parts:
+                    if part.category == "keepout-reference":
+                        continue
+                    grouped[classifier(part)].append(part)
+            plist = grouped.get(gid) or []
+            if plist:
+                sub_graph = AssemblyGraph(
+                    machine_id=mid,
+                    diaper_mode=base_graph.diaper_mode,
+                    parts=plist,
+                    pose=base_graph.pose,
+                )
+                svg_p = m_dir / f"{gid}_isometric.svg"
+                render_orthographic_view(
+                    sub_graph.to_compound(),
+                    ORTHO_VIEWS["isometric"],
+                    svg_p,
+                    title=f"{mid.upper()} {gid}: {group_titles.get(gid, gid)}",
+                    subtitle=f"{len(plist)} B-Rep solids | SIMULATION ONLY",
+                )
+                if svg_p.is_file():
+                    svg_p.unlink()
+
     return out_path
 
 
@@ -374,19 +439,6 @@ def _bom_rows(graph: Any, hw: dict[str, Any]) -> tuple[list[dict[str, Any]], dic
         "moving_estimated_mass_kg": round(moving_mass, 3),
     }
     return rows, summary
-
-
-def _assert_no_currency(obj: Any, source: str) -> None:
-    if isinstance(obj, str):
-        m = FORBIDDEN_CURRENCY_RE.search(obj)
-        if m:
-            raise ValueError(f"{source}: forbidden currency/pricing string {m.group(0)!r}")
-    elif isinstance(obj, dict):
-        for k, v in obj.items():
-            _assert_no_currency(v, f"{source}.{k}")
-    elif isinstance(obj, list):
-        for i, item in enumerate(obj):
-            _assert_no_currency(item, f"{source}[{i}]")
 
 
 def _extract_safety_screenings(loads: dict[str, Any]) -> list[dict[str, Any]]:
@@ -505,7 +557,7 @@ def _load_bench_pack_summary(root: Path, mid: str, out_dir: Path) -> dict[str, A
 
 
 def _load_safety_wiring_and_test_rig_summary(root: Path, out_dir: Path) -> dict[str, Any] | None:
-    """Load M11/M12/M14 hardware safety wiring netlists, SVG paths, and BTP-01..08 rig summary (stdlib only)."""
+    """Load all 8 bench-pack hardware safety wiring netlists, SVG paths, and BTP-01..08 rig summary (stdlib only)."""
     rig_path = root / "machines" / "btp-test-rig-summary.json"
     if not rig_path.is_file():
         return None
@@ -570,7 +622,7 @@ def _load_safety_wiring_and_test_rig_summary(root: Path, out_dir: Path) -> dict[
 
 
 def enrich_gallery_manifest(root: Path, out_dir: Path, manifest: dict[str, Any]) -> dict[str, Any]:
-    """Attach Home-Fit tiers, MuJoCo stability, all 7 Tier A bench packs, exploded GLB paths, and REF-H1/REF-H2 references."""
+    """Attach Home-Fit tiers, MuJoCo stability, all 8 bench packs (7 Tier A + M13 Tier B), safety schematics, closed-loop sim, and REF-H1/REF-H2 references."""
     hf_path = root / "machines" / "home-fit-summary.json"
     bm_path = root / "machines" / "benchmark-summary.json"
     hf = loads_strict_json(hf_path.read_text(encoding="utf-8"), source="machines/home-fit-summary.json")
@@ -674,7 +726,7 @@ def enrich_gallery_manifest(root: Path, out_dir: Path, manifest: dict[str, Any])
         )
 
     validate_no_host_paths(manifest, source="web/gallery-manifest.json")
-    _assert_no_currency(manifest, "web/gallery-manifest.json")
+    validate_no_currency(manifest, source="web/gallery-manifest.json")
     return manifest
 
 
@@ -801,7 +853,7 @@ def build_gallery(
         keepout_glb = m_dir / "keepout.glb"
         _export_glb(keepout_graph, keepout_glb, include_keepout=True, tolerance=tolerance)
 
-        exploded_glb = _export_exploded_glb(mid, builder, params, m_dir, tolerance=tolerance)
+        exploded_glb = _export_exploded_glb(mid, builder, params, m_dir, root=root, tolerance=tolerance)
 
         bom_rows, bom_summary = _bom_rows(nom_graph, hw)
         meta = MACHINE_METADATA.get(
@@ -895,7 +947,7 @@ def build_gallery(
     }
     manifest = enrich_gallery_manifest(root, out_dir, manifest)
     manifest_path.write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-    print(f"[gallery] Wrote {manifest_path} ({len(final_entries)} machines, {len(manifest['bench_pack_machine_ids'])} Tier A bench packs)", flush=True)
+    print(f"[gallery] Wrote {manifest_path} ({len(final_entries)} machines, {len(manifest['bench_pack_machine_ids'])} bench packs)", flush=True)
     return manifest
 
 
@@ -909,7 +961,7 @@ def main() -> int:
     parser.add_argument(
         "--sync-metadata-only",
         action="store_true",
-        help="Refresh Home-Fit, Tier A bench packs, safety wiring/rig summary, and humanoid references in existing web/gallery-manifest.json without re-tessellating GLBs (stdlib only).",
+        help="Refresh Home-Fit, all 8 bench packs, safety wiring/rig summary, closed-loop sim, and humanoid references in existing web/gallery-manifest.json without re-tessellating GLBs (stdlib only).",
     )
     parser.add_argument(
         "--test-rig-only",
@@ -943,7 +995,7 @@ def main() -> int:
         manifest_path.write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n", encoding="utf-8")
         print(
             f"[gallery] Synced metadata in {manifest_path} "
-            f"({manifest['machine_count']} machines, {len(manifest['bench_pack_machine_ids'])} Tier A bench packs)",
+            f"({manifest['machine_count']} machines, {len(manifest['bench_pack_machine_ids'])} bench packs)",
             flush=True,
         )
         return 0

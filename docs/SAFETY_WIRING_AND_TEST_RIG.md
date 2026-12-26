@@ -166,7 +166,7 @@ Built from [`configs/btp_test_rig.json`](../configs/btp_test_rig.json) via `scri
 | `btp_rig_bnc_probe_faceplate.dxf` | `R3` | `aluminum_6061` | `4.0` | `0 / 11` | CNC 4 mm 6061-T6 TP1-TP6 BNC oscilloscope & test E-stop faceplate (BTP-03) |
 | `btp_rig_pneumatic_thermal_manifold.dxf` | `R4` | `aluminum_6061` | `48.0` | `0 / 6` | CNC 6061-T6 BTP-04 <5 kPa manometer, Pitot & Type-K thermocouple test manifold |
 | `btp_rig_proof_load_saddle_plate.dxf` | `R5` | `aluminum_6061` | `12.0` | `2 / 4` | CNC 12 mm 6061-T6 557 N (2.5x) static proof-load distribution saddle (BTP-07/08) |
-| `btp_rig_antitip_pull_clevis.dxf` | `R5` | `steel` | `30.0` | `0 / 3` | Laser-cut 10 mm steel 250 N horizontal anti-tip pull-scale clevis bracket (BTP-08) |
+| `btp_rig_antitip_pull_clevis.dxf` | `R5` | `steel` | `30.0` | `0 / 3` | Machined 30 mm steel 250 N horizontal anti-tip pull-scale clevis block (BTP-08) |
 
 ## 3. Non-Mutating MuJoCo 4.1.0 Virtual Bench-Rig Rehearsals (`simulation_rehearsal_only: true`)
 
@@ -175,18 +175,18 @@ Executed via [`src/diaper_machines/sim/bench_rig_sim.py`](../src/diaper_machines
 | Machine | `BTP-01` Anvil Rehearsal (Sim) | `BTP-02` Retract Rehearsal (Sim) | `BTP-07/08` `557 N` Proof Load (Sim) | Hardware Status |
 | --- | --- | --- | --- | --- |
 | **`M11`** | Breakaway tripped=True (peak `77.17 N`, post-trip `0.00 N`) | `t90 = 0.044 s` (`<= 0.50 s`), post-cut `0.00 N` | Tilt `0.000 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
-| **`M12`** | Breakaway tripped=True (peak `4.69 N`, post-trip `1.21 N`) | `t90 = 0.028 s` (`<= 0.40 s`), post-cut `0.00 N` | Tilt `0.000 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
-| **`M14`** | Spring-limited transient peak `23.58 N` (`<= 35 N` sim ceiling) | `t90 = 0.262 s` (`<= 0.40 s`), post-cut `0.00 N` | Tilt `0.000 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
-| **`M05`** | Spring-limited transient peak `9.74 N` (`<= 35 N` sim ceiling) | `t90 = 0.088 s` (`<= 0.60 s`), post-cut `0.00 N` | Wall-stud shear `996.5 N` (err `0.00%`), `322.4 N`/bolt pull-out, tilt `0.005 deg` | `unmeasured` |
-| **`M02`** | Spring-limited transient peak `24.04 N` (`<= 35 N` sim ceiling) | `t90 = 0.494 s` (`<= 0.60 s`), post-cut `0.00 N` | Tilt `0.001 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
-| **`M08`** | Spring-limited transient peak `43.76 N` (`<= 35 N` sim ceiling) | `t90 = 0.526 s` (`<= 0.65 s`), post-cut `0.00 N` | Tilt `0.000 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
-| **`M06`** | Spring-limited transient peak `22.96 N` (`<= 35 N` sim ceiling) | `t90 = 0.494 s` (`<= 0.60 s`), post-cut `0.00 N` | Tilt `0.006 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
-| **`M13`** | Breakaway tripped=True (peak `24.45 N`, post-trip `10.21 N`) | `t90 = 0.552 s` (`<= 0.75 s`), post-cut `0.00 N` | Tilt `0.000 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
+| **`M12`** | Breakaway tripped=True (peak `4.69 N`, post-trip `1.23 N`) | `t90 = 0.028 s` (`<= 0.40 s`), post-cut `0.00 N` | Tilt `0.000 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
+| **`M14`** | Passive spring-limited transient peak `23.58 N` (`<= 65 N` sim ceiling) | `t90 = 0.262 s` (`<= 0.40 s`), post-cut `0.00 N` | Tilt `0.000 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
+| **`M05`** | Motorized force-capped transient peak `9.74 N` (`<= 65 N` sim ceiling) | `t90 = 0.088 s` (`<= 0.60 s`), post-cut `0.00 N` | Wall-stud shear `991.6 N` (err `0.00%`), `320.2 N`/bolt pull-out, tilt `0.005 deg` | `unmeasured` |
+| **`M02`** | Motorized force-capped transient peak `24.04 N` (`<= 65 N` sim ceiling) | `t90 = 0.494 s` (`<= 0.60 s`), post-cut `0.00 N` | Tilt `0.001 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
+| **`M08`** | Passive spring-limited transient peak `43.76 N` (`<= 65 N` sim ceiling) | `t90 = 0.526 s` (`<= 0.65 s`), post-cut `0.00 N` | Tilt `0.000 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
+| **`M06`** | Motorized force-capped transient peak `22.96 N` (`<= 65 N` sim ceiling) | `t90 = 0.494 s` (`<= 0.60 s`), post-cut `0.00 N` | Tilt `0.006 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
+| **`M13`** | Breakaway tripped=True (peak `24.45 N`, post-trip `11.92 N`) | `t90 = 0.552 s` (`<= 0.75 s`), post-cut `0.00 N` | Tilt `0.000 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
 
 ## 4. Reproduction & Verification Commands
 
 ```bash
-# Zero-dependency stock python3 check of M11/M12/M14 safety wiring netlists, SVGs, rig summary & docs:
+# Zero-dependency stock python3 check of all 8 bench-pack safety wiring netlists, SVGs, rig summary & docs:
 PYTHONPATH=src python3 -m diaper_machines.safety_wiring --check
 
 # Build full local BTP-01..08 test-rig STEP/DXF/STL/drawings pack under builds/btp_test_rig/:

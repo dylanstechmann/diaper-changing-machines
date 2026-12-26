@@ -21,13 +21,11 @@ geom = [
   "trimesh>=4.0,<6",
   "manifold3d>=3.0,<5",
   "scipy>=1.14,<2",
-  "sympy>=1.12,<2",
-  "casadi>=3.7,<4",
-  "nlopt>=2.9,<3",
   "numpy>=2.0,<3",
 ]
 sim = [
-  "mujoco>=3.2,<5",
+  "mujoco>=4.1,<5",
+  "pillow>=10,<13",
 ]
 dev = [
   "pytest>=8.0",

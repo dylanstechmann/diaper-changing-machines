@@ -24,6 +24,7 @@ on:
       - 'web/index.html'
       - 'web/gallery-manifest.json'
       - 'web/schematics/**'
+      - 'web/vendor/**'
       - '.github/workflows/machines-cad-sim.yml'
       - '.github/workflows/pages-web-explorer.yml'
   push:
@@ -50,6 +51,7 @@ on:
       - 'web/index.html'
       - 'web/gallery-manifest.json'
       - 'web/schematics/**'
+      - 'web/vendor/**'
       - '.github/workflows/machines-cad-sim.yml'
       - '.github/workflows/pages-web-explorer.yml'
   workflow_dispatch:

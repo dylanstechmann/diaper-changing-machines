@@ -17,6 +17,7 @@ Status boundary: strictly simulation-only (``simulation_only: true``,
 
 from __future__ import annotations
 
+from collections import deque
 from dataclasses import dataclass
 import math
 from typing import Any
@@ -339,8 +340,9 @@ class SafetyMonitorRig:
             elif jtype == int(mujoco.mjtJoint.mjJNT_SLIDE):
                 self._machine_slide_dofs.append(d_adr)
 
-        # Resolve magnetic breakaway equality constraints and compute unloaded static translational tare
-        # so gravity-holding static reaction does not falsely trip the collar at rest or mix N with N*m!
+        # Resolve magnetic breakaway equality constraints, precompute kinematic subtrees
+        # below body2, and compute unloaded static translational tare so gravity-holding
+        # static reaction does not falsely trip the collar at rest or mix N with N*m!
         self._breakaway_entries: list[dict[str, Any]] = []
         if asset.breakaway_welds:
             tare_data = mujoco.MjData(model)
@@ -349,6 +351,15 @@ class SafetyMonitorRig:
                 eq_id = int(mujoco.mj_name2id(model, int(mujoco.mjtObj.mjOBJ_EQUALITY), bw["name"]))
                 b2_id = int(mujoco.mj_name2id(model, int(mujoco.mjtObj.mjOBJ_BODY), bw["body2"]))
                 if eq_id >= 0:
+                    subtree: set[int] = {b2_id} if b2_id >= 0 else set()
+                    if b2_id >= 0:
+                        for cand_bid in range(1, int(model.nbody)):
+                            cur = cand_bid
+                            while cur > 0:
+                                if cur == b2_id:
+                                    subtree.add(cand_bid)
+                                    break
+                                cur = int(model.body_parentid[cur])
                     eq_rows = [
                         float(tare_data.efc_force[idx])
                         for idx in range(int(tare_data.nefc))
@@ -361,6 +372,7 @@ class SafetyMonitorRig:
                             "name": bw["name"],
                             "eq_id": eq_id,
                             "body2_id": b2_id,
+                            "subtree_bids": frozenset(subtree),
                             "threshold_n": float(bw["threshold_n"]),
                             "tare_vec": tare_vec,
                         }
@@ -399,11 +411,11 @@ class SafetyMonitorRig:
         self.min_pelvis_z_m: float = math.inf
         self.max_pelvis_z_m: float = -math.inf
         self.last_step: dict[str, Any] = {}
-        self.trace_time: list[float] = []
-        self.trace_effector_force_n: list[float] = []
-        self.trace_obstacle_force_n: list[float] = []
-        self.trace_head_clearance_mm: list[float] = []
-        self.trace_torso_clearance_mm: list[float] = []
+        self.trace_time: deque[float] = deque(maxlen=self.max_trace_points)
+        self.trace_effector_force_n: deque[float] = deque(maxlen=self.max_trace_points)
+        self.trace_obstacle_force_n: deque[float] = deque(maxlen=self.max_trace_points)
+        self.trace_head_clearance_mm: deque[float] = deque(maxlen=self.max_trace_points)
+        self.trace_torso_clearance_mm: deque[float] = deque(maxlen=self.max_trace_points)
 
     def begin_active_cycle(self) -> None:
         """Archive passive placement-settle contact transient and start active-cycle peak tracking."""
@@ -524,7 +536,8 @@ class SafetyMonitorRig:
         )
         self.peak_obstacle_contact_normal_n = max(self.peak_obstacle_contact_normal_n, obs_norm_now)
         self.peak_obstacle_contact_shear_n = max(self.peak_obstacle_contact_shear_n, obs_shear_now)
-        if self.breakaway_trip_substep is not None and (self.substep_count - self.breakaway_trip_substep) >= 12:
+        # Physical 15 ms post-trip separation window (timestep-independent across 1 ms and 2 ms runs)
+        if self.breakaway_trip_time_s is not None and (float(data.time) - self.breakaway_trip_time_s) >= 0.015:
             self.post_trip_peak_obstacle_normal_n = max(self.post_trip_peak_obstacle_normal_n, obs_norm_now)
         if obs_norm_now > 0.25:
             self.obstacle_contact_steps += 1
@@ -563,8 +576,8 @@ class SafetyMonitorRig:
                 dyn_eq_force = float(np.linalg.norm(np.array(eq_rows[:3], dtype=np.float64) - bw["tare_vec"]))
             else:
                 dyn_eq_force = 0.0
-            # Combine tared dynamic translational weld load and direct external contact load on breakaway head
-            ext_load = body_contact_load.get(bw["body2_id"], 0.0)
+            # Combine tared dynamic translational weld load and external contact load across breakaway subtree
+            ext_load = sum(body_contact_load.get(bid, 0.0) for bid in bw["subtree_bids"])
             eff_load = max(dyn_eq_force, ext_load) if ext_load > 0.0 else dyn_eq_force
             if ext_load > 0.5:
                 self.peak_breakaway_load_n = max(self.peak_breakaway_load_n, eff_load)
@@ -597,12 +610,6 @@ class SafetyMonitorRig:
             self.trace_obstacle_force_n.append(float(obs_norm_now))
             self.trace_head_clearance_mm.append(float(head_clr_mm) if math.isfinite(head_clr_mm) else 500.0)
             self.trace_torso_clearance_mm.append(float(torso_clr_mm) if math.isfinite(torso_clr_mm) else 500.0)
-            if len(self.trace_time) > self.max_trace_points:
-                self.trace_time = self.trace_time[-self.max_trace_points :]
-                self.trace_effector_force_n = self.trace_effector_force_n[-self.max_trace_points :]
-                self.trace_obstacle_force_n = self.trace_obstacle_force_n[-self.max_trace_points :]
-                self.trace_head_clearance_mm = self.trace_head_clearance_mm[-self.max_trace_points :]
-                self.trace_torso_clearance_mm = self.trace_torso_clearance_mm[-self.max_trace_points :]
 
         snap = {
             "sim_time_s": round(float(data.time), 4),

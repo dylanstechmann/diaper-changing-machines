@@ -1,9 +1,10 @@
 """Exploded subassembly CAD drawings and fail-closed bench-prototype fabrication pack exporter.
 
-Supports all seven Tier A home bench-prototype packages (``M11`` Under-Bed Shuttle,
-``M12`` Soft-Pneumatic + 5-Bar Parallel, ``M14`` Zero-Electronics Cradle, ``M05``
-WallMount FoldAway, ``M02`` Portable ChangePod, ``M08`` Zero-Electronics Mechanical
-Table, and ``M06`` Portable Carry-On TravelSuitcase):
+Supports all 8 bench-prototype packages (7 Tier A home champions: ``M11`` Under-Bed
+Shuttle, ``M12`` Soft-Pneumatic + 5-Bar Parallel, ``M14`` Zero-Electronics Cradle,
+``M05`` WallMount FoldAway, ``M02`` Portable ChangePod, ``M08`` Zero-Electronics
+Mechanical Table, ``M06`` Portable Carry-On TravelSuitcase; plus Tier B ``M13``
+Counterbalanced 2-DOF Orbital C-Arm):
 - Partitions each machine's ``AssemblyGraph`` cleanly into 6 canonical functional
   subassemblies (``G1``..``G6``) with 100% part coverage and zero duplicates.
 - Renders exploded isometric/front/side and per-subassembly orthographic SVG+PNG drawings.
@@ -513,7 +514,9 @@ def _export_bench_fabrication_pack(
             )
 
         sub_mass_kg = sum(
-            (float(pt.shape.Volume()) * 1e-9) * material_density_kg_m3(pt.material, hw_ref)
+            float(pt.mass_override_kg)
+            if pt.mass_override_kg is not None
+            else (float(pt.shape.Volume()) * 1e-9) * material_density_kg_m3(pt.material, hw_ref)
             for pt in plist
         )
         subassembly_summaries.append(
@@ -558,8 +561,8 @@ def _export_bench_fabrication_pack(
         bb = aabb_of_shape(part.shape)
         dims = [round(bb[3] - bb[0], 2), round(bb[4] - bb[1], 2), round(bb[5] - bb[2], 2)]
         slicer_info = run_prusaslicer_info(stl_p) if run_slicer_audit else {"status": "skipped"}
-        if run_slicer_audit and slicer_info.get("status") == "fail":
-            slicer_failures.append(part.name)
+        if run_slicer_audit and slicer_info.get("status") != "pass":
+            slicer_failures.append(f"{part.name}:{slicer_info.get('status', 'unknown')}")
         stl_records.append(
             {
                 "part": part.name,
@@ -572,7 +575,10 @@ def _export_bench_fabrication_pack(
         )
 
     if slicer_failures:
-        raise RuntimeError(f"Fail-closed PrusaSlicer audit failed on printable STLs: {slicer_failures}")
+        for fab_dir in (step_dir, dxf_dir, stl_dir):
+            if fab_dir.exists():
+                shutil.rmtree(fab_dir, ignore_errors=True)
+        raise RuntimeError(f"Fail-closed PrusaSlicer audit failed on printable STLs (fabrication exports purged): {slicer_failures}")
 
     # 6. Write CSV cut-list & fastener-schedule tables
     cut_csv = bom_dir / f"{machine_id}_cut_list.csv"
@@ -584,7 +590,11 @@ def _export_bench_fabrication_pack(
                 continue
             gid = classifier(part)
             bb = aabb_of_shape(part.shape)
-            mass_kg = (float(part.shape.Volume()) * 1e-9) * material_density_kg_m3(part.material, hw_ref)
+            mass_kg = (
+                float(part.mass_override_kg)
+                if part.mass_override_kg is not None
+                else (float(part.shape.Volume()) * 1e-9) * material_density_kg_m3(part.material, hw_ref)
+            )
             w_csv.writerow([
                 gid,
                 part.name,

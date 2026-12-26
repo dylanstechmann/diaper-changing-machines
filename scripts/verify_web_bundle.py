@@ -31,9 +31,9 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-from diaper_machines.home_fit import FORBIDDEN_CURRENCY_RE  # noqa: E402
 from diaper_machines.ledger import (  # noqa: E402
     loads_strict_json,
+    validate_no_currency,
     validate_no_host_paths,
 )
 from diaper_machines.schemas import validate_status_boundary  # noqa: E402
@@ -46,19 +46,6 @@ LOCAL_ASSET_ATTR_RE = re.compile(
 )
 USES_ACTION_RE = re.compile(r"""^\s*(?:-\s*)?uses:\s*([^\s#]+)""", re.MULTILINE)
 SHA_PIN_RE = re.compile(r"""^[^@]+@[0-9a-f]{40}$""")
-
-
-def _assert_no_currency(obj: Any, source: str) -> None:
-    if isinstance(obj, str):
-        m = FORBIDDEN_CURRENCY_RE.search(obj)
-        if m:
-            raise ValueError(f"{source}: forbidden currency/pricing string {m.group(0)!r}")
-    elif isinstance(obj, dict):
-        for k, v in obj.items():
-            _assert_no_currency(v, f"{source}.{k}")
-    elif isinstance(obj, list):
-        for i, item in enumerate(obj):
-            _assert_no_currency(item, f"{source}[{i}]")
 
 
 def _collect_manifest_asset_paths(manifest: dict[str, Any]) -> list[str]:
@@ -156,17 +143,18 @@ def verify_web_bundle(
     if ext_hits:
         raise ValueError(f"web/index.html contains forbidden external src/href URLs: {ext_hits[:3]}")
     validate_no_host_paths(html, source="web/index.html")
-    _assert_no_currency(html, "web/index.html")
+    validate_no_currency(html, source="web/index.html")
 
+    wdir_resolved = wdir.resolve()
     for ref in LOCAL_ASSET_ATTR_RE.findall(html):
         if not ref or ref.startswith(("#", "data:", "mailto:", "javascript:")) or "${" in ref:
             continue
         clean_ref = ref.split("?", 1)[0].split("#", 1)[0]
         if not clean_ref:
             continue
-        target = (wdir / clean_ref).resolve()
-        if not str(target).startswith(str(wdir.resolve())) or not target.is_file():
-            raise FileNotFoundError(f"web/index.html references missing local file: {ref!r}")
+        target = (wdir_resolved / clean_ref).resolve()
+        if not target.is_relative_to(wdir_resolved) or not target.is_file():
+            raise FileNotFoundError(f"web/index.html references missing or out-of-root local file: {ref!r}")
 
     # 2. Verify all 8/8 tracked vector safety schematics exist and are non-empty XML SVGs
     for mid in EXPECTED_SCHEMATIC_IDS:
@@ -178,7 +166,7 @@ def verify_web_bundle(
     manifest = loads_strict_json(manifest_path.read_text(encoding="utf-8"), source="web/gallery-manifest.json")
     validate_status_boundary(manifest.get("status_boundary", {}))
     validate_no_host_paths(manifest, source="web/gallery-manifest.json")
-    _assert_no_currency(manifest, "web/gallery-manifest.json")
+    validate_no_currency(manifest, source="web/gallery-manifest.json")
 
     if int(manifest.get("machine_count", 0)) != 14 or len(manifest.get("machines", [])) != 14:
         raise ValueError(f"Expected 14 machines in gallery-manifest.json, got {manifest.get('machine_count')}")
@@ -191,6 +179,10 @@ def verify_web_bundle(
         raise ValueError("gallery-manifest.json missing 8/8 safety schematics")
     if "closed_loop_sim" not in manifest or manifest["closed_loop_sim"].get("overall_status") != "pass":
         raise ValueError("gallery-manifest.json missing passing closed_loop_sim summary")
+    sr = manifest.get("sim_rollouts") or {}
+    rollouts = sr.get("rollouts") or []
+    if len(rollouts) != 12:
+        raise ValueError(f"gallery-manifest.json expected 12 OSMesa sim_rollouts entries, got {len(rollouts)}")
 
     # 4. Collect and optionally strictly verify every generated asset path
     all_assets = _collect_manifest_asset_paths(manifest)
@@ -198,8 +190,11 @@ def verify_web_bundle(
     for rel in all_assets:
         if rel.startswith("/") or ".." in Path(rel).parts:
             raise ValueError(f"Unsafe relative asset path in gallery-manifest.json: {rel!r}")
-        p = wdir / rel
-        if not p.is_file() or p.stat().st_size == 0:
+        p = wdir_resolved / rel
+        resolved_p = p.resolve()
+        if not resolved_p.is_relative_to(wdir_resolved):
+            raise ValueError(f"Asset path escapes web root via symlink or traversal: {rel!r}")
+        if not resolved_p.is_file() or resolved_p.stat().st_size == 0:
             missing_assets.append(rel)
 
     if strict_assets and missing_assets:

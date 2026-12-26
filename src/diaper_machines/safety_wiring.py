@@ -1,13 +1,18 @@
 """Zero-dependency Hardware Safety Wiring Netlists, Single-Fault FMEA & Vector SVG Schematics.
 
-Covers the three flagship clean-sheet Tier A architectures:
+Covers all 8 bench-pack machines (7 Tier A residential champions + M13 Tier B doorway-passing C-arm):
 - ``M11`` Under-Bed 3-Cassette Lift-Shuttle (120 V AC GFCI -> 24 V DC Dual-Channel STO + Passive Thermal Cutoff)
 - ``M12`` Soft-Pneumatic <5 kPa + Base-Driven 5-Bar (12 V / 4S2P LiFePO4 Dual-Channel STO + 4.5 kPa Mechanical Relief)
 - ``M14`` Zero-Electronics Mechanical Assist Cradle (0 W Purely Mechanical Energy-Flow & Physical Cam Interlocks)
+- ``M05`` Wall-Mount Foldaway Changer (120 V AC GFCI -> 24 V DC Dual-Channel STO + Fold-Stow Limit Switch)
+- ``M02`` Portable Clamshell ChangePod (12 V LiFePO4 / Adapter Dual-Channel STO + Clamshell Lid Interlock)
+- ``M08`` Zero-Electronics Semi-Auto Mechanical Table (0 W Mechanical Linkage & Pedal Ratchet Interlocks)
+- ``M06`` TravelSuitcase IATA Carry-On Automated Changer (12 V Battery Dual-Channel STO + Leg/Outrigger Interlock)
+- ``M13`` Doorway-Passing 2-DOF Counterbalanced C-Arm (120 V AC GFCI -> 24 V DC Dual-Channel STO + Magnetic Breakaway)
 
 Also validates ``machines/btp-test-rig-summary.json`` and renders:
-- ``machines/{m11,m12,m14}/safety-wiring.json``
-- ``web/schematics/{m11,m12,m14}_safety_schematic.svg`` (tracked crisp vector schematics)
+- ``machines/{m02,m05,m06,m08,m11,m12,m13,m14}/safety-wiring.json``
+- ``web/schematics/{m02,m05,m06,m08,m11,m12,m13,m14}_safety_schematic.svg`` (tracked crisp vector schematics)
 - ``docs/SAFETY_WIRING_AND_TEST_RIG.md``
 
 Zero third-party imports; runs cleanly under stock ``python3``.
@@ -26,12 +31,12 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
-from diaper_machines.home_fit import FORBIDDEN_CURRENCY_RE
 from diaper_machines.ledger import (
     REQUIRED_PROTECTIVE_FUNCTIONS,
     load_machine_profile,
     load_subsystem_evidence,
     loads_strict_json,
+    validate_no_currency as _check_no_currency,
     validate_no_host_paths,
     write_json_clean,
 )
@@ -56,19 +61,6 @@ VALID_SAFETY_ROLES: tuple[str, ...] = (
 
 def _repo_root() -> Path:
     return Path(__file__).resolve().parents[2]
-
-
-def _check_no_currency(obj: Any, source: str) -> None:
-    if isinstance(obj, str):
-        m = FORBIDDEN_CURRENCY_RE.search(obj)
-        if m:
-            raise SchemaValidationError(f"{source}: forbidden currency/pricing string {m.group(0)!r}")
-    elif isinstance(obj, dict):
-        for k, v in obj.items():
-            _check_no_currency(v, f"{source}.{k}")
-    elif isinstance(obj, list):
-        for i, item in enumerate(obj):
-            _check_no_currency(item, f"{source}[{i}]")
 
 
 def _load_bench_pack(root: Path, mid: str) -> dict[str, Any]:
@@ -1486,11 +1478,21 @@ def render_safety_wiring_and_test_rig_markdown(
         r1 = mrec["rehearsals"]["btp_01_pinch_breakaway"]
         r2 = mrec["rehearsals"]["btp_02_power_loss_retract"]
         r3 = mrec["rehearsals"]["btp_07_08_proof_load_557n"]
-        btp1_txt = (
-            f"Breakaway tripped={r1['sim_breakaway_tripped']} (peak `{r1['sim_peak_anvil_contact_n']:.2f} N`, post-trip `{r1['sim_post_trip_residual_n']:.2f} N`)"
-            if r1["has_magnetic_breakaway"]
-            else f"Spring-limited transient peak `{r1['sim_peak_anvil_contact_n']:.2f} N` (`<= 35 N` sim ceiling)"
-        )
+        if r1["has_magnetic_breakaway"]:
+            btp1_txt = (
+                f"Breakaway tripped={r1['sim_breakaway_tripped']} "
+                f"(peak `{r1['sim_peak_anvil_contact_n']:.2f} N`, post-trip `{r1['sim_post_trip_residual_n']:.2f} N`)"
+            )
+        elif mid in ("m08", "m14"):
+            btp1_txt = (
+                f"Passive spring-limited transient peak `{r1['sim_peak_anvil_contact_n']:.2f} N` "
+                f"(`<= 65 N` sim ceiling)"
+            )
+        else:
+            btp1_txt = (
+                f"Motorized force-capped transient peak `{r1['sim_peak_anvil_contact_n']:.2f} N` "
+                f"(`<= 65 N` sim ceiling)"
+            )
         btp2_txt = f"`t90 = {r2['sim_90pct_retract_time_s']:.3f} s` (`<= {r2['target_max_retract_time_s']:.2f} s`), post-cut `{r2['sim_post_cut_peak_contact_n']:.2f} N`"
         if r3.get("wall_mount_proof_mode") == "french_cleat_wall_stud_weld":
             btp3_txt = (
@@ -1507,7 +1509,7 @@ def render_safety_wiring_and_test_rig_markdown(
             "## 4. Reproduction & Verification Commands",
             "",
             "```bash",
-            "# Zero-dependency stock python3 check of M11/M12/M14 safety wiring netlists, SVGs, rig summary & docs:",
+            "# Zero-dependency stock python3 check of all 8 bench-pack safety wiring netlists, SVGs, rig summary & docs:",
             "PYTHONPATH=src python3 -m diaper_machines.safety_wiring --check",
             "",
             "# Build full local BTP-01..08 test-rig STEP/DXF/STL/drawings pack under builds/btp_test_rig/:",
@@ -1614,7 +1616,7 @@ def check_safety_wiring_artifacts(root: Path | None = None) -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python3 -m diaper_machines.safety_wiring",
-        description="Stdlib-only generator and verifier for M11/M12/M14 hardware safety schematics & BTP test-rig summary.",
+        description="Stdlib-only generator and verifier for all 8 bench-pack hardware safety schematics & BTP test-rig summary.",
     )
     parser.add_argument("--root", type=Path, default=None, help="Repository root directory")
     grp = parser.add_mutually_exclusive_group(required=True)

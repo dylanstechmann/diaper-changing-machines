@@ -555,7 +555,8 @@ def run_single_gauntlet_scenario(
         model.actuator_biasprm[:, :] = 0.0
 
     dt = float(model.opt.timestep)
-    t_settle = 0.0 if scenario in ("motors_off", "powered_hold") else 0.24
+    # Archive initial t=0 placement drop transients consistently across all scenarios
+    t_settle = 0.16 if scenario in ("motors_off", "powered_hold") else 0.24
     if scenario == "motors_off":
         active_duration_s = 0.8
     elif scenario == "powered_hold":
@@ -698,26 +699,30 @@ def run_single_gauntlet_scenario(
         "joint_spans": {k: round(hi - lo, 5) for k, (lo, hi) in tracked_jnts.items() if (hi - lo) > 1e-4},
     }
 
+    if summary["peak_moving_to_phantom_normal_n"] > rig_cfg.max_moving_to_phantom_normal_n:
+        failures.append(f"excessive_effector_phantom_force:{summary['peak_moving_to_phantom_normal_n']:.2f}N")
+    if summary["peak_moving_to_phantom_shear_n"] > rig_cfg.max_moving_to_phantom_shear_n:
+        failures.append(f"excessive_effector_phantom_shear:{summary['peak_moving_to_phantom_shear_n']:.2f}N")
+    if summary["peak_bolster_to_phantom_normal_n"] > 95.0:
+        failures.append(f"excessive_bolster_or_bladder_force:{summary['peak_bolster_to_phantom_normal_n']:.2f}N")
+
     if scenario in ("nominal_cycle", "perturbed_cycle"):
         if max_joint_travel < 0.015:
             failures.append(f"cycle_did_not_actuate:max_travel={max_joint_travel:.4f}")
-        if summary["peak_moving_to_phantom_normal_n"] > rig_cfg.max_moving_to_phantom_normal_n:
-            failures.append(f"excessive_effector_phantom_force:{summary['peak_moving_to_phantom_normal_n']:.2f}N")
-        if summary["peak_moving_to_phantom_shear_n"] > rig_cfg.max_moving_to_phantom_shear_n:
-            failures.append(f"excessive_effector_phantom_shear:{summary['peak_moving_to_phantom_shear_n']:.2f}N")
-        if summary["peak_bolster_to_phantom_normal_n"] > 95.0:
-            failures.append(f"excessive_bolster_or_bladder_force:{summary['peak_bolster_to_phantom_normal_n']:.2f}N")
 
     if is_power_loss:
         retract_checks: list[dict[str, Any]] = []
         for jname, expected_sign in asset.power_loss_retract_joints:
-            qadr = _jnt_qpos_adr(model, jname)
+            jid = int(mujoco.mj_name2id(model, int(mujoco.mjtObj.mjOBJ_JOINT), jname))
+            qadr = int(model.jnt_qposadr[jid]) if jid >= 0 else -1
             if qadr < 0 or jname not in q_at_cut:
                 continue
             q0 = q_at_cut[jname]
             q1 = float(data.qpos[qadr])
             delta = q1 - q0
-            moved_safe = (delta * expected_sign) > 0.004
+            jtype = int(model.jnt_type[jid])
+            min_travel = 0.025 if jtype == int(mujoco.mjtJoint.mjJNT_HINGE) else 0.005
+            moved_safe = (delta * expected_sign) > min_travel
             retract_checks.append(
                 {
                     "joint": jname,
