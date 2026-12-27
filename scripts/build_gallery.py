@@ -253,6 +253,11 @@ def _export_glb(graph: Any, out_path: Path, *, include_keepout: bool, tolerance:
     )
 
 
+def _pose_dof_key(dof_values: dict[str, Any]) -> tuple[tuple[str, float], ...]:
+    """Canonical rounded DOF-value signature for safe phase AssemblyGraph caching."""
+    return tuple(sorted((str(k), round(float(v), 4)) for k, v in (dof_values or {}).items()))
+
+
 def _export_exploded_glb(
     mid: str,
     builder: Any,
@@ -261,33 +266,30 @@ def _export_exploded_glb(
     *,
     root: Path,
     tolerance: float,
+    cached_graphs: dict[tuple[tuple[str, float], ...], Any] | None = None,
 ) -> Path | None:
     """Export interactive G1–G6 exploded 3D GLB and ensure bench-pack PNGs exist even on clean checkouts."""
-    from diaper_machines.core import exploded as exp_mod
+    from diaper_machines.core.exploded import EXPLODED_PACK_SPECS
     from diaper_machines.core.exports import ORTHO_VIEWS, render_orthographic_view
     from diaper_machines.core.params import AssemblyGraph, MachinePose
 
-    spec_map: dict[str, tuple[str, str, str, int]] = {
-        "m02": ("build_exploded_m02_graph", "classify_m02_part_group", "M02_SUBASSEMBLY_GROUPS", 2),
-        "m05": ("build_exploded_m05_graph", "classify_m05_part_group", "M05_SUBASSEMBLY_GROUPS", 2),
-        "m06": ("build_exploded_m06_graph", "classify_m06_part_group", "M06_SUBASSEMBLY_GROUPS", 3),
-        "m08": ("build_exploded_m08_graph", "classify_m08_part_group", "M08_SUBASSEMBLY_GROUPS", 0),
-        "m11": ("build_exploded_m11_graph", "classify_m11_part_group", "M11_SUBASSEMBLY_GROUPS", 0),
-        "m12": ("build_exploded_m12_graph", "classify_m12_part_group", "M12_SUBASSEMBLY_GROUPS", 0),
-        "m13": ("build_exploded_m13_graph", "classify_m13_part_group", "M13_SUBASSEMBLY_GROUPS", 0),
-        "m14": ("build_exploded_m14_graph", "classify_m14_part_group", "M14_SUBASSEMBLY_GROUPS", 0),
-    }
-    if mid not in spec_map:
+    spec = EXPLODED_PACK_SPECS.get(mid)
+    if spec is None:
         return None
-    fn_name, cls_name, groups_name, phase_idx = spec_map[mid]
-    explode_fn = getattr(exp_mod, fn_name)
-    classifier = getattr(exp_mod, cls_name)
-    groups_spec = getattr(exp_mod, groups_name)
+    explode_fn = spec["explode_fn"]
+    partition_fn = spec["partition_fn"]
+    groups_spec = spec["groups_spec"]
+    phase_idx = int(spec["nominal_phase_idx"])
 
     phases = builder.motion_cycle(params)
-    ph = phases[min(phase_idx, len(phases) - 1)]
+    idx_clamped = min(phase_idx, len(phases) - 1)
+    ph = phases[idx_clamped]
     base_pose = MachinePose(phase=ph.name, t=0.0, dof_values=dict(ph.start_pose))
-    base_graph = builder.build_assembly(params, base_pose)
+    pose_key = _pose_dof_key(base_pose.dof_values)
+    if cached_graphs is not None and pose_key in cached_graphs:
+        base_graph = cached_graphs[pose_key]
+    else:
+        base_graph = builder.build_assembly(params, base_pose)
     exploded_graph = explode_fn(base_graph, scale=1.0)
     out_path = m_dir / "exploded.glb"
     _export_glb(exploded_graph, out_path, include_keepout=False, tolerance=tolerance)
@@ -324,11 +326,7 @@ def _export_exploded_glb(
             shutil.copy2(src_png, dst_png)
         else:
             if grouped is None:
-                grouped = {g["group_id"]: [] for g in groups_spec}
-                for part in base_graph.parts:
-                    if part.category == "keepout-reference":
-                        continue
-                    grouped[classifier(part)].append(part)
+                grouped = partition_fn(base_graph)
             plist = grouped.get(gid) or []
             if plist:
                 sub_graph = AssemblyGraph(
@@ -557,7 +555,7 @@ def _load_bench_pack_summary(root: Path, mid: str, out_dir: Path) -> dict[str, A
 
 
 def _load_safety_wiring_and_test_rig_summary(root: Path, out_dir: Path) -> dict[str, Any] | None:
-    """Load all 8 bench-pack hardware safety wiring netlists, SVG paths, and BTP-01..08 rig summary (stdlib only)."""
+    """Load all 10 residential bench-pack hardware safety wiring netlists, SVG paths, and BTP-01..08 rig summary (stdlib only)."""
     rig_path = root / "machines" / "btp-test-rig-summary.json"
     if not rig_path.is_file():
         return None
@@ -579,8 +577,10 @@ def _load_safety_wiring_and_test_rig_summary(root: Path, out_dir: Path) -> dict[
             rig_assets_dir.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, rig_assets_dir / f"{key}.png")
 
+    from diaper_machines.schemas import BENCH_PACK_MACHINES
+
     schematics: dict[str, Any] = {}
-    for mid in ("m11", "m12", "m14", "m05", "m02", "m08", "m06", "m13"):
+    for mid in BENCH_PACK_MACHINES:
         sw_path = root / "machines" / mid / "safety-wiring.json"
         if not sw_path.is_file():
             continue
@@ -622,7 +622,7 @@ def _load_safety_wiring_and_test_rig_summary(root: Path, out_dir: Path) -> dict[
 
 
 def enrich_gallery_manifest(root: Path, out_dir: Path, manifest: dict[str, Any]) -> dict[str, Any]:
-    """Attach Home-Fit tiers, MuJoCo stability, all 8 bench packs (7 Tier A + M13 Tier B), safety schematics, closed-loop sim, and REF-H1/REF-H2 references."""
+    """Attach Home-Fit tiers, MuJoCo stability, all 10 residential bench packs (7 Tier A + 3 Tier B), safety schematics, closed-loop sim, and REF-H1/REF-H2 references."""
     hf_path = root / "machines" / "home-fit-summary.json"
     bm_path = root / "machines" / "benchmark-summary.json"
     hf = loads_strict_json(hf_path.read_text(encoding="utf-8"), source="machines/home-fit-summary.json")
@@ -771,9 +771,18 @@ def build_gallery(
         m_dir.mkdir(parents=True, exist_ok=True)
 
         selected = _select_phase_poses(builder, params, max_phases=max_phases)
-        # Nominal pose (phase 0 start)
+        # Nominal pose (phase 0 start) — cache graphs by canonical rounded DOF signature
         nom_slug, nom_label, nom_pose = selected[0]
-        nom_graph = builder.build_assembly(params, nom_pose)
+        phase_graphs_by_dof: dict[tuple[tuple[str, float], ...], Any] = {}
+
+        def _get_phase_graph(idx: int) -> Any:
+            pose = selected[idx][2]
+            key = _pose_dof_key(pose.dof_values)
+            if key not in phase_graphs_by_dof:
+                phase_graphs_by_dof[key] = builder.build_assembly(params, pose)
+            return phase_graphs_by_dof[key]
+
+        nom_graph = _get_phase_graph(0)
         conn = check_assembly_connectivity(nom_graph, max_gap_mm=2.5)
         nom_compound = nom_graph.to_compound()
         nom_bounds = bounds_dict(aabb_of_shape(nom_compound))
@@ -794,7 +803,7 @@ def build_gallery(
             default_phase_idx = sweep_idx
 
         # Render 4 orthographic views for the default display pose (deployed working silhouette for M05/M06/M02)
-        view_graph = nom_graph if default_phase_idx == 0 else builder.build_assembly(params, selected[default_phase_idx][2])
+        view_graph = _get_phase_graph(default_phase_idx)
         view_compound = view_graph.to_compound()
         view_bounds = bounds_dict(aabb_of_shape(view_compound))
         size_str = " x ".join(f"{v:.0f}" for v in view_bounds["size_mm"]) + " mm"
@@ -820,7 +829,7 @@ def build_gallery(
         keepout_label = nom_label
         keepout_dofs = {k: round(float(v), 3) for k, v in nom_pose.dof_values.items()}
         for idx, (slug, label, pose) in enumerate(selected):
-            g = nom_graph if idx == 0 else builder.build_assembly(params, pose)
+            g = _get_phase_graph(idx)
             if keepout_graph is None and g.keepout_zones:
                 keepout_graph = g
                 keepout_label = label
@@ -839,9 +848,10 @@ def build_gallery(
             )
 
         # Prefer the default display pose (or first working phase) with keep-out volumes visible for keepout.glb
-        preferred_ko_order = [selected[default_phase_idx]] + list(selected[1:])
-        for _, label, pose in preferred_ko_order:
-            g_cand = builder.build_assembly(params, pose)
+        preferred_ko_indices = [default_phase_idx] + [i for i in range(1, len(selected)) if i != default_phase_idx]
+        for idx in preferred_ko_indices:
+            _, label, pose = selected[idx]
+            g_cand = _get_phase_graph(idx)
             if g_cand.keepout_zones:
                 keepout_graph = g_cand
                 keepout_label = label
@@ -853,7 +863,15 @@ def build_gallery(
         keepout_glb = m_dir / "keepout.glb"
         _export_glb(keepout_graph, keepout_glb, include_keepout=True, tolerance=tolerance)
 
-        exploded_glb = _export_exploded_glb(mid, builder, params, m_dir, root=root, tolerance=tolerance)
+        exploded_glb = _export_exploded_glb(
+            mid,
+            builder,
+            params,
+            m_dir,
+            root=root,
+            tolerance=tolerance,
+            cached_graphs=phase_graphs_by_dof,
+        )
 
         bom_rows, bom_summary = _bom_rows(nom_graph, hw)
         meta = MACHINE_METADATA.get(
@@ -961,7 +979,7 @@ def main() -> int:
     parser.add_argument(
         "--sync-metadata-only",
         action="store_true",
-        help="Refresh Home-Fit, all 8 bench packs, safety wiring/rig summary, closed-loop sim, and humanoid references in existing web/gallery-manifest.json without re-tessellating GLBs (stdlib only).",
+        help="Refresh Home-Fit, all 10 residential bench packs (7 Tier A + 3 Tier B), safety wiring/rig summary, closed-loop sim, and humanoid references in existing web/gallery-manifest.json without re-tessellating GLBs (stdlib only).",
     )
     parser.add_argument(
         "--test-rig-only",

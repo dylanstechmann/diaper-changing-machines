@@ -180,6 +180,61 @@ def stadium_2d(length_x_mm: float, width_y_mm: float, segments: int = 10) -> lis
     return _dedup_polyline(pts)
 
 
+def rect_2d(w: float, h: float) -> list[tuple[float, float]]:
+    """Axis-aligned rectangle polygon centered at (0, 0) for 2D DXF export."""
+    hw, hh = w / 2.0, h / 2.0
+    return [(-hw, -hh), (hw, -hh), (hw, hh), (-hw, hh)]
+
+
+def rect_at_2d(cx: float, cy: float, w: float, h: float) -> list[tuple[float, float]]:
+    """Axis-aligned rectangle polygon centered at (cx, cy) for 2D DXF cutouts."""
+    hw, hh = w / 2.0, h / 2.0
+    return [(cx - hw, cy - hh), (cx + hw, cy - hh), (cx + hw, cy + hh), (cx - hw, cy + hh)]
+
+
+def rounded_rect_2d(w: float, h: float, r: float, arc_steps: int = 5) -> list[tuple[float, float]]:
+    """Rounded rectangle 2D polyline centered at (0, 0) for multi-layer R2010 DXF export."""
+    hw, hh = w / 2.0, h / 2.0
+    rr = min(r, hw * 0.45, hh * 0.45)
+    corners = [
+        (hw - rr, -hh + rr, -math.pi / 2.0, 0.0),
+        (hw - rr, hh - rr, 0.0, math.pi / 2.0),
+        (-hw + rr, hh - rr, math.pi / 2.0, math.pi),
+        (-hw + rr, -hh + rr, math.pi, 1.5 * math.pi),
+    ]
+    pts: list[tuple[float, float]] = []
+    for cx, cy, a0, a1 in corners:
+        for i in range(arc_steps + 1):
+            ang = a0 + (a1 - a0) * (i / arc_steps)
+            pts.append((round(cx + rr * math.cos(ang), 4), round(cy + rr * math.sin(ang), 4)))
+    return pts
+
+
+def pocket_grid_2d(
+    w: float,
+    h: float,
+    *,
+    rim: float,
+    rib: float,
+    n_x: int = 3,
+    n_y: int = 2,
+) -> list[list[tuple[float, float]]]:
+    """2D rectangular pocket grid matching ``pocketed_plate()`` for DXF ``INNER_CUTOUTS``."""
+    inner_x = w - 2.0 * rim
+    inner_y = h - 2.0 * rim
+    cx_w = (inner_x - (n_x - 1) * rib) / n_x
+    cy_h = (inner_y - (n_y - 1) * rib) / n_y
+    x0 = -inner_x / 2.0
+    y0 = -inner_y / 2.0
+    out: list[list[tuple[float, float]]] = []
+    for ix in range(n_x):
+        for iy in range(n_y):
+            pcx = x0 + ix * (cx_w + rib) + cx_w / 2.0
+            pcy = y0 + iy * (cy_h + rib) + cy_h / 2.0
+            out.append(rect_at_2d(pcx, pcy, cx_w, cy_h))
+    return out
+
+
 @lru_cache(maxsize=512)
 def rounded_plate(
     x_mm: float,

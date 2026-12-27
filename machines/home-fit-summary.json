@@ -141,21 +141,21 @@
       ],
       "gates": {
         "doorway_pass": true,
-        "stowed_min_dim_mm": 641.0,
+        "stowed_min_dim_mm": 642.7,
         "stowed_mid_dim_mm": 1468.5,
         "stowed_footprint_mm": [
           1468.5,
-          641.0,
+          642.7,
           1686.5
         ],
         "deployed_footprint_mm": [
           1468.5,
-          641.0,
+          642.7,
           1686.5
         ],
-        "deployed_area_m2": 0.941,
+        "deployed_area_m2": 0.944,
         "area_tier": "standard_nursery_dresser_le_1.00m2",
-        "total_mass_kg": 68.326,
+        "total_mass_kg": 68.806,
         "mass_tier": "rollable_nursery_furniture_le_80kg",
         "single_person_carryable": false,
         "power_class": "standard_120v_household_outlet",
@@ -167,7 +167,7 @@
         "seamless_washdown_bed": true,
         "removable_sealed_waste_unit": true,
         "stability_pass": true,
-        "stability_summary": "tip=277 N, smooth_slide=292 N"
+        "stability_summary": "tip=281 N, smooth_slide=292 N (+ wall anti-tip brackets)"
       },
       "operation": {
         "active_dof_standard": 5,
@@ -176,10 +176,10 @@
         "hands_free_automation": true,
         "electronics_required": true,
         "power_loss_retraction": "upward_spring_retract_away_from_occupant",
-        "home_anchoring_feature": "gravity_anti_slip_feet"
+        "home_anchoring_feature": "rear_astm_f2057_wall_antitip_brackets_and_doorway_tilt_wheels"
       },
       "sub_bom_counts": {
-        "total_parts": 124,
+        "total_parts": 130,
         "printable_parts": 33,
         "soft_consumable_parts": 14
       },
@@ -188,16 +188,16 @@
         "stability_scope": "floating_base_home_sim",
         "phantom_size": "toddler_p95",
         "finite": true,
-        "loaded_total_mass_kg": 81.41,
-        "loaded_com_z_m": 0.7396,
+        "loaded_total_mass_kg": 81.89,
+        "loaded_com_z_m": 0.738,
         "push_height_z_m": 0.9,
         "support_span_x_m": 0.0,
         "support_span_y_m": 0.0,
-        "analytic_smooth_slide_n": 319.45,
-        "analytic_min_tip_n": 177.47,
+        "analytic_smooth_slide_n": 321.34,
+        "analytic_min_tip_n": 178.52,
         "slide_threshold_n": 291.8,
         "weakest_slide_direction": "-X_rear",
-        "tip_threshold_n": 277.34,
+        "tip_threshold_n": 281.25,
         "weakest_tip_direction": "+X_front",
         "max_tilt_at_100n_bump_deg": 0.0,
         "edge_lean_max_tilt_deg": 0.0,
@@ -206,11 +206,11 @@
         "per_direction_slide_n": {
           "+X_front": 362.11,
           "-X_rear": 291.8,
-          "+Y_foot": 319.92,
-          "-Y_head": 319.92
+          "+Y_foot": 323.44,
+          "-Y_head": 323.44
         },
         "per_direction_tip_n": {
-          "+X_front": 277.34,
+          "+X_front": 281.25,
           "-X_rear": 335.94,
           "+Y_foot": 500.0,
           "-Y_head": 500.0
@@ -311,38 +311,37 @@
       "home_track": "automated_home",
       "home_tier": "Tier B",
       "failed_tier_a_gates": [
-        "overhead_moving_mass_gt_0.75kg",
-        "washdown_tier_low"
+        "overhead_moving_mass_gt_0.75kg"
       ],
       "gates": {
         "doorway_pass": true,
-        "stowed_min_dim_mm": 681.0,
-        "stowed_mid_dim_mm": 1224.0,
+        "stowed_min_dim_mm": 682.7,
+        "stowed_mid_dim_mm": 1261.0,
         "stowed_footprint_mm": [
-          1224.0,
-          681.0,
+          1261.0,
+          682.7,
           1540.2
         ],
         "deployed_footprint_mm": [
-          1224.0,
-          681.0,
+          1261.0,
+          682.7,
           1540.2
         ],
-        "deployed_area_m2": 0.834,
+        "deployed_area_m2": 0.861,
         "area_tier": "standard_nursery_dresser_le_1.00m2",
-        "total_mass_kg": 56.493,
+        "total_mass_kg": 57.322,
         "mass_tier": "rollable_nursery_furniture_le_80kg",
         "single_person_carryable": false,
         "power_class": "standard_120v_household_outlet",
         "household_power_ok": true,
-        "overhead_moving_mass_kg": 1.331,
+        "overhead_moving_mass_kg": 1.338,
         "overhead_mass_pass": false,
-        "washdown_tier": "low",
+        "washdown_tier": "medium",
         "removable_wipe_web_cassette": true,
         "seamless_washdown_bed": true,
         "removable_sealed_waste_unit": true,
         "stability_pass": true,
-        "stability_summary": "tip=273 N, smooth_slide=274 N"
+        "stability_summary": "tip=277 N, smooth_slide=278 N (+ wall anti-tip brackets)"
       },
       "operation": {
         "active_dof_standard": 10,
@@ -351,11 +350,11 @@
         "hands_free_automation": true,
         "electronics_required": true,
         "power_loss_retraction": "upward_spring_retract_away_from_occupant",
-        "home_anchoring_feature": "gravity_anti_slip_feet"
+        "home_anchoring_feature": "rear_astm_f2057_wall_antitip_brackets_and_doorway_tilt_wheels"
       },
       "sub_bom_counts": {
-        "total_parts": 90,
-        "printable_parts": 22,
+        "total_parts": 101,
+        "printable_parts": 26,
         "soft_consumable_parts": 7
       },
       "home_stability_sim": {
@@ -363,31 +362,31 @@
         "stability_scope": "floating_base_home_sim",
         "phantom_size": "toddler_p95",
         "finite": true,
-        "loaded_total_mass_kg": 69.578,
-        "loaded_com_z_m": 0.7513,
+        "loaded_total_mass_kg": 70.407,
+        "loaded_com_z_m": 0.7499,
         "push_height_z_m": 0.9,
         "support_span_x_m": 0.0,
         "support_span_y_m": 0.0,
-        "analytic_smooth_slide_n": 273.02,
-        "analytic_min_tip_n": 151.68,
-        "slide_threshold_n": 274.22,
+        "analytic_smooth_slide_n": 276.28,
+        "analytic_min_tip_n": 153.49,
+        "slide_threshold_n": 277.73,
         "weakest_slide_direction": "+Y_foot",
-        "tip_threshold_n": 273.44,
+        "tip_threshold_n": 277.34,
         "weakest_tip_direction": "+X_front",
         "max_tilt_at_100n_bump_deg": 0.0,
         "edge_lean_max_tilt_deg": 0.0,
         "edge_lean_max_slide_mm": 0.0,
         "edge_lean_pass": true,
         "per_direction_slide_n": {
-          "+X_front": 344.53,
-          "-X_rear": 351.56,
-          "+Y_foot": 274.22,
-          "-Y_head": 274.22
+          "+X_front": 348.05,
+          "-X_rear": 355.08,
+          "+Y_foot": 277.73,
+          "-Y_head": 277.73
         },
         "per_direction_tip_n": {
-          "+X_front": 273.44,
-          "-X_rear": 281.25,
-          "+Y_foot": 441.41,
+          "+X_front": 277.34,
+          "-X_rear": 285.16,
+          "+Y_foot": 445.31,
           "-Y_head": 500.0
         }
       }

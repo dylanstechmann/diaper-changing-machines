@@ -30,8 +30,6 @@
     "soft_consumable_parts": 9,
     "total_estimated_mass_kg": 41.171,
     "overhead_moving_mass_kg": 0.0,
-    "motors_count": 0,
-    "electronics_required": false,
     "stowed_footprint_mm": [
       1020.0,
       744.2,
@@ -43,6 +41,8 @@
       1090.2
     ],
     "doorway_pass": true,
+    "motors_count": 0,
+    "electronics_required": false,
     "mujoco_tip_threshold_n": 183.59,
     "mujoco_slide_threshold_n": 186.33
   },

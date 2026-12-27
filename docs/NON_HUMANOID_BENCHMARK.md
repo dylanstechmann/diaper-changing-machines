@@ -22,9 +22,9 @@ Columns report exact volumetric CadQuery B-Rep geometry and verified MuJoCo 4.1.
 
 | ID | Architecture | Active / Manual DOF (`std` -> `idx`) | Moving Mass in Occupant Zone (kg) | Stowed -> Deployed Footprint (mm) | BOM Parts (`std` / `idx`) | Peak Sim Contact: Effector / Bolster / Intrusion (N) | Power-Loss Retraction | Washdown / Cassette Modularity | Fail-Closed Gauntlet Pass Rate | Open Hardware & Electronics |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **M01** | Gantry-Changer (Overhead Gantry) | 5 -> 4 active / 0 manual | 7.643 | 1468x641x1686 | 124 / 123 | 0.00 / 0.00 / 17.79 | Upward (spring return) (sim verified) | Medium (cassette) | 3/3 phantom sizes (18/18 scenarios) | Powered / medium complexity |
+| **M01** | Gantry-Changer (Overhead Gantry) | 5 -> 4 active / 0 manual | 7.643 | 1468x643x1686 | 130 / 129 | 0.00 / 0.00 / 17.79 | Upward (spring return) (sim verified) | Medium (cassette) | 3/3 phantom sizes (18/18 scenarios) | Powered / medium complexity |
 | **M02** | ChangePod (Portable Clamshell) | 5 -> 4 active / 2 manual | 0.463 | 680x462x233 -> 815x591x597 | 45 / 44 | 0.00 / 0.00 / 24.04 | Upward (spring return) (sim verified) | Medium (cassette) | 3/3 phantom sizes (18/18 scenarios) | Powered / medium complexity |
-| **M03** | RoboNanny Bench (Dual Bench Arms) | 10 -> 8 active / 0 manual | 1.331 | 1224x681x1540 | 90 / 88 | 0.00 / 0.00 / 14.23 | Upward (spring return) (sim verified) | Low (cassette) | 3/3 phantom sizes (18/18 scenarios) | Powered / high complexity |
+| **M03** | RoboNanny Bench (Dual Bench Arms) | 10 -> 8 active / 0 manual | 1.338 | 1261x683x1540 | 101 / 99 | 0.00 / 0.00 / 14.35 | Upward (spring return) (sim verified) | Medium (cassette) | 3/3 phantom sizes (18/18 scenarios) | Powered / high complexity |
 | **M04** | Diaper Carousel (Geneva Rotary Indexer) | 5 -> 4 active / 0 manual | 50.804 | 2479x2240x1584 | 131 / 128 | 0.00 / 0.00 / 48.68 | Upward (spring return) (sim verified) | High (cassette) | 3/3 phantom sizes (18/18 scenarios) | Powered / very high complexity |
 | **M05** | WallMount Foldaway (Wall-Mount Foldaway) | 4 -> 3 active / 1 manual | 0.713 | 1080x151x1080 -> 1080x642x1080 | 69 / 68 | 0.00 / 0.00 / 9.74 | Upward (spring return) (sim verified) | Medium (cassette) | 3/3 phantom sizes (18/18 scenarios) | Powered / medium complexity |
 | **M06** | TravelSuitcase (Portable Clamshell) | 4 -> 3 active / 3 manual | 0.433 | 555x359x217 -> 794x784x1127 | 75 / 74 | 0.00 / 0.00 / 22.96 | Upward (spring return) (sim verified) | Medium (cassette) | 3/3 phantom sizes (18/18 scenarios) | Powered / medium complexity |
@@ -45,9 +45,9 @@ Every machine `M01`–`M14` is parametrically validated in CadQuery across both 
 
 | ID | `standard_tabbed` Active DOF | `indexed_cassette` Active DOF | Active DOF Delta | `standard_tabbed` BOM Parts | `indexed_cassette` BOM Parts | Total Mass `std` (kg) | Printable Parts (`std`) | CAD Status (Both Modes) |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| **M01** | 5 | 4 | -1 | 124 | 123 | 68.33 | 31 | PASS / PASS |
+| **M01** | 5 | 4 | -1 | 130 | 129 | 68.81 | 31 | PASS / PASS |
 | **M02** | 5 | 4 | -1 | 45 | 44 | 21.66 | 15 | PASS / PASS |
-| **M03** | 10 | 8 | -2 | 90 | 88 | 56.49 | 20 | PASS / PASS |
+| **M03** | 10 | 8 | -2 | 101 | 99 | 57.32 | 24 | PASS / PASS |
 | **M04** | 5 | 4 | -1 | 131 | 128 | 399.94 | 33 | PASS / PASS |
 | **M05** | 4 | 3 | -1 | 69 | 68 | 44.43 | 14 | PASS / PASS |
 | **M06** | 4 | 3 | -1 | 75 | 74 | 12.44 | 11 | PASS / PASS |
@@ -66,9 +66,9 @@ All 14 machines compile into `<= 64`-vertex convex collision hulls (`group="3"`)
 
 | ID | Sim Scope | Max Hull Verts | MJCF Audit / Settle | Peak Effector / Bolster (N) | Peak Intrusion / Post-Trip (N) | Peak Pinch Opposing (N) | Min Head / Torso Clearance (mm) | Power-Loss Retract | Intrusion Breakaway / Force Cap |
 |---|---|---:|---|---|---|---|---|---|---|
-| **M01** | Full (3/3 sizes) | 64 | PASS / PASS | 0.00 / 0.00 | 17.79 / 4.06 | 0.00 | 370.5 / 264.0 | PASS (retracted away) | PASS (breakaway <= 12 N) |
+| **M01** | Full (3/3 sizes) | 64 | PASS / PASS | 0.00 / 0.00 | 17.79 / 5.80 | 0.00 | 370.5 / 264.0 | PASS (retracted away) | PASS (breakaway <= 12 N) |
 | **M02** | Full (3/3 sizes) | 64 | PASS / PASS | 0.00 / 0.00 | 24.04 / 0.00 | 0.00 | 26.1 / 32.0 | PASS (retracted away) | PASS (passive force cap) |
-| **M03** | Full (3/3 sizes) | 63 | PASS / PASS | 0.00 / 0.00 | 14.23 / 5.43 | 0.00 | 466.9 / 302.7 | PASS (retracted away) | PASS (breakaway <= 12 N) |
+| **M03** | Full (3/3 sizes) | 63 | PASS / PASS | 0.00 / 0.00 | 14.35 / 5.47 | 0.00 | 466.9 / 302.7 | PASS (retracted away) | PASS (breakaway <= 12 N) |
 | **M04** | Full (3/3 sizes) | 64 | PASS / PASS | 0.00 / 0.00 | 48.68 / 21.84 | 0.00 | 442.6 / 589.4 | PASS (retracted away) | PASS (breakaway <= 12 N) |
 | **M05** | Full (3/3 sizes) | 64 | PASS / PASS | 0.00 / 0.00 | 9.74 / 0.00 | 0.00 | 256.7 / 192.9 | PASS (retracted away) | PASS (passive force cap) |
 | **M06** | Full (3/3 sizes) | 64 | PASS / PASS | 0.00 / 0.00 | 22.96 / 0.00 | 0.00 | 16.8 / 34.5 | PASS (retracted away) | PASS (passive force cap) |

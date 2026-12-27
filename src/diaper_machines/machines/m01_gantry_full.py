@@ -2,7 +2,9 @@
 ``cad-studies/m01-gantry`` 21-solid 1-DOF pilot).
 
 Key upgrades over the oversized 3.29 m Blender concept & 1-DOF pilot:
-- Normalized realistic footprint (~1,080 x 680 x 1,560 mm, pad top at 900 mm)
+- Normalized realistic footprint (~1,469 x 643 x 1,687 mm including side magazine/waste chute,
+  pad top at 900 mm, <= 760 mm residential doorway depth with rear ASTM-F2057 anti-tip brackets
+  and left-end doorway tilt-and-roll wheels)
 - Base-driven CoreXY/Cartesian motors anchored in lower cabinet (minimizing
   overhead moving mass)
 - 3-DOF moving X-Y bridge + spring-retracted Z-plunge mast with pinch-guard
@@ -49,11 +51,15 @@ from diaper_machines.subsystems import (
 )
 from diaper_machines.subsystems._geom import (
     bored_block,
+    box_solid,
     cylinder_along,
     flanged_motor_mount,
     hollow_tube,
+    pocket_grid_2d as _pocket_grid_2d,
     pocketed_plate,
+    rect_2d as _rect_2d,
     rounded_plate,
+    rounded_rect_2d as _rounded_rect_2d,
     timing_pulley,
 )
 
@@ -286,6 +292,60 @@ class M01GantryFullBuilder:
                 contacts.append(ContactRule(cn, f"base_post_{side}_front", "mating"))
                 contacts.append(ContactRule(cn, f"base_post_{side}_rear", "mating"))
 
+        # Rear ASTM-F2057 wall anti-tip tether brackets & left-end recessed tilt-and-roll nursery transport wheels
+        # (Left-end wheels allow lengthwise rolling through 760 mm interior doorways with <= 654 mm Y-depth!)
+        for side, sx in (("left", -1.0), ("right", 1.0)):
+            at_n = f"wall_antitip_bracket_{side}"
+            parts.append(
+                PartNode(
+                    name=at_n,
+                    shape=box_solid(30.0, 12.0, 48.0),
+                    location=make_location((sx * px, d / 2.0 + 6.2, h - 55.0)),
+                    category="cots-hardware",
+                    material="steel",
+                    description=f"Rear ASTM-F2057-style home nursery wall anti-tip tether bracket ({side})",
+                    color=(0.40, 0.44, 0.50),
+                    subsystem="cabinet_base",
+                    dxf_profile_2d=_rect_2d(30.0, 48.0),
+                    dxf_holes_2d=[(0.0, -14.0, 6.5), (0.0, 14.0, 6.5)],
+                    dxf_name=f"m01_wall_antitip_bracket_{side}",
+                )
+            )
+            contacts.append(ContactRule(at_n, f"base_post_{side}_rear", "mating"))
+
+        for side_y, sy in (("front", -1.0), ("rear", 1.0)):
+            wb_n = f"transport_wheel_bracket_{side_y}"
+            parts.append(
+                PartNode(
+                    name=wb_n,
+                    shape=box_solid(12.0, 24.0, 36.0),
+                    location=make_location((-w / 2.0 - 6.2, sy * py, foot_h + 20.0)),
+                    category="cots-hardware",
+                    material="steel",
+                    description=f"Left-end tilt-and-roll nursery transport wheel mounting plate ({side_y})",
+                    color=(0.44, 0.48, 0.54),
+                    subsystem="cabinet_base",
+                    dxf_profile_2d=_rect_2d(24.0, 36.0),
+                    dxf_holes_2d=[(0.0, 10.0, 6.5), (0.0, -9.0, 8.2)],
+                    dxf_name=f"m01_transport_wheel_bracket_{side_y}",
+                )
+            )
+            tw_n = f"transport_wheel_{side_y}"
+            parts.append(
+                PartNode(
+                    name=tw_n,
+                    shape=cylinder_along(16.0, 18.0, axis="y"),
+                    location=make_location((-w / 2.0 - 31.0, sy * py, 20.5)),
+                    category="cots-hardware",
+                    material="pom_acetal",
+                    description=f"Recessed left-end tilt-and-roll doorway transport wheel ({side_y}, 2.5 mm floor clearance at rest)",
+                    color=(0.24, 0.27, 0.30),
+                    subsystem="cabinet_base",
+                )
+            )
+            contacts.append(ContactRule(wb_n, f"base_post_left_{side_y}", "mating"))
+            contacts.append(ContactRule(tw_n, wb_n, "mating"))
+
         # Full structural cabinet top sub-deck supporting both changing bed & all 4 gantry uprights
         subdeck_n = "cabinet_top_subdeck"
         parts.append(
@@ -298,6 +358,14 @@ class M01GantryFullBuilder:
                 description="Pocketed lightweight cabinet structural top sub-deck anchoring bed and overhead gantry uprights",
                 color=(0.74, 0.78, 0.82),
                 subsystem="cabinet_base",
+                dxf_profile_2d=_rounded_rect_2d(w, d, 10.0),
+                dxf_cutouts_2d=_pocket_grid_2d(w, d, rim=42.0, rib=18.0, n_x=3, n_y=2),
+                dxf_holes_2d=[
+                    (sx * (w / 2.0 - 21.0), sy * (d / 2.0 - 21.0), 6.5)
+                    for sx in (-1.0, 0.0, 1.0)
+                    for sy in (-1.0, 1.0)
+                ],
+                dxf_name="m01_cabinet_top_subdeck",
             )
         )
         for bn in ("base_beam_top_long_front", "base_beam_top_long_rear", "base_beam_top_cross_left", "base_beam_top_cross_right"):
@@ -306,17 +374,33 @@ class M01GantryFullBuilder:
             contacts.append(ContactRule(subdeck_n, pn, "mating"))
 
         # Lower cabinet structural base shelf seated directly atop bottom beams (supports CoreXY motors!)
+        ls_w = w - 2.0 * f - 2.0
+        ls_d = d - 2.0 * f + 24.0
         lower_shelf_n = "cabinet_lower_motor_shelf"
         parts.append(
             PartNode(
                 name=lower_shelf_n,
-                shape=pocketed_plate(w - 2.0 * f - 2.0, d - 2.0 * f + 24.0, 6.0, corner_r_mm=8.0, rim_mm=36.0, skin_t_mm=2.5, n_x=3, n_y=2, rib_mm=16.0),
+                shape=pocketed_plate(ls_w, ls_d, 6.0, corner_r_mm=8.0, rim_mm=36.0, skin_t_mm=2.5, n_x=3, n_y=2, rib_mm=16.0),
                 location=make_location((0.0, 0.0, foot_h + f + 3.2)),
                 category="fabricated-study",
                 material="aluminum_6061",
                 description="Ribbed lower cabinet motor mounting deck seated on bottom frame beams",
                 color=(0.70, 0.74, 0.78),
                 subsystem="cabinet_base",
+                dxf_profile_2d=_rounded_rect_2d(ls_w, ls_d, 8.0),
+                dxf_cutouts_2d=_pocket_grid_2d(ls_w, ls_d, rim=36.0, rib=16.0, n_x=3, n_y=2),
+                dxf_holes_2d=[
+                    (sx * (ls_w / 2.0 - 18.0), sy * (ls_d / 2.0 - 18.0), 6.5)
+                    for sx in (-1.0, 0.0, 1.0)
+                    for sy in (-1.0, 1.0)
+                ]
+                + [
+                    (mx + dx, 140.0 + dy, 5.5)
+                    for mx in (-240.0, 240.0)
+                    for dx in (-23.57, 23.57)
+                    for dy in (-23.57, 23.57)
+                ],
+                dxf_name="m01_cabinet_lower_motor_shelf",
             )
         )
         contacts.append(ContactRule(lower_shelf_n, "base_beam_bottom_long_front", "mating"))
@@ -325,18 +409,26 @@ class M01GantryFullBuilder:
         # Recessed cabinet front panels seated flush (0.2 mm) on front cabinet frame
         cab_h = post_h - 2.0 * f - 6.0
         cab_z = foot_h + f + cab_h / 2.0 + 3.0
+        door_w = w / 2.0 - f - 10.0
         for side, sx in (("left", -1.0), ("right", 1.0)):
             fp = f"cabinet_front_door_{side}"
             parts.append(
                 PartNode(
                     name=fp,
-                    shape=rounded_plate(w / 2.0 - f - 10.0, 5.0, cab_h, corner_r_mm=6.0),
+                    shape=rounded_plate(door_w, 5.0, cab_h, corner_r_mm=6.0),
                     location=make_location((sx * (w / 4.0 - 4.0), -(py + f / 2.0 + 2.7), cab_z)),
                     category="fabricated-study",
                     material="aluminum_6061",
                     description=f"Cabinet front access door ({side})",
                     color=(0.86, 0.88, 0.90),
                     subsystem="cabinet_base",
+                    dxf_profile_2d=_rounded_rect_2d(door_w, cab_h, 6.0),
+                    dxf_holes_2d=[
+                        (hx * (door_w / 2.0 - 20.0), hy * (cab_h / 2.0 - 28.0), 5.5)
+                        for hx in (-1.0, 1.0)
+                        for hy in (-1.0, 1.0)
+                    ],
+                    dxf_name=f"m01_cabinet_front_door_{side}",
                 )
             )
             contacts.append(ContactRule(fp, f"base_post_{side}_front", "mating"))
@@ -382,6 +474,7 @@ class M01GantryFullBuilder:
             pad_width_mm=p.pad_width_mm,
             include_perineal_aperture=False,
             include_thigh_tilt_bolster=False,
+            deck_dxf_name="m01_bed_structural_deck",
         )
         parts.extend(bed_parts)
         contacts.extend(bed_contacts)
@@ -424,13 +517,16 @@ class M01GantryFullBuilder:
             parts.append(
                 PartNode(
                     name=mb,
-                    shape=cq.Workplane("XY").box(198.0, 18.0, 14.0).val(),
+                    shape=box_solid(198.0, 18.0, 14.0),
                     location=make_location((-(w / 2.0 + 99.2), sy * 86.0, mag_z0 - 7.2)),
                     category="fabricated-study",
                     material="aluminum_6061",
                     description=f"Side diaper magazine cantilevered support bracket ({side})",
                     color=(0.48, 0.54, 0.60),
                     subsystem="cabinet_base",
+                    dxf_profile_2d=_rect_2d(198.0, 18.0),
+                    dxf_holes_2d=[(-74.0, 0.0, 6.5), (0.0, 0.0, 6.5), (74.0, 0.0, 6.5)],
+                    dxf_name=f"m01_side_mag_mount_bracket_{side}",
                 )
             )
             contacts.append(ContactRule(mb, "side_mag_magazine_housing", "mating"))
@@ -449,19 +545,29 @@ class M01GantryFullBuilder:
                 description="Floor-grounded waste pail base plinth tying cleanly to cabinet frame",
                 color=(0.34, 0.38, 0.44),
                 subsystem="peel_and_waste_bagger",
+                dxf_profile_2d=_rounded_rect_2d(218.0, 224.0, 10.0),
+                dxf_holes_2d=[
+                    (sx * 86.0, sy * 88.0, 6.5)
+                    for sx in (-1.0, 1.0)
+                    for sy in (-1.0, 1.0)
+                ],
+                dxf_name="m01_side_waste_floor_plinth",
             )
         )
         waste_tie_n = "side_waste_frame_tie"
         parts.append(
             PartNode(
                 name=waste_tie_n,
-                shape=cq.Workplane("XY").box(20.0, 160.0, 14.0).val(),
+                shape=box_solid(20.0, 160.0, 14.0),
                 location=make_location((w / 2.0 + 10.2, 0.0, 23.2)),
                 category="fabricated-study",
                 material="aluminum_6061",
                 description="Structural floor tie bar joining waste plinth to main cabinet",
                 color=(0.48, 0.54, 0.60),
                 subsystem="peel_and_waste_bagger",
+                dxf_profile_2d=_rect_2d(20.0, 160.0),
+                dxf_holes_2d=[(0.0, -56.0, 6.5), (0.0, 56.0, 6.5)],
+                dxf_name="m01_side_waste_frame_tie",
             )
         )
         contacts.append(ContactRule(waste_tie_n, waste_plinth_n, "mating"))
@@ -620,13 +726,16 @@ class M01GantryFullBuilder:
         parts.append(
             PartNode(
                 name=console_arm_n,
-                shape=cq.Workplane("XY").box(24.0, 7.1, 44.0).val(),
+                shape=box_solid(24.0, 7.1, 44.0),
                 location=make_location((up_x, -(y_up_span + f / 2.0 + 3.75), h + 310.0)),
                 category="fabricated-study",
                 material="aluminum_6061",
                 description="Operator console mounting bracket bolted to right front gantry upright",
                 color=(0.48, 0.54, 0.60),
                 subsystem="gantry_frame",
+                dxf_profile_2d=_rect_2d(24.0, 44.0),
+                dxf_holes_2d=[(0.0, -13.0, 5.5), (0.0, 13.0, 5.5)],
+                dxf_name="m01_operator_console_mount_arm",
             )
         )
         contacts.append(ContactRule(console_arm_n, "gantry_upright_right_front", "mating"))
@@ -661,10 +770,11 @@ class M01GantryFullBuilder:
             contacts.append(ContactRule(yb_n, f"gantry_y_rail_{sx_name}", "sliding", min_clearance_mm=p.rail_radial_clearance_mm - 0.03))
 
             end_plate_n = f"bridge_end_plate_{sx_name}"
+            ep_y = p.bridge_rail_spacing_y_mm + 46.0
             parts.append(
                 PartNode(
                     name=end_plate_n,
-                    shape=cq.Workplane("XY").box(24.0, p.bridge_rail_spacing_y_mm + 46.0, 34.0).val(),
+                    shape=box_solid(24.0, ep_y, 34.0),
                     location=make_location((sx * up_x, pos_y, y_rail_z + 33.2)),
                     category="fabricated-study",
                     material="aluminum_6061",
@@ -672,6 +782,14 @@ class M01GantryFullBuilder:
                     moving=True,
                     color=(0.24, 0.50, 0.78),
                     subsystem="gantry_bridge",
+                    dxf_profile_2d=_rect_2d(ep_y, 34.0),
+                    dxf_holes_2d=[
+                        (-p.bridge_rail_spacing_y_mm / 2.0, 2.8, p.bridge_rail_dia_mm + 0.2),
+                        (p.bridge_rail_spacing_y_mm / 2.0, 2.8, p.bridge_rail_dia_mm + 0.2),
+                        (-30.0, -8.0, 6.5),
+                        (30.0, -8.0, 6.5),
+                    ],
+                    dxf_name=f"m01_bridge_end_plate_{sx_name}",
                 )
             )
             contacts.append(ContactRule(end_plate_n, yb_n, "mating"))
@@ -727,7 +845,7 @@ class M01GantryFullBuilder:
         parts.append(
             PartNode(
                 name=cplate_n,
-                shape=cq.Workplane("XY").box(cw, cd, 10.0).val(),
+                shape=box_solid(cw, cd, 10.0),
                 location=make_location((pos_x, pos_y, cplate_z)),
                 category="fabricated-study",
                 material="aluminum_6061",
@@ -823,6 +941,18 @@ class M01GantryFullBuilder:
                 moving=True,
                 color=(0.88, 0.90, 0.93),
                 subsystem="toolhead",
+                dxf_profile_2d=_rounded_rect_2d(224.0, 148.0, 12.0),
+                dxf_holes_2d=[
+                    (-22.0, -22.0, 5.5),
+                    (22.0, -22.0, 5.5),
+                    (22.0, 22.0, 5.5),
+                    (-22.0, 22.0, 5.5),
+                    (-86.0, -44.0, 5.5),
+                    (-86.0, 44.0, 5.5),
+                    (74.0, -34.0, 5.5),
+                    (74.0, 34.0, 5.5),
+                ],
+                dxf_name="m01_toolhead_carrier_plate",
             )
         )
         contacts.append(ContactRule(th_plate_n, "tool_breakaway_lower_seat_collar", "mating"))
@@ -857,7 +987,7 @@ class M01GantryFullBuilder:
             parts.append(
                 PartNode(
                     name=yoke_n,
-                    shape=cq.Workplane("XY").box(22.0, 120.0, 38.0).val(),
+                    shape=box_solid(22.0, 120.0, 38.0),
                     location=make_location((pos_x - 86.0, pos_y, th_plate_z - 25.5)),
                     category="printable-study",
                     material="pom_acetal",
@@ -875,7 +1005,7 @@ class M01GantryFullBuilder:
                 parts.append(
                     PartNode(
                         name=gn,
-                        shape=cq.Workplane("XY").box(22.0, 26.0, 44.0).val(),
+                        shape=box_solid(22.0, 26.0, 44.0),
                         location=make_location((pos_x - 86.0, pos_y + sy * 44.0, th_plate_z - 28.5)),
                         category="printable-study",
                         material="silicone_shore30a",
@@ -925,6 +1055,7 @@ class M01GantryFullBuilder:
                 "upward_spring_retract_z_mast_hard_stops",
                 "pinch_guard_accordion_bellows",
                 "strict_head_torso_keepout_exclusion",
+                "rear_astm_f2057_wall_antitip_brackets_and_doorway_tilt_wheels",
             ],
             overhead_moving_mass_kg=masses["overhead_moving_mass_kg"],
             total_estimated_mass_kg=masses["total_estimated_mass_kg"],

@@ -279,7 +279,7 @@ class StdlibLedgerAndBenchmarkTests(unittest.TestCase):
             gm = loads_strict_json(gm_text, source="web/gallery-manifest.json")
             validate_no_host_paths(gm, source="web/gallery-manifest.json")
             self.assertEqual(gm["machine_count"], 14)
-            self.assertEqual(gm.get("bench_pack_machine_ids"), ["m02", "m05", "m06", "m08", "m11", "m12", "m13", "m14"])
+            self.assertEqual(gm.get("bench_pack_machine_ids"), ["m01", "m02", "m03", "m05", "m06", "m08", "m11", "m12", "m13", "m14"])
             gm_by_id = {m["machine_id"]: m for m in gm["machines"]}
             for row in existing["machines"]:
                 mid = row["machine_id"]
@@ -289,7 +289,7 @@ class StdlibLedgerAndBenchmarkTests(unittest.TestCase):
                     f"web/gallery-manifest.json part count out of sync for {mid}",
                 )
                 self.assertIn("home_fit", gm_by_id[mid])
-                if mid in ("m02", "m05", "m06", "m08", "m11", "m12", "m13", "m14"):
+                if mid in ("m01", "m02", "m03", "m05", "m06", "m08", "m11", "m12", "m13", "m14"):
                     bp = gm_by_id[mid].get("bench_pack")
                     self.assertIsInstance(bp, dict, f"Missing bench_pack in gallery manifest for {mid}")
                     self.assertEqual(
@@ -309,13 +309,13 @@ class StdlibLedgerAndBenchmarkTests(unittest.TestCase):
             sw_rig = gm.get("safety_wiring_and_test_rig", {})
             self.assertEqual(
                 set(sw_rig.get("schematic_machine_ids", [])),
-                {"m02", "m05", "m06", "m08", "m11", "m12", "m13", "m14"},
+                {"m01", "m02", "m03", "m05", "m06", "m08", "m11", "m12", "m13", "m14"},
             )
             self.assertTrue(sw_rig.get("simulation_rehearsal_only"))
             self.assertEqual(sw_rig.get("hardware_status"), "unmeasured")
             self.assertEqual(sw_rig.get("test_rig", {}).get("assets", {}).get("assembled_glb"), "assets/test_rig/rig_assembled.glb")
             self.assertEqual(sw_rig.get("test_rig", {}).get("assets", {}).get("exploded_glb"), "assets/test_rig/rig_exploded.glb")
-            self.assertEqual(sw_rig.get("mujoco_virtual_rehearsals", {}).get("passed_checks"), 24)
+            self.assertEqual(sw_rig.get("mujoco_virtual_rehearsals", {}).get("passed_checks"), 30)
 
     def test_forbidden_path_regex_unit_cases_and_full_repo_scan(self):
         # Negative cases that MUST be caught
@@ -409,6 +409,7 @@ class StdlibLedgerAndBenchmarkTests(unittest.TestCase):
             "diaper_machines.home_fit",
             "diaper_machines.bench_pack",
             "diaper_machines.safety_wiring",
+            "diaper_machines.closed_loop_ledger",
             "diaper_machines.benchmark.compare",
         ):
             proc = subprocess.run(
@@ -424,8 +425,24 @@ class StdlibLedgerAndBenchmarkTests(unittest.TestCase):
                 0,
                 f"python3 -m {mod} --check failed:\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}",
             )
-            parsed = json.loads(proc.stdout)
-            self.assertEqual(parsed["status"], "verified")
+            if mod != "diaper_machines.closed_loop_ledger":
+                parsed = json.loads(proc.stdout)
+                self.assertEqual(parsed["status"], "verified")
+
+        # Single-machine bench_pack CLI checks for M01 and M03
+        for mid in ("m01", "m03"):
+            proc_one = subprocess.run(
+                [sys.executable, "-m", "diaper_machines.bench_pack", "--machine", mid, "--check"],
+                cwd=ROOT,
+                env=env,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc_one.returncode, 0, proc_one.stderr)
+            parsed_one = json.loads(proc_one.stdout)
+            self.assertEqual(parsed_one["status"], "verified")
+            self.assertEqual(parsed_one["machine_id"], mid)
 
         # Mutually exclusive flags must fail cleanly with exit code 2
         proc_bad = subprocess.run(
@@ -437,6 +454,16 @@ class StdlibLedgerAndBenchmarkTests(unittest.TestCase):
             check=False,
         )
         self.assertEqual(proc_bad.returncode, 2)
+
+        proc_bp_bad = subprocess.run(
+            [sys.executable, "-m", "diaper_machines.bench_pack", "--machine", "m01", "--generate", "--check"],
+            cwd=ROOT,
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc_bp_bad.returncode, 2)
 
 
 if __name__ == "__main__":

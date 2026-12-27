@@ -1,7 +1,7 @@
 """Closed-loop contact-force impedance/admittance control, active fault-injection
-scenarios (``fault_stuck_blower_on`` on M12 and ``fault_motor_stall`` across all 6
-automated bench-pack flagships), and MuJoCo 4.1.0 ``<flexcomp>`` deformable cloth
-diaper compliance rollouts.
+scenarios (``fault_stuck_blower_on`` on M12 and ``fault_motor_stall`` across all 8
+automated residential bench-pack machines), and MuJoCo 4.1.0 ``<flexcomp>`` deformable
+cloth diaper compliance rollouts.
 
 Architecture boundary:
 - Closed-loop impedance control is a SOFTWARE comfort/compliance layer strictly
@@ -59,6 +59,8 @@ PRIMARY_APPROACH_ACTUATOR: dict[str, tuple[str, float, float, float]] = {
     "m02": ("arm_mast_drive", +1.0, 1.0, -0.078),
     "m05": ("arm_rail_drive", +1.0, 2.8, -0.340),
     "m06": ("arm_mast_drive", +1.0, 1.0, -0.076),
+    "m01": ("z_plunge_drive", -1.0, 1.0, 0.105),
+    "m03": ("front_arm_z_drive", +1.0, 1.0, -0.108),
 }
 
 # M12 CAD 3-chamber hip bladder effective area (85% of 3 * 0.052 * 0.140 m^2)
@@ -347,6 +349,7 @@ def run_impedance_benchmark(
     *,
     phantom_size: str = "nominal_12m",
     root: Path | None = None,
+    assets: dict[str, CompiledMachineAsset] | None = None,
 ) -> dict[str, Any]:
     """Paired open-loop vs. closed-loop impedance benchmark across automated flagships."""
     base_root = root or project_root()
@@ -354,7 +357,11 @@ def run_impedance_benchmark(
     all_pass = True
 
     for mid in machine_ids:
-        asset = compile_machine_mjcf(mid, root=base_root, diaper_mode="standard_tabbed")
+        asset = (
+            assets[mid]
+            if (assets is not None and mid in assets)
+            else compile_machine_mjcf(mid, root=base_root, diaper_mode="standard_tabbed")
+        )
         obs_pos = _compute_dynamic_intrusion_obstacle_pos(asset, phantom_size=phantom_size, root=base_root)
         ol = _run_paired_contact_approach(
             asset, obs_pos=obs_pos, impedance_enabled=False, phantom_size=phantom_size, root=base_root
@@ -513,17 +520,18 @@ def run_fault_stuck_blower_on(
     *,
     phantom_size: str = "nominal_12m",
     root: Path | None = None,
+    asset: CompiledMachineAsset | None = None,
 ) -> dict[str, Any]:
     """Inject a continuous 100% stuck-ON blower fault on M12 across both ``nominal_12m``
     and ``toddler_p95`` (exercising direct bladder-to-phantom contact) with the 4.5 kPa
     lumped-parameter mechanical poppet relief ODE physically coupled into MuJoCo."""
     base_root = root or project_root()
-    asset = compile_machine_mjcf("m12", root=base_root, diaper_mode="standard_tabbed")
-    nom = _run_m12_stuck_blower_for_phantom(asset, phantom_size=phantom_size, base_root=base_root)
+    compiled = asset or compile_machine_mjcf("m12", root=base_root, diaper_mode="standard_tabbed")
+    nom = _run_m12_stuck_blower_for_phantom(compiled, phantom_size=phantom_size, base_root=base_root)
     tod = (
         nom
         if phantom_size == "toddler_p95"
-        else _run_m12_stuck_blower_for_phantom(asset, phantom_size="toddler_p95", base_root=base_root)
+        else _run_m12_stuck_blower_for_phantom(compiled, phantom_size="toddler_p95", base_root=base_root)
     )
     failures = list(nom["failures"]) + ([] if tod is nom else list(tod["failures"]))
     if tod["peak_bladder_to_phantom_normal_n"] <= 0.0:
@@ -561,6 +569,7 @@ def run_fault_motor_stall(
     *,
     phantom_size: str = "nominal_12m",
     root: Path | None = None,
+    assets: dict[str, CompiledMachineAsset] | None = None,
 ) -> list[dict[str, Any]]:
     """Inject a frozen-firmware saturated-drive mechanical jam (impedance OFF) across
     all automated bench-pack flagships and verify hardware current limits + breakaway/force cap."""
@@ -568,7 +577,11 @@ def run_fault_motor_stall(
     results: list[dict[str, Any]] = []
 
     for mid in machine_ids:
-        asset = compile_machine_mjcf(mid, root=base_root, diaper_mode="standard_tabbed")
+        asset = (
+            assets[mid]
+            if (assets is not None and mid in assets)
+            else compile_machine_mjcf(mid, root=base_root, diaper_mode="standard_tabbed")
+        )
         obs_pos = _compute_dynamic_intrusion_obstacle_pos(asset, phantom_size=phantom_size, root=base_root)
         spec, scene_meta = build_phantom_scene(asset, phantom_size=phantom_size, root=base_root)
         rig_cfg = SafetyMonitorConfig(
@@ -716,6 +729,7 @@ def run_flexcomp_cloth_suite(
     *,
     phantom_size: str = "nominal_12m",
     root: Path | None = None,
+    assets: dict[str, CompiledMachineAsset] | None = None,
 ) -> dict[str, Any]:
     """Run MuJoCo 4.1.0 ``<flexcomp>`` deformable 2D cloth diaper compliance rollouts
     (``integrator="discrete"``, ``dt <= 0.001 s``) across flagship machines."""
@@ -725,7 +739,11 @@ def run_flexcomp_cloth_suite(
     fbuf = np.zeros(6, dtype=np.float64)
 
     for mid in machine_ids:
-        asset = compile_machine_mjcf(mid, root=base_root, diaper_mode="standard_tabbed")
+        asset = (
+            assets[mid]
+            if (assets is not None and mid in assets)
+            else compile_machine_mjcf(mid, root=base_root, diaper_mode="standard_tabbed")
+        )
         spec, scene_meta = build_phantom_scene(
             asset,
             phantom_size=phantom_size,
@@ -868,14 +886,19 @@ def build_and_write_closed_loop_sim_summary(
     *,
     root: Path | None = None,
     write: bool = True,
+    assets: dict[str, CompiledMachineAsset] | None = None,
 ) -> dict[str, Any]:
-    """Run all Wave 16 closed-loop impedance, active fault, and ``<flexcomp>`` suites
+    """Run all Wave 16/19 closed-loop impedance, active fault, and ``<flexcomp>`` suites
     and export ``machines/closed-loop-sim-summary.json``."""
     base_root = root or project_root()
-    impedance = run_impedance_benchmark(root=base_root)
-    stuck_blower = run_fault_stuck_blower_on(root=base_root)
-    motor_stalls = run_fault_motor_stall(root=base_root)
-    flexcomp = run_flexcomp_cloth_suite(root=base_root)
+    compiled_cache: dict[str, CompiledMachineAsset] = dict(assets or {})
+    for mid in tuple(dict.fromkeys((*IMPEDANCE_MACHINES, *FLEXCOMP_MACHINES))):
+        if mid not in compiled_cache:
+            compiled_cache[mid] = compile_machine_mjcf(mid, root=base_root, diaper_mode="standard_tabbed")
+    impedance = run_impedance_benchmark(root=base_root, assets=compiled_cache)
+    stuck_blower = run_fault_stuck_blower_on(root=base_root, asset=compiled_cache["m12"])
+    motor_stalls = run_fault_motor_stall(root=base_root, assets=compiled_cache)
+    flexcomp = run_flexcomp_cloth_suite(root=base_root, assets=compiled_cache)
 
     all_ok = (
         impedance["status"] == "pass"

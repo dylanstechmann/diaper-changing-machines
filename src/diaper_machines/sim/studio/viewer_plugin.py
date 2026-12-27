@@ -24,9 +24,15 @@ try:
 except ImportError:
     import messages as studio_messages  # type: ignore[no-redef]
 
+try:
+    from diaper_machines.closed_loop_ledger import IMPEDANCE_MACHINES
+except ImportError:
+    IMPEDANCE_MACHINES = ("m11", "m12", "m13", "m02", "m05", "m06", "m01", "m03")
+
 DIAPER_MODES = ("standard_tabbed", "indexed_cassette")
 PHANTOM_SIZES = ("newborn_p05", "nominal_12m", "toddler_p95")
-IMPEDANCE_SUPPORTED_MACHINES = frozenset({"m11", "m12", "m13", "m02", "m05", "m06"})
+IMPEDANCE_SUPPORTED_MACHINES = frozenset(IMPEDANCE_MACHINES)
+_IMPEDANCE_LABEL_LIST = ", ".join(m.upper() for m in IMPEDANCE_MACHINES)
 
 
 class DiaperMachineViewerPlugin(plugin.ViewerPlugin):
@@ -186,7 +192,10 @@ class DiaperMachineViewerPlugin(plugin.ViewerPlugin):
                         self._send_fault("toggle_impedance")
                 finally:
                     imgui.EndDisabled()
-                imgui.SetItemTooltip("Software virtual damping + admittance yield (> 1.5 N).\nSupported on automated flagships (M11, M12, M13, M02, M05, M06).")
+                imgui.SetItemTooltip(
+                    f"Software virtual damping + admittance yield (> 1.5 N).\n"
+                    f"Supported on automated bench-pack machines ({_IMPEDANCE_LABEL_LIST})."
+                )
 
                 imgui.TableNextColumn()
                 flx_label = "FlexComp Cloth: ON###FlexCompBtn" if t.flexcomp_cloth_active else "FlexComp Cloth: OFF###FlexCompBtn"
@@ -213,7 +222,10 @@ class DiaperMachineViewerPlugin(plugin.ViewerPlugin):
                         self._send_fault("motor_stall")
                 finally:
                     imgui.EndDisabled()
-                imgui.SetItemTooltip("Automated flagships only: frozen-firmware saturated drive jam\n(verifies hardware current ceiling + magnetic breakaway).")
+                imgui.SetItemTooltip(
+                    f"Automated bench-pack machines ({_IMPEDANCE_LABEL_LIST}): frozen-firmware\n"
+                    "saturated drive jam (verifies hardware current ceiling + magnetic breakaway)."
+                )
 
                 imgui.TableNextRow()
                 imgui.TableNextColumn()

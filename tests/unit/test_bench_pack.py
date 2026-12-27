@@ -20,9 +20,17 @@ from diaper_machines.bench_pack import (  # noqa: E402
     render_m11_bench_pack_markdown,
     validate_m11_bench_pack,
 )
+from diaper_machines.bench_pack_m01 import (  # noqa: E402
+    render_m01_bench_pack_markdown,
+    validate_m01_bench_pack,
+)
 from diaper_machines.bench_pack_m02 import (  # noqa: E402
     render_m02_bench_pack_markdown,
     validate_m02_bench_pack,
+)
+from diaper_machines.bench_pack_m03 import (  # noqa: E402
+    render_m03_bench_pack_markdown,
+    validate_m03_bench_pack,
 )
 from diaper_machines.bench_pack_m05 import (  # noqa: E402
     render_m05_bench_pack_markdown,
@@ -490,6 +498,227 @@ class StdlibM11BenchPackTests(unittest.TestCase):
         bad_curr["bench_test_protocol"][0]["apparatus"] = "$220 torque gauge"
         with self.assertRaises(SchemaValidationError):
             validate_m13_bench_pack(bad_curr)
+
+    def test_checked_in_m01_bench_pack_reconciles_and_enforces_honesty(self):
+        json_path = ROOT / "machines" / "m01" / "bench-prototype-pack.json"
+        md_path = ROOT / "docs" / "M01_BENCH_PROTOTYPE.md"
+        self.assertTrue(json_path.is_file(), "Missing machines/m01/bench-prototype-pack.json")
+        self.assertTrue(md_path.is_file(), "Missing docs/M01_BENCH_PROTOTYPE.md")
+
+        data = loads_strict_json(json_path.read_text(encoding="utf-8"), source="machines/m01/bench-prototype-pack.json")
+        validate_m01_bench_pack(data, root=ROOT)
+        self.assertEqual(data["schema"], BENCH_PACK_SCHEMA)
+        self.assertEqual(data["machine_id"], "m01")
+        self.assertEqual(data["home_fit_tier"], "Tier B")
+        self.assertEqual(data["status_boundary"], REQUIRED_STATUS_BOUNDARY)
+        self.assertEqual(md_path.read_text(encoding="utf-8"), render_m01_bench_pack_markdown(data))
+
+        self.assertEqual(len(data["tolerance_stackups"]), 6)
+        for st in data["tolerance_stackups"]:
+            self.assertEqual(st["analytical_status"], "pass", f"M01 {st['stack_id']} did not pass WC bounds")
+
+        loads = data["structural_and_drive_calculations"]
+        br = loads["bridge_rails_and_corexy_drive"]
+        self.assertLessEqual(br["euler_bernoulli_deflection_mm"], 0.50)
+        zopts = br["z_mast_retraction_options"]
+        self.assertFalse(zopts["self_locking_tr8x2_z_screw_rejected"]["passive_upward_retract_safe"])
+        self.assertTrue(zopts["base_corexy_plus_spring_return_z_mast_recommended"]["passive_upward_retract_safe"])
+
+        mapped = {btp["maps_to_protective_function"] for btp in data["bench_test_protocol"] if btp["maps_to_protective_function"]}
+        self.assertEqual(mapped, set(REQUIRED_PROTECTIVE_FUNCTIONS))
+        for btp in data["bench_test_protocol"]:
+            self.assertEqual(btp["hardware_status"], "unmeasured")
+            self.assertEqual(btp["bench_measurements"], [])
+
+        # Negative tampering tests
+        bad_tier = copy.deepcopy(data)
+        bad_tier["home_fit_tier"] = "Tier A"
+        with self.assertRaises(SchemaValidationError):
+            validate_m01_bench_pack(bad_tier)
+
+        bad_defl = copy.deepcopy(data)
+        bad_defl["structural_and_drive_calculations"]["bridge_rails_and_corexy_drive"]["euler_bernoulli_deflection_mm"] = 0.55
+        with self.assertRaises(SchemaValidationError):
+            validate_m01_bench_pack(bad_defl)
+
+        bad_screw = copy.deepcopy(data)
+        bad_screw["structural_and_drive_calculations"]["bridge_rails_and_corexy_drive"]["z_mast_retraction_options"]["self_locking_tr8x2_z_screw_rejected"]["passive_upward_retract_safe"] = True
+        with self.assertRaises(SchemaValidationError):
+            validate_m01_bench_pack(bad_screw)
+
+        bad_audit = copy.deepcopy(data)
+        bad_audit["structural_and_drive_calculations"]["gantry_frame_and_honest_tier_audit"]["honest_home_fit_tier"] = "Tier A"
+        with self.assertRaises(SchemaValidationError):
+            validate_m01_bench_pack(bad_audit)
+
+        bad_meas = copy.deepcopy(data)
+        bad_meas["bench_test_protocol"][0]["hardware_status"] = "measured"
+        with self.assertRaises(SchemaValidationError):
+            validate_m01_bench_pack(bad_meas)
+
+        bad_curr = copy.deepcopy(data)
+        bad_curr["bench_test_protocol"][0]["apparatus"] = "$199 belt meter"
+        with self.assertRaises(SchemaValidationError):
+            validate_m01_bench_pack(bad_curr)
+
+    def test_checked_in_m03_bench_pack_reconciles_and_enforces_honesty(self):
+        json_path = ROOT / "machines" / "m03" / "bench-prototype-pack.json"
+        md_path = ROOT / "docs" / "M03_BENCH_PROTOTYPE.md"
+        self.assertTrue(json_path.is_file(), "Missing machines/m03/bench-prototype-pack.json")
+        self.assertTrue(md_path.is_file(), "Missing docs/M03_BENCH_PROTOTYPE.md")
+
+        data = loads_strict_json(json_path.read_text(encoding="utf-8"), source="machines/m03/bench-prototype-pack.json")
+        validate_m03_bench_pack(data, root=ROOT)
+        self.assertEqual(data["schema"], BENCH_PACK_SCHEMA)
+        self.assertEqual(data["machine_id"], "m03")
+        self.assertEqual(data["home_fit_tier"], "Tier B")
+        self.assertEqual(data["status_boundary"], REQUIRED_STATUS_BOUNDARY)
+        self.assertEqual(md_path.read_text(encoding="utf-8"), render_m03_bench_pack_markdown(data))
+
+        self.assertEqual(len(data["tolerance_stackups"]), 6)
+        for st in data["tolerance_stackups"]:
+            self.assertEqual(st["analytical_status"], "pass", f"M03 {st['stack_id']} did not pass WC bounds")
+
+        loads = data["structural_and_drive_calculations"]
+        arm = loads["dual_5dof_arm_kinematics_and_drive"]
+        opts = arm["column_lift_and_wrist_options"]
+        self.assertFalse(opts["self_locking_tr8x2_column_screw_rejected"]["passive_upward_retract_safe"])
+        self.assertFalse(opts["rigid_bolted_tool_no_breakaway_rejected"]["passive_upward_retract_safe"])
+        self.assertTrue(opts["backdrivable_tr8x8_plus_upward_spring_and_12n_magnetic_dock_recommended"]["passive_upward_retract_safe"])
+        self.assertEqual(loads["washdown_upgrade_and_honest_tier_audit"]["washdown_tier"], "medium")
+
+        mapped = {btp["maps_to_protective_function"] for btp in data["bench_test_protocol"] if btp["maps_to_protective_function"]}
+        self.assertEqual(mapped, set(REQUIRED_PROTECTIVE_FUNCTIONS))
+        for btp in data["bench_test_protocol"]:
+            self.assertEqual(btp["hardware_status"], "unmeasured")
+            self.assertEqual(btp["bench_measurements"], [])
+
+        # Negative tampering tests
+        bad_tier = copy.deepcopy(data)
+        bad_tier["home_fit_tier"] = "Tier A"
+        with self.assertRaises(SchemaValidationError):
+            validate_m03_bench_pack(bad_tier)
+
+        bad_screw = copy.deepcopy(data)
+        bad_screw["structural_and_drive_calculations"]["dual_5dof_arm_kinematics_and_drive"]["column_lift_and_wrist_options"]["self_locking_tr8x2_column_screw_rejected"]["passive_upward_retract_safe"] = True
+        with self.assertRaises(SchemaValidationError):
+            validate_m03_bench_pack(bad_screw)
+
+        bad_rigid = copy.deepcopy(data)
+        bad_rigid["structural_and_drive_calculations"]["dual_5dof_arm_kinematics_and_drive"]["column_lift_and_wrist_options"]["rigid_bolted_tool_no_breakaway_rejected"]["passive_upward_retract_safe"] = True
+        with self.assertRaises(SchemaValidationError):
+            validate_m03_bench_pack(bad_rigid)
+
+        bad_wash = copy.deepcopy(data)
+        bad_wash["structural_and_drive_calculations"]["washdown_upgrade_and_honest_tier_audit"]["washdown_tier"] = "low"
+        with self.assertRaises(SchemaValidationError):
+            validate_m03_bench_pack(bad_wash)
+
+        bad_oh = copy.deepcopy(data)
+        bad_oh["reconciled_bom_snapshot"]["overhead_moving_mass_kg"] = 0.50
+        with self.assertRaises(SchemaValidationError):
+            validate_m03_bench_pack(bad_oh)
+
+        bad_meas = copy.deepcopy(data)
+        bad_meas["bench_test_protocol"][0]["hardware_status"] = "measured"
+        with self.assertRaises(SchemaValidationError):
+            validate_m03_bench_pack(bad_meas)
+
+
+class StdlibBenchPackCommonTests(unittest.TestCase):
+    def test_compute_stackup_stats_pass_and_bounds_failure(self):
+        from diaper_machines.bench_pack_common import compute_stackup_stats
+
+        contribs = [
+            {"feature": "A", "sign": 1, "nominal_mm": 10.0, "tol_plus_minus_mm": 0.30, "process": "CNC"},
+            {"feature": "B", "sign": -1, "nominal_mm": 9.0, "tol_plus_minus_mm": 0.40, "process": "FDM"},
+        ]
+        ok = compute_stackup_stats("TS-OK", "Ok", contribs, min_acceptable_mm=0.20, max_acceptable_mm=2.0, mitigation="none")
+        self.assertEqual(ok["analytical_status"], "pass")
+        self.assertAlmostEqual(ok["nominal_mm"], 1.0, places=4)
+        self.assertAlmostEqual(ok["wc_plus_minus_mm"], 0.7, places=4)
+        self.assertAlmostEqual(ok["rss_plus_minus_mm"], 0.5, places=4)
+
+        low_fail = compute_stackup_stats("TS-LO", "Low fail", contribs, min_acceptable_mm=0.50, max_acceptable_mm=None, mitigation="shim")
+        self.assertEqual(low_fail["analytical_status"], "requires_adjustment_feature")
+
+        hi_fail = compute_stackup_stats("TS-HI", "High fail", contribs, min_acceptable_mm=0.0, max_acceptable_mm=1.50, mitigation="slot")
+        self.assertEqual(hi_fail["analytical_status"], "requires_adjustment_feature")
+
+    def test_validate_bench_pack_common_negative_guards_and_write_roundtrip(self):
+        import tempfile
+        from diaper_machines.bench_pack_common import (
+            BENCH_PACK_MACHINES,
+            finalize_bench_pack_markdown,
+            validate_bench_pack_common,
+            write_bench_pack_files,
+        )
+
+        self.assertEqual(len(BENCH_PACK_MACHINES), 10)
+        self.assertEqual(set(BENCH_PACK_MACHINES), {"m01", "m02", "m03", "m05", "m06", "m08", "m11", "m12", "m13", "m14"})
+
+        data = loads_strict_json(
+            (ROOT / "machines" / "m01" / "bench-prototype-pack.json").read_text(encoding="utf-8"),
+            source="machines/m01/bench-prototype-pack.json",
+        )
+
+        # Wrong machine_id
+        bad_id = copy.deepcopy(data)
+        bad_id["machine_id"] = "m99"
+        with self.assertRaises(SchemaValidationError) as ctx:
+            validate_bench_pack_common(bad_id, machine_id="m01")
+        self.assertIn("m01:", str(ctx.exception))
+
+        # Missing protective function
+        bad_prot = copy.deepcopy(data)
+        bad_prot["bench_test_protocol"][0]["maps_to_protective_function"] = None
+        with self.assertRaises(SchemaValidationError):
+            validate_bench_pack_common(bad_prot, machine_id="m01")
+
+        # Tampered fastener_joints hardware_status
+        bad_fj = copy.deepcopy(data)
+        bad_fj["structural_and_drive_calculations"]["fastener_joints"][0]["hardware_status"] = "measured"
+        with self.assertRaises(SchemaValidationError):
+            validate_bench_pack_common(bad_fj, machine_id="m01")
+
+        # Deeply nested hardware_status tampering
+        bad_nested = copy.deepcopy(data)
+        bad_nested["structural_and_drive_calculations"]["bridge_rails_and_corexy_drive"]["hardware_status"] = "measured"
+        with self.assertRaises(SchemaValidationError):
+            validate_bench_pack_common(bad_nested, machine_id="m01")
+
+        # Stale pack detection against fresh builder reports differing top-level section
+        stale = copy.deepcopy(data)
+        stale["display_name"] = "Stale Name"
+        with self.assertRaises(SchemaValidationError) as stale_ctx:
+            validate_bench_pack_common(stale, machine_id="m01", root=ROOT, builder=lambda _r: data)
+        self.assertIn("display_name", str(stale_ctx.exception))
+
+        # Host-path leak in finalize_bench_pack_markdown must fail
+        with self.assertRaises(SchemaValidationError):
+            finalize_bench_pack_markdown(["# Bad", "/workspace/diaper-changing-machines/secret"], code="M01")
+
+        # write_bench_pack_files round-trip into isolated tempdir (without double-building)
+        build_calls = {"n": 0}
+
+        def _fake_builder(_r):
+            build_calls["n"] += 1
+            return copy.deepcopy(data)
+
+        with tempfile.TemporaryDirectory() as td:
+            td_root = Path(td)
+            written = write_bench_pack_files(
+                machine_id="m01",
+                code="M01",
+                builder=_fake_builder,
+                validator=lambda p, r: validate_bench_pack_common(p, machine_id="m01", root=r, builder=_fake_builder),
+                renderer=lambda _p: finalize_bench_pack_markdown(["# M01 Test Dossier", ""], code="M01"),
+                root=td_root,
+            )
+            self.assertEqual(build_calls["n"], 1)
+            self.assertEqual(written["machine_id"], "m01")
+            self.assertTrue((td_root / "machines" / "m01" / "bench-prototype-pack.json").is_file())
+            self.assertTrue((td_root / "docs" / "M01_BENCH_PROTOTYPE.md").is_file())
 
 
 if __name__ == "__main__":

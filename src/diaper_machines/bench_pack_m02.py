@@ -38,23 +38,18 @@ import math
 from pathlib import Path
 from typing import Any
 
-from diaper_machines.home_fit import FORBIDDEN_CURRENCY_RE, validate_home_fit_summary
-from diaper_machines.ledger import (
+from diaper_machines.bench_pack_common import (
     REQUIRED_PROTECTIVE_FUNCTIONS,
-    load_machine_profile,
-    load_subsystem_evidence,
-    loads_strict_json,
-    validate_no_host_paths,
-    write_json_clean,
-)
-from diaper_machines.schemas import (
-    REQUIRED_STATUS_BOUNDARY,
     SchemaValidationError,
-    validate_status_boundary,
+    assemble_bench_pack_payload,
+    build_base_bom_snapshot,
+    compute_stackup_stats as _stackup_stats,
+    finalize_bench_pack_markdown,
+    load_pack_inputs,
+    repo_root as _repo_root,
+    validate_bench_pack_common,
+    write_bench_pack_files,
 )
-from diaper_machines.sub_bom import validate_machine_sub_bom
-
-BENCH_PACK_SCHEMA = "diaper-changing-machines/bench-prototype-pack/1"
 
 # Six canonical functional subassemblies for M02 exploded drawings (deployed 95-deg open-lid pose)
 M02_SUBASSEMBLY_GROUPS: tuple[dict[str, Any], ...] = (
@@ -109,63 +104,6 @@ M02_SUBASSEMBLY_GROUPS: tuple[dict[str, Any], ...] = (
         "notes": "CNC 6061-T6 Link 1 dogbone, bored POM elbow collar, hollow Link 2 barrel, telescoping Link 3 wrist shaft, distal wrist collar, and downward-facing silicone wipe-web cartridge.",
     },
 )
-
-
-def _repo_root() -> Path:
-    return Path(__file__).resolve().parents[2]
-
-
-def _check_no_currency(obj: Any, source: str) -> None:
-    if isinstance(obj, str):
-        m = FORBIDDEN_CURRENCY_RE.search(obj)
-        if m:
-            raise SchemaValidationError(f"{source}: currency/pricing string forbidden ({m.group(0)!r})")
-    elif isinstance(obj, dict):
-        for k, v in obj.items():
-            _check_no_currency(v, f"{source}.{k}")
-    elif isinstance(obj, list):
-        for i, item in enumerate(obj):
-            _check_no_currency(item, f"{source}[{i}]")
-
-
-def _stackup_stats(
-    stack_id: str,
-    title: str,
-    contributors: list[dict[str, Any]],
-    *,
-    min_acceptable_mm: float | None = None,
-    max_acceptable_mm: float | None = None,
-    mitigation: str,
-) -> dict[str, Any]:
-    """Compute exact 1D Worst-Case (WC) and Root-Sum-Square (RSS, 3-sigma) tolerance stack-up."""
-    nominal = sum(float(c["sign"]) * float(c["nominal_mm"]) for c in contributors)
-    wc_tol = sum(abs(float(c["tol_plus_minus_mm"])) for c in contributors)
-    rss_tol = math.sqrt(sum(float(c["tol_plus_minus_mm"]) ** 2 for c in contributors))
-    wc_min = nominal - wc_tol
-    wc_max = nominal + wc_tol
-    rss_min = nominal - rss_tol
-    rss_max = nominal + rss_tol
-
-    status = "pass"
-    if min_acceptable_mm is not None and wc_min < min_acceptable_mm - 1e-9:
-        status = "requires_adjustment_feature"
-    if max_acceptable_mm is not None and wc_max > max_acceptable_mm + 1e-9:
-        status = "requires_adjustment_feature"
-
-    return {
-        "stack_id": stack_id,
-        "title": title,
-        "nominal_mm": round(nominal, 4),
-        "wc_plus_minus_mm": round(wc_tol, 4),
-        "rss_plus_minus_mm": round(rss_tol, 4),
-        "wc_range_mm": [round(wc_min, 4), round(wc_max, 4)],
-        "rss_range_mm": [round(rss_min, 4), round(rss_max, 4)],
-        "min_acceptable_mm": min_acceptable_mm,
-        "max_acceptable_mm": max_acceptable_mm,
-        "analytical_status": status,
-        "design_mitigation": mitigation,
-        "contributors": contributors,
-    }
 
 
 def compute_m02_tolerance_stackups(cfg: dict[str, Any]) -> list[dict[str, Any]]:
@@ -619,14 +557,7 @@ def build_m02_unmeasured_bench_test_protocol(evidence: dict[str, Any]) -> list[d
 def build_m02_bench_pack(root: Path | None = None) -> dict[str, Any]:
     """Assemble the deterministic M02 portable bench-prototype engineering package JSON."""
     base = root or _repo_root()
-    cfg = loads_strict_json((base / "configs" / "m02.json").read_text(encoding="utf-8"), source="configs/m02.json")
-    profile = load_machine_profile(base, "m02")
-    evidence = load_subsystem_evidence(base, "m02")
-    sb_raw = loads_strict_json((base / "machines" / "m02" / "sub-bom.json").read_text(encoding="utf-8"), source="machines/m02/sub-bom.json")
-    sub_bom = validate_machine_sub_bom(sb_raw, profile=profile)
-    hf_raw = loads_strict_json((base / "machines" / "home-fit-summary.json").read_text(encoding="utf-8"), source="machines/home-fit-summary.json")
-    home_fit = validate_home_fit_summary(hf_raw, root=base)
-    home_fit_m02 = next(r for r in home_fit["machines"] if r["machine_id"] == "m02")
+    cfg, profile, evidence, sub_bom, home_fit_m02 = load_pack_inputs(base, "m02")
 
     stackups = compute_m02_tolerance_stackups(cfg)
     loads = compute_m02_structural_and_battery_calcs(cfg, profile, home_fit_m02)
@@ -649,91 +580,33 @@ def build_m02_bench_pack(root: Path | None = None) -> dict[str, Any]:
         {"dxf_name": "m02_arm_link1", "material": "aluminum_6061", "thickness_mm": 10.0, "process": "Waterjet / CNC mill (155 mm dogbone link 1 + 16.5/8.5 mm bores)"},
     ]
 
-    std = profile["diaper_mode_metrics"]["standard_tabbed"]
-    pack = {
-        "schema": BENCH_PACK_SCHEMA,
-        "schema_version": 1,
-        "machine_id": "m02",
-        "code": "M02",
-        "display_name": profile["display_name"],
-        "home_fit_tier": home_fit_m02["home_tier"],
-        "home_track": home_fit_m02["home_track"],
-        "status_boundary": dict(REQUIRED_STATUS_BOUNDARY),
-        "provenance": {
-            "project_framing": "personal_hobby_and_learning_ai_assisted_concept_study",
-            "analysis_origin": "agent_run_analytical_and_cad_study_pending_owner_review",
-            "source_config": "configs/m02.json",
-            "source_profile": "machines/m02/profile.json",
-            "source_sub_bom": "machines/m02/sub-bom.json",
-            "source_evidence": "machines/m02/subsystem-evidence.json",
-        },
-        "reconciled_bom_snapshot": {
-            "total_parts": int(sub_bom["cad_bom_totals"]["part_count"]),
-            "fabricated_parts": int(sub_bom["cad_bom_totals"]["fabricated_part_count"]),
-            "printable_parts": int(sub_bom["cad_bom_totals"]["printable_part_count"]),
-            "printable_stl_export_count": int(std["printable_part_count"]),
-            "cots_modeled_parts": int(sub_bom["cad_bom_totals"]["cots_modeled_part_count"]),
-            "soft_consumable_parts": int(sub_bom["cad_bom_totals"]["soft_consumable_part_count"]),
-            "total_estimated_mass_kg": float(std["total_estimated_mass_kg"]),
-            "overhead_moving_mass_kg": float(std["moving_mass_in_occupant_zone_kg"]),
-            "stowed_footprint_mm": list(std["stowed_footprint_mm"]),
-            "deployed_footprint_mm": list(std["deployed_footprint_mm"]),
-            "doorway_pass": bool(home_fit_m02["gates"]["doorway_pass"]),
+    snapshot = build_base_bom_snapshot(
+        profile,
+        sub_bom,
+        home_fit_m02,
+        include_deployed_footprint=True,
+        extra={
             "single_person_carryable": bool(home_fit_m02["gates"]["single_person_carryable"]),
             "mujoco_tip_threshold_n": float(home_fit_m02["home_stability_sim"]["tip_threshold_n"]),
             "mujoco_slide_threshold_n": float(home_fit_m02["home_stability_sim"]["slide_threshold_n"]),
         },
-        "subassembly_groups": list(M02_SUBASSEMBLY_GROUPS),
-        "dxf_plate_catalog": dxf_plate_catalog,
-        "tolerance_stackups": stackups,
-        "structural_and_drive_calculations": loads,
-        "bench_test_protocol": protocol,
-    }
-    validate_no_host_paths(pack, source="machines/m02/bench-prototype-pack.json")
-    _check_no_currency(pack, "machines/m02/bench-prototype-pack.json")
-    return pack
+    )
+    return assemble_bench_pack_payload(
+        machine_id="m02",
+        code="M02",
+        profile=profile,
+        home_fit_row=home_fit_m02,
+        reconciled_bom_snapshot=snapshot,
+        subassembly_groups=M02_SUBASSEMBLY_GROUPS,
+        dxf_plate_catalog=dxf_plate_catalog,
+        tolerance_stackups=stackups,
+        structural_and_drive_calculations=loads,
+        bench_test_protocol=protocol,
+    )
 
 
-def validate_m02_bench_pack(data: dict[str, Any], root: Path | None = None) -> dict[str, Any]:
-    """Validate M02 bench-prototype pack schema, honesty invariants, and reconciliation."""
-    if not isinstance(data, dict):
-        raise SchemaValidationError("m02 bench-prototype-pack must be a JSON object")
-    validate_no_host_paths(data, source="machines/m02/bench-prototype-pack.json")
-    _check_no_currency(data, "machines/m02/bench-prototype-pack.json")
-    if data.get("schema") != BENCH_PACK_SCHEMA:
-        raise SchemaValidationError(f"bench_pack.schema must be {BENCH_PACK_SCHEMA!r}")
-    if data.get("schema_version") != 1:
-        raise SchemaValidationError("bench_pack.schema_version must be 1")
-    if data.get("machine_id") != "m02":
-        raise SchemaValidationError("bench_pack.machine_id must be 'm02'")
-    validate_status_boundary(data.get("status_boundary", {}), require_all=True)
-
-    protocol = data.get("bench_test_protocol")
-    if not isinstance(protocol, list) or len(protocol) < 6:
-        raise SchemaValidationError("m02 bench_test_protocol must contain at least 6 procedures")
-    mapped_funcs = set()
-    for btp in protocol:
-        if btp.get("hardware_status") != "unmeasured":
-            raise SchemaValidationError(f"{btp.get('test_id')}: hardware_status must remain 'unmeasured'")
-        if btp.get("bench_measurements") != []:
-            raise SchemaValidationError(f"{btp.get('test_id')}: bench_measurements must remain empty until physical test")
-        if btp.get("maps_to_protective_function"):
-            mapped_funcs.add(btp["maps_to_protective_function"])
-    if mapped_funcs != set(REQUIRED_PROTECTIVE_FUNCTIONS):
-        raise SchemaValidationError(
-            f"m02 bench_test_protocol must map all 6 protective functions; missing {set(REQUIRED_PROTECTIVE_FUNCTIONS) - mapped_funcs}"
-        )
-
-    loads = data.get("structural_and_drive_calculations", {})
-    joints = loads.get("fastener_joints", [])
-    if not joints:
-        raise SchemaValidationError("m02 fastener_joints cannot be empty")
-    for j in joints:
-        if j.get("hardware_status") != "unmeasured":
-            raise SchemaValidationError(f"{j.get('joint_id')}: fastener joint hardware_status must remain 'unmeasured'")
-
-    # Critical portable safety invariants:
-    # 1. Unshielded LiPo pouch MUST be rejected; 4S2P LiFePO4 recommended; hardware_status unmeasured
+def _validate_m02_specific(data: dict[str, Any]) -> None:
+    loads = data["structural_and_drive_calculations"]
     batt = loads["battery_pack_and_power_budget"]
     if batt.get("hardware_status") != "unmeasured":
         raise SchemaValidationError("battery_pack_and_power_budget.hardware_status must remain 'unmeasured'")
@@ -741,23 +614,24 @@ def validate_m02_bench_pack(data: dict[str, Any], root: Path | None = None) -> d
         raise SchemaValidationError("3S_LiPo_pouch_unshielded_rejected must be flagged safe_for_nursery_enclosure=False")
     if batt["chemistry_options"]["4S2P_18650_LiFePO4_recommended"]["safe_for_nursery_enclosure"] is not True:
         raise SchemaValidationError("4S2P_18650_LiFePO4_recommended must be flagged safe_for_nursery_enclosure=True")
-
-    # 2. Cantilevered head leaf must require positive detent pins
     if loads["head_extension_leaf_cantilever"]["positive_mechanical_detent_required"] is not True:
         raise SchemaValidationError("M02 head_extension_leaf_cantilever must require positive mechanical detents")
-
-    # 3. Arm lift screw backdrivability: TR8x2 rejected, rack/SFU1204 accepted
     screws = loads["telescoping_arm_and_lid_stays"]["leadscrew_options"]
     if screws["TR8x2_single_start"]["backdrivable"] is not False:
         raise SchemaValidationError("M02 TR8x2_single_start must be flagged backdrivable=False")
     if screws["rack_and_pinion_or_SFU1204_recommended"]["backdrivable"] is not True:
         raise SchemaValidationError("M02 rack_and_pinion_or_SFU1204_recommended must be flagged backdrivable=True")
 
-    if root is not None:
-        expected = build_m02_bench_pack(root)
-        if data != expected:
-            raise SchemaValidationError("machines/m02/bench-prototype-pack.json is out of sync with configs/m02.json or ledgers")
-    return data
+
+def validate_m02_bench_pack(data: dict[str, Any], root: Path | None = None) -> dict[str, Any]:
+    """Validate M02 bench-prototype pack schema, honesty invariants, and reconciliation."""
+    return validate_bench_pack_common(
+        data,
+        machine_id="m02",
+        root=root,
+        builder=build_m02_bench_pack,
+        extra_checks=_validate_m02_specific,
+    )
 
 
 def render_m02_bench_pack_markdown(pack: dict[str, Any]) -> str:
@@ -935,19 +809,16 @@ def render_m02_bench_pack_markdown(pack: dict[str, Any]) -> str:
             "",
         ]
     )
-    md = "\n".join(lines)
-    validate_no_host_paths(md, source="docs/M02_BENCH_PROTOTYPE.md")
-    _check_no_currency(md, "docs/M02_BENCH_PROTOTYPE.md")
-    return md
+    return finalize_bench_pack_markdown(lines, code="M02")
 
 
 def write_m02_bench_pack(root: Path | None = None) -> dict[str, Any]:
     """Generate and write ``machines/m02/bench-prototype-pack.json`` and ``docs/M02_BENCH_PROTOTYPE.md``."""
-    base = root or _repo_root()
-    pack = build_m02_bench_pack(base)
-    md = render_m02_bench_pack_markdown(pack)
-    write_json_clean(base / "machines" / "m02" / "bench-prototype-pack.json", pack)
-    md_path = base / "docs" / "M02_BENCH_PROTOTYPE.md"
-    md_path.parent.mkdir(parents=True, exist_ok=True)
-    md_path.write_text(md, encoding="utf-8")
-    return pack
+    return write_bench_pack_files(
+        machine_id="m02",
+        code="M02",
+        builder=build_m02_bench_pack,
+        validator=validate_m02_bench_pack,
+        renderer=render_m02_bench_pack_markdown,
+        root=root,
+    )

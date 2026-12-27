@@ -15,12 +15,12 @@
     "ordinary_task_benchmarks_accepted_as_proof": false
   },
   "cad_bom_totals": {
-    "part_count": 124,
+    "part_count": 130,
     "printable_part_count": 33,
-    "cots_modeled_part_count": 29,
+    "cots_modeled_part_count": 35,
     "fabricated_part_count": 48,
     "soft_consumable_part_count": 14,
-    "total_estimated_mass_kg": 68.325
+    "total_estimated_mass_kg": 68.805
   },
   "groups": {
     "fabricated_structural": {
@@ -70,7 +70,7 @@
           "moving": false,
           "printable": false,
           "est_mass_kg": 7.9734,
-          "description": "Ribbed lightweight changing deck pan (820x460 mm nominal pad envelope)"
+          "description": "Ribbed lightweight changing deck pan (820x460 mm nominal pad envelope, aluminum_6061)"
         },
         {
           "name": "base_beam_bottom_cross_left",
@@ -765,8 +765,8 @@
       ]
     },
     "cots_hardware_and_drive": {
-      "part_count": 29,
-      "est_mass_kg": 13.095,
+      "part_count": 35,
+      "est_mass_kg": 13.575,
       "parts": [
         {
           "name": "cabinet_lower_motor_shelf",
@@ -812,6 +812,60 @@
           "printable": false,
           "est_mass_kg": 0.025,
           "description": "Flanged GT2 CoreXY drive timing pulley #2"
+        },
+        {
+          "name": "transport_wheel_bracket_front",
+          "subsystem": "cabinet_base",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0814,
+          "description": "Left-end tilt-and-roll nursery transport wheel mounting plate (front)"
+        },
+        {
+          "name": "transport_wheel_bracket_rear",
+          "subsystem": "cabinet_base",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0814,
+          "description": "Left-end tilt-and-roll nursery transport wheel mounting plate (rear)"
+        },
+        {
+          "name": "transport_wheel_front",
+          "subsystem": "cabinet_base",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.023,
+          "description": "Recessed left-end tilt-and-roll doorway transport wheel (front, 2.5 mm floor clearance at rest)"
+        },
+        {
+          "name": "transport_wheel_rear",
+          "subsystem": "cabinet_base",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.023,
+          "description": "Recessed left-end tilt-and-roll doorway transport wheel (rear, 2.5 mm floor clearance at rest)"
+        },
+        {
+          "name": "wall_antitip_bracket_left",
+          "subsystem": "cabinet_base",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1356,
+          "description": "Rear ASTM-F2057-style home nursery wall anti-tip tether bracket (left)"
+        },
+        {
+          "name": "wall_antitip_bracket_right",
+          "subsystem": "cabinet_base",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1356,
+          "description": "Rear ASTM-F2057-style home nursery wall anti-tip tether bracket (right)"
         },
         {
           "name": "side_mag_follower_spring",
@@ -1166,7 +1220,7 @@
   },
   "cots_fastener_schedule": [
     {
-      "item": "M6x16 SHCS + 3030 T-nuts (frame & corner gussets)",
+      "item": "M6x20 ISO 4762 A2-70 SHCS + corner gussets (35x35x3 mm 6061-T6 frame)",
       "qty_est": 48,
       "cad_modeled": false
     },
@@ -1189,13 +1243,18 @@
       "item": "Stainless compression return spring (Z-mast passive lift)",
       "qty_est": 1,
       "cad_modeled": false
+    },
+    {
+      "item": "5/16 in x 3 in wall-stud lag screws + M8 wheel axles (anti-tip & doorway wheels)",
+      "qty_est": 4,
+      "cad_modeled": false
     }
   ],
   "assembly_sequence": [
-    "1. Assemble 3030 aluminum cabinet base, pocketed structural deck, and flanged supply/controller enclosures.",
+    "1. Assemble 35x35x3 mm 6061-T6 aluminum cabinet base, pocketed structural deck, rear ASTM-F2057 wall anti-tip brackets, and left-end doorway tilt wheels.",
     "2. Mount base-level CoreXY NEMA-23 motor brackets, corner GT2 idler pulleys, and SK16 rail shaft supports.",
     "3. Install dual 16 mm X-bridge shafts, carriage bearing blocks, and spring-returned Z-mast with 12 N magnetic breakaway collar.",
     "4. Seat washdown contoured PU pad, warm-mist/air-knife manifold, quick-release wipe-web cassette, and sealed waste chute."
   ],
-  "serviceability_notes": "All motors sit in the lower cabinet away from washdown splash; wipe-web cassette and waste chute lift out tool-free."
+  "serviceability_notes": "All motors sit in the lower cabinet away from washdown splash; wipe-web cassette and waste chute lift out tool-free; left-end tilt wheels roll lengthwise through 760 mm interior doorways."
 }

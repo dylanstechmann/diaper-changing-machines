@@ -29,7 +29,7 @@ uv run --extra cad --extra geom diaper-cad build --machine m13
 Structured machine-readable artifacts: [`profile.json`](profile.json) | [`sub-bom.json`](sub-bom.json) | [`subsystem-evidence.json`](subsystem-evidence.json).
 
 - **Exact CAD BOM (`standard_tabbed` / `indexed_cassette`):** `102` / `101` solids (`59.92 kg` total; `3.916 kg` moving in occupant zone; `3 -> 2` active DOF, `0` manual DOF).
-- **MuJoCo 4.1.0 & Studio Verification (Simulation Only):** `0/3` phantom sizes (`15/18` scenarios PASS), `max 64v` convex collision hulls, available as Studio preset `m13` (`STUDIO_PRESET_MACHINES`). All 6 physical protective functions remain `unmeasured` on hardware.
+- **MuJoCo 4.1.0 & Studio Verification (Simulation Only):** `3/3` phantom sizes (`18/18` scenarios PASS), `max 64v` convex collision hulls, available as Studio preset `m13` (`STUDIO_PRESET_MACHINES`). All 6 physical protective functions remain `unmeasured` on hardware.
 
 ### Modeled CAD Sub-BOM Breakdown (`standard_tabbed`)
 

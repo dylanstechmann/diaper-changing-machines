@@ -1,6 +1,6 @@
 """Zero-dependency Hardware Safety Wiring Netlists, Single-Fault FMEA & Vector SVG Schematics.
 
-Covers all 8 bench-pack machines (7 Tier A residential champions + M13 Tier B doorway-passing C-arm):
+Covers all 10 residential bench-pack machines (7 Tier A residential champions + 3 Tier B residential architectures):
 - ``M11`` Under-Bed 3-Cassette Lift-Shuttle (120 V AC GFCI -> 24 V DC Dual-Channel STO + Passive Thermal Cutoff)
 - ``M12`` Soft-Pneumatic <5 kPa + Base-Driven 5-Bar (12 V / 4S2P LiFePO4 Dual-Channel STO + 4.5 kPa Mechanical Relief)
 - ``M14`` Zero-Electronics Mechanical Assist Cradle (0 W Purely Mechanical Energy-Flow & Physical Cam Interlocks)
@@ -9,10 +9,12 @@ Covers all 8 bench-pack machines (7 Tier A residential champions + M13 Tier B do
 - ``M08`` Zero-Electronics Semi-Auto Mechanical Table (0 W Mechanical Linkage & Pedal Ratchet Interlocks)
 - ``M06`` TravelSuitcase IATA Carry-On Automated Changer (12 V Battery Dual-Channel STO + Leg/Outrigger Interlock)
 - ``M13`` Doorway-Passing 2-DOF Counterbalanced C-Arm (120 V AC GFCI -> 24 V DC Dual-Channel STO + Magnetic Breakaway)
+- ``M01`` Full Normalized 3-DOF Gantry Changer (120 V AC GFCI -> 24 V DC Dual-Channel STO + Upward Spring Z-Mast + Passive Thermal Cutoff)
+- ``M03`` RoboNanny Dual 5-DOF Bench Changer (120 V AC GFCI -> 24 V DC Dual-Channel STO + Dual 12 N Quick-Change Wrists + Upward Z-Columns)
 
 Also validates ``machines/btp-test-rig-summary.json`` and renders:
-- ``machines/{m02,m05,m06,m08,m11,m12,m13,m14}/safety-wiring.json``
-- ``web/schematics/{m02,m05,m06,m08,m11,m12,m13,m14}_safety_schematic.svg`` (tracked crisp vector schematics)
+- ``machines/{m01,m02,m03,m05,m06,m08,m11,m12,m13,m14}/safety-wiring.json``
+- ``web/schematics/{m01,m02,m03,m05,m06,m08,m11,m12,m13,m14}_safety_schematic.svg`` (tracked crisp vector schematics)
 - ``docs/SAFETY_WIRING_AND_TEST_RIG.md``
 
 Zero third-party imports; runs cleanly under stock ``python3``.
@@ -26,6 +28,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -41,6 +44,7 @@ from diaper_machines.ledger import (
     write_json_clean,
 )
 from diaper_machines.schemas import (
+    BENCH_PACK_MACHINES,
     REQUIRED_STATUS_BOUNDARY,
     SchemaValidationError,
     validate_status_boundary,
@@ -48,7 +52,8 @@ from diaper_machines.schemas import (
 
 SAFETY_WIRING_SCHEMA = "diaper-changing-machines/safety-wiring-netlist/1"
 BTP_TEST_RIG_SUMMARY_SCHEMA = "diaper-changing-machines/btp-test-rig-summary/1"
-SAFETY_SCHEMATIC_MACHINES: tuple[str, ...] = ("m11", "m12", "m14", "m05", "m02", "m08", "m06", "m13")
+SAFETY_SCHEMATIC_MACHINES: tuple[str, ...] = BENCH_PACK_MACHINES
+_SHA256_HEX_RE = re.compile(r"^[0-9a-f]{64}$")
 VALID_SAFETY_ROLES: tuple[str, ...] = (
     "hardware_cutoff",
     "passive_mechanical",
@@ -803,6 +808,167 @@ def build_m13_safety_wiring(root: Path | None = None) -> dict[str, Any]:
     }
 
 
+def build_m01_safety_wiring(root: Path | None = None) -> dict[str, Any]:
+    base = root or _repo_root()
+    prof = load_machine_profile(base, "m01")
+    load_subsystem_evidence(base, "m01")
+    pack = _load_bench_pack(base, "m01")
+
+    module_map = {
+        "BTP-01": ("R2 (Module A S-Beam 0-50 N Anvil + 10 mm Finger Probe)", ["TP5"], ["NET-M01-MECH-BREAKAWAY"]),
+        "BTP-02": ("R3 (Module B Optical Retract Gate)", ["TP3", "TP4"], ["NET-M01-24V-SW", "NET-M01-UP-RETRACT"]),
+        "BTP-03": ("R3 (Module B BNC Relay Probe Box)", ["TP1", "TP2", "TP3", "TP4"], ["NET-M01-ESTOP-CH1", "NET-M01-ESTOP-CH2", "NET-M01-24V-SW"]),
+        "BTP-04": ("R4 (Module C Thermal/Pressure Block — Warm Mist & Air Knife)", ["TP6"], ["NET-M01-THERM-CUTOFF", "NET-M01-GRAV-MIST"]),
+        "BTP-05": ("Physical Zero-UV Audit", [], []),
+        "BTP-06": ("R6 (Inert Datum + Tracer & Lower-Cabinet Splash Audit)", [], []),
+        "BTP-07": ("Dial Indicator X-Bridge Deflection & CoreXY Belt Endurance Rig", ["TP4"], ["NET-M01-24V-SW"]),
+        "BTP-08": ("R5 + R6 (557 N Saddle, 760 mm Doorway & 250 N Pull)", [], ["NET-M01-WALL-ANTITIP"]),
+    }
+
+    return {
+        "schema": SAFETY_WIRING_SCHEMA,
+        "schema_version": 1,
+        "machine_id": "m01",
+        "code": "M01",
+        "display_name": prof["display_name"],
+        "architecture_class": "dual_channel_24v_sto_plus_upward_spring_and_passive_thermal",
+        "schematic_svg_path": "web/schematics/m01_safety_schematic.svg",
+        "status_boundary": dict(REQUIRED_STATUS_BOUNDARY),
+        "hardware_status": "unmeasured",
+        "bench_measurements": [],
+        "power_domains": [
+            {"domain_id": "DOM-AC-IN", "name": "120 V AC Residential GFCI -> 24 V DC Class-II PSU", "nominal_rating": "120 V AC GFCI + 5 A fuse -> UL Class-II 24 V 10 A supply", "safety_isolated": True, "notes": "Double-insulated enclosed PSU in dry lower cabinet; zero AC mains on overhead gantry."},
+            {"domain_id": "DOM-24V-SAFE", "name": "Switched 24 V DC Hardware-STO CoreXY & Z-Mast Bus", "nominal_rating": "24 V DC, 8 A fuse, cut <= 25 ms by dual-NC E-stop + force-guided safety relay", "safety_isolated": True, "notes": "De-energizes lower-cabinet CoreXY NEMA-23 drives and Z-plunge actuator simultaneously; triggers passive upward Z-mast spring retraction."},
+            {"domain_id": "DOM-THERM-PASSIVE", "name": "Gravity-Head Warm Mist, 40 C Thermal Fuse & 38 C Mixing Valve", "nominal_rating": "<= 15 kPa static gravity head, 40 C bimetallic heater cutoff, 38 C mechanical wax TMV", "safety_isolated": True, "notes": "Prevents scald or high-pressure spray even on shorted heater MOSFET; zero firmware in thermal safety loop."},
+            {"domain_id": "DOM-5V-LOGIC", "name": "Isolated 5 V DC Non-Safety 3-DOF Gantry Controller", "nominal_rating": "5 V DC, 2 A isolated buck (optocoupled Step/Dir + console)", "safety_isolated": False, "notes": "Strictly non-safety: firmware cannot hold 24 V bus energized or defeat 12 N magnetic breakaway / thermal cutoff."},
+        ],
+        "components": [
+            {"id": "GFCI1", "label": "120 V AC GFCI + 24 V PSU", "domain": "DOM-AC-IN", "safety_role": "power_source", "spec": "120 V AC GFCI + 5 A fuse + enclosed Class-II 24 V 10 A PSU", "hardware_status": "unmeasured"},
+            {"id": "ESTOP1", "label": "Dual-NC Mushroom E-Stop", "domain": "DOM-24V-SAFE", "safety_role": "hardware_cutoff", "spec": "2x positive-opening NC contacts (CH1 + CH2), latching twist-release", "hardware_status": "unmeasured"},
+            {"id": "KSAFE1", "label": "Force-Guided Safety Relay", "domain": "DOM-24V-SAFE", "safety_role": "hardware_cutoff", "spec": "24 V dual-channel force-guided STO relay (<= 25 ms cut)", "hardware_status": "unmeasured"},
+            {"id": "DRV_XY", "label": "Base CoreXY + Z-Mast Drives", "domain": "DOM-24V-SAFE", "safety_role": "actuator", "spec": "2x lower-cabinet NEMA-23 CoreXY drives + backdrivable Z-plunge actuator", "hardware_status": "unmeasured"},
+            {"id": "MAG12", "label": "12 N Breakaway + Upward Spring", "domain": "DOM-24V-SAFE", "safety_role": "passive_mechanical", "spec": "12 N N52 magnetic tool collar + 72 N upward return spring + bellows shroud", "hardware_status": "unmeasured"},
+            {"id": "THRM1", "label": "40 C Thermal Fuse + 38 C TMV", "domain": "DOM-THERM-PASSIVE", "safety_role": "hardware_cutoff", "spec": "Series bimetallic thermal cutoff + mechanical wax mixing valve + <= 15 kPa gravity tank", "hardware_status": "unmeasured"},
+            {"id": "ANTIP2", "label": "Wall Anti-Tip + Tilt Wheels", "domain": "DOM-24V-SAFE", "safety_role": "passive_mechanical", "spec": "2x rear ASTM-F2057 wall brackets + left-end tilt wheels (643 mm doorway)", "hardware_status": "unmeasured"},
+            {"id": "MCU1", "label": "5 V 3-DOF Gantry MCU", "domain": "DOM-5V-LOGIC", "safety_role": "logic_non_safety", "spec": "Isolated 5 V controller emitting optocoupled Step/Dir only", "hardware_status": "unmeasured"},
+        ],
+        "nets": [
+            {"net_id": "NET-M01-AC-IN", "from": "GFCI1", "to": "ESTOP1", "medium": "16 AWG + 8 A fuse", "rating": "24 V DC / 8 A", "channel": "DC_IN", "safety_critical": True, "bypassable_by_firmware": False},
+            {"net_id": "NET-M01-ESTOP-CH1", "from": "ESTOP1", "to": "KSAFE1", "medium": "20 AWG NC1 loop", "rating": "24 V DC / 0.2 A", "channel": "CH1", "safety_critical": True, "bypassable_by_firmware": False},
+            {"net_id": "NET-M01-ESTOP-CH2", "from": "ESTOP1", "to": "KSAFE1", "medium": "20 AWG NC2 loop", "rating": "24 V DC / 0.2 A", "channel": "CH2", "safety_critical": True, "bypassable_by_firmware": False},
+            {"net_id": "NET-M01-24V-SW", "from": "KSAFE1", "to": "DRV_XY", "medium": "14 AWG switched STO bus", "rating": "24 V DC / 8 A (<= 25 ms)", "channel": "STO_BUS", "safety_critical": True, "bypassable_by_firmware": False},
+            {"net_id": "NET-M01-UP-RETRACT", "from": "DRV_XY", "to": "MAG12", "medium": "72 N upward spring return", "rating": "+40.6 N net lift (<= 0.60 s)", "channel": "MECH_RET", "safety_critical": True, "bypassable_by_firmware": False},
+            {"net_id": "NET-M01-MECH-BREAKAWAY", "from": "MAG12", "to": "Toolhead Carrier", "medium": "N52 collar + 4-pleat bellows", "rating": "<= 12.0 N decouple", "channel": "MECH", "safety_critical": True, "bypassable_by_firmware": False},
+            {"net_id": "NET-M01-THERM-CUTOFF", "from": "KSAFE1", "to": "THRM1", "medium": "16 AWG + 40 C bimetallic fuse", "rating": "24 V / 3 A heater cut <= 40 C", "channel": "THERM", "safety_critical": True, "bypassable_by_firmware": False},
+            {"net_id": "NET-M01-GRAV-MIST", "from": "THRM1", "to": "Toolhead Mist Bar", "medium": "Gravity silicone tube + 38 C TMV", "rating": "<= 38 C / <= 15 kPa", "channel": "FLUID", "safety_critical": True, "bypassable_by_firmware": False},
+            {"net_id": "NET-M01-WALL-ANTITIP", "from": "ANTIP2", "to": "Nursery Wall Studs", "medium": "2x ASTM-F2057 steel brackets", "rating": ">= 250 N pull, 643 mm width", "channel": "STRUCT", "safety_critical": True, "bypassable_by_firmware": False},
+            {"net_id": "NET-M01-LOGIC-CTRL", "from": "MCU1", "to": "DRV_XY", "medium": "24 AWG optocoupled Step/Dir", "rating": "5 V DC logic", "channel": "LOGIC", "safety_critical": False, "bypassable_by_firmware": True},
+        ],
+        "test_points": [
+            {"tp_id": "TP1", "signal": "ESTOP1 CH1/CH2 NC Loop", "instrument": "Oscilloscope CH1", "expected_range": "24 V -> 0 V (< 2 ms)", "maps_to_btp": "BTP-03"},
+            {"tp_id": "TP2", "signal": "KSAFE1 Safety Relay Coil", "instrument": "Oscilloscope CH2", "expected_range": "24 V -> 0 V on E-stop open", "maps_to_btp": "BTP-03"},
+            {"tp_id": "TP3", "signal": "Switched 24 V CoreXY & Z Bus", "instrument": "Oscilloscope CH3", "expected_range": "24 V -> < 1 V in <= 25 ms", "maps_to_btp": "BTP-02, BTP-03"},
+            {"tp_id": "TP4", "signal": "CoreXY/Z Shunt & R3 Upward Retract Gate", "instrument": "Oscilloscope CH4 + R3 Gate", "expected_range": "< 5% current; upward Z retract <= 0.60 s", "maps_to_btp": "BTP-02, BTP-03, BTP-07"},
+            {"tp_id": "TP5", "signal": "R2 S-Beam 12 N Toolhead Breakaway Anvil", "instrument": "1 kHz Strain DAQ", "expected_range": "<= 12.0 N nom decouple; residual <= 2.0 N", "maps_to_btp": "BTP-01"},
+            {"tp_id": "TP6", "signal": "R4 Inline Type-K & 0-15 kPa Mist Block", "instrument": "Thermocouple + Manometer", "expected_range": "<= 38 C outlet / <= 15 kPa gravity head", "maps_to_btp": "BTP-04"},
+        ],
+        "single_fault_fmea": [
+            {"fault_id": "FMEA-M01-01", "fault_mode": "Mid-cycle AC mains loss at full 110 mm Z-mast plunge", "affected_domain": "DOM-24V-SAFE", "hardware_mitigation": "Backdrivable Z-mast drops motor torque instantly; 72 N upward return spring lifts 3.2 kg toolhead clear above bed.", "firmware_required": False, "safe_state": "Z-mast retracted upward to home stop <= 0.60 s.", "verification_btp": "BTP-02", "hardware_status": "unmeasured"},
+            {"fault_id": "FMEA-M01-02", "fault_mode": "MCU lockup driving Z-mast or X-Y bridge into obstruction", "affected_domain": "DOM-5V-LOGIC", "hardware_mitigation": "12 N N52 magnetic breakaway tool collar decouples immediately; ESTOP1 + KSAFE1 cut 24 V bus upstream.", "firmware_required": False, "safe_state": "Toolhead decoupled <= 12 N; STO <= 25 ms.", "verification_btp": "BTP-01, BTP-03", "hardware_status": "unmeasured"},
+            {"fault_id": "FMEA-M01-03", "fault_mode": "Single safety relay contact welded closed", "affected_domain": "DOM-24V-SAFE", "hardware_mitigation": "Dual-channel force-guided KSAFE1 opens redundant series contactor and blocks restart.", "firmware_required": False, "safe_state": "24 V CoreXY/Z and heater bus interrupted.", "verification_btp": "BTP-03", "hardware_status": "unmeasured"},
+            {"fault_id": "FMEA-M01-04", "fault_mode": "Warm-mist heater MOSFET shorted ON", "affected_domain": "DOM-THERM-PASSIVE", "hardware_mitigation": "Series 40 C bimetallic thermal cutoff opens heater supply directly; 38 C wax TMV and <= 15 kPa gravity tank bound spray.", "firmware_required": False, "safe_state": "Mist capped <= 38 C and <= 15 kPa.", "verification_btp": "BTP-04", "hardware_status": "unmeasured"},
+            {"fault_id": "FMEA-M01-05", "fault_mode": "Finger intrusion near moving Z-plunge mast", "affected_domain": "DOM-24V-SAFE", "hardware_mitigation": "4-pleat accordion bellows shroud shields Z-mast tube; 110 mm mechanical stop restricts Z travel.", "firmware_required": False, "safe_state": "Zero 10 mm probe pinch entry.", "verification_btp": "BTP-01", "hardware_status": "unmeasured"},
+            {"fault_id": "FMEA-M01-06", "fault_mode": "Caregiver bump or 250 N pull on 68.8 kg gantry cabinet", "affected_domain": "DOM-24V-SAFE", "hardware_mitigation": "Twin rear ASTM-F2057 wall anti-tip brackets anchored to wood studs + left-end tilt wheels (643 mm doorway).", "firmware_required": False, "safe_state": "Zero tip-over; clean 760 mm doorway roll.", "verification_btp": "BTP-08", "hardware_status": "unmeasured"},
+        ],
+        "rejected_safety_antipatterns": [
+            {"pattern_id": "REJ-M01-TR8X2-Z", "description": "Self-locking TR8x2 leadscrew on overhead Z-plunge mast", "reason": "REJECTED — blocks passive upward spring retraction on power loss."},
+            {"pattern_id": "REJ-M01-PID-HEATER", "description": "MCU PID-only water heater without series 40 C bimetallic thermal fuse", "reason": "REJECTED — shorted FET creates scald hazard independent of software."},
+            {"pattern_id": "REJ-M01-SW-ESTOP", "description": "Firmware-polled E-stop without force-guided dual-channel STO relay", "reason": "REJECTED — frozen MCU leaves 24 V CoreXY and Z motors energized."},
+        ],
+        "btp_traceability": _btp_traceability_from_pack(pack, module_map),
+    }
+
+
+def build_m03_safety_wiring(root: Path | None = None) -> dict[str, Any]:
+    base = root or _repo_root()
+    prof = load_machine_profile(base, "m03")
+    load_subsystem_evidence(base, "m03")
+    pack = _load_bench_pack(base, "m03")
+
+    module_map = {
+        "BTP-01": ("R2 (Module A S-Beam 0-50 N Anvil — Both Arms)", ["TP5"], ["NET-M03-MECH-BREAKAWAY"]),
+        "BTP-02": ("R3 (Module B Optical Retract Gate — Twin Z-Columns)", ["TP3", "TP4"], ["NET-M03-24V-SW", "NET-M03-UP-RETRACT"]),
+        "BTP-03": ("R3 (Module B BNC Relay Probe Box)", ["TP1", "TP2", "TP3", "TP4"], ["NET-M03-ESTOP-CH1", "NET-M03-ESTOP-CH2", "NET-M03-24V-SW"]),
+        "BTP-04": ("Physical Zero-Heater Audit + Type-K Column Motor Check", ["TP6"], []),
+        "BTP-05": ("Physical Zero-UV Audit", [], []),
+        "BTP-06": ("R6 (Inert Datum + Tracer, Drip Tray & 4 Splash Collars Audit)", [], ["NET-M03-WASHDOWN-MED"]),
+        "BTP-07": ("3-Station Magnetic Dock Repeatability & Arm Separation Rig", ["TP6"], ["NET-M03-MECH-BREAKAWAY"]),
+        "BTP-08": ("R5 + R6 (557 N Saddle, 760 mm Doorway & 250 N Pull)", [], ["NET-M03-WALL-ANTITIP"]),
+    }
+
+    return {
+        "schema": SAFETY_WIRING_SCHEMA,
+        "schema_version": 1,
+        "machine_id": "m03",
+        "code": "M03",
+        "display_name": prof["display_name"],
+        "architecture_class": "dual_channel_24v_sto_plus_dual_breakaway_and_spring_z_columns",
+        "schematic_svg_path": "web/schematics/m03_safety_schematic.svg",
+        "status_boundary": dict(REQUIRED_STATUS_BOUNDARY),
+        "hardware_status": "unmeasured",
+        "bench_measurements": [],
+        "power_domains": [
+            {"domain_id": "DOM-AC-IN", "name": "120 V AC Residential GFCI -> 24 V DC Class-II PSU", "nominal_rating": "120 V AC GFCI + 5 A fuse -> UL Class-II 24 V 10 A supply", "safety_isolated": True, "notes": "Enclosed PSU inside lower bench cabinet; zero AC mains on tabletop or dual 5-DOF arms."},
+            {"domain_id": "DOM-24V-SAFE", "name": "Switched 24 V DC Hardware-STO Dual 5-DOF Arm Bus", "nominal_rating": "24 V DC, 8 A fuse, cut <= 25 ms by dual-NC E-stop + force-guided safety relay", "safety_isolated": True, "notes": "De-energizes front and rear arm Z-column and SCARA drives together; triggers passive upward spring lift on both TR8x8 columns."},
+            {"domain_id": "DOM-MECH-ARMS", "name": "Dual 12 N Magnetic Quick-Change Wrists, Splash Collars & Wall Anti-Tip", "nominal_rating": "2x 12 N N52 magnetic tool wrists, >= 45 mm arm separation, 4 joint splash collars + removable drip tray", "safety_isolated": True, "notes": "Purely passive impact decoupling and washdown barrier requiring zero software."},
+            {"domain_id": "DOM-5V-LOGIC", "name": "Isolated 5 V DC Non-Safety Dual-Arm Analytic IK Controller", "nominal_rating": "5 V DC, 2 A isolated buck (optocoupled Step/Dir only)", "safety_isolated": False, "notes": "Strictly non-safety: firmware cannot keep 24 V bus powered or defeat 12 N quick-change wrist breakaways."},
+        ],
+        "components": [
+            {"id": "GFCI1", "label": "120 V AC GFCI + 24 V PSU", "domain": "DOM-AC-IN", "safety_role": "power_source", "spec": "120 V AC GFCI + 5 A fuse + enclosed Class-II 24 V 10 A PSU", "hardware_status": "unmeasured"},
+            {"id": "ESTOP1", "label": "Dual-NC Mushroom E-Stop", "domain": "DOM-24V-SAFE", "safety_role": "hardware_cutoff", "spec": "2x positive-opening NC contacts (CH1 + CH2), latching twist-release", "hardware_status": "unmeasured"},
+            {"id": "KSAFE1", "label": "Force-Guided Safety Relay", "domain": "DOM-24V-SAFE", "safety_role": "hardware_cutoff", "spec": "24 V dual-channel force-guided STO relay (<= 25 ms cut)", "hardware_status": "unmeasured"},
+            {"id": "DRV_2A", "label": "Dual 5-DOF Arm + Z Drives", "domain": "DOM-24V-SAFE", "safety_role": "actuator", "spec": "Front & rear backdrivable TR8x8 Z-column NEMA-17 + SCARA joint drives", "hardware_status": "unmeasured"},
+            {"id": "SPR_Z2", "label": "Twin Upward Column Springs", "domain": "DOM-MECH-ARMS", "safety_role": "passive_mechanical", "spec": "2x 26 N passive upward column return springs (+19.3 N net lift/arm)", "hardware_status": "unmeasured"},
+            {"id": "MAG_2W", "label": "2x 12 N Quick-Change Wrists", "domain": "DOM-MECH-ARMS", "safety_role": "passive_mechanical", "spec": "Dual 12 N N52 magnetic breakaway tool collars + 3-station kinematic dock", "hardware_status": "unmeasured"},
+            {"id": "WASH_M", "label": "Drip Tray, Collars & Anti-Tip", "domain": "DOM-MECH-ARMS", "safety_role": "passive_mechanical", "spec": "Removable CNC washdown tray + 4 elastomeric joint collars + rear wall brackets", "hardware_status": "unmeasured"},
+            {"id": "MCU1", "label": "5 V Dual-Arm IK MCU", "domain": "DOM-5V-LOGIC", "safety_role": "logic_non_safety", "spec": "Isolated 5 V controller emitting optocoupled Step/Dir only", "hardware_status": "unmeasured"},
+        ],
+        "nets": [
+            {"net_id": "NET-M03-AC-IN", "from": "GFCI1", "to": "ESTOP1", "medium": "16 AWG + 8 A fuse", "rating": "24 V DC / 8 A", "channel": "DC_IN", "safety_critical": True, "bypassable_by_firmware": False},
+            {"net_id": "NET-M03-ESTOP-CH1", "from": "ESTOP1", "to": "KSAFE1", "medium": "20 AWG NC1 loop", "rating": "24 V DC / 0.2 A", "channel": "CH1", "safety_critical": True, "bypassable_by_firmware": False},
+            {"net_id": "NET-M03-ESTOP-CH2", "from": "ESTOP1", "to": "KSAFE1", "medium": "20 AWG NC2 loop", "rating": "24 V DC / 0.2 A", "channel": "CH2", "safety_critical": True, "bypassable_by_firmware": False},
+            {"net_id": "NET-M03-24V-SW", "from": "KSAFE1", "to": "DRV_2A", "medium": "14 AWG switched STO bus", "rating": "24 V DC / 8 A (<= 25 ms)", "channel": "STO_BUS", "safety_critical": True, "bypassable_by_firmware": False},
+            {"net_id": "NET-M03-UP-RETRACT", "from": "DRV_2A", "to": "SPR_Z2", "medium": "2x TR8x8 + 26 N upward spring", "rating": "+19.3 N/arm lift (<= 0.65 s)", "channel": "MECH_RET", "safety_critical": True, "bypassable_by_firmware": False},
+            {"net_id": "NET-M03-MECH-BREAKAWAY", "from": "DRV_2A", "to": "MAG_2W", "medium": "Dual 12 N N52 quick-change wrists", "rating": "<= 12.0 N decouple/arm", "channel": "MECH", "safety_critical": True, "bypassable_by_firmware": False},
+            {"net_id": "NET-M03-WASHDOWN-MED", "from": "WASH_M", "to": "Arm Joint Seams & Bay", "medium": "4x Shore-30A collars + CNC drip tray", "rating": "Medium washdown tier", "channel": "BARRIER", "safety_critical": True, "bypassable_by_firmware": False},
+            {"net_id": "NET-M03-WALL-ANTITIP", "from": "WASH_M", "to": "Nursery Wall Studs", "medium": "2x ASTM-F2057 steel brackets", "rating": ">= 250 N pull, 683 mm width", "channel": "STRUCT", "safety_critical": True, "bypassable_by_firmware": False},
+            {"net_id": "NET-M03-LOGIC-CTRL", "from": "MCU1", "to": "DRV_2A", "medium": "24 AWG optocoupled Step/Dir", "rating": "5 V DC logic", "channel": "LOGIC", "safety_critical": False, "bypassable_by_firmware": True},
+        ],
+        "test_points": [
+            {"tp_id": "TP1", "signal": "ESTOP1 CH1/CH2 NC Loop", "instrument": "Oscilloscope CH1", "expected_range": "24 V -> 0 V (< 2 ms)", "maps_to_btp": "BTP-03"},
+            {"tp_id": "TP2", "signal": "KSAFE1 Safety Relay Coil", "instrument": "Oscilloscope CH2", "expected_range": "24 V -> 0 V on E-stop open", "maps_to_btp": "BTP-03"},
+            {"tp_id": "TP3", "signal": "Switched 24 V Dual-Arm Bus", "instrument": "Oscilloscope CH3", "expected_range": "24 V -> < 1 V in <= 25 ms", "maps_to_btp": "BTP-02, BTP-03"},
+            {"tp_id": "TP4", "signal": "Dual Z-Column Shunt & R3 Upward Gate", "instrument": "Oscilloscope CH4 + R3 Gate", "expected_range": "< 5% current; twin upward retract <= 0.65 s", "maps_to_btp": "BTP-02, BTP-03"},
+            {"tp_id": "TP5", "signal": "R2 S-Beam Dual 12 N Breakaway Wrist Anvil", "instrument": "1 kHz Strain DAQ", "expected_range": "<= 12.0 N nom decouple; residual <= 2.0 N", "maps_to_btp": "BTP-01"},
+            {"tp_id": "TP6", "signal": "3-Station Dock Repeatability & Zero-Heater Audit", "instrument": "Dial Indicator + Type-K", "expected_range": "<= 0.30 mm dock repeat; <= 40 C motors; 0 heaters", "maps_to_btp": "BTP-04, BTP-07"},
+        ],
+        "single_fault_fmea": [
+            {"fault_id": "FMEA-M03-01", "fault_mode": "Mid-cycle AC mains loss with both 5-DOF arms lowered over pad", "affected_domain": "DOM-24V-SAFE", "hardware_mitigation": "Backdrivable TR8x8 Z-columns unload immediately; twin 26 N upward springs lift both arms clear above pad.", "firmware_required": False, "safe_state": "Front & rear arms retracted upward <= 0.65 s.", "verification_btp": "BTP-02", "hardware_status": "unmeasured"},
+            {"fault_id": "FMEA-M03-02", "fault_mode": "MCU lockup driving front or rear SCARA arm into obstacle", "affected_domain": "DOM-5V-LOGIC", "hardware_mitigation": "Dual 12 N N52 magnetic quick-change wrists decouple toolhead immediately; ESTOP1 + KSAFE1 drop 24 V upstream.", "firmware_required": False, "safe_state": "Wrist decoupled <= 12 N; STO <= 25 ms.", "verification_btp": "BTP-01, BTP-03", "hardware_status": "unmeasured"},
+            {"fault_id": "FMEA-M03-03", "fault_mode": "Single safety relay contact welded closed", "affected_domain": "DOM-24V-SAFE", "hardware_mitigation": "Dual-channel force-guided KSAFE1 opens redundant series contactor and blocks restart.", "firmware_required": False, "safe_state": "24 V dual-arm bus interrupted.", "verification_btp": "BTP-03", "hardware_status": "unmeasured"},
+            {"fault_id": "FMEA-M03-04", "fault_mode": "Coordinated trajectory drift threatening arm-to-arm contact", "affected_domain": "DOM-MECH-ARMS", "hardware_mitigation": "Foot-corner mounting + physical shoulder hard stops + 12 N magnetic wrists bound contact even on software fault.", "firmware_required": False, "safe_state": "Head/torso keep-out untouched; wrists yield <= 12 N.", "verification_btp": "BTP-01, BTP-07", "hardware_status": "unmeasured"},
+            {"fault_id": "FMEA-M03-05", "fault_mode": "Fluid splash near articulated shoulder/elbow seams or arm bay", "affected_domain": "DOM-MECH-ARMS", "hardware_mitigation": "4 snap-on Shore-30A elastomeric joint splash collars + removable CNC 6061-T6 under-arm-bay drip tray contain liquid.", "firmware_required": False, "safe_state": "Zero tracer ingress into bearings or cabinet.", "verification_btp": "BTP-06", "hardware_status": "unmeasured"},
+            {"fault_id": "FMEA-M03-06", "fault_mode": "Caregiver bump or 250 N pull on stationary bench", "affected_domain": "DOM-MECH-ARMS", "hardware_mitigation": "Twin rear ASTM-F2057 wall anti-tip brackets anchored to wood studs + left-end doorway tilt wheels (683 mm width).", "firmware_required": False, "safe_state": "Zero tip-over; clean 760 mm doorway roll.", "verification_btp": "BTP-08", "hardware_status": "unmeasured"},
+        ],
+        "rejected_safety_antipatterns": [
+            {"pattern_id": "REJ-M03-TR8X2-COL", "description": "Self-locking TR8x2 leadscrews on twin Z-columns", "reason": "REJECTED — prevents passive upward arm retraction when 24 V bus drops."},
+            {"pattern_id": "REJ-M03-RIGID-WRIST", "description": "Bolting wipe/peel tools rigidly without 12 N magnetic quick-change breakaways", "reason": "REJECTED — exposes changing zone to rigid SCARA stall spikes."},
+            {"pattern_id": "REJ-M03-OPEN-JOINTS", "description": "Leaving shoulder/elbow seams and arm bay unshielded during washdown", "reason": "REJECTED — replaced with removable CNC drip tray + 4 snap-on elastomeric joint splash collars."},
+        ],
+        "btp_traceability": _btp_traceability_from_pack(pack, module_map),
+    }
+
+
 def validate_safety_wiring(data: dict[str, Any], *, expected_machine_id: str | None = None, root: Path | None = None) -> dict[str, Any]:
     """Strictly validate one safety-wiring netlist JSON."""
     if not isinstance(data, dict):
@@ -818,6 +984,13 @@ def validate_safety_wiring(data: dict[str, Any], *, expected_machine_id: str | N
         raise SchemaValidationError(f"Unsupported safety-wiring machine_id {mid!r}")
     if expected_machine_id is not None and mid != expected_machine_id:
         raise SchemaValidationError(f"Expected machine_id {expected_machine_id!r}, got {mid!r}")
+    if data.get("code") != mid.upper():
+        raise SchemaValidationError(f"{mid} safety-wiring code must be {mid.upper()!r}, got {data.get('code')!r}")
+    expected_svg_path = f"web/schematics/{mid}_safety_schematic.svg"
+    if data.get("schematic_svg_path") != expected_svg_path:
+        raise SchemaValidationError(
+            f"{mid} schematic_svg_path must be {expected_svg_path!r}, got {data.get('schematic_svg_path')!r}"
+        )
     if data.get("hardware_status") != "unmeasured" or data.get("bench_measurements") != []:
         raise SchemaValidationError(f"{mid} safety-wiring top-level hardware_status must stay 'unmeasured' with []")
 
@@ -833,9 +1006,28 @@ def validate_safety_wiring(data: dict[str, Any], *, expected_machine_id: str | N
     nets = data.get("nets", [])
     if not isinstance(nets, list) or len(nets) < 6:
         raise SchemaValidationError(f"{mid} safety-wiring must define >= 6 nets")
+    net_ids: set[str] = set()
+    hw_safe_nets = 0
     for n in nets:
-        if n.get("safety_critical") and n.get("bypassable_by_firmware") is not False:
-            raise SchemaValidationError(f"{mid} safety-critical net {n.get('net_id')} must have bypassable_by_firmware=False")
+        nid = str(n.get("net_id", ""))
+        if not nid:
+            raise SchemaValidationError(f"{mid} net missing net_id")
+        net_ids.add(nid)
+        if not isinstance(n.get("safety_critical"), bool) or not isinstance(n.get("bypassable_by_firmware"), bool):
+            raise SchemaValidationError(f"{mid} net {nid} safety_critical/bypassable_by_firmware must be booleans")
+        if n["safety_critical"]:
+            if n["bypassable_by_firmware"] is not False:
+                raise SchemaValidationError(f"{mid} safety-critical net {nid} must have bypassable_by_firmware=False")
+            hw_safe_nets += 1
+        elif n["bypassable_by_firmware"] and n.get("channel") != "LOGIC":
+            raise SchemaValidationError(f"{mid} non-LOGIC net {nid} cannot set bypassable_by_firmware=True")
+    if hw_safe_nets < 1:
+        raise SchemaValidationError(f"{mid} safety-wiring must include at least one hardware safety-critical net")
+
+    tps = data.get("test_points", [])
+    if not isinstance(tps, list) or len(tps) < 4:
+        raise SchemaValidationError(f"{mid} safety-wiring must define >= 4 test_points")
+    tp_ids = {str(t.get("tp_id", "")) for t in tps if t.get("tp_id")}
 
     fmea = data.get("single_fault_fmea", [])
     if not isinstance(fmea, list) or len(fmea) < 6:
@@ -855,6 +1047,13 @@ def validate_safety_wiring(data: dict[str, Any], *, expected_machine_id: str | N
     for b in btps:
         if b.get("hardware_status") != "unmeasured" or b.get("bench_measurements") != []:
             raise SchemaValidationError(f"{mid} {b.get('test_id')} must stay hardware_status='unmeasured' with []")
+        for tp_ref in b.get("test_points", []):
+            if tp_ref not in tp_ids:
+                raise SchemaValidationError(f"{mid} {b.get('test_id')} references unknown test point {tp_ref!r}")
+        if mid in ("m01", "m03"):
+            for net_ref in b.get("verified_nets", []):
+                if net_ref not in net_ids:
+                    raise SchemaValidationError(f"{mid} {b.get('test_id')} references unknown net_id {net_ref!r}")
 
     if root is not None:
         pack = _load_bench_pack(root, mid)
@@ -879,25 +1078,59 @@ def validate_btp_test_rig_summary(data: dict[str, Any]) -> dict[str, Any]:
         raise SchemaValidationError("btp-test-rig-summary must enforce simulation_rehearsal_only=True")
     if data.get("hardware_status") != "unmeasured":
         raise SchemaValidationError("btp-test-rig-summary hardware_status must stay 'unmeasured'")
+    if not isinstance(data.get("mujoco_version"), str) or not data["mujoco_version"].strip():
+        raise SchemaValidationError("btp-test-rig-summary must record a non-empty mujoco_version string")
 
     cad = data.get("rig_cad_summary", {})
     if cad.get("connectivity_components") != 1 or cad.get("floor_clip_count") != 0 or cad.get("interference_count") != 0:
         raise SchemaValidationError("BTP test rig CAD must have 1 component, 0 floor clips, 0 interferences")
     if cad.get("dxf_plate_count", 0) < 8 or cad.get("printable_stl_count", 0) < 10:
         raise SchemaValidationError("BTP test rig CAD missing expected DXF/STL counts")
+    deck_fit = cad.get("deck_fit_verification", {})
+    if not isinstance(deck_fit, dict) or set(deck_fit.keys()) != set(SAFETY_SCHEMATIC_MACHINES):
+        raise SchemaValidationError(
+            f"deck_fit_verification must cover {SAFETY_SCHEMATIC_MACHINES}, got {sorted(deck_fit.keys()) if isinstance(deck_fit, dict) else deck_fit!r}"
+        )
+    for mid in SAFETY_SCHEMATIC_MACHINES:
+        if deck_fit[mid].get("fit_pass") is not True:
+            raise SchemaValidationError(f"deck_fit_verification[{mid}] must have fit_pass=True")
 
     sim = data.get("mujoco_virtual_rehearsals", {})
     if sim.get("simulation_rehearsal_only") is not True or sim.get("hardware_status") != "unmeasured":
         raise SchemaValidationError("mujoco_virtual_rehearsals must enforce simulation_rehearsal_only=True & unmeasured")
+    expected_checks = 3 * len(SAFETY_SCHEMATIC_MACHINES)
+    if sim.get("total_checks") != expected_checks or sim.get("passed_checks") != expected_checks:
+        raise SchemaValidationError(
+            f"mujoco_virtual_rehearsals must report {expected_checks}/{expected_checks} checks passing, "
+            f"got {sim.get('passed_checks')}/{sim.get('total_checks')}"
+        )
     machines = sim.get("machines", {})
     if set(machines.keys()) != set(SAFETY_SCHEMATIC_MACHINES):
         raise SchemaValidationError(f"Expected rehearsals for {SAFETY_SCHEMATIC_MACHINES}, got {sorted(machines)}")
+    expected_rehearsal_keys = {
+        "btp_01_pinch_breakaway",
+        "btp_02_power_loss_retract",
+        "btp_07_08_proof_load_557n",
+    }
     for mid, mrec in machines.items():
         if mrec.get("model_xml_unmutated") is not True or mrec.get("simulation_rehearsal_only") is not True:
             raise SchemaValidationError(f"{mid} rehearsal must preserve model_xml_unmutated & simulation_rehearsal_only")
+        if not isinstance(mrec.get("model_xml_sha256"), str) or not _SHA256_HEX_RE.match(mrec["model_xml_sha256"]):
+            raise SchemaValidationError(f"{mid} rehearsal must record a valid 64-hex model_xml_sha256")
         if mrec.get("hardware_status") != "unmeasured" or mrec.get("overall_rehearsal_status") != "pass":
             raise SchemaValidationError(f"{mid} rehearsal must pass digitally while staying unmeasured on hardware")
-        for rname, rec in mrec.get("rehearsals", {}).items():
+        rehearsals = mrec.get("rehearsals", {})
+        if not isinstance(rehearsals, dict) or set(rehearsals.keys()) != expected_rehearsal_keys:
+            raise SchemaValidationError(
+                f"{mid} rehearsals keys must be {sorted(expected_rehearsal_keys)}, got {sorted(rehearsals.keys()) if isinstance(rehearsals, dict) else rehearsals!r}"
+            )
+        for rname, rec in rehearsals.items():
+            if rec.get("rehearsal_status") != "pass":
+                raise SchemaValidationError(f"{mid}.{rname} must have rehearsal_status='pass'")
+            if rec.get("nan_free") is not True:
+                raise SchemaValidationError(f"{mid}.{rname} must report nan_free=True")
+            if rec.get("failures") != []:
+                raise SchemaValidationError(f"{mid}.{rname} must have empty failures list, got {rec.get('failures')!r}")
             if rec.get("hardware_status") != "unmeasured" or rec.get("bench_measurements") != []:
                 raise SchemaValidationError(f"{mid}.{rname} must remain hardware_status='unmeasured' with []")
             if rec.get("simulation_rehearsal_only") is not True:
@@ -979,7 +1212,7 @@ def _svg_tp(cx: float, cy: float, label: str) -> str:
 
 
 def render_safety_schematic_svg(netlist: dict[str, Any]) -> str:
-    """Deterministically render a crisp 1280x720 engineering vector SVG schematic for M11, M12, or M14."""
+    """Deterministically render a crisp 1280x720 engineering vector SVG schematic for any of the 10 residential bench-pack machines."""
     mid = netlist["machine_id"]
     code = netlist["code"]
 
@@ -1284,7 +1517,7 @@ def render_safety_schematic_svg(netlist: dict[str, Any]) -> str:
             '<text x="644" y="566" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#1e1b4b">TP3: Switched 12 V + BMS short (BTP-07)  |   TP6: R4 Type-K &lt;=40 C / 45 C BMS (BTP-04)</text>',
             '<text x="644" y="600" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="700" fill="#991b1b">Rejected: Narrow vertical legs (no outriggers), &gt;100 Wh LiPo pouches, firmware-only stay check.</text>',
         ]
-    else:
+    elif mid == "m13":
         # M13 Counterbalanced 2-DOF Orbital C-Arm
         header_title = "M13 Counterbalanced 2-DOF Orbital C-Arm — 24 V STO & Passive Gravity-Detent Schematic"
         header_sub = "120 V GFCI -> 24 V STO (<=25 ms) | Backdrivable HTD Belt + Negative-Torque Counterweight | 12 N Breakaway | 741 mm Doorway"
@@ -1326,6 +1559,92 @@ def render_safety_schematic_svg(netlist: dict[str, Any]) -> str:
             '<text x="644" y="566" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#1e1b4b">TP3: Switched 24 V bus &lt;=25 ms (BTP-03)  |   TP6: Trunnion drag + 0 heaters (BTP-04/07)</text>',
             '<text x="644" y="600" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="700" fill="#991b1b">Rejected: Self-locking worm drive (blocks gravity return), removing counterweight, software E-stop.</text>',
         ]
+    elif mid == "m01":
+        header_title = "M01 Full Normalized 3-DOF Gantry — 24 V STO, Upward Spring Z-Mast & Passive Thermal Schematic"
+        header_sub = "120 V GFCI -> 24 V STO (<=25 ms) | Base CoreXY + 72 N Upward Z Spring | 12 N Breakaway | 40 C Fuse / 38 C TMV | 643 mm Doorway"
+        body = [
+            '<rect x="24" y="88" width="1232" height="365" rx="10" fill="#fff7f7" stroke="#dc2626" stroke-width="2" stroke-dasharray="8,5"/>',
+            '<text x="40" y="110" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#991b1b">HARDWARE SAFETY CUTOFF &amp; PASSIVE THERMAL DOMAIN (ZERO FIRMWARE IN SAFETY LOOP)</text>',
+            '<rect x="24" y="470" width="585" height="160" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6,4"/>',
+            '<text x="40" y="492" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="700" fill="#334155">NON-SAFETY LOGIC DOMAIN (ISOLATED 5 V — CANNOT OVERRIDE STO OR THERMAL FUSE)</text>',
+            '<rect x="628" y="470" width="628" height="160" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>',
+            '<text x="644" y="492" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="700" fill="#5b21b6">BTP-01..08 TEST-POINT MAP (R2-R5 RIG PROBES · TIER B HONEST OH MASS · UNMEASURED)</text>',
+            _svg_box(42, 130, 175, 88, "120 V AC GFCI", "5 A Fuse + Class-II PSU", "24 V DC 10 A Supply", fill="#ffffff", stroke="#b91c1c", badge="GFCI1", badge_fill="#b91c1c"),
+            _svg_box(258, 130, 185, 88, "Mushroom E-Stop", "2x Pos-Opening NC", "CH1 + CH2 Redundant", fill="#fef3c7", stroke="#b45309", badge="ESTOP1", badge_fill="#b45309"),
+            _svg_box(492, 130, 200, 88, "Safety Relay (STO)", "2x Force-Guided NO", "24 V Bus Cut <= 25 ms", fill="#fee2e2", stroke="#b91c1c", badge="KSAFE1", badge_fill="#b91c1c"),
+            _svg_box(748, 130, 215, 88, "Base CoreXY + Z", "2x Lower-Cab NEMA-23", "Backdrivable Z-Plunge", fill="#ffffff", stroke="#0f4fa8", badge="DRV_XY", badge_fill="#0f4fa8"),
+            _svg_box(1015, 130, 220, 88, "12 N Breakaway + Spr", "72 N Upward Z Retract", "4-Pleat Bellows Shroud", fill="#ecfdf5", stroke="#0d7049", badge="MAG12 + SPR", badge_fill="#0d7049"),
+            _svg_box(258, 305, 225, 92, "Gravity Warm Tank", "<= 15 kPa Static Head", "Zero High-Press Pump", fill="#f0fdfa", stroke="#0f766e", badge="GRAV-TANK", badge_fill="#0f766e"),
+            _svg_box(540, 305, 215, 92, "40 C Bimetallic Fuse", "Series Heater Cutoff", "Opens on Shorted FET", fill="#fee2e2", stroke="#b91c1c", badge="THRM1", badge_fill="#b91c1c"),
+            _svg_box(815, 305, 205, 92, "38 C Wax TMV + Mist", "<= 38 C / <= 15 kPa", "Zero UV-C Emitters", fill="#f0fdfa", stroke="#0f766e", badge="TMV1", badge_fill="#0f766e"),
+            _svg_box(1055, 305, 180, 92, "Anti-Tip + Wheels", "2x ASTM-F2057 Stud", "643 mm Doorway Roll", fill="#ecfdf5", stroke="#0d7049", badge="ANTIP2", badge_fill="#0d7049"),
+            _svg_box(42, 512, 215, 94, "5 V Isolated Buck", "24 V -> 5 V DC (2 A)", "Galvanic Isolation", fill="#ffffff", stroke="#64748b", badge="BUCK5V", badge_fill="#475569"),
+            _svg_box(315, 512, 268, 94, "3-DOF Gantry MCU", "Optocoupled Step/Dir", "Non-Safety Supervisory", fill="#ffffff", stroke="#64748b", badge="MCU1 (NON-SAFETY)", badge_fill="#475569"),
+            _svg_arrow([(217, 174), (258, 174)], color="#b91c1c", label="24V", lx=224, ly=166),
+            _svg_arrow([(443, 162), (492, 162)], color="#b45309", label="CH1", lx=455, ly=154),
+            _svg_arrow([(443, 188), (492, 188)], color="#b45309", label="CH2", lx=455, ly=204),
+            _svg_arrow([(692, 174), (748, 174)], color="#b91c1c", width=3.2, label="SW 24V", lx=698, ly=164),
+            _svg_arrow([(963, 174), (1015, 174)], color="#0f766e", label="UP SPR", lx=968, ly=165),
+            _svg_arrow([(592, 218), (592, 305)], color="#b91c1c", label="24V HTR (3A)", lx=600, ly=265),
+            _svg_arrow([(483, 351), (540, 351)], color="#0f766e", label="GRAV", lx=494, ly=343),
+            _svg_arrow([(755, 351), (815, 351)], color="#0f766e", label="<=40C", lx=764, ly=343),
+            _svg_arrow([(130, 218), (130, 512)], color="#475569", width=1.8, dashed=True, label="LOGIC TAP", lx=136, ly=428),
+            _svg_arrow([(257, 559), (315, 559)], color="#475569", width=1.8, dashed=True),
+            _svg_arrow([(583, 559), (602, 559), (602, 430), (1037, 430), (1037, 262), (855, 262), (855, 218)], color="#475569", width=1.8, dashed=True, label="STEP/DIR ONLY (NO BUS POWER)", lx=620, ly=424),
+            _svg_tp(468, 128, "TP1"),
+            _svg_tp(592, 128, "TP2"),
+            _svg_tp(720, 198, "TP3"),
+            _svg_tp(855, 128, "TP4"),
+            _svg_tp(1125, 128, "TP5"),
+            _svg_tp(915, 302, "TP6"),
+            '<text x="644" y="518" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#1e1b4b">TP1: ESTOP1 CH1/CH2 NC loop (BTP-03)     |   TP4: CoreXY/Z shunt + R3 gate (BTP-02/03)</text>',
+            '<text x="644" y="542" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#1e1b4b">TP2: KSAFE1 relay coil drop (BTP-03)     |   TP5: R2 S-beam 12 N + probe (BTP-01)</text>',
+            '<text x="644" y="566" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#1e1b4b">TP3: Switched 24 V bus &lt;=25 ms (BTP-03)  |   TP6: R4 &lt;=38 C / &lt;=15 kPa mist (BTP-04)</text>',
+            '<text x="644" y="600" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="700" fill="#991b1b">Rejected: Self-locking TR8x2 Z screw, PID-only heater without 40 C fuse, software-only E-stop.</text>',
+        ]
+    elif mid == "m03":
+        # M03 RoboNanny Dual 5-DOF Bench Changer
+        header_title = "M03 RoboNanny Dual 5-DOF Bench — 24 V STO, Dual 12 N Breakaway & Upward Z-Column Schematic"
+        header_sub = "120 V GFCI -> 24 V STO (<=25 ms) | 2x TR8x8 Upward Spring Columns | Dual 12 N Quick-Change Wrists | Medium Washdown | 683 mm"
+        body = [
+            '<rect x="24" y="88" width="1232" height="365" rx="10" fill="#fff7f7" stroke="#dc2626" stroke-width="2" stroke-dasharray="8,5"/>',
+            '<text x="40" y="110" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#991b1b">HARDWARE SAFETY CUTOFF &amp; DUAL 5-DOF PASSIVE FAIL-SAFE DOMAIN (ZERO FIRMWARE IN SAFETY LOOP)</text>',
+            '<rect x="24" y="470" width="585" height="160" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6,4"/>',
+            '<text x="40" y="492" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="700" fill="#334155">NON-SAFETY LOGIC DOMAIN (ISOLATED 5 V — CANNOT OVERRIDE STO OR BREAKAWAY WRISTS)</text>',
+            '<rect x="628" y="470" width="628" height="160" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>',
+            '<text x="644" y="492" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="700" fill="#5b21b6">BTP-01..08 TEST-POINT MAP (R2-R5 RIG PROBES · TIER B HONEST OH MASS · UNMEASURED)</text>',
+            _svg_box(42, 130, 175, 88, "120 V AC GFCI", "5 A Fuse + Class-II PSU", "24 V DC 10 A Supply", fill="#ffffff", stroke="#b91c1c", badge="GFCI1", badge_fill="#b91c1c"),
+            _svg_box(258, 130, 185, 88, "Mushroom E-Stop", "2x Pos-Opening NC", "CH1 + CH2 Redundant", fill="#fef3c7", stroke="#b45309", badge="ESTOP1", badge_fill="#b45309"),
+            _svg_box(492, 130, 200, 88, "Safety Relay (STO)", "2x Force-Guided NO", "24 V Bus Cut <= 25 ms", fill="#fee2e2", stroke="#b91c1c", badge="KSAFE1", badge_fill="#b91c1c"),
+            _svg_box(748, 130, 215, 88, "Dual 5-DOF Drives", "Front + Rear TR8x8 Z", "Foot-Corner SCARA Mount", fill="#ffffff", stroke="#0f4fa8", badge="DRV_2A", badge_fill="#0f4fa8"),
+            _svg_box(1015, 130, 220, 88, "2x 12 N Tool Wrists", "N52 Quick-Change Dock", "Decouple <= 12 N / Arm", fill="#ecfdf5", stroke="#0d7049", badge="MAG_2W", badge_fill="#0d7049"),
+            _svg_box(258, 305, 280, 92, "Twin Upward Z Springs", "2x 26 N (+19.3 N Net Lift)", "Passive Retract <= 0.65 s", fill="#fef3c7", stroke="#b45309", badge="SPR_Z2 (PASSIVE)", badge_fill="#b45309"),
+            _svg_box(596, 305, 290, 92, "Medium Washdown Upgrade", "CNC Drip Tray + 4 Splash Collars", "0 Heaters / 0 Spray / 0 UV", fill="#f0fdfa", stroke="#0f766e", badge="WASH_M (MED)", badge_fill="#0f766e"),
+            _svg_box(942, 305, 293, 92, "ASTM-F2057 Wall Brackets", "2x Rear Stud Tethers + Tilt Wheels", "683 mm Doorway / >=45 mm Arm Sep", fill="#ecfdf5", stroke="#0d7049", badge="ANTIP2 (683 MM)", badge_fill="#0d7049"),
+            _svg_box(42, 512, 215, 94, "5 V Isolated Buck", "24 V -> 5 V DC (2 A)", "Galvanic Isolation", fill="#ffffff", stroke="#64748b", badge="BUCK5V", badge_fill="#475569"),
+            _svg_box(315, 512, 268, 94, "Dual-Arm IK MCU", "Optocoupled Step/Dir", "Analytic 5-DOF Non-Safety", fill="#ffffff", stroke="#64748b", badge="MCU1 (NON-SAFETY)", badge_fill="#475569"),
+            _svg_arrow([(217, 174), (258, 174)], color="#b91c1c", label="24V", lx=224, ly=166),
+            _svg_arrow([(443, 162), (492, 162)], color="#b45309", label="CH1", lx=455, ly=154),
+            _svg_arrow([(443, 188), (492, 188)], color="#b45309", label="CH2", lx=455, ly=204),
+            _svg_arrow([(692, 174), (748, 174)], color="#b91c1c", width=3.2, label="SW 24V", lx=698, ly=164),
+            _svg_arrow([(963, 174), (1015, 174)], color="#0f766e", label="2x WRIST", lx=964, ly=165),
+            _svg_arrow([(855, 218), (855, 262), (398, 262), (398, 305)], color="#b45309", width=2.4, label="TR8x8 PASSIVE UPWARD LIFT ON POWER CUT", lx=465, ly=255),
+            _svg_arrow([(130, 218), (130, 512)], color="#475569", width=1.8, dashed=True, label="LOGIC TAP", lx=136, ly=428),
+            _svg_arrow([(257, 559), (315, 559)], color="#475569", width=1.8, dashed=True),
+            _svg_arrow([(583, 559), (602, 559), (602, 430), (910, 430), (910, 218)], color="#475569", width=1.8, dashed=True, label="STEP/DIR ONLY (NO BUS POWER)", lx=620, ly=424),
+            _svg_tp(468, 128, "TP1"),
+            _svg_tp(592, 128, "TP2"),
+            _svg_tp(720, 198, "TP3"),
+            _svg_tp(855, 128, "TP4"),
+            _svg_tp(1125, 128, "TP5"),
+            _svg_tp(740, 302, "TP6"),
+            '<text x="644" y="518" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#1e1b4b">TP1: ESTOP1 CH1/CH2 NC loop (BTP-03)     |   TP4: Twin Z-col shunt + R3 gate (BTP-02/03)</text>',
+            '<text x="644" y="542" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#1e1b4b">TP2: KSAFE1 relay coil drop (BTP-03)     |   TP5: R2 S-beam 2x 12 N wrists (BTP-01)</text>',
+            '<text x="644" y="566" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#1e1b4b">TP3: Switched 24 V bus &lt;=25 ms (BTP-03)  |   TP6: Dock repeat + 0 heaters (BTP-04/07)</text>',
+            '<text x="644" y="600" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="700" fill="#991b1b">Rejected: Self-locking TR8x2 columns, rigid non-breakaway wrists, unshielded arm joint seams.</text>',
+        ]
+    else:
+        raise SchemaValidationError(f"Unsupported safety schematic machine_id: {mid!r}")
 
     svg_lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -1347,7 +1666,7 @@ def render_safety_schematic_svg(netlist: dict[str, Any]) -> str:
         '  <text x="1120.5" y="48" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#fde68a">manufacturing_release: false</text>',
         *[f"  {item}" for item in body],
         '  <rect x="24" y="648" width="1232" height="54" rx="8" fill="#0f172a"/>',
-        f'  <text x="40" y="670" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="700" fill="#e2e8f0">SCHEMATIC REF: machines/{code.lower()}/safety-wiring.json  |  SCHEMA: {SAFETY_WIRING_SCHEMA}  |  BTP RIG: configs/btp_test_rig.json</text>',
+        f'  <text x="40" y="670" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="700" fill="#e2e8f0">SCHEMATIC REF: machines/{_svg_esc(code.lower())}/safety-wiring.json  |  SCHEMA: {SAFETY_WIRING_SCHEMA}  |  BTP RIG: configs/btp_test_rig.json</text>',
         '  <text x="40" y="690" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10.5" fill="#94a3b8">Personal hobby &amp; learning AI-assisted engineering study — physical_operation_authorized: false | human_review_required: true | hardware_status: unmeasured</text>',
         '</svg>',
     ]
@@ -1373,9 +1692,9 @@ def render_safety_wiring_and_test_rig_markdown(
         "> `simulation_only: true` | `physical_operation_authorized: false` | `manufacturing_release: false` | `human_review_required: true` | `ordinary_task_benchmarks_accepted_as_proof: false`  ",
         "> **Provenance:** Agent-run analytical safety netlists, deterministic vector schematics, CadQuery B-Rep test-fixture CAD, and MuJoCo 4.1.0 virtual rehearsals pending owner review. Every electrical cutoff, relief valve, fastener joint, and `BTP-01`–`BTP-08` qualification test remains **strictly `unmeasured`** (`bench_measurements: []`). MuJoCo rehearsals carry `simulation_rehearsal_only: true` and never substitute for physical instrumentation.",
         "",
-        "## 1. Zero-Software Hardware Safety Architectures (`8/8`: `M11`, `M12`, `M14`, `M05`, `M02`, `M08`, `M06`, `M13`)",
+        "## 1. Zero-Software Hardware Safety Architectures (`10/10`: `M11`, `M12`, `M14`, `M05`, `M02`, `M08`, `M06`, `M13`, `M01`, `M03`)",
         "",
-        "Across all 7 Tier A Home Champions plus the clean-sheet Tier B `M13` Counterbalanced Orbital C-Arm (`8/8` bench-prototype machines), every safety-critical cutoff path enforces `bypassable_by_firmware: false` so an MCU crash, stuck-HIGH GPIO, or shorted FET cannot defeat physical power removal or force/pressure caps.",
+        "Across all 7 Tier A Home Champions plus all 3 Tier B residential architectures (`10/10` residential bench-prototype machines), every safety-critical cutoff path enforces `bypassable_by_firmware: false` so an MCU crash, stuck-HIGH GPIO, or shorted FET cannot defeat physical power removal or force/pressure caps.",
         "",
         "| Machine | Architecture Class | Primary Safety Cutoff | Secondary Passive Fail-Safe | Machine-Readable Netlist | Vector Schematic |",
         "| --- | --- | --- | --- | --- | --- |",
@@ -1389,6 +1708,8 @@ def render_safety_wiring_and_test_rig_markdown(
         ("m08", "`0 V` / `0 W` zero-electronics guarantee + in-line pushrod spring limiter (`<= 25 N` @ `200 N` stomp)", "Shrouded Grashof 4-bar (`>= 40°`), passive flat bolster return, `16`-tooth one-way POM ratchet"),
         ("m06", "FAA `<100 Wh` LiFePO4 (`10 A` + `45 °C` BMS) + dual-NC + lid-stay & outrigger detent interlock (`<= 50 ms`)", "`14°` splayed legs + `255 mm` outriggers (`>= 100 N` bump), `<= 10 N` arm + upward spring retract"),
         ("m13", "Dual-channel `2× NC` E-stop + force-guided `24 V` STO (`<= 25 ms`) + backdrivable HTD belt", "Negative-torque rear counterweight detent swing (`<= 0.75 s`), `12 N` radial breakaway, `741 mm` doorway"),
+        ("m01", "Dual-channel `2× NC` E-stop + force-guided `24 V` STO (`<= 25 ms`) + `40 °C` bimetallic thermal fuse", "Base CoreXY motors, `72 N` upward Z-mast spring (`<= 0.60 s`), `12 N` breakaway + bellows, `643 mm` doorway"),
+        ("m03", "Dual-channel `2× NC` E-stop + force-guided `24 V` STO (`<= 25 ms`) + backdrivable `TR8x8` Z-columns", "Twin `26 N` upward springs (`<= 0.65 s`), dual `12 N` magnetic tool wrists, drip tray + 4 collars, `683 mm` doorway"),
     ]
     for mid, cut, sec in summary_rows:
         nl = netlists[mid]
@@ -1423,15 +1744,22 @@ def render_safety_wiring_and_test_rig_markdown(
             "",
             "### 2.1 Multi-Machine Deck Fit Verification (`620 mm` Inner Y Span, `330–680 mm` Clamp Range)",
             "",
-            "| Machine | Pad Width (mm) | Structural Deck Width (mm) | Target Zone X (mm) | Bridge Y Clearance (mm) | X-Rail Margin (mm) | Z Clearance (mm) | Fit Status |",
-            "| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
+            "| Machine | Mount Mode | Pad Width (mm) | Structural Deck Width (mm) | Target Zone X (mm) | Bridge Y Clearance (mm) | X-Rail Margin (mm) | Z Clearance (mm) | Fit Status |",
+            "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
         ]
     )
     for mid in SAFETY_SCHEMATIC_MACHINES:
         df = cad["deck_fit_verification"][mid]
+        mmode = str(df.get("mount_mode", "overhead_bridge"))
         lines.append(
-            f"| **`{mid.upper()}`** | `{df['pad_width_mm']:.1f}` | `{df['structural_deck_width_mm']:.1f}` | `{df['target_zone_x_mm']:.1f}` | `+{df['bridge_y_clearance_mm']:.1f}` | `+{df['rail_x_travel_margin_mm']:.1f}` | `+{df['bridge_z_clearance_mm']:.1f}` | `{'PASS' if df['fit_pass'] else 'FAIL'}` |"
+            f"| **`{mid.upper()}`** | `{mmode}` | `{df['pad_width_mm']:.1f}` | `{df['structural_deck_width_mm']:.1f}` | `{df['target_zone_x_mm']:.1f}` | `+{df['bridge_y_clearance_mm']:.1f}` | `+{df['rail_x_travel_margin_mm']:.1f}` | `+{df['bridge_z_clearance_mm']:.1f}` | `{'PASS' if df['fit_pass'] else 'FAIL'}` |"
         )
+    lines.extend(
+        [
+            "",
+            "> **Mount Mode Note:** `overhead_bridge` (`8` machines) clamps the `460 mm`-clear overhead 2020/3030 bridge across the changing deck and measures `Z Clearance` beneath the bridge cross-rails. On `M01` (overhead gantry Z-mast) and `M03` (dual 5-DOF SCARA arms sweeping across `X = 270..300 mm`), `bed_level_inverted_anvil` clamps Module A inverted directly onto the `860 mm` deck sills (`160 mm` stack height to `Z = 1020 mm`) without overhead posts or cross-rails, measuring `Z Clearance` to the parked toolhead underside (`+260.3 mm` on `M01`, `+144.0 mm` on `M03`).",
+        ]
+    )
 
     lines.extend(
         [
@@ -1509,7 +1837,7 @@ def render_safety_wiring_and_test_rig_markdown(
             "## 4. Reproduction & Verification Commands",
             "",
             "```bash",
-            "# Zero-dependency stock python3 check of all 8 bench-pack safety wiring netlists, SVGs, rig summary & docs:",
+            "# Zero-dependency stock python3 check of all 10 residential bench-pack safety wiring netlists, SVGs, rig summary & docs:",
             "PYTHONPATH=src python3 -m diaper_machines.safety_wiring --check",
             "",
             "# Build full local BTP-01..08 test-rig STEP/DXF/STL/drawings pack under builds/btp_test_rig/:",
@@ -1538,7 +1866,11 @@ def build_all_safety_wiring(root: Path | None = None) -> dict[str, dict[str, Any
         "m08": build_m08_safety_wiring,
         "m06": build_m06_safety_wiring,
         "m13": build_m13_safety_wiring,
+        "m01": build_m01_safety_wiring,
+        "m03": build_m03_safety_wiring,
     }
+    if set(builders.keys()) != set(SAFETY_SCHEMATIC_MACHINES):
+        raise RuntimeError(f"safety_wiring builders mismatch: {sorted(builders)} vs {sorted(SAFETY_SCHEMATIC_MACHINES)}")
     return {
         mid: validate_safety_wiring(builders[mid](base), expected_machine_id=mid, root=base)
         for mid in SAFETY_SCHEMATIC_MACHINES
@@ -1586,10 +1918,17 @@ def check_safety_wiring_artifacts(root: Path | None = None) -> dict[str, Any]:
             root=base,
         )
         if actual != expected_netlists[mid]:
-            raise SchemaValidationError(f"machines/{mid}/safety-wiring.json out of sync; run safety_wiring --write")
+            diff_keys = sorted({k for k in set(actual) | set(expected_netlists[mid]) if actual.get(k) != expected_netlists[mid].get(k)})
+            raise SchemaValidationError(
+                f"machines/{mid}/safety-wiring.json out of sync (differing keys: {diff_keys}); "
+                "run `PYTHONPATH=src python3 -m diaper_machines.safety_wiring --write`"
+            )
         expected_svg = render_safety_schematic_svg(actual)
         if svg_p.read_text(encoding="utf-8") != expected_svg:
-            raise SchemaValidationError(f"web/schematics/{mid}_safety_schematic.svg out of sync; run safety_wiring --write")
+            raise SchemaValidationError(
+                f"web/schematics/{mid}_safety_schematic.svg out of sync; "
+                "run `PYTHONPATH=src python3 -m diaper_machines.safety_wiring --write`"
+            )
         checked[mid] = {
             "components": len(actual["components"]),
             "nets": len(actual["nets"]),
@@ -1602,7 +1941,10 @@ def check_safety_wiring_artifacts(root: Path | None = None) -> dict[str, Any]:
         raise SchemaValidationError("Missing docs/SAFETY_WIRING_AND_TEST_RIG.md")
     expected_md = render_safety_wiring_and_test_rig_markdown(expected_netlists, rig_summary)
     if doc_p.read_text(encoding="utf-8") != expected_md:
-        raise SchemaValidationError("docs/SAFETY_WIRING_AND_TEST_RIG.md out of sync; run safety_wiring --write")
+        raise SchemaValidationError(
+            "docs/SAFETY_WIRING_AND_TEST_RIG.md out of sync; "
+            "run `PYTHONPATH=src python3 -m diaper_machines.safety_wiring --write`"
+        )
 
     return {
         "status": "verified",
@@ -1616,7 +1958,7 @@ def check_safety_wiring_artifacts(root: Path | None = None) -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python3 -m diaper_machines.safety_wiring",
-        description="Stdlib-only generator and verifier for all 8 bench-pack hardware safety schematics & BTP test-rig summary.",
+        description="Stdlib-only generator and verifier for all 10 residential bench-pack hardware safety schematics & BTP test-rig summary.",
     )
     parser.add_argument("--root", type=Path, default=None, help="Repository root directory")
     grp = parser.add_mutually_exclusive_group(required=True)
@@ -1644,7 +1986,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(out, indent=2))
         return 0
     except Exception as exc:  # noqa: BLE001
-        print(f"ERROR: {exc}", file=sys.stderr)
+        print(json.dumps({"status": "error", "error_type": type(exc).__name__, "error": str(exc)}, indent=2), file=sys.stderr)
         return 1
 
 

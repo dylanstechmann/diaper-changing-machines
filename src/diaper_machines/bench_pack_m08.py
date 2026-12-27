@@ -38,23 +38,18 @@ import math
 from pathlib import Path
 from typing import Any
 
-from diaper_machines.home_fit import FORBIDDEN_CURRENCY_RE, validate_home_fit_summary
-from diaper_machines.ledger import (
+from diaper_machines.bench_pack_common import (
     REQUIRED_PROTECTIVE_FUNCTIONS,
-    load_machine_profile,
-    load_subsystem_evidence,
-    loads_strict_json,
-    validate_no_host_paths,
-    write_json_clean,
-)
-from diaper_machines.schemas import (
-    REQUIRED_STATUS_BOUNDARY,
     SchemaValidationError,
-    validate_status_boundary,
+    assemble_bench_pack_payload,
+    build_base_bom_snapshot,
+    compute_stackup_stats as _stackup_stats,
+    finalize_bench_pack_markdown,
+    load_pack_inputs,
+    repo_root as _repo_root,
+    validate_bench_pack_common,
+    write_bench_pack_files,
 )
-from diaper_machines.sub_bom import validate_machine_sub_bom
-
-BENCH_PACK_SCHEMA = "diaper-changing-machines/bench-prototype-pack/1"
 
 # Six canonical functional subassemblies for M08 exploded drawings (104 solids across G1..G6)
 M08_SUBASSEMBLY_GROUPS: tuple[dict[str, Any], ...] = (
@@ -102,63 +97,6 @@ M08_SUBASSEMBLY_GROUPS: tuple[dict[str, Any], ...] = (
         "notes": "Floor-grounded birch waste bin plinth, locator floor tie, drop-chute throat with odor flap & tab-peel rockers, twist-seal pail, and fail-closed mechanical cam chute interlock.",
     },
 )
-
-
-def _repo_root() -> Path:
-    return Path(__file__).resolve().parents[2]
-
-
-def _check_no_currency(obj: Any, source: str) -> None:
-    if isinstance(obj, str):
-        m = FORBIDDEN_CURRENCY_RE.search(obj)
-        if m:
-            raise SchemaValidationError(f"{source}: currency/pricing string forbidden ({m.group(0)!r})")
-    elif isinstance(obj, dict):
-        for k, v in obj.items():
-            _check_no_currency(v, f"{source}.{k}")
-    elif isinstance(obj, list):
-        for i, item in enumerate(obj):
-            _check_no_currency(item, f"{source}[{i}]")
-
-
-def _stackup_stats(
-    stack_id: str,
-    title: str,
-    contributors: list[dict[str, Any]],
-    *,
-    min_acceptable_mm: float | None = None,
-    max_acceptable_mm: float | None = None,
-    mitigation: str,
-) -> dict[str, Any]:
-    """Compute exact 1D Worst-Case (WC) and Root-Sum-Square (RSS, 3-sigma) tolerance stack-up."""
-    nominal = sum(float(c["sign"]) * float(c["nominal_mm"]) for c in contributors)
-    wc_tol = sum(abs(float(c["tol_plus_minus_mm"])) for c in contributors)
-    rss_tol = math.sqrt(sum(float(c["tol_plus_minus_mm"]) ** 2 for c in contributors))
-    wc_min = nominal - wc_tol
-    wc_max = nominal + wc_tol
-    rss_min = nominal - rss_tol
-    rss_max = nominal + rss_tol
-
-    status = "pass"
-    if min_acceptable_mm is not None and wc_min < min_acceptable_mm - 1e-9:
-        status = "requires_adjustment_feature"
-    if max_acceptable_mm is not None and wc_max > max_acceptable_mm + 1e-9:
-        status = "requires_adjustment_feature"
-
-    return {
-        "stack_id": stack_id,
-        "title": title,
-        "nominal_mm": round(nominal, 4),
-        "wc_plus_minus_mm": round(wc_tol, 4),
-        "rss_plus_minus_mm": round(rss_tol, 4),
-        "wc_range_mm": [round(wc_min, 4), round(wc_max, 4)],
-        "rss_range_mm": [round(rss_min, 4), round(rss_max, 4)],
-        "min_acceptable_mm": min_acceptable_mm,
-        "max_acceptable_mm": max_acceptable_mm,
-        "analytical_status": status,
-        "design_mitigation": mitigation,
-        "contributors": contributors,
-    }
 
 
 def compute_m08_tolerance_stackups(cfg: dict[str, Any]) -> list[dict[str, Any]]:
@@ -606,14 +544,7 @@ def build_m08_unmeasured_bench_test_protocol(evidence: dict[str, Any]) -> list[d
 def build_m08_bench_pack(root: Path | None = None) -> dict[str, Any]:
     """Assemble the deterministic M08 zero-electronics bench-prototype engineering package JSON."""
     base = root or _repo_root()
-    cfg = loads_strict_json((base / "configs" / "m08.json").read_text(encoding="utf-8"), source="configs/m08.json")
-    profile = load_machine_profile(base, "m08")
-    evidence = load_subsystem_evidence(base, "m08")
-    sb_raw = loads_strict_json((base / "machines" / "m08" / "sub-bom.json").read_text(encoding="utf-8"), source="machines/m08/sub-bom.json")
-    sub_bom = validate_machine_sub_bom(sb_raw, profile=profile)
-    hf_raw = loads_strict_json((base / "machines" / "home-fit-summary.json").read_text(encoding="utf-8"), source="machines/home-fit-summary.json")
-    home_fit = validate_home_fit_summary(hf_raw, root=base)
-    home_fit_m08 = next(r for r in home_fit["machines"] if r["machine_id"] == "m08")
+    cfg, profile, evidence, sub_bom, home_fit_m08 = load_pack_inputs(base, "m08")
 
     stackups = compute_m08_tolerance_stackups(cfg)
     loads = compute_m08_mechanical_and_structural_calcs(cfg, profile, home_fit_m08)
@@ -641,92 +572,33 @@ def build_m08_bench_pack(root: Path | None = None) -> dict[str, Any]:
         {"dxf_name": "under_waste_peel_rocker_rear", "material": "silicone_shore30a", "thickness_mm": 10.0, "process": "Waterjet / molded soft peel rocker (rear)"},
     ]
 
-    std = profile["diaper_mode_metrics"]["standard_tabbed"]
-    pack = {
-        "schema": BENCH_PACK_SCHEMA,
-        "schema_version": 1,
-        "machine_id": "m08",
-        "code": "M08",
-        "display_name": profile["display_name"],
-        "home_fit_tier": home_fit_m08["home_tier"],
-        "home_track": home_fit_m08["home_track"],
-        "status_boundary": dict(REQUIRED_STATUS_BOUNDARY),
-        "provenance": {
-            "project_framing": "personal_hobby_and_learning_ai_assisted_concept_study",
-            "analysis_origin": "agent_run_analytical_and_cad_study_pending_owner_review",
-            "source_config": "configs/m08.json",
-            "source_profile": "machines/m08/profile.json",
-            "source_sub_bom": "machines/m08/sub-bom.json",
-            "source_evidence": "machines/m08/subsystem-evidence.json",
-        },
-        "reconciled_bom_snapshot": {
-            "total_parts": int(sub_bom["cad_bom_totals"]["part_count"]),
-            "fabricated_parts": int(sub_bom["cad_bom_totals"]["fabricated_part_count"]),
-            "printable_parts": int(sub_bom["cad_bom_totals"]["printable_part_count"]),
-            "printable_stl_export_count": int(std["printable_part_count"]),
-            "cots_modeled_parts": int(sub_bom["cad_bom_totals"]["cots_modeled_part_count"]),
-            "soft_consumable_parts": int(sub_bom["cad_bom_totals"]["soft_consumable_part_count"]),
-            "total_estimated_mass_kg": float(std["total_estimated_mass_kg"]),
-            "overhead_moving_mass_kg": float(std["moving_mass_in_occupant_zone_kg"]),
+    snapshot = build_base_bom_snapshot(
+        profile,
+        sub_bom,
+        home_fit_m08,
+        extra={
             "motors_count": 0,
             "electronics_required": False,
-            "stowed_footprint_mm": list(std["stowed_footprint_mm"]),
-            "deployed_footprint_mm": list(std["deployed_footprint_mm"]),
-            "doorway_pass": bool(home_fit_m08["gates"]["doorway_pass"]),
             "mujoco_tip_threshold_n": float(home_fit_m08["home_stability_sim"]["tip_threshold_n"]),
             "mujoco_slide_threshold_n": float(home_fit_m08["home_stability_sim"]["slide_threshold_n"]),
         },
-        "subassembly_groups": list(M08_SUBASSEMBLY_GROUPS),
-        "dxf_plate_catalog": dxf_plate_catalog,
-        "tolerance_stackups": stackups,
-        "structural_and_drive_calculations": loads,
-        "bench_test_protocol": protocol,
-    }
-    validate_no_host_paths(pack, source="machines/m08/bench-prototype-pack.json")
-    _check_no_currency(pack, "machines/m08/bench-prototype-pack.json")
-    return pack
+    )
+    return assemble_bench_pack_payload(
+        machine_id="m08",
+        code="M08",
+        profile=profile,
+        home_fit_row=home_fit_m08,
+        reconciled_bom_snapshot=snapshot,
+        subassembly_groups=M08_SUBASSEMBLY_GROUPS,
+        dxf_plate_catalog=dxf_plate_catalog,
+        tolerance_stackups=stackups,
+        structural_and_drive_calculations=loads,
+        bench_test_protocol=protocol,
+    )
 
 
-def validate_m08_bench_pack(data: dict[str, Any], root: Path | None = None) -> dict[str, Any]:
-    """Validate M08 bench-prototype pack schema, honesty invariants, and reconciliation."""
-    if not isinstance(data, dict):
-        raise SchemaValidationError("m08 bench-prototype-pack must be a JSON object")
-    validate_no_host_paths(data, source="machines/m08/bench-prototype-pack.json")
-    _check_no_currency(data, "machines/m08/bench-prototype-pack.json")
-    if data.get("schema") != BENCH_PACK_SCHEMA:
-        raise SchemaValidationError(f"bench_pack.schema must be {BENCH_PACK_SCHEMA!r}")
-    if data.get("schema_version") != 1:
-        raise SchemaValidationError("bench_pack.schema_version must be 1")
-    if data.get("machine_id") != "m08":
-        raise SchemaValidationError("bench_pack.machine_id must be 'm08'")
-    validate_status_boundary(data.get("status_boundary", {}), require_all=True)
-
-    protocol = data.get("bench_test_protocol")
-    if not isinstance(protocol, list) or len(protocol) < 6:
-        raise SchemaValidationError("m08 bench_test_protocol must contain at least 6 procedures")
-    mapped_funcs = set()
-    for btp in protocol:
-        if btp.get("hardware_status") != "unmeasured":
-            raise SchemaValidationError(f"{btp.get('test_id')}: hardware_status must remain 'unmeasured'")
-        if btp.get("bench_measurements") != []:
-            raise SchemaValidationError(f"{btp.get('test_id')}: bench_measurements must remain empty until physical test")
-        if btp.get("maps_to_protective_function"):
-            mapped_funcs.add(btp["maps_to_protective_function"])
-    if mapped_funcs != set(REQUIRED_PROTECTIVE_FUNCTIONS):
-        raise SchemaValidationError(
-            f"m08 bench_test_protocol must map all 6 protective functions; missing {set(REQUIRED_PROTECTIVE_FUNCTIONS) - mapped_funcs}"
-        )
-
-    loads = data.get("structural_and_drive_calculations", {})
-    joints = loads.get("fastener_joints", [])
-    if not joints:
-        raise SchemaValidationError("m08 fastener_joints cannot be empty")
-    for j in joints:
-        if j.get("hardware_status") != "unmeasured":
-            raise SchemaValidationError(f"{j.get('joint_id')}: fastener joint hardware_status must remain 'unmeasured'")
-
-    # Critical zero-electronics mechanical safety invariants:
-    # 1. Rigid unbuffered pushrod MUST be rejected under 200 N stomp; spring cartridge recommended
+def _validate_m08_specific(data: dict[str, Any]) -> None:
+    loads = data["structural_and_drive_calculations"]
     fb = loads["four_bar_and_stomp_limiter"]
     if fb.get("hardware_status") != "unmeasured":
         raise SchemaValidationError("four_bar_and_stomp_limiter.hardware_status must remain 'unmeasured'")
@@ -735,7 +607,6 @@ def validate_m08_bench_pack(data: dict[str, Any], root: Path | None = None) -> d
     if fb["pushrod_options"]["inline_spring_cartridge_25n_cap_recommended"]["within_25n_bolster_cap"] is not True:
         raise SchemaValidationError("inline_spring_cartridge_25n_cap_recommended must be within_25n_bolster_cap=True")
 
-    # 2. Ratchet tooth bending: FDM PLA rejected, CNC POM-C Delrin recommended
     rat = loads["ratchet_wheel_lewis_stress"]
     if rat.get("hardware_status") != "unmeasured":
         raise SchemaValidationError("ratchet_wheel_lewis_stress.hardware_status must remain 'unmeasured'")
@@ -744,11 +615,16 @@ def validate_m08_bench_pack(data: dict[str, Any], root: Path | None = None) -> d
     if rat["material_options"]["CNC_machined_POM_C_Delrin_recommended"]["suitable_for_endurance"] is not True:
         raise SchemaValidationError("CNC_machined_POM_C_Delrin_recommended must be suitable_for_endurance=True")
 
-    if root is not None:
-        expected = build_m08_bench_pack(root)
-        if data != expected:
-            raise SchemaValidationError("machines/m08/bench-prototype-pack.json is out of sync with configs/m08.json or ledgers")
-    return data
+
+def validate_m08_bench_pack(data: dict[str, Any], root: Path | None = None) -> dict[str, Any]:
+    """Validate M08 bench-prototype pack schema, honesty invariants, and reconciliation."""
+    return validate_bench_pack_common(
+        data,
+        machine_id="m08",
+        root=root,
+        builder=build_m08_bench_pack,
+        extra_checks=_validate_m08_specific,
+    )
 
 
 def render_m08_bench_pack_markdown(pack: dict[str, Any]) -> str:
@@ -917,19 +793,16 @@ def render_m08_bench_pack_markdown(pack: dict[str, Any]) -> str:
             "",
         ]
     )
-    md = "\n".join(lines)
-    validate_no_host_paths(md, source="docs/M08_BENCH_PROTOTYPE.md")
-    _check_no_currency(md, "docs/M08_BENCH_PROTOTYPE.md")
-    return md
+    return finalize_bench_pack_markdown(lines, code="M08")
 
 
 def write_m08_bench_pack(root: Path | None = None) -> dict[str, Any]:
     """Generate and write ``machines/m08/bench-prototype-pack.json`` and ``docs/M08_BENCH_PROTOTYPE.md``."""
-    base = root or _repo_root()
-    pack = build_m08_bench_pack(base)
-    md = render_m08_bench_pack_markdown(pack)
-    write_json_clean(base / "machines" / "m08" / "bench-prototype-pack.json", pack)
-    md_path = base / "docs" / "M08_BENCH_PROTOTYPE.md"
-    md_path.parent.mkdir(parents=True, exist_ok=True)
-    md_path.write_text(md, encoding="utf-8")
-    return pack
+    return write_bench_pack_files(
+        machine_id="m08",
+        code="M08",
+        builder=build_m08_bench_pack,
+        validator=validate_m08_bench_pack,
+        renderer=render_m08_bench_pack_markdown,
+        root=root,
+    )

@@ -118,13 +118,19 @@ class StdlibHomeFitAndHumanoidReferenceTests(unittest.TestCase):
         self.assertGreaterEqual(by_id["m12"]["home_stability_sim"]["tip_threshold_n"], 100.0)
         self.assertTrue(by_id["m12"]["gates"]["doorway_pass"])
 
-        # 7. M13 doorway-passing compact rear pedestal elevates M13 to Tier B (honest OH mass > 0.75 kg)
-        self.assertEqual(by_id["m13"]["home_tier"], "Tier B")
-        self.assertEqual(by_id["m13"]["home_track"], "automated_home")
-        self.assertTrue(by_id["m13"]["gates"]["doorway_pass"])
-        self.assertLessEqual(by_id["m13"]["gates"]["stowed_min_dim_mm"], DOORWAY_MIN_DIM_LIMIT_MM)
-        self.assertGreater(by_id["m13"]["gates"]["overhead_moving_mass_kg"], 0.75)
-        self.assertGreaterEqual(by_id["m13"]["home_stability_sim"]["tip_threshold_n"], 100.0)
+        # 7. M13, M01, and M03 doorway-passing Tier B residential architectures (honest OH mass > 0.75 kg)
+        for tid in ("m13", "m01", "m03"):
+            self.assertEqual(by_id[tid]["home_tier"], "Tier B", f"{tid} expected Tier B")
+            self.assertEqual(by_id[tid]["home_track"], "automated_home")
+            self.assertTrue(by_id[tid]["gates"]["doorway_pass"])
+            self.assertLessEqual(by_id[tid]["gates"]["stowed_min_dim_mm"], DOORWAY_MIN_DIM_LIMIT_MM)
+            self.assertGreater(by_id[tid]["gates"]["overhead_moving_mass_kg"], 0.75)
+            self.assertGreaterEqual(by_id[tid]["home_stability_sim"]["tip_threshold_n"], 100.0)
+            self.assertIn("(+ wall anti-tip brackets)", by_id[tid]["gates"]["stability_summary"])
+        self.assertEqual(by_id["m01"]["gates"]["washdown_tier"], "medium")
+        self.assertEqual(by_id["m03"]["gates"]["washdown_tier"], "medium")
+        self.assertIn("astm_f2057", by_id["m01"]["operation"]["home_anchoring_feature"])
+        self.assertIn("astm_f2057", by_id["m03"]["operation"]["home_anchoring_feature"])
 
         # 8. Commercial machines stay Tier C / not_home_class
         for cid in ("m04", "m07", "m10"):

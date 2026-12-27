@@ -1,4 +1,4 @@
-"""Zero-dependency stdlib validator & CLI for Wave 16 closed-loop impedance,
+"""Zero-dependency stdlib validator & CLI for closed-loop impedance,
 active fault-injection, and MuJoCo 4.1.0 ``<flexcomp>`` deformable cloth summary.
 
 Run via stock ``python3`` with zero third-party dependencies:
@@ -27,7 +27,7 @@ def _repo_root() -> Path:
     return Path(__file__).resolve().parents[2]
 
 CLOSED_LOOP_SUMMARY_SCHEMA = "diaper-changing-machines/closed-loop-sim-summary/1"
-IMPEDANCE_MACHINES: tuple[str, ...] = ("m11", "m12", "m13", "m02", "m05", "m06")
+IMPEDANCE_MACHINES: tuple[str, ...] = ("m11", "m12", "m13", "m02", "m05", "m06", "m01", "m03")
 FLEXCOMP_MACHINES: tuple[str, ...] = ("m11", "m12", "m13", "m14", "m02", "m05")
 
 
@@ -74,7 +74,7 @@ def validate_closed_loop_sim_summary(data: dict[str, Any]) -> None:
         if float(r["max_yield_mm"]) <= 0.0:
             raise ValueError(f"impedance_benchmark[{mid}] reported zero admittance yield")
 
-    # 2. Active fault-injection scenarios (stuck blower on M12 + motor stall on all 6 automated flagships)
+    # 2. Active fault-injection scenarios (stuck blower on M12 + motor stall on all 8 automated residential bench-pack machines)
     faults = data.get("active_faults")
     if not isinstance(faults, dict):
         raise ValueError("Missing active_faults section")

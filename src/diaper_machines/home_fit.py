@@ -68,6 +68,8 @@ EDGE_LEAN_MAX_TILT_DEG = 3.0
 COMMERCIAL_MACHINE_IDS: frozenset[str] = frozenset({"m04", "m07", "m10"})
 BATTERY_CAPABLE_IDS: frozenset[str] = frozenset({"m02", "m06"})
 ANTITIP_OR_CLAMP_EQUIPPED_IDS: dict[str, str] = {
+    "m01": "rear_astm_f2057_wall_antitip_brackets_and_doorway_tilt_wheels",
+    "m03": "rear_astm_f2057_wall_antitip_brackets_and_doorway_tilt_wheels",
     "m05": "wall_stud_french_cleat_rails",
     "m06": "splayed_legs_and_foldout_telescoping_outriggers",
     "m11": "rear_astm_f2057_wall_antitip_brackets_and_tilt_wheels",
@@ -135,11 +137,12 @@ def _evaluate_stability_pass(mid: str, stab: dict[str, Any]) -> tuple[bool, str]
         slide_n = float(stab.get("slide_threshold_n") or 0.0)
         lean_ok = bool(stab.get("edge_lean_pass"))
         passes = lean_ok and tip_n >= HOME_BUMP_STABILITY_MIN_N
-        if mid == "m14":
+        anchor_feature = ANTITIP_OR_CLAMP_EQUIPPED_IDS.get(mid, "")
+        if "dresser_edge_retention" in anchor_feature:
             note = f"tip={tip_n:.0f} N, smooth_slide={slide_n:.0f} N (+ dresser C-clamps)"
-        elif mid in ("m11", "m12", "m13"):
+        elif "wall_antitip" in anchor_feature:
             note = f"tip={tip_n:.0f} N, smooth_slide={slide_n:.0f} N (+ wall anti-tip brackets)"
-        elif mid == "m06":
+        elif "outriggers" in anchor_feature:
             note = f"tip={tip_n:.0f} N, smooth_slide={slide_n:.0f} N (+ splayed legs & fold-out outriggers)"
         else:
             note = f"tip={tip_n:.0f} N, smooth_slide={slide_n:.0f} N"
@@ -521,7 +524,7 @@ def render_home_fit_markdown(summary: dict[str, Any]) -> str:
         "## 2. Published Home-Fit Gate Rules (Zero Hidden Weights)",
         "",
         f"- **Tier A (Home-Ready Candidate — Simulation Only):** Doorway PASS (`d_min <= {th['doorway_min_dim_limit_mm']:.0f} mm`), deployed area `<= {th['nursery_standard_area_m2']:.2f} m^2`, household power compatible, overhead moving mass `<= {th['overhead_mass_home_cap_kg']:.2f} kg`, washdown `medium/high`, and dynamic MuJoCo bump/tip stability PASS (`tip >= {th['home_bump_stability_min_n']:.0f} N` and caregiver edge-lean tilt `< {th['edge_lean_max_tilt_deg']:.1f} deg`, or wall-stud anchored).",
-        "- **Tier B (Conditional Home Fit):** Passes doorway and household power, but carries one or more explicit trade-offs (e.g., overhead moving mass `> 0.75 kg` on `M01`/`M03`, or `low` washdown modularity on `M03`).",
+        "- **Tier B (Conditional Home Fit):** Passes doorway and household power, but carries one or more explicit trade-offs (e.g., overhead moving mass `> 0.75 kg` on `M01`/`M03`/`M13`).",
         "- **Tier C (Not Home-Class):** Fails `760 mm` doorway, requires commercial multi-bay installation (`M04`, `M07`, `M10`), or is an unbuilt/unqualified humanoid concept (`REF-H1`, `REF-H2`).",
         "",
         "## 3. Track 1 — Automated Powered Home Changers (Ranked by Tier, Overhead Mass & Footprint)",

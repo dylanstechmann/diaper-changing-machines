@@ -184,7 +184,7 @@
     {
       "dxf_name": "m12_bed_structural_deck",
       "material": "aluminum_6061",
-      "thickness_mm": 14.0,
+      "thickness_mm": 16.0,
       "process": "3-axis CNC mill (6 weight-relief pockets on INNER_CUTOUTS + 6 bolt holes)"
     },
     {

@@ -3,13 +3,14 @@
 
 Checks:
 1. Required tracked web explorer files exist (`index.html`, `gallery-manifest.json`,
-   vendored `vendor/model-viewer.min.js`, all 8/8 `schematics/*_safety_schematic.svg`).
+   vendored `vendor/model-viewer.min.js`, all 10/10 `schematics/*_safety_schematic.svg`).
 2. `web/index.html` contains zero external CDN/network `<script>` or `<link>` URLs
    (100% offline/static GitHub Pages safe) and every local relative `src`/`href`
    referenced in HTML tags resolves under `web/`.
 3. `web/gallery-manifest.json` passes strict JSON, honest `status_boundary`,
    zero host-path leaks, zero forbidden currency strings, and matches 14 machines,
-   8 bench packs, 8 safety schematics, closed-loop sim summary, and 12 OSMesa rollouts.
+   10 bench packs (7 Tier A + 3 Tier B), 10 safety schematics, 30/30 virtual rehearsals,
+   closed-loop sim summary, and 12 OSMesa rollouts.
 4. When `--strict-assets` is passed (used locally after `build_gallery.py` +
    `render_sim_rollouts.py` and in `.github/workflows/pages-web-explorer.yml` prior
    to Pages upload), every relative asset path referenced in `web/gallery-manifest.json`
@@ -31,19 +32,26 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
+from diaper_machines.bench_pack_common import _verify_nested_unmeasured  # noqa: E402
+from diaper_machines.closed_loop_ledger import validate_closed_loop_sim_summary  # noqa: E402
 from diaper_machines.ledger import (  # noqa: E402
     loads_strict_json,
     validate_no_currency,
     validate_no_host_paths,
 )
-from diaper_machines.schemas import validate_status_boundary  # noqa: E402
+from diaper_machines.schemas import BENCH_PACK_MACHINES, validate_status_boundary  # noqa: E402
 
-EXPECTED_SCHEMATIC_IDS: tuple[str, ...] = ("m02", "m05", "m06", "m08", "m11", "m12", "m13", "m14")
+EXPECTED_SCHEMATIC_IDS: tuple[str, ...] = tuple(sorted(BENCH_PACK_MACHINES))
 EXTERNAL_URL_ATTR_RE = re.compile(r"""(?:src|href)\s*=\s*["'](https?://|//)([^"']+)["']""", re.IGNORECASE)
+CSS_EXTERNAL_URL_RE = re.compile(
+    r"""(?:url\(\s*["']?|@import\s+["']?)(https?://|//)""",
+    re.IGNORECASE,
+)
 LOCAL_ASSET_ATTR_RE = re.compile(
     r"""<(?:script|link|img)[^>]+(?:src|href)\s*=\s*["']([^"']+)["']""",
     re.IGNORECASE,
 )
+SAFE_REL_ASSET_RE = re.compile(r"^[A-Za-z0-9_./-]+$")
 USES_ACTION_RE = re.compile(r"""^\s*(?:-\s*)?uses:\s*([^\s#]+)""", re.MULTILINE)
 SHA_PIN_RE = re.compile(r"""^[^@]+@[0-9a-f]{40}$""")
 
@@ -97,6 +105,22 @@ def _collect_manifest_asset_paths(manifest: dict[str, Any]) -> list[str]:
     return uniq
 
 
+def _verify_nested_manifest_boundaries(obj: Any, *, path: str = "$") -> None:
+    """Recursively verify every nested status_boundary and simulation_rehearsal_only flag in gallery-manifest.json."""
+    if isinstance(obj, dict):
+        if "status_boundary" in obj:
+            validate_status_boundary(obj["status_boundary"], require_all=True)
+        if "simulation_rehearsal_only" in obj and obj["simulation_rehearsal_only"] is not True:
+            raise ValueError(
+                f"gallery-manifest.json {path}.simulation_rehearsal_only must be True, got {obj['simulation_rehearsal_only']!r}"
+            )
+        for key, val in obj.items():
+            _verify_nested_manifest_boundaries(val, path=f"{path}.{key}")
+    elif isinstance(obj, list):
+        for idx, item in enumerate(obj):
+            _verify_nested_manifest_boundaries(item, path=f"{path}[{idx}]")
+
+
 def verify_workflow_sha_pinning(workflow_paths: list[Path]) -> list[str]:
     """Verify every GitHub Actions ``uses:`` reference is pinned to a 40-hex commit SHA."""
     checked: list[str] = []
@@ -142,13 +166,18 @@ def verify_web_bundle(
     ext_hits = EXTERNAL_URL_ATTR_RE.findall(html)
     if ext_hits:
         raise ValueError(f"web/index.html contains forbidden external src/href URLs: {ext_hits[:3]}")
+    css_ext_hits = CSS_EXTERNAL_URL_RE.findall(html)
+    if css_ext_hits:
+        raise ValueError(f"web/index.html contains forbidden external CSS url()/@import references: {css_ext_hits[:3]}")
     validate_no_host_paths(html, source="web/index.html")
     validate_no_currency(html, source="web/index.html")
 
     wdir_resolved = wdir.resolve()
     for ref in LOCAL_ASSET_ATTR_RE.findall(html):
-        if not ref or ref.startswith(("#", "data:", "mailto:", "javascript:")) or "${" in ref:
+        if not ref or ref.startswith(("#", "mailto:")) or "${" in ref:
             continue
+        if ref.lower().startswith(("data:", "javascript:", "vbscript:")):
+            raise ValueError(f"web/index.html contains forbidden URI scheme in asset tag: {ref!r}")
         clean_ref = ref.split("?", 1)[0].split("#", 1)[0]
         if not clean_ref:
             continue
@@ -156,7 +185,7 @@ def verify_web_bundle(
         if not target.is_relative_to(wdir_resolved) or not target.is_file():
             raise FileNotFoundError(f"web/index.html references missing or out-of-root local file: {ref!r}")
 
-    # 2. Verify all 8/8 tracked vector safety schematics exist and are non-empty XML SVGs
+    # 2. Verify all 10/10 tracked vector safety schematics exist and are non-empty XML SVGs
     for mid in EXPECTED_SCHEMATIC_IDS:
         svg_p = wdir / "schematics" / f"{mid}_safety_schematic.svg"
         if not svg_p.is_file() or svg_p.stat().st_size < 1024:
@@ -167,18 +196,66 @@ def verify_web_bundle(
     validate_status_boundary(manifest.get("status_boundary", {}))
     validate_no_host_paths(manifest, source="web/gallery-manifest.json")
     validate_no_currency(manifest, source="web/gallery-manifest.json")
+    _verify_nested_manifest_boundaries(manifest)
+    _verify_nested_unmeasured(manifest, mid="gallery-manifest")
 
     if int(manifest.get("machine_count", 0)) != 14 or len(manifest.get("machines", [])) != 14:
         raise ValueError(f"Expected 14 machines in gallery-manifest.json, got {manifest.get('machine_count')}")
     if sorted(manifest.get("bench_pack_machine_ids", [])) != list(EXPECTED_SCHEMATIC_IDS):
         raise ValueError(
-            f"Expected 8 bench packs {list(EXPECTED_SCHEMATIC_IDS)}, got {manifest.get('bench_pack_machine_ids')}"
+            f"Expected 10 bench packs {list(EXPECTED_SCHEMATIC_IDS)}, got {manifest.get('bench_pack_machine_ids')}"
         )
     sw_rig = manifest.get("safety_wiring_and_test_rig") or {}
     if sorted(sw_rig.get("schematic_machine_ids", [])) != list(EXPECTED_SCHEMATIC_IDS):
-        raise ValueError("gallery-manifest.json missing 8/8 safety schematics")
-    if "closed_loop_sim" not in manifest or manifest["closed_loop_sim"].get("overall_status") != "pass":
-        raise ValueError("gallery-manifest.json missing passing closed_loop_sim summary")
+        raise ValueError(
+            f"gallery-manifest.json schematic_machine_ids mismatch: expected {list(EXPECTED_SCHEMATIC_IDS)}, "
+            f"got {sw_rig.get('schematic_machine_ids')}"
+        )
+    validate_status_boundary(sw_rig.get("status_boundary", {}))
+    if sw_rig.get("simulation_rehearsal_only") is not True or sw_rig.get("hardware_status") != "unmeasured":
+        raise ValueError("gallery-manifest.json safety_wiring_and_test_rig must enforce simulation_rehearsal_only=True & unmeasured")
+    schematics_map = sw_rig.get("schematics") or {}
+    for mid in EXPECTED_SCHEMATIC_IDS:
+        nl = schematics_map.get(mid) or {}
+        exp_svg = f"schematics/{mid}_safety_schematic.svg"
+        if nl.get("svg_path") != exp_svg:
+            raise ValueError(f"gallery-manifest.json schematic[{mid}].svg_path expected {exp_svg!r}, got {nl.get('svg_path')!r}")
+        if nl.get("hardware_status") != "unmeasured":
+            raise ValueError(f"gallery-manifest.json schematic[{mid}].hardware_status must remain 'unmeasured'")
+    reh = sw_rig.get("mujoco_virtual_rehearsals") or {}
+    expected_checks = 3 * len(EXPECTED_SCHEMATIC_IDS)
+    reh_machines = reh.get("machines") or {}
+    if (
+        reh.get("simulation_rehearsal_only") is not True
+        or reh.get("hardware_status") != "unmeasured"
+        or reh.get("passed_checks") != expected_checks
+        or reh.get("total_checks") != expected_checks
+        or sorted(reh_machines.keys()) != list(EXPECTED_SCHEMATIC_IDS)
+    ):
+        raise ValueError(
+            f"gallery-manifest.json mujoco_virtual_rehearsals must report {expected_checks}/{expected_checks} unmeasured checks "
+            f"across {list(EXPECTED_SCHEMATIC_IDS)}; got simulation_rehearsal_only={reh.get('simulation_rehearsal_only')!r}, "
+            f"hardware_status={reh.get('hardware_status')!r}, checks={reh.get('passed_checks')}/{reh.get('total_checks')}, "
+            f"machines={sorted(reh_machines.keys())}"
+        )
+    for mid in EXPECTED_SCHEMATIC_IDS:
+        mrec = reh_machines.get(mid) or {}
+        if mrec.get("overall_rehearsal_status") != "pass":
+            raise ValueError(
+                f"gallery-manifest.json mujoco_virtual_rehearsals[{mid}].overall_rehearsal_status must be 'pass', "
+                f"got {mrec.get('overall_rehearsal_status')!r}"
+            )
+        for rname, rec in (mrec.get("rehearsals") or {}).items():
+            if rec.get("rehearsal_status") != "pass":
+                raise ValueError(
+                    f"gallery-manifest.json mujoco_virtual_rehearsals[{mid}].{rname}.rehearsal_status must be 'pass', "
+                    f"got {rec.get('rehearsal_status')!r}"
+                )
+
+    if "closed_loop_sim" not in manifest:
+        raise ValueError("gallery-manifest.json missing closed_loop_sim summary")
+    validate_closed_loop_sim_summary(manifest["closed_loop_sim"])
+
     sr = manifest.get("sim_rollouts") or {}
     rollouts = sr.get("rollouts") or []
     if len(rollouts) != 12:
@@ -188,7 +265,11 @@ def verify_web_bundle(
     all_assets = _collect_manifest_asset_paths(manifest)
     missing_assets: list[str] = []
     for rel in all_assets:
-        if rel.startswith("/") or ".." in Path(rel).parts:
+        if (
+            not SAFE_REL_ASSET_RE.match(rel)
+            or rel.startswith("/")
+            or ".." in Path(rel).parts
+        ):
             raise ValueError(f"Unsafe relative asset path in gallery-manifest.json: {rel!r}")
         p = wdir_resolved / rel
         resolved_p = p.resolve()

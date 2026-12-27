@@ -726,7 +726,7 @@ MACHINE_CATALOG_SPECS: dict[str, dict[str, Any]] = {
             "electronics_required": True,
             "fabrication_complexity": "medium",
             "key_open_hardware_components": [
-                "3030 aluminum extrusion cabinet & gantry frame",
+                "35x35x3 mm 6061-T6 aluminum square-tube cabinet & gantry frame",
                 "16 mm hardened steel linear shafts + POM bushings",
                 "Printable PETG toolhead carriage & wipe-web cassette",
                 "Magnetic breakaway collar + spring-return Z-mast",
@@ -784,11 +784,11 @@ MACHINE_CATALOG_SPECS: dict[str, dict[str, Any]] = {
         "summary": "Stationary nursery bench with twin 5-DOF planar-plus-wrist arms, closed-form analytic IK, arm-to-arm separation enforcement, and 3-station magnetic tool dock.",
         "power_loss_retraction_direction": "upward_spring_retract_away_from_occupant",
         "washdown": {
-            "tier": "low",
+            "tier": "medium",
             "removable_wipe_web_cassette": True,
             "seamless_washdown_bed": True,
             "removable_sealed_waste_unit": True,
-            "notes": "Swappable magnetic tool heads and under-bench sealed waste pail, but dual 5-DOF articulated joints introduce multiple cleaning seams near the bed.",
+            "notes": "Swappable magnetic tool heads, under-bench sealed waste pail, removable CNC under-arm-bay washdown splash tray, and 4 snap-on elastomeric joint splash collars covering shoulder and elbow pivot seams.",
         },
         "open_hardware": {
             "electronics_required": True,

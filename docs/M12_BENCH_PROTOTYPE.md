@@ -19,7 +19,7 @@
 
 ## 2. Six-Subassembly Exploded Grouping (`G1`–`G6`)
 
-Generated via `python3 scripts/build_m12_bench_pack.py` (`builds/m12_bench_pack/drawings/`).
+Generated via `uv run --extra cad --extra geom python scripts/build_m12_bench_pack.py` (`builds/m12_bench_pack/drawings/`).
 
 | Group | Subassembly | Explode Offset (mm) | Engineering Scope |
 | --- | --- | --- | --- |
@@ -86,7 +86,7 @@ Generated via `python3 scripts/build_m12_bench_pack.py` (`builds/m12_bench_pack/
 | --- | --- | ---: | --- |
 | `m12_cabinet_top_subdeck.dxf` | `aluminum_6061` | `12.0` | 3-axis CNC mill (6 weight-relief pockets on INNER_CUTOUTS + 6 bolt holes) |
 | `m12_lower_actuator_shelf.dxf` | `aluminum_6061` | `6.0` | 3-axis CNC mill (6 weight-relief pockets on INNER_CUTOUTS + 6 bolt holes) |
-| `m12_bed_structural_deck.dxf` | `aluminum_6061` | `14.0` | 3-axis CNC mill (6 weight-relief pockets on INNER_CUTOUTS + 6 bolt holes) |
+| `m12_bed_structural_deck.dxf` | `aluminum_6061` | `16.0` | 3-axis CNC mill (6 weight-relief pockets on INNER_CUTOUTS + 6 bolt holes) |
 | `m12_mechanical_5kpa_relief_manifold.dxf` | `aluminum_6061` | `78.0` | CNC mill manifold block (16 mm relief + 22.4 mm riser bores + 4 M5 holes) |
 | `m12_5bar_proximal_left.dxf` | `aluminum_6061` | `10.0` | Waterjet / CNC mill (215 mm 5-bar proximal dogbone + 12.5/8.5 mm bores) |
 | `m12_5bar_proximal_right.dxf` | `aluminum_6061` | `10.0` | Waterjet / CNC mill (215 mm 5-bar proximal dogbone + 12.5/8.5 mm bores) |
@@ -122,9 +122,9 @@ Every physical qualification step below remains **`unmeasured`** (`bench_measure
 
 ```bash
 # Regenerate & verify M12 bench-prototype JSON + Markdown dossier (stock python3)
-python3 -m diaper_machines.bench_pack --machine m12 --generate
-python3 -m diaper_machines.bench_pack --machine m12 --check
+PYTHONPATH=src python3 -m diaper_machines.bench_pack --machine m12 --generate
+PYTHONPATH=src python3 -m diaper_machines.bench_pack --machine m12 --check
 
 # Build fail-closed M12 drawings, 7 STEPs, 18 multi-layer DXFs, 17 PrusaSlicer-verified STLs & CSV schedules
-.venv/bin/python scripts/build_m12_bench_pack.py
+uv run --extra cad --extra geom python scripts/build_m12_bench_pack.py
 ```

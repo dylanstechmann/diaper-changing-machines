@@ -27,12 +27,16 @@ from diaper_machines.sim.studio.messages import (
     SafetyTelemetrySnapshot,
 )
 from diaper_machines.sim.studio.sim_plugin import DiaperMachineSimPlugin
-from diaper_machines.sim.studio.viewer_plugin import DiaperMachineViewerPlugin
+from diaper_machines.sim.studio.viewer_plugin import (
+    IMPEDANCE_SUPPORTED_MACHINES,
+    DiaperMachineViewerPlugin,
+)
 
 
 @pytest.mark.parametrize("machine_id", IMPEDANCE_MACHINES)
-def test_closed_loop_impedance_attenuates_contact_force(machine_id: str) -> None:
-    res = run_impedance_benchmark(machine_ids=(machine_id,), root=project_root())
+def test_closed_loop_impedance_attenuates_contact_force(machine_id: str, sim_mjcf_cache) -> None:
+    asset = sim_mjcf_cache(machine_id)
+    res = run_impedance_benchmark(machine_ids=(machine_id,), root=project_root(), assets={machine_id: asset})
     assert res["status"] == "pass", f"Impedance benchmark failed for {machine_id}: {res}"
     row = res["machines"][0]
     assert row["nan_free"] is True
@@ -40,8 +44,8 @@ def test_closed_loop_impedance_attenuates_contact_force(machine_id: str) -> None
     assert row["max_yield_mm"] > 0.0
 
 
-def test_fault_stuck_blower_on_m12_clamped_below_5kpa() -> None:
-    res = run_fault_stuck_blower_on(root=project_root())
+def test_fault_stuck_blower_on_m12_clamped_below_5kpa(sim_mjcf_cache) -> None:
+    res = run_fault_stuck_blower_on(root=project_root(), asset=sim_mjcf_cache("m12"))
     assert res["status"] == "pass", f"M12 stuck blower failed: {res}"
     assert res["nan_free"] is True
     assert res["relief_valve_vented"] is True
@@ -51,12 +55,14 @@ def test_fault_stuck_blower_on_m12_clamped_below_5kpa() -> None:
 
 
 @pytest.mark.parametrize("machine_id", IMPEDANCE_MACHINES)
-def test_fault_motor_stall_hardware_protection_without_impedance(machine_id: str) -> None:
-    rows = run_fault_motor_stall(machine_ids=(machine_id,), root=project_root())
+def test_fault_motor_stall_hardware_protection_without_impedance(machine_id: str, sim_mjcf_cache) -> None:
+    asset = sim_mjcf_cache(machine_id)
+    rows = run_fault_motor_stall(machine_ids=(machine_id,), root=project_root(), assets={machine_id: asset})
     row = rows[0]
     assert row["status"] == "pass", f"Motor stall failed for {machine_id}: {row}"
     assert row["nan_free"] is True
     assert row["stall_detected"] is True
+    assert row["has_magnetic_breakaway"] is (machine_id in {"m11", "m12", "m13", "m01", "m03"})
     if row["has_magnetic_breakaway"]:
         assert row["breakaway_tripped"] is True
         assert row["post_trip_peak_obstacle_normal_n"] <= 35.0
@@ -65,8 +71,9 @@ def test_fault_motor_stall_hardware_protection_without_impedance(machine_id: str
 
 
 @pytest.mark.parametrize("machine_id", FLEXCOMP_MACHINES)
-def test_flexcomp_cloth_diaper_compliance_rollout(machine_id: str) -> None:
-    res = run_flexcomp_cloth_suite(machine_ids=(machine_id,), root=project_root())
+def test_flexcomp_cloth_diaper_compliance_rollout(machine_id: str, sim_mjcf_cache) -> None:
+    asset = sim_mjcf_cache(machine_id)
+    res = run_flexcomp_cloth_suite(machine_ids=(machine_id,), root=project_root(), assets={machine_id: asset})
     assert res["status"] == "pass", f"FlexComp cloth rollout failed for {machine_id}: {res}"
     row = res["machines"][0]
     assert row["nan_free"] is True
@@ -80,14 +87,23 @@ def test_committed_closed_loop_summary_matches_schema() -> None:
     assert data["hardware_status"] == "unmeasured"
 
 
-def test_studio_wave16_impedance_flexcomp_stuck_blower_motor_stall_and_3plot_gui() -> None:
-    """Verify all new Wave 16 Studio controls, traces, and 3-panel headless ImGui/ImPlot GUI."""
+def test_studio_wave16_impedance_flexcomp_stuck_blower_motor_stall_and_3plot_gui(sim_mjcf_cache) -> None:
+    """Verify Studio controls (incl. Wave 19 M01/M03 impedance/stall parity), traces, and 3-panel headless ImGui/ImPlot GUI."""
     from mujoco.studio import ux
     from mujoco.studio.dear_imgui import dear_imgui as imgui
     from mujoco.studio.implot import implot
     from mujoco.studio.web import headless_ui
 
+    # Verify viewer_plugin derives all 8 automated machines (including M01 & M03) from IMPEDANCE_MACHINES
+    assert IMPEDANCE_SUPPORTED_MACHINES == frozenset(IMPEDANCE_MACHINES)
+    assert {"m01", "m03"}.issubset(IMPEDANCE_SUPPORTED_MACHINES)
+
     sim_p = DiaperMachineSimPlugin()
+    sim_p._asset_cache = {
+        ("m12", "standard_tabbed"): sim_mjcf_cache("m12"),
+        ("m11", "standard_tabbed"): sim_mjcf_cache("m11"),
+        ("m01", "standard_tabbed"): sim_mjcf_cache("m01"),
+    }
     view_p = DiaperMachineViewerPlugin()
     sent_to_viewer: list[object] = []
 
@@ -146,7 +162,17 @@ def test_studio_wave16_impedance_flexcomp_stuck_blower_motor_stall_and_3plot_gui
         mujoco.mj_step(handle.model, handle.data)
         sim_p.on_post_step(studio_core_messages.PostStepEvent(model=handle.model, data=handle.data))
 
-    # 4. Execute headless ImGui + 3-plot ImPlot build_gui() with populated M12 manometer & yield traces
+    # 4. Load M01 with impedance_mode + motor_stall and render headless ImGui + 3-plot ImPlot GUI
+    sim_p.on_machine_preset(MachinePresetSnapshot(machine_id="m01", impedance_mode=True))
+    sim_p.on_inject_fault(InjectFaultEvent(action="motor_stall"))
+    assert sim_p.motor_stall_active is True
+    for _ in range(10):
+        sim_p.on_pre_step(studio_core_messages.PreStepEvent(model=handle.model, data=handle.data))
+        mujoco.mj_step(handle.model, handle.data)
+        sim_p.on_post_step(studio_core_messages.PostStepEvent(model=handle.model, data=handle.data))
+    latest_m01 = [m for m in sent_to_viewer if isinstance(m, SafetyTelemetrySnapshot)][-1]
+    assert latest_m01.machine_id == "m01"
+
     ui = headless_ui.HeadlessUi("Wave16StudioGuiTest")
     try:
         ctx = ui.get_context()
@@ -156,11 +182,12 @@ def test_studio_wave16_impedance_flexcomp_stuck_blower_motor_stall_and_3plot_gui
         implot.set_imgui_context(ctx)
         implot.set_implot_context(ui.get_implot_context())
 
-        view_p.on_telemetry(latest_m12)
-        view_p.on_sim_history(sim_history.SimHistorySnapshot(size=30, head_time=0.4, tail_time=0.0, index=0))
-        imgui.NewFrame()
-        view_p.build_gui()
-        imgui.Render()
-        assert int(imgui.GetFrameCount()) >= 1
+        for snap in (latest_m12, latest_m01):
+            view_p.on_telemetry(snap)
+            view_p.on_sim_history(sim_history.SimHistorySnapshot(size=30, head_time=0.4, tail_time=0.0, index=0))
+            imgui.NewFrame()
+            view_p.build_gui()
+            imgui.Render()
+        assert int(imgui.GetFrameCount()) >= 2
     finally:
         ui.close()

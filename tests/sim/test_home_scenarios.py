@@ -47,6 +47,17 @@ def test_m05_wall_stud_french_cleat_probe_matches_static_vertical_equilibrium():
     assert res["shear_equilibrium_error_pct"] <= 2.0
 
 
+def test_m01_and_m03_pass_floating_base_tier_b_residential_stability(sim_mjcf_cache):
+    for mid in ("m01", "m03"):
+        res = run_floating_base_stability_probe(mid, phantom_size="toddler_p95", root=ROOT, asset=sim_mjcf_cache(mid))
+        assert res["finite"] is True
+        assert res["stability_scope"] == "floating_base_home_sim"
+        assert res["edge_lean_pass"] is True
+        assert res["edge_lean_max_tilt_deg"] < 3.0
+        assert res["tip_threshold_n"] >= 100.0
+        assert res["slide_threshold_n"] >= 100.0
+
+
 def test_commercial_machines_report_not_home_class():
     for mid in ("m04", "m07", "m10"):
         res = run_floating_base_stability_probe(mid, root=ROOT)

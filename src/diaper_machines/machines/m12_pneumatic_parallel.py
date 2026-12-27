@@ -638,32 +638,8 @@ class M12PneumaticParallelBuilder:
             pad_width_mm=p.pad_width_mm,
             include_perineal_aperture=False,
             include_thigh_tilt_bolster=False,
+            deck_dxf_name="m12_bed_structural_deck",
         )
-        # Attach M12 CNC DXF profile onto M12's pocketed changing deck pan without affecting other machines
-        deck_x = p.pad_length_mm + 44.0
-        deck_y = p.pad_width_mm + 44.0
-        for idx_bp, bpt in enumerate(bed_parts):
-            if bpt.name == "bed_structural_deck":
-                bed_parts[idx_bp] = PartNode(
-                    name=bpt.name,
-                    shape=bpt.shape,
-                    location=bpt.location,
-                    category=bpt.category,
-                    material=bpt.material,
-                    description=bpt.description,
-                    moving=bpt.moving,
-                    color=bpt.color,
-                    subsystem=bpt.subsystem,
-                    printable=bpt.printable,
-                    dxf_profile_2d=_rounded_rect_2d(deck_x, deck_y, 14.0),
-                    dxf_cutouts_2d=_pocket_grid_2d(deck_x, deck_y, rim=44.0, rib=16.0, n_x=3, n_y=2),
-                    dxf_holes_2d=[
-                        (sx * (deck_x / 2.0 - 22.0), sy * (deck_y / 2.0 - 22.0), 6.5)
-                        for sx in (-1.0, 0.0, 1.0)
-                        for sy in (-1.0, 1.0)
-                    ],
-                    dxf_name="m12_bed_structural_deck",
-                )
         parts.extend(bed_parts)
         contacts.extend(bed_contacts)
         contacts.append(ContactRule("bed_structural_deck", subdeck_n, "mating"))

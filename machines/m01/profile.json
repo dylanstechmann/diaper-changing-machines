@@ -47,21 +47,21 @@
       "manual_dof": 0,
       "joint_count": 3,
       "actuator_count": 3,
-      "bom_part_count": 124,
+      "bom_part_count": 130,
       "printable_part_count": 31,
       "connectivity_components": 1,
       "floor_clip_count": 0,
       "stowed_footprint_mm": [
         1468.5,
-        641.0,
+        642.7,
         1686.5
       ],
       "deployed_footprint_mm": [
         1468.5,
-        641.0,
+        642.7,
         1686.5
       ],
-      "total_estimated_mass_kg": 68.326,
+      "total_estimated_mass_kg": 68.806,
       "moving_mass_kg": 7.643,
       "moving_mass_in_occupant_zone_kg": 7.643,
       "min_moving_clearance_mm": 2.0,
@@ -74,21 +74,21 @@
       "manual_dof": 0,
       "joint_count": 3,
       "actuator_count": 3,
-      "bom_part_count": 123,
+      "bom_part_count": 129,
       "printable_part_count": 32,
       "connectivity_components": 1,
       "floor_clip_count": 0,
       "stowed_footprint_mm": [
         1468.5,
-        641.0,
+        642.7,
         1686.5
       ],
       "deployed_footprint_mm": [
         1468.5,
-        641.0,
+        642.7,
         1686.5
       ],
-      "total_estimated_mass_kg": 68.418,
+      "total_estimated_mass_kg": 68.898,
       "moving_mass_kg": 7.728,
       "moving_mass_in_occupant_zone_kg": 7.728,
       "min_moving_clearance_mm": 2.0,
@@ -113,7 +113,8 @@
       "calibrated_magnetic_breakaway_tool_collar",
       "upward_spring_retract_z_mast_hard_stops",
       "pinch_guard_accordion_bellows",
-      "strict_head_torso_keepout_exclusion"
+      "strict_head_torso_keepout_exclusion",
+      "rear_astm_f2057_wall_antitip_brackets_and_doorway_tilt_wheels"
     ],
     "washdown_and_cassette_modularity": {
       "tier": "medium",
@@ -127,7 +128,7 @@
     "electronics_required": true,
     "fabrication_complexity": "medium",
     "key_open_hardware_components": [
-      "3030 aluminum extrusion cabinet & gantry frame",
+      "35x35x3 mm 6061-T6 aluminum square-tube cabinet & gantry frame",
       "16 mm hardened steel linear shafts + POM bushings",
       "Printable PETG toolhead carriage & wipe-web cassette",
       "Magnetic breakaway collar + spring-return Z-mast"
@@ -141,10 +142,10 @@
   },
   "simulation_summary": {
     "mjcf_compiled": true,
-    "mjcf_bom_mass_kg": 68.3255,
-    "mjcf_compiled_mass_kg": 68.3255,
-    "mjcf_visual_geom_count": 62,
-    "mjcf_collision_geom_count": 146,
+    "mjcf_bom_mass_kg": 68.8055,
+    "mjcf_compiled_mass_kg": 68.8055,
+    "mjcf_visual_geom_count": 65,
+    "mjcf_collision_geom_count": 152,
     "mjcf_max_collision_hull_verts": 64,
     "mjcf_motors_off_settle_status": "pass",
     "mjcf_audit_status": "pass",
@@ -164,7 +165,7 @@
     "peak_simulated_bolster_force_n": 0.0,
     "peak_simulated_pinch_opposing_force_n": 0.0,
     "peak_simulated_intrusion_obstacle_force_n": 17.791,
-    "peak_simulated_post_trip_obstacle_force_n": 4.056,
+    "peak_simulated_post_trip_obstacle_force_n": 5.796,
     "min_simulated_head_clearance_mm": 370.52,
     "min_simulated_torso_clearance_mm": 264.01,
     "power_loss_retraction_sim_verified": true,

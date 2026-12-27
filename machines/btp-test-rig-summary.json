@@ -1,6 +1,7 @@
 {
   "schema": "diaper-changing-machines/btp-test-rig-summary/1",
   "schema_version": 1,
+  "mujoco_version": "4.1.0",
   "status_boundary": {
     "simulation_only": true,
     "physical_operation_authorized": false,
@@ -41,10 +42,11 @@
     "interference_count": 0,
     "deck_fit_verification": {
       "m11": {
+        "mount_mode": "overhead_bridge",
         "pad_width_mm": 460.0,
-        "structural_deck_width_mm": 504.0,
+        "structural_deck_width_mm": 484.0,
         "target_zone_x_mm": 60.0,
-        "bridge_y_clearance_mm": 116.0,
+        "bridge_y_clearance_mm": 136.0,
         "rail_x_travel_margin_mm": 190.0,
         "bridge_z_clearance_mm": 350.0,
         "clamp_jaw_range_fit": true,
@@ -52,10 +54,11 @@
         "fit_pass": true
       },
       "m12": {
+        "mount_mode": "overhead_bridge",
         "pad_width_mm": 460.0,
-        "structural_deck_width_mm": 504.0,
+        "structural_deck_width_mm": 484.0,
         "target_zone_x_mm": 165.0,
-        "bridge_y_clearance_mm": 116.0,
+        "bridge_y_clearance_mm": 136.0,
         "rail_x_travel_margin_mm": 85.0,
         "bridge_z_clearance_mm": 105.0,
         "clamp_jaw_range_fit": true,
@@ -63,6 +66,7 @@
         "fit_pass": true
       },
       "m14": {
+        "mount_mode": "overhead_bridge",
         "pad_width_mm": 460.0,
         "structural_deck_width_mm": 500.0,
         "target_zone_x_mm": 95.0,
@@ -74,6 +78,7 @@
         "fit_pass": true
       },
       "m05": {
+        "mount_mode": "overhead_bridge",
         "pad_width_mm": 480.0,
         "structural_deck_width_mm": 520.0,
         "target_zone_x_mm": 90.0,
@@ -85,6 +90,7 @@
         "fit_pass": true
       },
       "m02": {
+        "mount_mode": "overhead_bridge",
         "pad_width_mm": 420.0,
         "structural_deck_width_mm": 440.0,
         "target_zone_x_mm": 185.0,
@@ -96,6 +102,7 @@
         "fit_pass": true
       },
       "m08": {
+        "mount_mode": "overhead_bridge",
         "pad_width_mm": 390.0,
         "structural_deck_width_mm": 580.0,
         "target_zone_x_mm": 90.0,
@@ -107,6 +114,7 @@
         "fit_pass": true
       },
       "m06": {
+        "mount_mode": "overhead_bridge",
         "pad_width_mm": 320.0,
         "structural_deck_width_mm": 342.0,
         "target_zone_x_mm": 120.0,
@@ -118,12 +126,37 @@
         "fit_pass": true
       },
       "m13": {
+        "mount_mode": "overhead_bridge",
         "pad_width_mm": 460.0,
-        "structural_deck_width_mm": 504.0,
+        "structural_deck_width_mm": 484.0,
         "target_zone_x_mm": 175.0,
-        "bridge_y_clearance_mm": 116.0,
+        "bridge_y_clearance_mm": 136.0,
         "rail_x_travel_margin_mm": 75.0,
         "bridge_z_clearance_mm": 95.0,
+        "clamp_jaw_range_fit": true,
+        "uses_narrow_deck_spacer": false,
+        "fit_pass": true
+      },
+      "m01": {
+        "mount_mode": "bed_level_inverted_anvil",
+        "pad_width_mm": 460.0,
+        "structural_deck_width_mm": 484.0,
+        "target_zone_x_mm": 190.0,
+        "bridge_y_clearance_mm": 136.0,
+        "rail_x_travel_margin_mm": 60.0,
+        "bridge_z_clearance_mm": 260.28,
+        "clamp_jaw_range_fit": true,
+        "uses_narrow_deck_spacer": false,
+        "fit_pass": true
+      },
+      "m03": {
+        "mount_mode": "bed_level_inverted_anvil",
+        "pad_width_mm": 460.0,
+        "structural_deck_width_mm": 484.0,
+        "target_zone_x_mm": 205.0,
+        "bridge_y_clearance_mm": 136.0,
+        "rail_x_travel_margin_mm": 45.0,
+        "bridge_z_clearance_mm": 144.0,
         "clamp_jaw_range_fit": true,
         "uses_narrow_deck_spacer": false,
         "fit_pass": true
@@ -146,7 +179,7 @@
         ],
         "part_count": 34,
         "est_mass_kg": 5.038,
-        "notes": "3030 vertical columns, 2020 twin overhead slide rails, 4 CNC 6061-T6 corner gussets, 4 non-marring Shore-30A deck C-clamp jaws, and 4 reversible stepped PETG narrow-deck spacer blocks spanning all 8 machines (330-680 mm: M06..M08)."
+        "notes": "3030 vertical columns, 2020 twin overhead slide rails, 4 CNC 6061-T6 corner gussets, 4 non-marring Shore-30A deck C-clamp jaws, and 4 reversible stepped PETG narrow-deck spacer blocks spanning all 10 residential machines (330-680 mm: M06..M08, M01, M03)."
       },
       {
         "group_id": "R2",
@@ -321,14 +354,15 @@
     ]
   },
   "mujoco_virtual_rehearsals": {
-    "passed_checks": 24,
-    "total_checks": 24,
+    "passed_checks": 30,
+    "total_checks": 30,
     "simulation_rehearsal_only": true,
     "hardware_status": "unmeasured",
     "machines": {
       "m11": {
         "machine_id": "m11",
         "code": "M11",
+        "model_xml_sha256": "26531df2bf9f531dea5afa35ed2d409d262f18e864bed2f5d5f4b76b8fbeea7a",
         "model_xml_unmutated": true,
         "simulation_rehearsal_only": true,
         "hardware_status": "unmeasured",
@@ -339,9 +373,13 @@
             "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
             "has_magnetic_breakaway": true,
             "sim_breakaway_tripped": true,
+            "breakaway_trip_weld": "m11_force_limiter_magnetic_breakaway_weld",
+            "breakaway_trip_time_s": 0.976,
             "sim_peak_anvil_contact_n": 77.169,
             "sim_post_trip_residual_n": 0.0,
             "sim_peak_breakaway_load_n": 77.169,
+            "nan_free": true,
+            "failures": [],
             "rehearsal_status": "pass",
             "simulation_rehearsal_only": true,
             "hardware_status": "unmeasured",
@@ -363,6 +401,8 @@
                 "retracted_away": true
               }
             ],
+            "nan_free": true,
+            "failures": [],
             "rehearsal_status": "pass",
             "simulation_rehearsal_only": true,
             "hardware_status": "unmeasured",
@@ -375,6 +415,7 @@
             "sim_max_chassis_tilt_deg": 0.0,
             "sim_max_horizontal_slip_mm": 0.0,
             "nan_free": true,
+            "failures": [],
             "rehearsal_status": "pass",
             "simulation_rehearsal_only": true,
             "hardware_status": "unmeasured",
@@ -385,6 +426,7 @@
       "m12": {
         "machine_id": "m12",
         "code": "M12",
+        "model_xml_sha256": "5171ff4142a42c71f675dd8003fee1ffcf47fb5af279877ab5b9b5c2af3977cf",
         "model_xml_unmutated": true,
         "simulation_rehearsal_only": true,
         "hardware_status": "unmeasured",
@@ -395,9 +437,13 @@
             "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
             "has_magnetic_breakaway": true,
             "sim_breakaway_tripped": true,
+            "breakaway_trip_weld": "m12_magnetic_breakaway_weld",
+            "breakaway_trip_time_s": 0.904,
             "sim_peak_anvil_contact_n": 4.69,
             "sim_post_trip_residual_n": 1.226,
             "sim_peak_breakaway_load_n": 8.022,
+            "nan_free": true,
+            "failures": [],
             "rehearsal_status": "pass",
             "simulation_rehearsal_only": true,
             "hardware_status": "unmeasured",
@@ -425,6 +471,8 @@
                 "retracted_away": true
               }
             ],
+            "nan_free": true,
+            "failures": [],
             "rehearsal_status": "pass",
             "simulation_rehearsal_only": true,
             "hardware_status": "unmeasured",
@@ -437,6 +485,7 @@
             "sim_max_chassis_tilt_deg": 0.0001,
             "sim_max_horizontal_slip_mm": 0.0,
             "nan_free": true,
+            "failures": [],
             "rehearsal_status": "pass",
             "simulation_rehearsal_only": true,
             "hardware_status": "unmeasured",
@@ -447,6 +496,7 @@
       "m14": {
         "machine_id": "m14",
         "code": "M14",
+        "model_xml_sha256": "85b64e0ad1bf0a04868e5222f5ad87af24929bf6168c0cee6fc42c27233ee30a",
         "model_xml_unmutated": true,
         "simulation_rehearsal_only": true,
         "hardware_status": "unmeasured",
@@ -457,9 +507,13 @@
             "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
             "has_magnetic_breakaway": false,
             "sim_breakaway_tripped": false,
+            "breakaway_trip_weld": null,
+            "breakaway_trip_time_s": null,
             "sim_peak_anvil_contact_n": 23.576,
             "sim_post_trip_residual_n": 0.0,
             "sim_peak_breakaway_load_n": 0.0,
+            "nan_free": true,
+            "failures": [],
             "rehearsal_status": "pass",
             "simulation_rehearsal_only": true,
             "hardware_status": "unmeasured",
@@ -481,6 +535,8 @@
                 "retracted_away": true
               }
             ],
+            "nan_free": true,
+            "failures": [],
             "rehearsal_status": "pass",
             "simulation_rehearsal_only": true,
             "hardware_status": "unmeasured",
@@ -493,6 +549,7 @@
             "sim_max_chassis_tilt_deg": 0.0003,
             "sim_max_horizontal_slip_mm": 0.0,
             "nan_free": true,
+            "failures": [],
             "rehearsal_status": "pass",
             "simulation_rehearsal_only": true,
             "hardware_status": "unmeasured",
@@ -503,6 +560,7 @@
       "m05": {
         "machine_id": "m05",
         "code": "M05",
+        "model_xml_sha256": "925bae32bbf32051ba51c65e03629265eaa9b91797c1216e7a14c6e2c43d706d",
         "model_xml_unmutated": true,
         "simulation_rehearsal_only": true,
         "hardware_status": "unmeasured",
@@ -513,9 +571,13 @@
             "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
             "has_magnetic_breakaway": false,
             "sim_breakaway_tripped": false,
+            "breakaway_trip_weld": null,
+            "breakaway_trip_time_s": null,
             "sim_peak_anvil_contact_n": 9.736,
             "sim_post_trip_residual_n": 0.0,
             "sim_peak_breakaway_load_n": 0.0,
+            "nan_free": true,
+            "failures": [],
             "rehearsal_status": "pass",
             "simulation_rehearsal_only": true,
             "hardware_status": "unmeasured",
@@ -537,6 +599,8 @@
                 "retracted_away": true
               }
             ],
+            "nan_free": true,
+            "failures": [],
             "rehearsal_status": "pass",
             "simulation_rehearsal_only": true,
             "hardware_status": "unmeasured",
@@ -549,6 +613,7 @@
             "sim_max_chassis_tilt_deg": 0.005,
             "sim_max_horizontal_slip_mm": 0.0,
             "nan_free": true,
+            "failures": [],
             "wall_mount_proof_mode": "french_cleat_wall_stud_weld",
             "sim_wall_vertical_shear_n": 991.57,
             "analytic_wall_vertical_shear_n": 991.57,
@@ -564,6 +629,7 @@
       "m02": {
         "machine_id": "m02",
         "code": "M02",
+        "model_xml_sha256": "87123d968f417c7f5ee81dfa8b57829778d4b7945948fab70ad9d276c5699e23",
         "model_xml_unmutated": true,
         "simulation_rehearsal_only": true,
         "hardware_status": "unmeasured",
@@ -574,9 +640,13 @@
             "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
             "has_magnetic_breakaway": false,
             "sim_breakaway_tripped": false,
+            "breakaway_trip_weld": null,
+            "breakaway_trip_time_s": null,
             "sim_peak_anvil_contact_n": 24.041,
             "sim_post_trip_residual_n": 0.0,
             "sim_peak_breakaway_load_n": 0.0,
+            "nan_free": true,
+            "failures": [],
             "rehearsal_status": "pass",
             "simulation_rehearsal_only": true,
             "hardware_status": "unmeasured",
@@ -604,6 +674,8 @@
                 "retracted_away": true
               }
             ],
+            "nan_free": true,
+            "failures": [],
             "rehearsal_status": "pass",
             "simulation_rehearsal_only": true,
             "hardware_status": "unmeasured",
@@ -616,6 +688,7 @@
             "sim_max_chassis_tilt_deg": 0.0008,
             "sim_max_horizontal_slip_mm": 0.0,
             "nan_free": true,
+            "failures": [],
             "rehearsal_status": "pass",
             "simulation_rehearsal_only": true,
             "hardware_status": "unmeasured",
@@ -626,6 +699,7 @@
       "m08": {
         "machine_id": "m08",
         "code": "M08",
+        "model_xml_sha256": "f4e81ea7a3b7a5258d2a49b27625f4fb713e8709c3a9d20869206a91d395abb4",
         "model_xml_unmutated": true,
         "simulation_rehearsal_only": true,
         "hardware_status": "unmeasured",
@@ -636,9 +710,13 @@
             "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
             "has_magnetic_breakaway": false,
             "sim_breakaway_tripped": false,
+            "breakaway_trip_weld": null,
+            "breakaway_trip_time_s": null,
             "sim_peak_anvil_contact_n": 43.76,
             "sim_post_trip_residual_n": 0.0,
             "sim_peak_breakaway_load_n": 0.0,
+            "nan_free": true,
+            "failures": [],
             "rehearsal_status": "pass",
             "simulation_rehearsal_only": true,
             "hardware_status": "unmeasured",
@@ -660,6 +738,8 @@
                 "retracted_away": true
               }
             ],
+            "nan_free": true,
+            "failures": [],
             "rehearsal_status": "pass",
             "simulation_rehearsal_only": true,
             "hardware_status": "unmeasured",
@@ -672,6 +752,7 @@
             "sim_max_chassis_tilt_deg": 0.0001,
             "sim_max_horizontal_slip_mm": 0.0,
             "nan_free": true,
+            "failures": [],
             "rehearsal_status": "pass",
             "simulation_rehearsal_only": true,
             "hardware_status": "unmeasured",
@@ -682,6 +763,7 @@
       "m06": {
         "machine_id": "m06",
         "code": "M06",
+        "model_xml_sha256": "36e46e75d563848b7714beac8400edac5fa1ab13e55fd911ea4928a15186073c",
         "model_xml_unmutated": true,
         "simulation_rehearsal_only": true,
         "hardware_status": "unmeasured",
@@ -692,9 +774,13 @@
             "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
             "has_magnetic_breakaway": false,
             "sim_breakaway_tripped": false,
+            "breakaway_trip_weld": null,
+            "breakaway_trip_time_s": null,
             "sim_peak_anvil_contact_n": 22.963,
             "sim_post_trip_residual_n": 0.0,
             "sim_peak_breakaway_load_n": 0.0,
+            "nan_free": true,
+            "failures": [],
             "rehearsal_status": "pass",
             "simulation_rehearsal_only": true,
             "hardware_status": "unmeasured",
@@ -722,6 +808,8 @@
                 "retracted_away": true
               }
             ],
+            "nan_free": true,
+            "failures": [],
             "rehearsal_status": "pass",
             "simulation_rehearsal_only": true,
             "hardware_status": "unmeasured",
@@ -734,6 +822,7 @@
             "sim_max_chassis_tilt_deg": 0.0061,
             "sim_max_horizontal_slip_mm": 0.0,
             "nan_free": true,
+            "failures": [],
             "rehearsal_status": "pass",
             "simulation_rehearsal_only": true,
             "hardware_status": "unmeasured",
@@ -744,6 +833,7 @@
       "m13": {
         "machine_id": "m13",
         "code": "M13",
+        "model_xml_sha256": "4bff04c9cd535e52cedaefcc53bd076843e95679440cb4d437bc2ebd7d1e67db",
         "model_xml_unmutated": true,
         "simulation_rehearsal_only": true,
         "hardware_status": "unmeasured",
@@ -754,9 +844,13 @@
             "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
             "has_magnetic_breakaway": true,
             "sim_breakaway_tripped": true,
+            "breakaway_trip_weld": "m13_magnetic_breakaway_weld",
+            "breakaway_trip_time_s": 0.962,
             "sim_peak_anvil_contact_n": 24.451,
             "sim_post_trip_residual_n": 11.921,
             "sim_peak_breakaway_load_n": 32.083,
+            "nan_free": true,
+            "failures": [],
             "rehearsal_status": "pass",
             "simulation_rehearsal_only": true,
             "hardware_status": "unmeasured",
@@ -784,6 +878,8 @@
                 "retracted_away": true
               }
             ],
+            "nan_free": true,
+            "failures": [],
             "rehearsal_status": "pass",
             "simulation_rehearsal_only": true,
             "hardware_status": "unmeasured",
@@ -796,6 +892,141 @@
             "sim_max_chassis_tilt_deg": 0.0001,
             "sim_max_horizontal_slip_mm": 0.0,
             "nan_free": true,
+            "failures": [],
+            "rehearsal_status": "pass",
+            "simulation_rehearsal_only": true,
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          }
+        }
+      },
+      "m01": {
+        "machine_id": "m01",
+        "code": "M01",
+        "model_xml_sha256": "3e537c15792b2f0f1debb3dc26fd405e99e977b51c7461c38860cb87c8ba9fb6",
+        "model_xml_unmutated": true,
+        "simulation_rehearsal_only": true,
+        "hardware_status": "unmeasured",
+        "overall_rehearsal_status": "pass",
+        "rehearsals": {
+          "btp_01_pinch_breakaway": {
+            "test_id": "BTP-01",
+            "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
+            "has_magnetic_breakaway": true,
+            "sim_breakaway_tripped": true,
+            "breakaway_trip_weld": "m01_magnetic_breakaway_weld",
+            "breakaway_trip_time_s": 1.046,
+            "sim_peak_anvil_contact_n": 17.791,
+            "sim_post_trip_residual_n": 5.796,
+            "sim_peak_breakaway_load_n": 59.177,
+            "nan_free": true,
+            "failures": [],
+            "rehearsal_status": "pass",
+            "simulation_rehearsal_only": true,
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          "btp_02_power_loss_retract": {
+            "test_id": "BTP-02",
+            "rig_module": "R3 (Module B Optical Retraction Gate)",
+            "expected_direction": "passive_upward_spring_return_z_mast_retract",
+            "target_max_retract_time_s": 0.6,
+            "sim_90pct_retract_time_s": 0.036,
+            "sim_post_cut_peak_contact_n": 0.0,
+            "bladder_pressure_cap_kpa": null,
+            "joint_retract_telemetry": [
+              {
+                "joint": "gantry_z",
+                "signed_retract_travel": 0.01705,
+                "sim_90pct_settle_time_s": 0.036,
+                "retracted_away": true
+              }
+            ],
+            "nan_free": true,
+            "failures": [],
+            "rehearsal_status": "pass",
+            "simulation_rehearsal_only": true,
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          "btp_07_08_proof_load_557n": {
+            "test_id": "BTP-07/BTP-08",
+            "rig_module": "R5 (Module D 557 N Proof-Load Saddle)",
+            "applied_total_vertical_load_n": 557.0,
+            "sim_max_chassis_tilt_deg": 0.0,
+            "sim_max_horizontal_slip_mm": 0.0,
+            "nan_free": true,
+            "failures": [],
+            "rehearsal_status": "pass",
+            "simulation_rehearsal_only": true,
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          }
+        }
+      },
+      "m03": {
+        "machine_id": "m03",
+        "code": "M03",
+        "model_xml_sha256": "2a7e0eefbb7ba6f77cd5c09d5fd1bc43e4a20005cc6b3da8b66f09197e2265be",
+        "model_xml_unmutated": true,
+        "simulation_rehearsal_only": true,
+        "hardware_status": "unmeasured",
+        "overall_rehearsal_status": "pass",
+        "rehearsals": {
+          "btp_01_pinch_breakaway": {
+            "test_id": "BTP-01",
+            "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
+            "has_magnetic_breakaway": true,
+            "sim_breakaway_tripped": true,
+            "breakaway_trip_weld": "m03_front_magnetic_breakaway_weld",
+            "breakaway_trip_time_s": 0.724,
+            "sim_peak_anvil_contact_n": 14.353,
+            "sim_post_trip_residual_n": 5.469,
+            "sim_peak_breakaway_load_n": 14.511,
+            "nan_free": true,
+            "failures": [],
+            "rehearsal_status": "pass",
+            "simulation_rehearsal_only": true,
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          "btp_02_power_loss_retract": {
+            "test_id": "BTP-02",
+            "rig_module": "R3 (Module B Optical Retraction Gate)",
+            "expected_direction": "passive_upward_twin_z_column_spring_retract",
+            "target_max_retract_time_s": 0.65,
+            "sim_90pct_retract_time_s": 0.112,
+            "sim_post_cut_peak_contact_n": 0.0,
+            "bladder_pressure_cap_kpa": null,
+            "joint_retract_telemetry": [
+              {
+                "joint": "front_arm_z",
+                "signed_retract_travel": 0.08339,
+                "sim_90pct_settle_time_s": 0.112,
+                "retracted_away": true
+              },
+              {
+                "joint": "rear_arm_z",
+                "signed_retract_travel": 0.07879,
+                "sim_90pct_settle_time_s": 0.106,
+                "retracted_away": true
+              }
+            ],
+            "nan_free": true,
+            "failures": [],
+            "rehearsal_status": "pass",
+            "simulation_rehearsal_only": true,
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          "btp_07_08_proof_load_557n": {
+            "test_id": "BTP-07/BTP-08",
+            "rig_module": "R5 (Module D 557 N Proof-Load Saddle)",
+            "applied_total_vertical_load_n": 557.0,
+            "sim_max_chassis_tilt_deg": 0.0,
+            "sim_max_horizontal_slip_mm": 0.0,
+            "nan_free": true,
+            "failures": [],
             "rehearsal_status": "pass",
             "simulation_rehearsal_only": true,
             "hardware_status": "unmeasured",

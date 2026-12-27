@@ -39,23 +39,23 @@ import math
 from pathlib import Path
 from typing import Any
 
-from diaper_machines.home_fit import FORBIDDEN_CURRENCY_RE, validate_home_fit_summary
-from diaper_machines.ledger import (
+from diaper_machines.bench_pack_common import (
     REQUIRED_PROTECTIVE_FUNCTIONS,
-    load_machine_profile,
-    load_subsystem_evidence,
-    loads_strict_json,
-    validate_no_host_paths,
-    write_json_clean,
-)
-from diaper_machines.schemas import (
-    REQUIRED_STATUS_BOUNDARY,
     SchemaValidationError,
-    validate_status_boundary,
+    assemble_bench_pack_payload,
+    build_base_bom_snapshot,
+    compute_stackup_stats as _stackup_stats,
+    finalize_bench_pack_markdown,
+    load_pack_inputs,
+    render_btp_table_lines,
+    render_dxf_table_lines,
+    render_fastener_table_lines,
+    render_stackup_table_lines,
+    render_subassembly_table_lines,
+    repo_root as _repo_root,
+    validate_bench_pack_common,
+    write_bench_pack_files,
 )
-from diaper_machines.sub_bom import validate_machine_sub_bom
-
-BENCH_PACK_SCHEMA = "diaper-changing-machines/bench-prototype-pack/1"
 
 M13_SUBASSEMBLY_GROUPS: tuple[dict[str, Any], ...] = (
     {
@@ -105,62 +105,6 @@ M13_SUBASSEMBLY_GROUPS: tuple[dict[str, Any], ...] = (
         "notes": "Bored POM radial linear guide, outward passive return spring + hard-stop collar, 20 mm radial shaft, calibrated 12 N N52 magnetic breakaway collar, quick-release compact wipe-web cassette, and dual-mode tab effector.",
     },
 )
-
-
-def _repo_root() -> Path:
-    return Path(__file__).resolve().parents[2]
-
-
-def _check_no_currency(obj: Any, source: str) -> None:
-    if isinstance(obj, str):
-        m = FORBIDDEN_CURRENCY_RE.search(obj)
-        if m:
-            raise SchemaValidationError(f"{source}: currency/pricing string forbidden ({m.group(0)!r})")
-    elif isinstance(obj, dict):
-        for k, v in obj.items():
-            _check_no_currency(v, f"{source}.{k}")
-    elif isinstance(obj, list):
-        for i, item in enumerate(obj):
-            _check_no_currency(item, f"{source}[{i}]")
-
-
-def _stackup_stats(
-    stack_id: str,
-    title: str,
-    contributors: list[dict[str, Any]],
-    *,
-    min_acceptable_mm: float | None = None,
-    max_acceptable_mm: float | None = None,
-    mitigation: str,
-) -> dict[str, Any]:
-    nominal = sum(float(c["sign"]) * float(c["nominal_mm"]) for c in contributors)
-    wc_tol = sum(abs(float(c["tol_plus_minus_mm"])) for c in contributors)
-    rss_tol = math.sqrt(sum(float(c["tol_plus_minus_mm"]) ** 2 for c in contributors))
-    wc_min = nominal - wc_tol
-    wc_max = nominal + wc_tol
-    rss_min = nominal - rss_tol
-    rss_max = nominal + rss_tol
-
-    status = "pass"
-    if min_acceptable_mm is not None and wc_min < min_acceptable_mm - 1e-9:
-        status = "requires_adjustment_feature"
-    if max_acceptable_mm is not None and wc_max > max_acceptable_mm + 1e-9:
-        status = "requires_adjustment_feature"
-
-    return {
-        "stack_id": stack_id,
-        "title": title,
-        "nominal_mm": round(nominal, 4),
-        "wc_plus_minus_mm": round(wc_tol, 4),
-        "rss_plus_minus_mm": round(rss_tol, 4),
-        "wc_range_mm": [round(wc_min, 4), round(wc_max, 4)],
-        "rss_range_mm": [round(rss_min, 4), round(rss_max, 4)],
-        "min_acceptable_mm": min_acceptable_mm,
-        "max_acceptable_mm": max_acceptable_mm,
-        "analytical_status": status,
-        "design_mitigation": mitigation,
-        "contributors": contributors,
-    }
 
 
 def compute_m13_tolerance_stackups(cfg: dict[str, Any]) -> list[dict[str, Any]]:
@@ -547,14 +491,7 @@ def build_m13_unmeasured_bench_test_protocol(evidence: dict[str, Any]) -> list[d
 def build_m13_bench_pack(root: Path | None = None) -> dict[str, Any]:
     """Assemble the deterministic M13 Counterbalanced 2-DOF C-Arm bench-prototype package JSON."""
     base = root or _repo_root()
-    cfg = loads_strict_json((base / "configs" / "m13.json").read_text(encoding="utf-8"), source="configs/m13.json")
-    profile = load_machine_profile(base, "m13")
-    evidence = load_subsystem_evidence(base, "m13")
-    sb_raw = loads_strict_json((base / "machines" / "m13" / "sub-bom.json").read_text(encoding="utf-8"), source="machines/m13/sub-bom.json")
-    sub_bom = validate_machine_sub_bom(sb_raw, profile=profile)
-    hf_raw = loads_strict_json((base / "machines" / "home-fit-summary.json").read_text(encoding="utf-8"), source="machines/home-fit-summary.json")
-    home_fit = validate_home_fit_summary(hf_raw, root=base)
-    home_fit_m13 = next(r for r in home_fit["machines"] if r["machine_id"] == "m13")
+    cfg, profile, evidence, sub_bom, home_fit_m13 = load_pack_inputs(base, "m13")
 
     stackups = compute_m13_tolerance_stackups(cfg)
     loads = compute_m13_structural_and_counterbalance_calcs(cfg, profile, home_fit_m13)
@@ -564,7 +501,7 @@ def build_m13_bench_pack(root: Path | None = None) -> dict[str, Any]:
         {"dxf_name": "m13_carm_curved_rail", "material": "aluminum_6061", "thickness_mm": 28.0, "process": "Waterjet / 3-axis CNC mill (R=365 mm, 140 deg curved orbital arc + 3 mounting holes)"},
         {"dxf_name": "m13_cabinet_top_subdeck", "material": "aluminum_6061", "thickness_mm": 12.0, "process": "3-axis CNC mill (6 weight-relief pockets on INNER_CUTOUTS + 6 bolt holes)"},
         {"dxf_name": "m13_lower_left_service_shelf", "material": "aluminum_6061", "thickness_mm": 6.0, "process": "3-axis CNC mill (4 weight-relief pockets on INNER_CUTOUTS + 4 bolt holes)"},
-        {"dxf_name": "m13_bed_structural_deck", "material": "aluminum_6061", "thickness_mm": 14.0, "process": "3-axis CNC mill (6 weight-relief pockets on INNER_CUTOUTS + 6 bolt holes)"},
+        {"dxf_name": "m13_bed_structural_deck", "material": "aluminum_6061", "thickness_mm": 16.0, "process": "3-axis CNC mill (6 weight-relief pockets on INNER_CUTOUTS + 6 bolt holes)"},
         {"dxf_name": "m13_pedestal_floor_plinth", "material": "steel", "thickness_mm": 16.0, "process": "Laser / waterjet compact steel floor plinth (4x M8 stanchion/frame holes)"},
         {"dxf_name": "m13_pedestal_gusset_left", "material": "steel", "thickness_mm": 14.0, "process": "Laser-cut steel stanchion base gusset (left, 2x M8 holes)"},
         {"dxf_name": "m13_pedestal_gusset_right", "material": "steel", "thickness_mm": 14.0, "process": "Laser-cut steel stanchion base gusset (right, 2x M8 holes)"},
@@ -583,88 +520,32 @@ def build_m13_bench_pack(root: Path | None = None) -> dict[str, Any]:
         {"dxf_name": "carm_wipe_ratchet_pawl", "material": "pom_acetal", "thickness_mm": 6.0, "process": "CNC / laser anti-reverse wipe-web ratchet pawl"},
     ]
 
-    std = profile["diaper_mode_metrics"]["standard_tabbed"]
-    pack = {
-        "schema": BENCH_PACK_SCHEMA,
-        "schema_version": 1,
-        "machine_id": "m13",
-        "code": "M13",
-        "display_name": profile["display_name"],
-        "home_fit_tier": home_fit_m13["home_tier"],
-        "home_track": home_fit_m13["home_track"],
-        "status_boundary": dict(REQUIRED_STATUS_BOUNDARY),
-        "provenance": {
-            "project_framing": "personal_hobby_and_learning_ai_assisted_concept_study",
-            "analysis_origin": "agent_run_analytical_and_cad_study_pending_owner_review",
-            "source_config": "configs/m13.json",
-            "source_profile": "machines/m13/profile.json",
-            "source_sub_bom": "machines/m13/sub-bom.json",
-            "source_evidence": "machines/m13/subsystem-evidence.json",
-        },
-        "reconciled_bom_snapshot": {
-            "total_parts": int(sub_bom["cad_bom_totals"]["part_count"]),
-            "fabricated_parts": int(sub_bom["cad_bom_totals"]["fabricated_part_count"]),
-            "printable_parts": int(sub_bom["cad_bom_totals"]["printable_part_count"]),
-            "printable_stl_export_count": int(std["printable_part_count"]),
-            "cots_modeled_parts": int(sub_bom["cad_bom_totals"]["cots_modeled_part_count"]),
-            "soft_consumable_parts": int(sub_bom["cad_bom_totals"]["soft_consumable_part_count"]),
-            "total_estimated_mass_kg": float(std["total_estimated_mass_kg"]),
-            "overhead_moving_mass_kg": float(std["moving_mass_in_occupant_zone_kg"]),
-            "stowed_footprint_mm": list(std["stowed_footprint_mm"]),
-            "deployed_footprint_mm": list(std["deployed_footprint_mm"]),
-            "doorway_pass": bool(home_fit_m13["gates"]["doorway_pass"]),
+    snapshot = build_base_bom_snapshot(
+        profile,
+        sub_bom,
+        home_fit_m13,
+        include_deployed_footprint=True,
+        extra={
             "mujoco_tip_threshold_n": float(home_fit_m13["home_stability_sim"]["tip_threshold_n"]),
             "mujoco_slide_threshold_n": float(home_fit_m13["home_stability_sim"]["slide_threshold_n"]),
         },
-        "subassembly_groups": list(M13_SUBASSEMBLY_GROUPS),
-        "dxf_plate_catalog": dxf_plate_catalog,
-        "tolerance_stackups": stackups,
-        "structural_and_drive_calculations": loads,
-        "bench_test_protocol": protocol,
-    }
-    validate_no_host_paths(pack, source="machines/m13/bench-prototype-pack.json")
-    _check_no_currency(pack, "machines/m13/bench-prototype-pack.json")
-    return pack
+    )
+    return assemble_bench_pack_payload(
+        machine_id="m13",
+        code="M13",
+        profile=profile,
+        home_fit_row=home_fit_m13,
+        reconciled_bom_snapshot=snapshot,
+        subassembly_groups=M13_SUBASSEMBLY_GROUPS,
+        dxf_plate_catalog=dxf_plate_catalog,
+        tolerance_stackups=stackups,
+        structural_and_drive_calculations=loads,
+        bench_test_protocol=protocol,
+    )
 
 
-def validate_m13_bench_pack(data: dict[str, Any], root: Path | None = None) -> dict[str, Any]:
-    """Validate M13 bench-prototype pack schema, honesty invariants, and counterbalance checks."""
-    if not isinstance(data, dict):
-        raise SchemaValidationError("m13 bench-prototype-pack must be a JSON object")
-    validate_no_host_paths(data, source="machines/m13/bench-prototype-pack.json")
-    _check_no_currency(data, "machines/m13/bench-prototype-pack.json")
-    if data.get("schema") != BENCH_PACK_SCHEMA:
-        raise SchemaValidationError(f"bench_pack.schema must be {BENCH_PACK_SCHEMA!r}")
-    if data.get("schema_version") != 1:
-        raise SchemaValidationError("bench_pack.schema_version must be 1")
-    if data.get("machine_id") != "m13":
-        raise SchemaValidationError("bench_pack.machine_id must be 'm13'")
-    validate_status_boundary(data.get("status_boundary", {}), require_all=True)
-
-    protocol = data.get("bench_test_protocol")
-    if not isinstance(protocol, list) or len(protocol) < 6:
-        raise SchemaValidationError("m13 bench_test_protocol must contain at least 6 procedures")
-    mapped_funcs = set()
-    for btp in protocol:
-        if btp.get("hardware_status") != "unmeasured":
-            raise SchemaValidationError(f"{btp.get('test_id')}: hardware_status must remain 'unmeasured'")
-        if btp.get("bench_measurements") != []:
-            raise SchemaValidationError(f"{btp.get('test_id')}: bench_measurements must remain empty until physical test")
-        if btp.get("maps_to_protective_function"):
-            mapped_funcs.add(btp["maps_to_protective_function"])
-    if mapped_funcs != set(REQUIRED_PROTECTIVE_FUNCTIONS):
-        raise SchemaValidationError(
-            f"m13 bench_test_protocol must map all 6 protective functions; missing {set(REQUIRED_PROTECTIVE_FUNCTIONS) - mapped_funcs}"
-        )
-
-    loads = data.get("structural_and_drive_calculations", {})
-    joints = loads.get("fastener_joints", [])
-    if not joints:
-        raise SchemaValidationError("m13 structural_and_drive_calculations.fastener_joints cannot be empty")
-    for j in joints:
-        if j.get("hardware_status") != "unmeasured":
-            raise SchemaValidationError(f"{j.get('joint_id')}: fastener joint hardware_status must remain 'unmeasured'")
-
+def _validate_m13_specific(data: dict[str, Any]) -> None:
+    loads = data["structural_and_drive_calculations"]
     cb = loads["orbital_counterbalance_and_drive"]
     if cb.get("hardware_status") != "unmeasured":
         raise SchemaValidationError("M13 orbital_counterbalance_and_drive hardware_status must remain 'unmeasured'")
@@ -684,13 +565,16 @@ def validate_m13_bench_pack(data: dict[str, Any], root: Path | None = None) -> d
     if float(rail.get("honest_overhead_moving_mass_kg", 0.0)) > 0.75 and data.get("home_fit_tier") == "Tier A":
         raise SchemaValidationError("M13 cannot claim Tier A while overhead moving mass exceeds 0.75 kg")
 
-    if root is not None:
-        fresh = build_m13_bench_pack(root)
-        if data != fresh:
-            raise SchemaValidationError(
-                "machines/m13/bench-prototype-pack.json is stale; run `python3 -m diaper_machines.bench_pack --machine m13 --generate`"
-            )
-    return data
+
+def validate_m13_bench_pack(data: dict[str, Any], root: Path | None = None) -> dict[str, Any]:
+    """Validate M13 bench-prototype pack schema, honesty invariants, and counterbalance checks."""
+    return validate_bench_pack_common(
+        data,
+        machine_id="m13",
+        root=root,
+        builder=build_m13_bench_pack,
+        extra_checks=_validate_m13_specific,
+    )
 
 
 def render_m13_bench_pack_markdown(pack: dict[str, Any]) -> str:
@@ -727,31 +611,14 @@ def render_m13_bench_pack_markdown(pack: dict[str, Any]) -> str:
         "",
         "## 2. Six-Subassembly Exploded Grouping (`G1`–`G6`)",
         "",
-        "Generated via `python3 scripts/build_m13_bench_pack.py` (`builds/m13_bench_pack/drawings/`).",
+        "Generated via `uv run --extra cad --extra geom python scripts/build_m13_bench_pack.py` (`builds/m13_bench_pack/drawings/`).",
         "",
-        "| Group | Subassembly | Explode Offset (mm) | Engineering Scope |",
-        "| --- | --- | --- | --- |",
-    ]
-    for gspec in pack["subassembly_groups"]:
-        off = ", ".join(f"{v:+.0f}" for v in gspec["explode_offset_mm"])
-        lines.append(f"| `{gspec['group_id']}` | {gspec['title']} | `({off})` | {gspec['notes']} |")
-
-    lines.extend([
+        *render_subassembly_table_lines(pack["subassembly_groups"]),
         "",
         "## 3. Critical 1D Worst-Case (WC) & RSS Tolerance Stack-Ups (`TS-01`–`TS-06`)",
         "",
-        "| ID | Stack-Up Feature | Nominal (mm) | WC Range (mm) | RSS 3-sigma (mm) | Target Bounds | Status | Design Mitigation |",
-        "| --- | --- | ---: | --- | --- | --- | --- | --- |",
-    ])
-    for ts in pack["tolerance_stackups"]:
-        lo = f"{ts['min_acceptable_mm']:.2f}" if ts["min_acceptable_mm"] is not None else "-inf"
-        hi = f"{ts['max_acceptable_mm']:.2f}" if ts["max_acceptable_mm"] is not None else "+inf"
-        lines.append(
-            f"| `{ts['stack_id']}` | {ts['title']} | `{ts['nominal_mm']:.3f}` | "
-            f"`[{ts['wc_range_mm'][0]:.3f}, {ts['wc_range_mm'][1]:.3f}]` | "
-            f"`[{ts['rss_range_mm'][0]:.3f}, {ts['rss_range_mm'][1]:.3f}]` | "
-            f"`[{lo}, {hi}]` | `{ts['analytical_status']}` | {ts['design_mitigation']} |"
-        )
+        *render_stackup_table_lines(pack["tolerance_stackups"]),
+    ]
 
     lines.extend([
         "",
@@ -775,38 +642,18 @@ def render_m13_bench_pack_markdown(pack: dict[str, Any]) -> str:
         "",
         "### 4.3 ISO A2-70 / Grade 10.9 Fastener Joint Load Schedule (Analytical — Unmeasured)",
         "",
-        "| Joint | Location | Fastener | Qty | Governing Load (N) | Per-Bolt Working (N) | Analytical SF | Rec. Torque (N·m) | Status |",
-        "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |",
-    ])
-    for fj in loads["fastener_joints"]:
-        lines.append(
-            f"| `{fj['joint_id']}` | {fj['location']} | {fj['fastener']} | `{fj['qty']}` | "
-            f"`{fj['governing_load_n']:.1f}` | `{fj['per_bolt_working_shear_n']:.1f}` | "
-            f"`{fj['analytical_safety_factor']:.1f}` | `{fj['recommended_torque_nm']:.1f}` | `{fj['hardware_status']}` |"
-        )
-
-    lines.extend([
+        *render_fastener_table_lines(loads["fastener_joints"]),
         "",
         f"## 5. Multi-Layer R2010 CNC/Laser DXF Plate Catalog (`{len(pack['dxf_plate_catalog'])}` Profiles)",
         "",
-        "| DXF File | Material | Thickness (mm) | Recommended Process |",
-        "| --- | --- | ---: | --- |",
-    ])
-    for row in pack["dxf_plate_catalog"]:
-        lines.append(f"| `{row['dxf_name']}.dxf` | `{row['material']}` | `{row['thickness_mm']:.1f}` | {row['process']} |")
-
-    lines.extend([
+        *render_dxf_table_lines(pack["dxf_plate_catalog"]),
         "",
         "## 6. Unmeasured Hardware Bench-Test Qualification Protocol (`BTP-01`–`BTP-08`)",
         "",
         "Every physical qualification step below remains **`unmeasured`** (`bench_measurements: []`) until executed on an instrumented bench prototype with inert nonliving mannequins.",
         "",
-        "| Test ID | Protective Function | Title | Hardware Status | Acceptance Criteria (Target — Unmeasured) |",
-        "| --- | --- | --- | --- | --- |",
+        *render_btp_table_lines(pack["bench_test_protocol"], default_fn_label="structural_orbital_bench"),
     ])
-    for btp in pack["bench_test_protocol"]:
-        fn = f"`{btp['maps_to_protective_function']}`" if btp["maps_to_protective_function"] else "`structural_orbital_bench`"
-        lines.append(f"| `{btp['test_id']}` | {fn} | {btp['title']} | `{btp['hardware_status']}` | {btp['acceptance_criteria']} |")
 
     lines.extend([
         "",
@@ -814,27 +661,24 @@ def render_m13_bench_pack_markdown(pack: dict[str, Any]) -> str:
         "",
         "```bash",
         "# Regenerate & verify M13 bench-prototype JSON + Markdown dossier (stock python3)",
-        "python3 -m diaper_machines.bench_pack --machine m13 --generate",
-        "python3 -m diaper_machines.bench_pack --machine m13 --check",
+        "PYTHONPATH=src python3 -m diaper_machines.bench_pack --machine m13 --generate",
+        "PYTHONPATH=src python3 -m diaper_machines.bench_pack --machine m13 --check",
         "",
         "# Build fail-closed M13 drawings, 7 STEPs, 20 multi-layer DXFs, PrusaSlicer-verified STLs & CSV schedules",
-        ".venv/bin/python scripts/build_m13_bench_pack.py",
+        "uv run --extra cad --extra geom python scripts/build_m13_bench_pack.py",
         "```",
         "",
     ])
-    return "\n".join(lines)
+    return finalize_bench_pack_markdown(lines, code="M13")
 
 
 def write_m13_bench_pack(root: Path | None = None) -> dict[str, Any]:
     """Generate, validate, and write M13 bench-prototype JSON and Markdown dossier."""
-    base = root or _repo_root()
-    pack = build_m13_bench_pack(base)
-    validate_m13_bench_pack(pack, root=base)
-    json_path = base / "machines" / "m13" / "bench-prototype-pack.json"
-    md_path = base / "docs" / "M13_BENCH_PROTOTYPE.md"
-    write_json_clean(json_path, pack)
-    md_text = render_m13_bench_pack_markdown(pack)
-    validate_no_host_paths(md_text, source="docs/M13_BENCH_PROTOTYPE.md")
-    _check_no_currency(md_text, "docs/M13_BENCH_PROTOTYPE.md")
-    md_path.write_text(md_text, encoding="utf-8")
-    return pack
+    return write_bench_pack_files(
+        machine_id="m13",
+        code="M13",
+        builder=build_m13_bench_pack,
+        validator=validate_m13_bench_pack,
+        renderer=render_m13_bench_pack_markdown,
+        root=root,
+    )

@@ -26,13 +26,13 @@
       --border-strong: light-dark(#b5ad9c, #3a4c69);
       --text: light-dark(#151a24, #e7edf7);
       --muted: light-dark(#4e5968, #94a3b8);
-      --accent: light-dark(#0f4fa8, #58a6ff);
-      --accent-soft: light-dark(rgba(15, 79, 168, 0.10), rgba(88, 166, 255, 0.14));
+      --accent: light-dark(#0f4fa8, #6cb2ff);
+      --accent-soft: light-dark(rgba(15, 79, 168, 0.10), rgba(108, 178, 255, 0.14));
       --accent-ink: light-dark(#ffffff, #09111d);
-      --ok: light-dark(#0d7049, #34d399);
-      --ok-soft: light-dark(rgba(13, 112, 73, 0.11), rgba(52, 211, 153, 0.14));
-      --warn: light-dark(#a15206, #fbbf24);
-      --warn-soft: light-dark(rgba(161, 82, 6, 0.12), rgba(251, 191, 36, 0.14));
+      --ok: light-dark(#0a5e3c, #34d399);
+      --ok-soft: light-dark(rgba(10, 94, 60, 0.11), rgba(52, 211, 153, 0.14));
+      --warn: light-dark(#8a4404, #fbbf24);
+      --warn-soft: light-dark(rgba(138, 68, 4, 0.12), rgba(251, 191, 36, 0.14));
       --bad: light-dark(#b42318, #f87171);
       --bad-soft: light-dark(rgba(180, 35, 24, 0.11), rgba(248, 113, 113, 0.15));
       --violet: light-dark(#5b35a8, #c084fc);
@@ -501,13 +501,10 @@
     /* Modern Accessible Tablist (single row, scrolling overflow, border-block-end indicator) */
     .tablist {
       display: flex;
-      gap: 4px;
+      gap: 2px;
       overflow-x: auto;
-      scrollbar-width: none;
+      scrollbar-width: thin;
       margin-block-start: 4px;
-    }
-    .tablist::-webkit-scrollbar {
-      display: none;
     }
 
     .tablist [role="tab"] {
@@ -520,11 +517,11 @@
       font-family: var(--font-sans);
       font-size: 13px;
       font-weight: 600;
-      padding: 10px 11px;
+      padding: 10px 8px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       white-space: nowrap;
     }
     .tablist [role="tab"]:hover {
@@ -1161,6 +1158,11 @@
     .schematic-stage:hover {
       border-color: var(--accent);
     }
+    .schematic-stage:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-color: var(--accent);
+    }
     .schematic-stage img {
       inline-size: 100%;
       block-size: auto;
@@ -1305,12 +1307,12 @@
       <div class="brand-mark" aria-hidden="true">DCM</div>
       <div>
         <h1>Diaper-Changing Machines · 3D CAD &amp; Home-Fit Explorer</h1>
-        <p id="hdr-subtitle">14 Open-Source Non-Humanoid Studies · 8 Bench Packs (7 Tier A + M13) · Analytical Humanoid Reference</p>
+        <p id="hdr-subtitle">14 Open-Source Non-Humanoid Studies · 10 Bench Packs (7 Tier A + 3 Tier B) · Analytical Humanoid Reference</p>
       </div>
     </div>
     <div class="topbar-right">
       <span class="pill warn">SIMULATION ONLY · NOT FOR LIVE USE</span>
-      <span class="pill ok" id="hdr-pack-count">8 BENCH PACKS (7 TIER A + M13)</span>
+      <span class="pill ok" id="hdr-pack-count">10 BENCH PACKS (7 TIER A + 3 TIER B)</span>
       <span class="pill accent" id="hdr-gauntlet-count">42/42 MUJOCO GAUNTLETS</span>
       <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle color theme">
         <span class="for-dark">Dark Mode</span>
@@ -1345,7 +1347,7 @@
           </button>
           <button type="button" role="tab" id="tab-pack" aria-selected="false">
             Bench Pack
-            <span class="tab-badge" id="tab-pack-badge">8 Packs</span>
+            <span class="tab-badge" id="tab-pack-badge">10 Packs</span>
           </button>
           <button type="button" role="tab" id="tab-bench" aria-selected="false">
             Home-Fit &amp; Humanoid
@@ -1353,7 +1355,7 @@
           </button>
           <button type="button" role="tab" id="tab-safety" aria-selected="false">
             Safety &amp; Test Rig
-            <span class="tab-badge" id="tab-safety-badge">8 SVGs · Rig</span>
+            <span class="tab-badge" id="tab-safety-badge">10 SVGs</span>
           </button>
           <button type="button" role="tab" id="tab-simlab" aria-selected="false">
             Sim Rollouts
@@ -1389,9 +1391,9 @@
                   <span class="pill warn">LOCAL 3D GLB ASSET NOT MATERIALIZED</span>
                   <strong id="stage-fallback-title">Binary GLB previews under <code>web/assets/</code> are gitignored.</strong>
                   <span style="color:var(--muted);max-width:54ch;font-size:12.5px;">
-                    All metrics, Home-Fit stability telemetry, 8 bench-prototype dossiers (7 Tier A + M13 Tier B), and BOM tables remain live. Materialize local 3D GLBs &amp; orthographic PNGs with:
+                    All metrics, Home-Fit stability telemetry, 10 residential bench-prototype dossiers (7 Tier A + 3 Tier B), and BOM tables remain live. Materialize local 3D GLBs &amp; orthographic PNGs with:
                   </span>
-                  <pre>uv run --extra cad --extra geom python scripts/build_gallery.py --machines m11 m12 m14 m05 m02 m08 m06 m13</pre>
+                  <pre>uv run --extra cad --extra geom python scripts/build_gallery.py --machines m11 m12 m14 m05 m02 m08 m06 m13 m01 m03</pre>
                 </div>
               </div>
               <div class="stage-bar">
@@ -1455,7 +1457,7 @@
           </div>
         </section>
 
-        <!-- TAB 2: BENCH-PROTOTYPE PACK (7/7 TIER A) -->
+        <!-- TAB 2: BENCH-PROTOTYPE PACK (10/10 RESIDENTIAL: 7 TIER A + 3 TIER B) -->
         <section role="tabpanel" id="panel-pack" aria-labelledby="tab-pack" hidden="until-found">
           <div class="panel-inner" id="pack-content"></div>
         </section>
@@ -1467,7 +1469,11 @@
 
         <!-- TAB 4: ZERO-SOFTWARE SAFETY SCHEMATICS & PARAMETRIC BTP-01..08 TEST RIG -->
         <section role="tabpanel" id="panel-safety" aria-labelledby="tab-safety" hidden="until-found">
-          <div class="panel-inner" id="safety-content"></div>
+          <div class="panel-inner" id="safety-content">
+            <div id="safety-machine-top" style="display:flex;flex-direction:column;gap:18px;min-width:0;"></div>
+            <div id="safety-rig-panel" style="display:flex;flex-direction:column;gap:18px;min-width:0;"></div>
+            <div id="safety-trace-panel" style="display:flex;flex-direction:column;gap:18px;min-width:0;"></div>
+          </div>
         </section>
 
         <!-- TAB 5: CLOSED-LOOP IMPEDANCE, ACTIVE FAULTS, <FLEXCOMP> & OSMESA ROLLOUTS -->
@@ -1545,9 +1551,17 @@
       });
     }
 
+    function safeAssetUrl(url) {
+      const s = String(url ?? "").trim();
+      if (!s || s.startsWith("/") || s.includes("..") || !/^[A-Za-z0-9_./-]+$/.test(s)) return "";
+      return s;
+    }
+
     function openLightbox(src, title) {
+      const safe = safeAssetUrl(src);
+      if (!safe) return;
       lightboxTitle.textContent = title;
-      lightboxImg.src = src;
+      lightboxImg.src = safe;
       lightboxImg.alt = title;
       lightbox.showModal();
     }
@@ -1584,6 +1598,9 @@
       tabEl.scrollIntoView({ block: "nearest", inline: "nearest" });
       const jumpBtn = document.getElementById("hero-open-pack");
       if (jumpBtn) jumpBtn.hidden = (tabEl.id === "tab-pack");
+      if (tabEl.id === "tab-safety" && state.manifest && !state.rigPanelMounted) {
+        mountSafetyRigPanel();
+      }
     }
 
     for (const t of tabs) {
@@ -1620,6 +1637,7 @@
       showExploded: false,
       safetyMachineId: "m11",
       rigExploded: false,
+      rigPanelMounted: false,
       simLabMachineId: "m11",
       rolloutPaused: {},
       playTimer: null,
@@ -1797,7 +1815,7 @@
       state.bomSubsystem = "all";
       state.bomQuery = "";
       document.getElementById("bom-search").value = "";
-      if (document.querySelector(`#machine-list .mcard[data-mid="${mid}"]`)) {
+      if (document.querySelector(`#machine-list .mcard[data-mid="${CSS.escape(mid)}"]`)) {
         syncMachineListSelection();
       } else {
         renderMachineList();
@@ -1806,7 +1824,8 @@
       renderViewerStage(m);
       renderCadDetails(m);
       renderBenchPackTab(m);
-      if (["m11", "m12", "m14", "m05", "m02", "m08", "m06", "m13"].includes(mid)) {
+      const swIds = state.manifest?.safety_wiring_and_test_rig?.schematic_machine_ids || ["m11", "m12", "m14", "m05", "m02", "m08", "m06", "m13", "m01", "m03"];
+      if (swIds.includes(mid)) {
         state.safetyMachineId = mid;
         renderSafetyRigTab();
       }
@@ -1832,9 +1851,9 @@
 
       const packBadge = document.getElementById("tab-pack-badge");
       if (m.bench_pack) {
-        packBadge.textContent = `${m.bench_pack.dxf_plate_count} DXFs · Ready`;
+        packBadge.textContent = `${Number(m.bench_pack.dxf_plate_count)} DXFs`;
       } else {
-        packBadge.textContent = "Concept Only";
+        packBadge.textContent = "Concept";
       }
 
       const cadStatus = String(m.status || "unknown").toLowerCase();
@@ -1842,7 +1861,7 @@
       const actions = document.getElementById("hero-actions");
       actions.innerHTML = `
         <span class="pill ${cadPillCls}">CAD ${esc(cadStatus.toUpperCase())}</span>
-        <span class="pill">${m.connectivity_components} component · ${m.floor_clip_count} floor clips</span>
+        <span class="pill">${Number(m.connectivity_components)} component · ${Number(m.floor_clip_count)} floor clips</span>
         ${m.bench_pack ? `<button type="button" class="btn primary" id="hero-open-pack">Open ${esc(m.code)} Bench Pack →</button>` : ""}
       `;
       const jumpBtn = document.getElementById("hero-open-pack");
@@ -1853,8 +1872,14 @@
     }
 
     function loadGlb(src) {
-      stageFallback.hidden = true;
-      viewer.src = src;
+      const safe = safeAssetUrl(src);
+      if (safe) {
+        stageFallback.hidden = true;
+        viewer.src = safe;
+      } else {
+        viewer.removeAttribute("src");
+        stageFallback.hidden = false;
+      }
     }
 
     viewer.addEventListener("error", () => {
@@ -2082,7 +2107,7 @@
       const views = m.assets?.views || {};
       const orthoGrid = document.getElementById("ortho-grid");
       orthoGrid.innerHTML = ["isometric", "front", "side", "top"].map((vn) => {
-        const src = views[vn] || "";
+        const src = safeAssetUrl(views[vn]);
         return `
           <button type="button" class="view-card" data-src="${esc(src)}" data-title="${esc(m.code)} — ${esc(vn.toUpperCase())} Projection">
             <div class="view-img-box">
@@ -2199,25 +2224,25 @@
       const btps = bp.bench_test_protocol || [];
 
       const expCards = [
-        { key: "isometric", label: "Exploded Isometric (G1–G6)", src: bp.exploded_views?.isometric || "" },
-        { key: "front", label: "Exploded Front View", src: bp.exploded_views?.front || "" },
-        { key: "side", label: "Exploded Side View", src: bp.exploded_views?.side || "" },
+        { key: "isometric", label: "Exploded Isometric (G1–G6)", src: safeAssetUrl(bp.exploded_views?.isometric) },
+        { key: "front", label: "Exploded Front View", src: safeAssetUrl(bp.exploded_views?.front) },
+        { key: "side", label: "Exploded Side View", src: safeAssetUrl(bp.exploded_views?.side) },
       ];
       const subCards = groups.map((g) => ({
         key: g.group_id,
         label: `${g.group_id}: ${g.title}`,
-        src: bp.subassembly_views?.[g.group_id] || "",
+        src: safeAssetUrl(bp.subassembly_views?.[g.group_id]),
       }));
 
       host.innerHTML = `
         <div class="callout warn">
           <strong>${esc(bp.code)} Bench-Prototype Engineering Package · Strictly Analytical &amp; Unmeasured</strong>
-          <span>Dossier: <code>${esc(bp.doc_path)}</code> · Machine JSON: <code>${esc(bp.json_path)}</code> · <code>manufacturing_release: false</code> · <code>hardware_status: "unmeasured"</code> across all ${btps.length} bench tests and ${joints.length} fastener joints.</span>
+          <span>Dossier: <code>${esc(bp.doc_path)}</code> · Machine JSON: <code>${esc(bp.json_path)}</code> · <code>manufacturing_release: false</code> · <code>hardware_status: "unmeasured"</code> across all ${Number(btps.length)} bench tests and ${Number(joints.length)} fastener joints.</span>
         </div>
 
         <div class="kpi-grid">
-          <div class="kpi"><span class="kpi-label">Reconciled Solids</span><span class="kpi-val">${snap.total_parts ?? "—"}</span><span class="kpi-note">${snap.fabricated_parts ?? 0} fab · ${snap.printable_stl_export_count ?? 0} STLs · ${snap.cots_modeled_parts ?? 0} COTS</span></div>
-          <div class="kpi"><span class="kpi-label">Multi-Layer R2010 DXFs</span><span class="kpi-val">${bp.dxf_plate_count} plates</span><span class="kpi-note">OUTER_PROFILE · INNER_CUTOUTS · HOLES</span></div>
+          <div class="kpi"><span class="kpi-label">Reconciled Solids</span><span class="kpi-val">${snap.total_parts != null ? Number(snap.total_parts) : "—"}</span><span class="kpi-note">${Number(snap.fabricated_parts ?? 0)} fab · ${Number(snap.printable_stl_export_count ?? 0)} STLs · ${Number(snap.cots_modeled_parts ?? 0)} COTS</span></div>
+          <div class="kpi"><span class="kpi-label">Multi-Layer R2010 DXFs</span><span class="kpi-val">${Number(bp.dxf_plate_count ?? 0)} plates</span><span class="kpi-note">OUTER_PROFILE · INNER_CUTOUTS · HOLES</span></div>
           <div class="kpi"><span class="kpi-label">Tolerance Stack-Ups</span><span class="kpi-val">${stackups.length} WC/RSS</span><span class="kpi-note">${stackups.filter((s) => s.analytical_status !== "pass").length ? "Prototype adjustment catch flagged!" : "All pass WC bounds"}</span></div>
           <div class="kpi"><span class="kpi-label">Safety Screenings</span><span class="kpi-val">${screenings.filter((s) => s.status === "rejected").length} rejected / ${screenings.filter((s) => s.status === "recommended").length} rec.</span><span class="kpi-note">Closed-form analytical screening</span></div>
           <div class="kpi"><span class="kpi-label">Qualification Protocol</span><span class="kpi-val">BTP-01..0${btps.length}</span><span class="kpi-note">6/6 protective functions · 0 measured</span></div>
@@ -2454,8 +2479,8 @@
         <div class="kpi-grid">
           <div class="kpi"><span class="kpi-label">Tier A Automated Home</span><span class="kpi-val">${(ts.tier_a_automated_home || []).length} / 14</span><span class="kpi-note">${esc((ts.tier_a_automated_home || []).join(", "))} (all have Bench Packs)</span></div>
           <div class="kpi"><span class="kpi-label">Tier A Zero-Electronics</span><span class="kpi-val">${(ts.tier_a_zero_electronics_home || []).length} / 14</span><span class="kpi-note">${esc((ts.tier_a_zero_electronics_home || []).join(", "))} (0 W, all have Bench Packs)</span></div>
-          <div class="kpi"><span class="kpi-label">Tier B / Tier C</span><span class="kpi-val">${(ts.tier_b_conditional_home || []).length} B · ${(ts.tier_c_not_home_class || []).length} C</span><span class="kpi-note">${ts.doorway_pass_count ?? 9}/14 fit <= 760 mm doorways</span></div>
-          <div class="kpi"><span class="kpi-label">MuJoCo 4.1.0 Gauntlets</span><span class="kpi-val">${cc.gauntlet_runs_passed ?? 42}/${cc.gauntlet_runs_total ?? 42} runs</span><span class="kpi-note">${cc.gauntlet_scenarios_passed ?? 252}/${cc.gauntlet_scenarios_total ?? 252} scenarios PASS (sim only)</span></div>
+          <div class="kpi"><span class="kpi-label">Tier B / Tier C</span><span class="kpi-val">${(ts.tier_b_conditional_home || []).length} B · ${(ts.tier_c_not_home_class || []).length} C</span><span class="kpi-note">${Number(ts.doorway_pass_count ?? 10)}/14 fit &lt;= 760 mm doorways</span></div>
+          <div class="kpi"><span class="kpi-label">MuJoCo 4.1.0 Gauntlets</span><span class="kpi-val">${Number(cc.gauntlet_runs_passed ?? 42)}/${Number(cc.gauntlet_runs_total ?? 42)} runs</span><span class="kpi-note">${Number(cc.gauntlet_scenarios_passed ?? 252)}/${Number(cc.gauntlet_scenarios_total ?? 252)} scenarios PASS (sim only)</span></div>
           <div class="kpi"><span class="kpi-label">Humanoid Baselines</span><span class="kpi-val">REF-H1 · REF-H2</span><span class="kpi-note">Analytical read-only (${esc(hr.snapshot_date_utc || "2026-12-15")})</span></div>
         </div>
 
@@ -2465,7 +2490,7 @@
               <h3 class="card-title">Full 14-Machine Residential Home-Fit Scorecard + Humanoid Analytical References</h3>
               <p class="card-sub">Click any non-humanoid machine row (M01–M14) to open its interactive 3D CAD &amp; engineering view.</p>
             </div>
-            <span class="pill accent">${(state.manifest.bench_pack_machine_ids || []).length} Bench Packs (7/7 Tier A + M13 Tier B)</span>
+            <span class="pill accent">${(state.manifest.bench_pack_machine_ids || []).length} Bench Packs (7/7 Tier A + 3/3 Tier B)</span>
           </div>
           <div tabindex="0" role="region" aria-labelledby="scorecard-caption" class="table-wrapper">
             <table class="data-table">
@@ -2496,10 +2521,10 @@
                       <td data-label="Track">${esc(trackLabel(hf.home_track))}</td>
                       <td data-label="Mass" class="num">${fmt(g.total_mass_kg, 1)}</td>
                       <td data-label="OH Mass" class="num">${fmt(g.overhead_moving_mass_kg, 2)}</td>
-                      <td data-label="Active DOF" class="num">${m.dof?.active_dof ?? 0}</td>
+                      <td data-label="Active DOF" class="num">${Number(m.dof?.active_dof ?? 0)}</td>
                       <td data-label="Doorway">${g.doorway_pass ? `<span class="pill ok">PASS ${fmt(g.stowed_min_dim_mm, 0)}</span>` : `<span class="pill bad">FAIL ${fmt(g.stowed_min_dim_mm, 0)}</span>`}</td>
                       <td data-label="Stability" class="mono" style="font-size:11.5px;">${esc(g.stability_summary || "—")}</td>
-                      <td data-label="Bench Pack">${m.bench_pack ? `<span class="pill accent">${m.bench_pack.dxf_plate_count} DXFs</span>` : "—"}</td>
+                      <td data-label="Bench Pack">${m.bench_pack ? `<span class="pill accent">${Number(m.bench_pack.dxf_plate_count)} DXFs</span>` : "—"}</td>
                     </tr>
                   `;
                 }).join("")}
@@ -2579,20 +2604,147 @@
     }
 
     // --- 8b. Render Tab 4: Hardware-First Safety Wiring Schematics & BTP-01..08 Bench-Test Rig ---
+    function mountSafetyRigPanel() {
+      const rigHost = document.getElementById("safety-rig-panel");
+      const swRig = state.manifest?.safety_wiring_and_test_rig;
+      if (!rigHost || !swRig || state.rigPanelMounted) return;
+      state.rigPanelMounted = true;
+      const ids = swRig.schematic_machine_ids || ["m11", "m12", "m14", "m05", "m02", "m08", "m06", "m13", "m01", "m03"];
+      const rig = swRig.test_rig || {};
+      const rigViews = [
+        { key: "isometric", label: "Assembled BTP Rig Isometric", src: safeAssetUrl(rig.assets?.views?.isometric) },
+        { key: "exploded_isometric", label: "Exploded Rig Isometric (R1–R6)", src: safeAssetUrl(rig.assets?.views?.exploded_isometric) },
+        { key: "exploded_front", label: "Exploded Rig Front (R1–R6)", src: safeAssetUrl(rig.assets?.views?.exploded_front) },
+        { key: "exploded_side", label: "Exploded Rig Side (R1–R6)", src: safeAssetUrl(rig.assets?.views?.exploded_side) },
+      ];
+      const activeRigGlb = safeAssetUrl(state.rigExploded ? rig.assets?.exploded_glb : rig.assets?.assembled_glb);
+
+      rigHost.innerHTML = `
+        <article class="card stage-card">
+          <div class="card-head" style="padding:14px 16px 0;margin-block-end:10px;">
+            <div>
+              <h3 class="card-title">Universal Open-Source BTP-01..08 Bench-Test Qualification Rig (R1–R6)</h3>
+              <p class="card-sub">Single 3030/2020 clamp-on test bridge (620 mm clear Y span, 330–680 mm jaw range with stepped narrow spacers) fitting all ${Number(ids.length)} residential bench-pack machines (7 Tier A + 3 Tier B; M06 342 mm through M08 580 mm, bed-level inverted Module A anvil mount on M01 gantry and M03 dual 5-DOF arms).</p>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn" id="btn-rig-exploded" aria-pressed="${state.rigExploded ? "true" : "false"}">Exploded 3D (R1–R6)</button>
+              <button type="button" class="btn" id="btn-rig-reset-cam">Reset View</button>
+            </div>
+          </div>
+          <div class="stage-wrap">
+            <model-viewer
+              id="rig-viewer"
+              camera-controls
+              touch-action="pan-y"
+              shadow-intensity="0.8"
+              exposure="1.05"
+              environment-image="neutral"
+              alt="Interactive 3D parametric BTP-01..08 bench-test qualification rig">
+            </model-viewer>
+            <div class="stage-overlay-top">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="pill ok">1 Component · 0 Interferences · 0 Floor Clips</span>
+                <span class="pill accent">${Number(rig.dxf_plate_count ?? 9)} Multi-Layer DXFs · ${Number(rig.printable_stl_count ?? 22)} STLs</span>
+                <span id="rig-mode-pill" class="pill ${state.rigExploded ? "violet" : ""}">${state.rigExploded ? "EXPLODED 3D · R1–R6" : "ASSEMBLED BENCH SETUP"}</span>
+              </div>
+              <div></div>
+            </div>
+            <div class="stage-fallback" id="rig-fallback" hidden>
+              <span class="pill warn">LOCAL TEST-RIG GLB NOT MATERIALIZED</span>
+              <strong>Materialize local test-rig GLBs &amp; drawings with:</strong>
+              <pre>uv run --extra cad --extra geom python scripts/build_gallery.py --test-rig-only</pre>
+            </div>
+          </div>
+          <div class="stage-bar">
+            <div class="dof-strip">
+              <span style="font-weight:600;">Rig Modules (R1–R6):</span>
+              ${(rig.subassemblies || []).map((sa) => `<span class="dof-chip">${esc(sa.group_id)}: ${esc(sa.title)} (${Number(sa.part_count)} pts)</span>`).join("")}
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">BTP-01..08 Test-Rig Drawings &amp; Multi-Machine Deck Fit</h3>
+              <p class="card-sub">Built by <code>scripts/build_btp_test_rig.py</code>; click any view to zoom full resolution.</p>
+            </div>
+          </div>
+          <div class="views-grid" id="rig-views-grid">
+            ${rigViews.map((v) => `
+              <button type="button" class="view-card" data-src="${esc(v.src)}" data-title="${esc(v.label)}">
+                <div class="view-img-box"><img src="${esc(v.src)}" alt="${esc(v.label)}" loading="lazy"></div>
+                <div class="view-cap"><span>${esc(v.label)}</span><span class="mono" style="font-size:10.5px;color:var(--muted);">Zoom</span></div>
+              </button>
+            `).join("")}
+          </div>
+        </article>
+      `;
+
+      const rigViewer = document.getElementById("rig-viewer");
+      const rigFallback = document.getElementById("rig-fallback");
+      if (rigViewer && rigFallback) {
+        rigViewer.addEventListener("error", () => { rigFallback.hidden = false; });
+        rigViewer.addEventListener("load", () => { rigFallback.hidden = true; });
+        if (activeRigGlb) {
+          rigFallback.hidden = true;
+          rigViewer.src = activeRigGlb;
+        } else {
+          rigFallback.hidden = false;
+        }
+      }
+      const btnRigExp = document.getElementById("btn-rig-exploded");
+      if (btnRigExp) {
+        btnRigExp.addEventListener("click", () => {
+          state.rigExploded = !state.rigExploded;
+          btnRigExp.setAttribute("aria-pressed", state.rigExploded ? "true" : "false");
+          const modePill = document.getElementById("rig-mode-pill");
+          if (modePill) {
+            modePill.className = `pill ${state.rigExploded ? "violet" : ""}`.trim();
+            modePill.textContent = state.rigExploded ? "EXPLODED 3D · R1–R6" : "ASSEMBLED BENCH SETUP";
+          }
+          if (rigViewer) {
+            const nextRig = safeAssetUrl(state.rigExploded ? rig.assets?.exploded_glb : rig.assets?.assembled_glb);
+            if (nextRig) {
+              if (rigFallback) rigFallback.hidden = true;
+              rigViewer.src = nextRig;
+            } else {
+              rigViewer.removeAttribute("src");
+              if (rigFallback) rigFallback.hidden = false;
+            }
+          }
+        });
+      }
+      const btnRigReset = document.getElementById("btn-rig-reset-cam");
+      if (btnRigReset && rigViewer) {
+        btnRigReset.addEventListener("click", () => {
+          if (typeof rigViewer.resetTurntableRotation === "function") rigViewer.resetTurntableRotation();
+          rigViewer.cameraOrbit = "auto auto auto";
+          rigViewer.fieldOfView = "auto";
+        });
+      }
+      wireViewCards(document.getElementById("rig-views-grid"));
+    }
+
     function renderSafetyRigTab({ restoreFocusMid = null } = {}) {
-      const host = document.getElementById("safety-content");
+      const topHost = document.getElementById("safety-machine-top");
+      const traceHost = document.getElementById("safety-trace-panel");
       const swRig = state.manifest?.safety_wiring_and_test_rig;
       if (!swRig) {
-        host.innerHTML = `<article class="card"><p>Safety wiring &amp; test-rig summary not found in gallery-manifest.json.</p></article>`;
+        if (topHost) topHost.innerHTML = `<article class="card"><p>Safety wiring &amp; test-rig summary not found in gallery-manifest.json.</p></article>`;
         return;
       }
       const schematics = swRig.schematics || {};
-      const ids = swRig.schematic_machine_ids || ["m11", "m12", "m14", "m05", "m02", "m08", "m06", "m13"];
+      const ids = swRig.schematic_machine_ids || ["m11", "m12", "m14", "m05", "m02", "m08", "m06", "m13", "m01", "m03"];
       if (!schematics[state.safetyMachineId]) state.safetyMachineId = ids[0] || "m11";
       const nl = schematics[state.safetyMachineId];
       const rig = swRig.test_rig || {};
       const rehearsals = swRig.mujoco_virtual_rehearsals || {};
       const mReh = rehearsals.machines?.[state.safetyMachineId]?.rehearsals || {};
+      const swMachine = (state.manifest?.machines || []).find((x) => x.machine_id === state.safetyMachineId);
+      const swTier = swMachine?.home_fit?.home_tier || "Tier A";
+      const swOhKg = swMachine?.home_fit?.gates?.overhead_moving_mass_kg;
+      const svgSrc = safeAssetUrl(nl.svg_path);
 
       const switcherLabels = {
         m11: "M11 · 24 V STO + Thermal",
@@ -2603,43 +2755,40 @@
         m08: "M08 · 0 W 4-Bar Table",
         m06: "M06 · <100 Wh Suitcase",
         m13: "M13 · C-Arm Counterweight",
+        m01: "M01 · Gantry STO + Thermal",
+        m03: "M03 · Dual 5-DOF Wrists",
       };
 
-      const rigViews = [
-        { key: "isometric", label: "Assembled BTP Rig Isometric", src: rig.assets?.views?.isometric || "" },
-        { key: "exploded_isometric", label: "Exploded Rig Isometric (R1–R6)", src: rig.assets?.views?.exploded_isometric || "" },
-        { key: "exploded_front", label: "Exploded Rig Front (R1–R6)", src: rig.assets?.views?.exploded_front || "" },
-        { key: "exploded_side", label: "Exploded Rig Side (R1–R6)", src: rig.assets?.views?.exploded_side || "" },
-      ];
-      const activeRigGlb = state.rigExploded ? rig.assets?.exploded_glb : rig.assets?.assembled_glb;
-
-      host.innerHTML = `
+      topHost.innerHTML = `
         <div class="callout warn">
           <strong>Zero-Software Hardware Safety Domain &amp; Parametric BTP-01..08 Bench-Test Rig · Strictly Unmeasured</strong>
           <span>Specification: <code>${esc(swRig.doc_path)}</code> · Netlist: <code>${esc(nl.json_path)}</code> · <code>simulation_rehearsal_only: true</code> · <code>hardware_status: "unmeasured"</code> · <code>bench_measurements: []</code>.</span>
         </div>
 
         <div class="kpi-grid">
-          <div class="kpi"><span class="kpi-label">Safety Schematics</span><span class="kpi-val">${ids.length}/8 Vector SVGs</span><span class="kpi-note">7 Tier A + M13 · 0 firmware in safety loop</span></div>
-          <div class="kpi"><span class="kpi-label">BTP Test-Rig Solids</span><span class="kpi-val">${rig.part_count ?? 76} solids</span><span class="kpi-note">${fmt(rig.portable_rig_mass_kg, 1)} kg portable rig · fits 8/8 machines</span></div>
-          <div class="kpi"><span class="kpi-label">Rig Fabrication Files</span><span class="kpi-val">${rig.dxf_plate_count ?? 9} DXFs · ${rig.printable_stl_count ?? 22} STLs</span><span class="kpi-note">100% PrusaSlicer manifold verified</span></div>
-          <div class="kpi"><span class="kpi-label">MuJoCo Virtual Rehearsals</span><span class="kpi-val">${rehearsals.passed_checks ?? 24}/${rehearsals.total_checks ?? 24} PASS (Sim)</span><span class="kpi-note">Non-mutating MjSpec · hardware unmeasured</span></div>
-          <div class="kpi"><span class="kpi-label">Single-Fault FMEA</span><span class="kpi-val">${(nl.single_fault_fmea || []).length} scenarios (${esc(nl.code)})</span><span class="kpi-note">firmware_required: false across 100%</span></div>
+          <div class="kpi"><span class="kpi-label">Safety Schematics</span><span class="kpi-val">${Number(ids.length)}/${Number(ids.length)} Vector SVGs</span><span class="kpi-note">7 Tier A + 3 Tier B · 0 firmware in safety loop</span></div>
+          <div class="kpi"><span class="kpi-label">BTP Test-Rig Solids</span><span class="kpi-val">${Number(rig.part_count ?? 76)} solids</span><span class="kpi-note">${fmt(rig.portable_rig_mass_kg, 1)} kg portable rig · fits ${Number(ids.length)}/${Number(ids.length)} machines</span></div>
+          <div class="kpi"><span class="kpi-label">Rig Fabrication Files</span><span class="kpi-val">${Number(rig.dxf_plate_count ?? 9)} DXFs · ${Number(rig.printable_stl_count ?? 22)} STLs</span><span class="kpi-note">100% PrusaSlicer manifold verified</span></div>
+          <div class="kpi"><span class="kpi-label">MuJoCo Virtual Rehearsals</span><span class="kpi-val">${Number(rehearsals.passed_checks ?? 30)}/${Number(rehearsals.total_checks ?? 30)} PASS (Sim)</span><span class="kpi-note">Non-mutating MjSpec · hardware unmeasured</span></div>
+          <div class="kpi"><span class="kpi-label">Single-Fault FMEA</span><span class="kpi-val">${Number((nl.single_fault_fmea || []).length)} scenarios (${esc(nl.code)})</span><span class="kpi-note">firmware_required: false across 100%</span></div>
         </div>
 
         <article class="card">
           <div class="card-head">
             <div>
-              <h3 class="card-title">${esc(nl.code)} Hardware-First Safety Schematic &amp; Single-Fault FMEA</h3>
-              <p class="card-sub">Switch across all 8 bench-prototype architectures (7 Tier A + Tier B M13); click the crisp vector SVG schematic to zoom full screen.</p>
+              <h3 class="card-title" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span>${esc(nl.code)} Hardware-First Safety Schematic &amp; Single-Fault FMEA</span>
+                <span class="tier-tag ${tierClass(swTier)}">${esc(swTier)}</span>
+              </h3>
+              <p class="card-sub">Switch across all ${Number(ids.length)} residential bench-prototype architectures (7 Tier A + 3 Tier B); click the crisp vector SVG schematic to zoom full screen.${swTier === "Tier B" && swOhKg != null ? ` Honest Tier B disclosure: ${fmt(swOhKg, 3)} kg overhead moving mass exceeds the 0.75 kg Tier A home cap.` : ""}</p>
             </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;" id="safety-machine-switcher" role="group" aria-label="Select flagship safety schematic">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;" id="safety-machine-switcher" role="group" aria-label="Select residential bench-pack safety schematic">
               ${ids.map((id) => `<button type="button" class="chip" data-sw-mid="${esc(id)}" aria-pressed="${id === state.safetyMachineId}">${esc(switcherLabels[id] || id.toUpperCase())}</button>`).join("")}
             </div>
           </div>
 
-          <button type="button" class="schematic-stage" id="btn-zoom-schematic" data-src="${esc(nl.svg_path)}" data-title="${esc(nl.code)} — Hardware-First Safety Schematic (Zero Firmware in Safety Loop)">
-            <img src="${esc(nl.svg_path)}" alt="${esc(nl.code)} hardware-first safety wiring schematic">
+          <button type="button" class="schematic-stage" id="btn-zoom-schematic" data-src="${esc(svgSrc)}" data-title="${esc(nl.code)} — Hardware-First Safety Schematic (Zero Firmware in Safety Loop)" aria-label="Zoom ${esc(nl.code)} hardware-first safety schematic full screen">
+            <img src="${esc(svgSrc)}" alt="${esc(nl.code)} hardware-first safety wiring schematic">
           </button>
 
           <div class="screen-grid" style="margin-block-start:12px;">
@@ -2657,7 +2806,7 @@
 
           <div class="mwg-accordion" style="margin-block-start:14px;" aria-label="${esc(nl.code)} safety engineering disclosures">
             <details open>
-              <summary>${esc(nl.code)} Single-Fault FMEA Matrix (${(nl.single_fault_fmea || []).length} Zero-Firmware Hardware Scenarios)</summary>
+              <summary>${esc(nl.code)} Single-Fault FMEA Matrix (${Number((nl.single_fault_fmea || []).length)} Zero-Firmware Hardware Scenarios)</summary>
               <div class="mwg-acc-body">
                 <div tabindex="0" role="region" aria-labelledby="fmea-cap" class="table-wrapper">
                   <table class="data-table">
@@ -2680,7 +2829,7 @@
               </div>
             </details>
             <details>
-              <summary>${esc(nl.code)} Machine-Readable Safety Netlist (${(nl.nets || []).length} Nets) &amp; TP1–TP6 Probe Schedule</summary>
+              <summary>${esc(nl.code)} Machine-Readable Safety Netlist (${Number((nl.nets || []).length)} Nets) &amp; TP1–TP6 Probe Schedule</summary>
               <div class="mwg-acc-body">
                 <div class="two-col">
                   <div tabindex="0" role="region" aria-labelledby="net-cap" class="table-wrapper">
@@ -2720,68 +2869,9 @@
             </details>
           </div>
         </article>
+      `;
 
-        <article class="card stage-card">
-          <div class="card-head" style="padding:14px 16px 0;margin-block-end:10px;">
-            <div>
-              <h3 class="card-title">Universal Open-Source BTP-01..08 Bench-Test Qualification Rig (R1–R6)</h3>
-              <p class="card-sub">Single 3030/2020 clamp-on test bridge (620 mm clear Y span, 330–680 mm jaw range with stepped narrow spacers) fitting all 8 bench-pack machines (M06 342 mm through M08 580 mm).</p>
-            </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="btn" id="btn-rig-exploded" aria-pressed="${state.rigExploded ? "true" : "false"}">Exploded 3D (R1–R6)</button>
-              <button type="button" class="btn" id="btn-rig-reset-cam">Reset View</button>
-            </div>
-          </div>
-          <div class="stage-wrap">
-            <model-viewer
-              id="rig-viewer"
-              src="${esc(activeRigGlb || "")}"
-              camera-controls
-              touch-action="pan-y"
-              shadow-intensity="0.8"
-              exposure="1.05"
-              environment-image="neutral"
-              alt="Interactive 3D parametric BTP-01..08 bench-test qualification rig">
-            </model-viewer>
-            <div class="stage-overlay-top">
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <span class="pill ok">1 Component · 0 Interferences · 0 Floor Clips</span>
-                <span class="pill accent">${rig.dxf_plate_count ?? 9} Multi-Layer DXFs · ${rig.printable_stl_count ?? 22} STLs</span>
-                <span id="rig-mode-pill" class="pill ${state.rigExploded ? "violet" : ""}">${state.rigExploded ? "EXPLODED 3D · R1–R6" : "ASSEMBLED BENCH SETUP"}</span>
-              </div>
-              <div></div>
-            </div>
-            <div class="stage-fallback" id="rig-fallback" hidden>
-              <span class="pill warn">LOCAL TEST-RIG GLB NOT MATERIALIZED</span>
-              <strong>Materialize local test-rig GLBs &amp; drawings with:</strong>
-              <pre>uv run --extra cad --extra geom python scripts/build_gallery.py --test-rig-only</pre>
-            </div>
-          </div>
-          <div class="stage-bar">
-            <div class="dof-strip">
-              <span style="font-weight:600;">Rig Modules (R1–R6):</span>
-              ${(rig.subassemblies || []).map((sa) => `<span class="dof-chip">${esc(sa.group_id)}: ${esc(sa.title)} (${sa.part_count} pts)</span>`).join("")}
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <div>
-              <h3 class="card-title">BTP-01..08 Test-Rig Drawings &amp; Multi-Machine Deck Fit</h3>
-              <p class="card-sub">Built by <code>scripts/build_btp_test_rig.py</code>; click any view to zoom full resolution.</p>
-            </div>
-          </div>
-          <div class="views-grid" id="rig-views-grid">
-            ${rigViews.map((v) => `
-              <button type="button" class="view-card" data-src="${esc(v.src)}" data-title="${esc(v.label)}">
-                <div class="view-img-box"><img src="${esc(v.src)}" alt="${esc(v.label)}" loading="lazy"></div>
-                <div class="view-cap"><span>${esc(v.label)}</span><span class="mono" style="font-size:10.5px;color:var(--muted);">Zoom</span></div>
-              </button>
-            `).join("")}
-          </div>
-        </article>
-
+      traceHost.innerHTML = `
         <article class="card">
           <div class="card-head">
             <div>
@@ -2811,11 +2901,11 @@
                   if (row.test_id === "BTP-01" && mReh.btp_01_pinch_breakaway) {
                     const r1 = mReh.btp_01_pinch_breakaway;
                     const nonBreakLabel = ["m08", "m14"].includes(state.safetyMachineId) ? "Passive spring peak" : "Force-capped peak";
-                    rehHtml = `${rehPill(r1)} <span class="mono" style="font-size:11px;">${r1.has_magnetic_breakaway ? `Trip=${r1.sim_breakaway_tripped}, peak ${fmt(r1.sim_peak_anvil_contact_n, 2)} N, res ${fmt(r1.sim_post_trip_residual_n, 2)} N` : `${nonBreakLabel} ${fmt(r1.sim_peak_anvil_contact_n, 2)} N (&lt;= 65 N sim)`}</span>`;
+                    rehHtml = `${rehPill(r1)} <span class="mono" style="font-size:11px;">${r1.has_magnetic_breakaway ? `Trip=${esc(r1.sim_breakaway_tripped)}, peak ${fmt(r1.sim_peak_anvil_contact_n, 2)} N, res ${fmt(r1.sim_post_trip_residual_n, 2)} N` : `${nonBreakLabel} ${fmt(r1.sim_peak_anvil_contact_n, 2)} N (&lt;= 65 N sim)`}</span>`;
                   } else if (row.test_id === "BTP-02" && mReh.btp_02_power_loss_retract) {
                     const r2 = mReh.btp_02_power_loss_retract;
                     rehHtml = `${rehPill(r2)} <span class="mono" style="font-size:11px;">t90=${fmt(r2.sim_90pct_retract_time_s, 3)} s (&lt;= ${fmt(r2.target_max_retract_time_s, 2)} s), post-cut ${fmt(r2.sim_post_cut_peak_contact_n, 2)} N</span>`;
-                  } else if ((row.test_id === "BTP-07" || row.test_id === "BTP-08") && mReh.btp_07_08_proof_load_557n) {
+                  } else if ((row.test_id === "BTP-07" || row.test_id === "BTP-08") && /557\s*N|Module D/i.test(row.rig_module || "") && mReh.btp_07_08_proof_load_557n) {
                     const r3 = mReh.btp_07_08_proof_load_557n;
                     rehHtml = r3.wall_mount_proof_mode === "french_cleat_wall_stud_weld"
                       ? `${rehPill(r3)} <span class="mono" style="font-size:11px;">Wall shear ${fmt(r3.sim_wall_vertical_shear_n, 1)} N (err ${fmt(r3.shear_equilibrium_error_pct, 2)}%), ${fmt(r3.sim_per_upper_lag_bolt_pullout_n, 1)} N/bolt</span>`
@@ -2825,7 +2915,7 @@
                     <tr>
                       <th scope="row">${esc(row.test_id)}</th>
                       <td data-label="Rig Module"><strong>${esc(row.rig_module)}</strong><div class="mono" style="font-size:11px;color:var(--accent);">${row.test_points.length ? esc(row.test_points.join(", ")) : "Checklist / mechanical"}</div></td>
-                      <td data-label="Safety Nets" class="mono" style="font-size:11px;">${row.verified_nets.map((n) => esc(n)).join(", ")}</td>
+                      <td data-label="Safety Nets" class="mono" style="font-size:11px;">${row.verified_nets.length ? row.verified_nets.map((n) => esc(n)).join(", ") : "Physical audit (non-net)"}</td>
                       <td data-label="MuJoCo Rehearsal">${rehHtml}</td>
                       <td data-label="Hardware"><span class="pill warn">${esc(row.hardware_status)}</span></td>
                     </tr>
@@ -2837,7 +2927,7 @@
         </article>
       `;
 
-      host.querySelectorAll("[data-sw-mid]").forEach((btn) => {
+      topHost.querySelectorAll("[data-sw-mid]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.safetyMachineId = btn.dataset.swMid;
           renderSafetyRigTab({ restoreFocusMid: btn.dataset.swMid });
@@ -2847,39 +2937,8 @@
       if (zoomSchem) {
         zoomSchem.addEventListener("click", () => openLightbox(zoomSchem.dataset.src, zoomSchem.dataset.title));
       }
-      const rigViewer = document.getElementById("rig-viewer");
-      const rigFallback = document.getElementById("rig-fallback");
-      if (rigViewer && rigFallback) {
-        rigViewer.addEventListener("error", () => { rigFallback.hidden = false; });
-        rigViewer.addEventListener("load", () => { rigFallback.hidden = true; });
-      }
-      const btnRigExp = document.getElementById("btn-rig-exploded");
-      if (btnRigExp) {
-        btnRigExp.addEventListener("click", () => {
-          state.rigExploded = !state.rigExploded;
-          btnRigExp.setAttribute("aria-pressed", state.rigExploded ? "true" : "false");
-          const modePill = document.getElementById("rig-mode-pill");
-          if (modePill) {
-            modePill.className = `pill ${state.rigExploded ? "violet" : ""}`.trim();
-            modePill.textContent = state.rigExploded ? "EXPLODED 3D · R1–R6" : "ASSEMBLED BENCH SETUP";
-          }
-          if (rigViewer) {
-            if (rigFallback) rigFallback.hidden = true;
-            rigViewer.src = (state.rigExploded ? rig.assets?.exploded_glb : rig.assets?.assembled_glb) || "";
-          }
-        });
-      }
-      const btnRigReset = document.getElementById("btn-rig-reset-cam");
-      if (btnRigReset && rigViewer) {
-        btnRigReset.addEventListener("click", () => {
-          if (typeof rigViewer.resetTurntableRotation === "function") rigViewer.resetTurntableRotation();
-          rigViewer.cameraOrbit = "auto auto auto";
-          rigViewer.fieldOfView = "auto";
-        });
-      }
-      wireViewCards(document.getElementById("rig-views-grid"));
       if (restoreFocusMid) {
-        host.querySelector(`[data-sw-mid="${restoreFocusMid}"]`)?.focus();
+        topHost.querySelector(`[data-sw-mid="${CSS.escape(restoreFocusMid)}"]`)?.focus();
       }
     }
 
@@ -2960,13 +3019,13 @@
         const paused = isRolloutPaused(key);
         const img = document.getElementById(`rollout-img-${key}`);
         if (img) {
-          const nextSrc = paused ? r.poster_png : r.webp;
-          if (img.getAttribute("src") !== nextSrc) img.src = nextSrc;
+          const nextSrc = safeAssetUrl(paused ? r.poster_png : r.webp);
+          if (nextSrc && img.getAttribute("src") !== nextSrc) img.src = nextSrc;
           img.alt = `${r.code} ${r.title} MuJoCo OSMesa physics rollout (${paused ? "paused static poster" : "animated loop"})`;
         }
         const modeEl = document.getElementById(`rollout-mode-${key}`);
         if (modeEl) modeEl.textContent = paused ? "Static poster" : "Animated WebP";
-        const btn = document.querySelector(`.rollout-toggle-btn[data-rollout-key="${key}"]`);
+        const btn = document.querySelector(`.rollout-toggle-btn[data-rollout-key="${CSS.escape(key)}"]`);
         if (btn) {
           const label = paused ? "Play animation" : "Pause animation";
           btn.textContent = label;
@@ -2980,7 +3039,7 @@
       const cl = state.manifest?.closed_loop_sim;
       const sr = state.manifest?.sim_rollouts;
       if (!cl && !sr) {
-        host.innerHTML = `<div class="card"><p>Closed-loop simulation summary not yet built in manifest. Run <code>python -m diaper_machines.sim.closed_loop_control</code> and <code>scripts/render_sim_rollouts.py</code>.</p></div>`;
+        host.innerHTML = `<div class="card"><p>Closed-loop simulation summary not yet built in manifest. Run <code>MUJOCO_GL=osmesa uv run --extra cad --extra geom --extra sim python -m diaper_machines.sim.closed_loop_control</code> and <code>MUJOCO_GL=osmesa uv run --extra cad --extra geom --extra sim python scripts/render_sim_rollouts.py</code>.</p></div>`;
         return;
       }
 
@@ -3008,9 +3067,9 @@
         </div>
 
         <div class="kpi-grid">
-          <div class="kpi"><span class="kpi-label">Closed-Loop Impedance</span><span class="kpi-val">${impRows.filter((r) => r.status === "pass").length}/${impRows.length || 6} PASS</span><span class="kpi-note">Attenuates obstacle peak vs open-loop</span></div>
+          <div class="kpi"><span class="kpi-label">Closed-Loop Impedance</span><span class="kpi-val">${impRows.filter((r) => r.status === "pass").length}/${impRows.length || 8} PASS</span><span class="kpi-note">Attenuates obstacle peak vs open-loop</span></div>
           <div class="kpi"><span class="kpi-label">M12 Stuck Blower Relief</span><span class="kpi-val">${sb ? `${Number(sb.peak_manifold_pressure_kpa).toFixed(2)} kPa` : "—"}</span><span class="kpi-note">Strictly &lt; 5.0 kPa · 4.5 kPa poppet vented</span></div>
-          <div class="kpi"><span class="kpi-label">Motor Stall (No Software)</span><span class="kpi-val">${stallRows.filter((r) => r.status === "pass").length}/${stallRows.length || 6} PASS</span><span class="kpi-note">Hardware breakaway / current limit armed</span></div>
+          <div class="kpi"><span class="kpi-label">Motor Stall (No Software)</span><span class="kpi-val">${stallRows.filter((r) => r.status === "pass").length}/${stallRows.length || 8} PASS</span><span class="kpi-note">Hardware breakaway / current limit armed</span></div>
           <div class="kpi"><span class="kpi-label">MuJoCo &lt;flexcomp&gt; Cloth</span><span class="kpi-val">${flexRows.filter((r) => r.status === "pass").length}/${flexRows.length || 6} PASS</span><span class="kpi-note">30-vertex 2D cloth pad · discrete dt=1 ms</span></div>
           <div class="kpi"><span class="kpi-label">OSMesa Physics Rollouts</span><span class="kpi-val">${allRollouts.length} WebPs + Strips</span><span class="kpi-note">Reduced-motion &amp; Pause/Play compliant</span></div>
         </div>
@@ -3032,7 +3091,7 @@
             ${activeRollouts.map((r) => {
               const key = `${r.machine_id}_${r.scenario}`;
               const paused = isRolloutPaused(key);
-              const imgSrc = paused ? r.poster_png : r.webp;
+              const imgSrc = safeAssetUrl(paused ? r.poster_png : r.webp);
               const stats = [];
               if (r.peak_bladder_pressure_kpa != null && r.scenario === "fault_response") {
                 stats.push(`Peak ${Number(r.peak_bladder_pressure_kpa).toFixed(2)} kPa < 5.0`);
@@ -3057,7 +3116,7 @@
                     <div class="mono" style="font-size:11px;color:var(--muted);">${esc(stats.join(" · "))} · <span id="rollout-mode-${esc(key)}">${paused ? "Static poster" : "Animated WebP"}</span></div>
                     <div class="rollout-actions">
                       <button type="button" class="btn rollout-toggle-btn" data-rollout-key="${esc(key)}" aria-label="${paused ? "Play animation" : "Pause animation"} — ${esc(r.code)} ${esc(r.title)}">${paused ? "Play animation" : "Pause animation"}</button>
-                      <button type="button" class="btn rollout-strip-btn" data-src="${esc(r.strip_png)}" data-title="${esc(r.code)} — ${esc(r.title)} (6-Frame OSMesa Strip)" aria-label="6-Frame Strip — ${esc(r.code)} ${esc(r.title)}">6-Frame Strip</button>
+                      <button type="button" class="btn rollout-strip-btn" data-src="${esc(safeAssetUrl(r.strip_png))}" data-title="${esc(r.code)} — ${esc(r.title)} (6-Frame OSMesa Strip)" aria-label="6-Frame Strip — ${esc(r.code)} ${esc(r.title)}">6-Frame Strip</button>
                     </div>
                   </div>
                 </div>
@@ -3070,13 +3129,13 @@
           <div class="card-head">
             <div>
               <h3 class="card-title">Paired Open-Loop vs. Closed-Loop Contact-Force Impedance Benchmark</h3>
-              <p class="card-sub">Identical obstacle-intrusion trajectories with virtual damping impedance + admittance yield threshold &gt; ${cl?.impedance_benchmark?.force_threshold_n ?? 1.5} N (layered strictly above hardware breakaway collars).</p>
+              <p class="card-sub">Identical obstacle-intrusion trajectories with virtual damping impedance + admittance yield threshold &gt; ${fmt(Number(cl?.impedance_benchmark?.force_threshold_n ?? 1.5), 1)} N (layered strictly above hardware breakaway collars).</p>
             </div>
             <span class="pill ${impRows.length && impRows.every((r) => r.status === "pass") ? "ok" : "warn"}">${impRows.filter((r) => r.status === "pass").length}/${impRows.length} Attenuated (Sim Only)</span>
           </div>
           <div tabindex="0" role="region" aria-labelledby="imp-cap" class="table-wrapper">
             <table class="data-table">
-              <caption id="imp-cap">Open-loop vs. software admittance contact-force attenuation across all 6 automated bench-pack flagships.</caption>
+              <caption id="imp-cap">Open-loop vs. software admittance contact-force attenuation across all ${impRows.length} automated residential bench-pack machines.</caption>
               <thead>
                 <tr>
                   <th>Machine</th>
@@ -3123,12 +3182,12 @@
             <div class="card-head">
               <div>
                 <h3 class="card-title">Active Fault Injection (No Software Safety Reliance)</h3>
-                <p class="card-sub">M12 100% stuck-ON blower + frozen-firmware saturated drive stall across all 6 automated machines.</p>
+                <p class="card-sub">M12 100% stuck-ON blower + frozen-firmware saturated drive stall across all ${stallRows.length} automated residential machines.</p>
               </div>
             </div>
             <div tabindex="0" role="region" aria-labelledby="fault-cap" class="table-wrapper">
               <table class="data-table">
-                <caption id="fault-cap">M12 stuck-blower pneumatic relief and 6-machine frozen-firmware motor-stall results.</caption>
+                <caption id="fault-cap">M12 stuck-blower pneumatic relief and ${Number(stallRows.length)}-machine frozen-firmware motor-stall results.</caption>
                 <thead><tr><th>Fault / Machine</th><th>Peak Load / Pressure</th><th>Hardware Protection</th><th>Status</th></tr></thead>
                 <tbody>
                   ${sb ? `
@@ -3142,7 +3201,7 @@
                   ${stallRows.map((r) => `
                     <tr>
                       <th scope="row">${esc(r.code)} Motor Stall</th>
-                      <td data-label="Peak" class="mono">${r.has_magnetic_breakaway ? `${Number(r.peak_obstacle_normal_n).toFixed(1)} N → ${Number(r.post_trip_peak_obstacle_normal_n).toFixed(1)} N` : `${Number(r.peak_obstacle_normal_n).toFixed(1)} N (held &lt;= 65 N)`}<div style="font-size:11px;color:var(--muted);">Actuator: ${Number(r.peak_primary_actuator_force_n).toFixed(1)} / ${r.compiled_force_limit_n ?? "—"} N</div></td>
+                      <td data-label="Peak" class="mono">${r.has_magnetic_breakaway ? `${Number(r.peak_obstacle_normal_n).toFixed(1)} N → ${Number(r.post_trip_peak_obstacle_normal_n).toFixed(1)} N` : `${Number(r.peak_obstacle_normal_n).toFixed(1)} N (held &lt;= 65 N)`}<div style="font-size:11px;color:var(--muted);">Actuator: ${Number(r.peak_primary_actuator_force_n).toFixed(1)} / ${r.compiled_force_limit_n != null ? Number(r.compiled_force_limit_n).toFixed(1) : "—"} N</div></td>
                       <td data-label="Protection">${r.breakaway_tripped ? "12 N Breakaway Tripped" : "Hardware Force Ceiling"}</td>
                       <td data-label="Status"><span class="pill ${r.status === "pass" ? "ok" : "bad"}">${r.status === "pass" ? "PASS" : "FAIL"}</span></td>
                     </tr>
@@ -3221,7 +3280,7 @@
       });
 
       if (restoreFocusMid) {
-        host.querySelector(`[data-simlab-mid="${restoreFocusMid}"]`)?.focus();
+        host.querySelector(`[data-simlab-mid="${CSS.escape(restoreFocusMid)}"]`)?.focus();
       }
     }
 
@@ -3236,12 +3295,14 @@
         const tierACount = state.manifest.machines.filter((m) => m.home_fit?.home_tier === "Tier A").length || packCount;
         const extraPacks = Math.max(0, packCount - tierACount);
         const packLabel = extraPacks > 0 ? `${packCount} Bench Packs (${tierACount} Tier A + ${extraPacks} Tier B)` : `${packCount}/${tierACount} Tier A Bench Packs`;
-        document.getElementById("hdr-pack-count").textContent = extraPacks > 0 ? `${packCount} BENCH PACKS (${tierACount} TIER A + M13)` : `${packCount}/${tierACount} TIER A BENCH PACKS`;
+        document.getElementById("hdr-pack-count").textContent = extraPacks > 0 ? `${packCount} BENCH PACKS (${tierACount} TIER A + ${extraPacks} TIER B)` : `${packCount}/${tierACount} TIER A BENCH PACKS`;
+        const packBadge = document.getElementById("tab-pack-badge");
+        if (packBadge) packBadge.textContent = `${packCount} Packs`;
         document.getElementById("hdr-subtitle").textContent =
           `${state.manifest.machine_count} Open-Source Non-Humanoid Studies · ${packLabel} · Analytical Humanoid Reference`;
         const safetyBadge = document.getElementById("tab-safety-badge");
-        const safetyCount = (state.manifest.safety_wiring_and_test_rig?.schematic_machine_ids || []).length || 8;
-        if (safetyBadge) safetyBadge.textContent = `${safetyCount} SVGs · Rig`;
+        const safetyCount = (state.manifest.safety_wiring_and_test_rig?.schematic_machine_ids || []).length || 10;
+        if (safetyBadge) safetyBadge.textContent = `${Number(safetyCount)} SVGs`;
         const cc = state.manifest.home_fit_overview?.catalog_counts;
         if (cc) {
           document.getElementById("hdr-gauntlet-count").textContent = `${cc.gauntlet_runs_passed}/${cc.gauntlet_runs_total} MUJOCO GAUNTLETS`;

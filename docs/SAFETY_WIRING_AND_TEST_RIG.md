@@ -4,9 +4,9 @@
 > `simulation_only: true` | `physical_operation_authorized: false` | `manufacturing_release: false` | `human_review_required: true` | `ordinary_task_benchmarks_accepted_as_proof: false`  
 > **Provenance:** Agent-run analytical safety netlists, deterministic vector schematics, CadQuery B-Rep test-fixture CAD, and MuJoCo 4.1.0 virtual rehearsals pending owner review. Every electrical cutoff, relief valve, fastener joint, and `BTP-01`–`BTP-08` qualification test remains **strictly `unmeasured`** (`bench_measurements: []`). MuJoCo rehearsals carry `simulation_rehearsal_only: true` and never substitute for physical instrumentation.
 
-## 1. Zero-Software Hardware Safety Architectures (`8/8`: `M11`, `M12`, `M14`, `M05`, `M02`, `M08`, `M06`, `M13`)
+## 1. Zero-Software Hardware Safety Architectures (`10/10`: `M11`, `M12`, `M14`, `M05`, `M02`, `M08`, `M06`, `M13`, `M01`, `M03`)
 
-Across all 7 Tier A Home Champions plus the clean-sheet Tier B `M13` Counterbalanced Orbital C-Arm (`8/8` bench-prototype machines), every safety-critical cutoff path enforces `bypassable_by_firmware: false` so an MCU crash, stuck-HIGH GPIO, or shorted FET cannot defeat physical power removal or force/pressure caps.
+Across all 7 Tier A Home Champions plus all 3 Tier B residential architectures (`10/10` residential bench-prototype machines), every safety-critical cutoff path enforces `bypassable_by_firmware: false` so an MCU crash, stuck-HIGH GPIO, or shorted FET cannot defeat physical power removal or force/pressure caps.
 
 | Machine | Architecture Class | Primary Safety Cutoff | Secondary Passive Fail-Safe | Machine-Readable Netlist | Vector Schematic |
 | --- | --- | --- | --- | --- | --- |
@@ -18,6 +18,8 @@ Across all 7 Tier A Home Champions plus the clean-sheet Tier B `M13` Counterbala
 | **`M08`** | `zero_electronics_0w_4bar_ratchet_interlock` | `0 V` / `0 W` zero-electronics guarantee + in-line pushrod spring limiter (`<= 25 N` @ `200 N` stomp) | Shrouded Grashof 4-bar (`>= 40°`), passive flat bolster return, `16`-tooth one-way POM ratchet | `machines/m08/safety-wiring.json` | [`m08_safety_schematic.svg`](../web/schematics/m08_safety_schematic.svg) |
 | **`M06`** | `portable_suitcase_12v_lifepo4_sto_plus_outrigger_lock` | FAA `<100 Wh` LiFePO4 (`10 A` + `45 °C` BMS) + dual-NC + lid-stay & outrigger detent interlock (`<= 50 ms`) | `14°` splayed legs + `255 mm` outriggers (`>= 100 N` bump), `<= 10 N` arm + upward spring retract | `machines/m06/safety-wiring.json` | [`m06_safety_schematic.svg`](../web/schematics/m06_safety_schematic.svg) |
 | **`M13`** | `dual_channel_24v_sto_plus_gravity_counterbalance_detent` | Dual-channel `2× NC` E-stop + force-guided `24 V` STO (`<= 25 ms`) + backdrivable HTD belt | Negative-torque rear counterweight detent swing (`<= 0.75 s`), `12 N` radial breakaway, `741 mm` doorway | `machines/m13/safety-wiring.json` | [`m13_safety_schematic.svg`](../web/schematics/m13_safety_schematic.svg) |
+| **`M01`** | `dual_channel_24v_sto_plus_upward_spring_and_passive_thermal` | Dual-channel `2× NC` E-stop + force-guided `24 V` STO (`<= 25 ms`) + `40 °C` bimetallic thermal fuse | Base CoreXY motors, `72 N` upward Z-mast spring (`<= 0.60 s`), `12 N` breakaway + bellows, `643 mm` doorway | `machines/m01/safety-wiring.json` | [`m01_safety_schematic.svg`](../web/schematics/m01_safety_schematic.svg) |
+| **`M03`** | `dual_channel_24v_sto_plus_dual_breakaway_and_spring_z_columns` | Dual-channel `2× NC` E-stop + force-guided `24 V` STO (`<= 25 ms`) + backdrivable `TR8x8` Z-columns | Twin `26 N` upward springs (`<= 0.65 s`), dual `12 N` magnetic tool wrists, drip tray + 4 collars, `683 mm` doorway | `machines/m03/safety-wiring.json` | [`m03_safety_schematic.svg`](../web/schematics/m03_safety_schematic.svg) |
 
 ### 1.1 `M11` — M11 Seamless Contoured Cradle + Under-Bed Lift-Shuttle
 
@@ -126,28 +128,58 @@ Across all 7 Tier A Home Champions plus the clean-sheet Tier B `M13` Counterbala
 | `FMEA-M13-05` | Elevated trunnion roller friction from debris/wear | Counterweight margin sized > 3x rolling friction; BTP-07 verifies free gravity return at +20 deg. | Guaranteed passive return torque < -0.25 N·m. | `BTP-07` | `unmeasured` |
 | `FMEA-M13-06` | Caregiver bump or 250 N pull on compact pedestal | Twin rear ASTM-F2057 wall anti-tip brackets anchored to wood studs + weighted steel pedestal plinth. | Zero tip-over; 741 mm doorway roll-through. | `BTP-08` | `unmeasured` |
 
+### 1.9 `M01` — M01 Full Normalized 3-DOF Gantry Changer
+
+![M01 Hardware-First Safety Schematic](../web/schematics/m01_safety_schematic.svg)
+
+| Fault ID | Single-Point Fault Scenario | Hardware Mitigation (Zero Firmware) | Safe State | BTP Check | Status |
+| --- | --- | --- | --- | --- | --- |
+| `FMEA-M01-01` | Mid-cycle AC mains loss at full 110 mm Z-mast plunge | Backdrivable Z-mast drops motor torque instantly; 72 N upward return spring lifts 3.2 kg toolhead clear above bed. | Z-mast retracted upward to home stop <= 0.60 s. | `BTP-02` | `unmeasured` |
+| `FMEA-M01-02` | MCU lockup driving Z-mast or X-Y bridge into obstruction | 12 N N52 magnetic breakaway tool collar decouples immediately; ESTOP1 + KSAFE1 cut 24 V bus upstream. | Toolhead decoupled <= 12 N; STO <= 25 ms. | `BTP-01, BTP-03` | `unmeasured` |
+| `FMEA-M01-03` | Single safety relay contact welded closed | Dual-channel force-guided KSAFE1 opens redundant series contactor and blocks restart. | 24 V CoreXY/Z and heater bus interrupted. | `BTP-03` | `unmeasured` |
+| `FMEA-M01-04` | Warm-mist heater MOSFET shorted ON | Series 40 C bimetallic thermal cutoff opens heater supply directly; 38 C wax TMV and <= 15 kPa gravity tank bound spray. | Mist capped <= 38 C and <= 15 kPa. | `BTP-04` | `unmeasured` |
+| `FMEA-M01-05` | Finger intrusion near moving Z-plunge mast | 4-pleat accordion bellows shroud shields Z-mast tube; 110 mm mechanical stop restricts Z travel. | Zero 10 mm probe pinch entry. | `BTP-01` | `unmeasured` |
+| `FMEA-M01-06` | Caregiver bump or 250 N pull on 68.8 kg gantry cabinet | Twin rear ASTM-F2057 wall anti-tip brackets anchored to wood studs + left-end tilt wheels (643 mm doorway). | Zero tip-over; clean 760 mm doorway roll. | `BTP-08` | `unmeasured` |
+
+### 1.10 `M03` — M03 RoboNanny Dual 5-DOF Bench Changer + Magnetic Tool Dock
+
+![M03 Hardware-First Safety Schematic](../web/schematics/m03_safety_schematic.svg)
+
+| Fault ID | Single-Point Fault Scenario | Hardware Mitigation (Zero Firmware) | Safe State | BTP Check | Status |
+| --- | --- | --- | --- | --- | --- |
+| `FMEA-M03-01` | Mid-cycle AC mains loss with both 5-DOF arms lowered over pad | Backdrivable TR8x8 Z-columns unload immediately; twin 26 N upward springs lift both arms clear above pad. | Front & rear arms retracted upward <= 0.65 s. | `BTP-02` | `unmeasured` |
+| `FMEA-M03-02` | MCU lockup driving front or rear SCARA arm into obstacle | Dual 12 N N52 magnetic quick-change wrists decouple toolhead immediately; ESTOP1 + KSAFE1 drop 24 V upstream. | Wrist decoupled <= 12 N; STO <= 25 ms. | `BTP-01, BTP-03` | `unmeasured` |
+| `FMEA-M03-03` | Single safety relay contact welded closed | Dual-channel force-guided KSAFE1 opens redundant series contactor and blocks restart. | 24 V dual-arm bus interrupted. | `BTP-03` | `unmeasured` |
+| `FMEA-M03-04` | Coordinated trajectory drift threatening arm-to-arm contact | Foot-corner mounting + physical shoulder hard stops + 12 N magnetic wrists bound contact even on software fault. | Head/torso keep-out untouched; wrists yield <= 12 N. | `BTP-01, BTP-07` | `unmeasured` |
+| `FMEA-M03-05` | Fluid splash near articulated shoulder/elbow seams or arm bay | 4 snap-on Shore-30A elastomeric joint splash collars + removable CNC 6061-T6 under-arm-bay drip tray contain liquid. | Zero tracer ingress into bearings or cabinet. | `BTP-06` | `unmeasured` |
+| `FMEA-M03-06` | Caregiver bump or 250 N pull on stationary bench | Twin rear ASTM-F2057 wall anti-tip brackets anchored to wood studs + left-end doorway tilt wheels (683 mm width). | Zero tip-over; clean 760 mm doorway roll. | `BTP-08` | `unmeasured` |
+
 ## 2. Parametric Open-Source `BTP-01`–`BTP-08` Bench-Test Qualification Rig (`R1`–`R6`)
 
 Built from [`configs/btp_test_rig.json`](../configs/btp_test_rig.json) via `scripts/build_btp_test_rig.py`: **`76` B-Rep solids**, **`13.045 kg`** portable rig mass (`41.054 kg` with `12.5 kg` inert calibration datum and `557 N` cast-iron proof weights), **`1` connected component**, **`0` interferences**, **`0` floor clips**, **`9` multi-layer R2010 DXFs**, and **`22` PrusaSlicer-verified STLs**.
 
 ### 2.1 Multi-Machine Deck Fit Verification (`620 mm` Inner Y Span, `330–680 mm` Clamp Range)
 
-| Machine | Pad Width (mm) | Structural Deck Width (mm) | Target Zone X (mm) | Bridge Y Clearance (mm) | X-Rail Margin (mm) | Z Clearance (mm) | Fit Status |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| **`M11`** | `460.0` | `504.0` | `60.0` | `+116.0` | `+190.0` | `+350.0` | `PASS` |
-| **`M12`** | `460.0` | `504.0` | `165.0` | `+116.0` | `+85.0` | `+105.0` | `PASS` |
-| **`M14`** | `460.0` | `500.0` | `95.0` | `+120.0` | `+155.0` | `+350.0` | `PASS` |
-| **`M05`** | `480.0` | `520.0` | `90.0` | `+100.0` | `+160.0` | `+202.0` | `PASS` |
-| **`M02`** | `420.0` | `440.0` | `185.0` | `+180.0` | `+65.0` | `+200.0` | `PASS` |
-| **`M08`** | `390.0` | `580.0` | `90.0` | `+40.0` | `+160.0` | `+340.0` | `PASS` |
-| **`M06`** | `320.0` | `342.0` | `120.0` | `+278.0` | `+130.0` | `+195.0` | `PASS` |
-| **`M13`** | `460.0` | `504.0` | `175.0` | `+116.0` | `+75.0` | `+95.0` | `PASS` |
+| Machine | Mount Mode | Pad Width (mm) | Structural Deck Width (mm) | Target Zone X (mm) | Bridge Y Clearance (mm) | X-Rail Margin (mm) | Z Clearance (mm) | Fit Status |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| **`M11`** | `overhead_bridge` | `460.0` | `484.0` | `60.0` | `+136.0` | `+190.0` | `+350.0` | `PASS` |
+| **`M12`** | `overhead_bridge` | `460.0` | `484.0` | `165.0` | `+136.0` | `+85.0` | `+105.0` | `PASS` |
+| **`M14`** | `overhead_bridge` | `460.0` | `500.0` | `95.0` | `+120.0` | `+155.0` | `+350.0` | `PASS` |
+| **`M05`** | `overhead_bridge` | `480.0` | `520.0` | `90.0` | `+100.0` | `+160.0` | `+202.0` | `PASS` |
+| **`M02`** | `overhead_bridge` | `420.0` | `440.0` | `185.0` | `+180.0` | `+65.0` | `+200.0` | `PASS` |
+| **`M08`** | `overhead_bridge` | `390.0` | `580.0` | `90.0` | `+40.0` | `+160.0` | `+340.0` | `PASS` |
+| **`M06`** | `overhead_bridge` | `320.0` | `342.0` | `120.0` | `+278.0` | `+130.0` | `+195.0` | `PASS` |
+| **`M13`** | `overhead_bridge` | `460.0` | `484.0` | `175.0` | `+136.0` | `+75.0` | `+95.0` | `PASS` |
+| **`M01`** | `bed_level_inverted_anvil` | `460.0` | `484.0` | `190.0` | `+136.0` | `+60.0` | `+260.3` | `PASS` |
+| **`M03`** | `bed_level_inverted_anvil` | `460.0` | `484.0` | `205.0` | `+136.0` | `+45.0` | `+144.0` | `PASS` |
+
+> **Mount Mode Note:** `overhead_bridge` (`8` machines) clamps the `460 mm`-clear overhead 2020/3030 bridge across the changing deck and measures `Z Clearance` beneath the bridge cross-rails. On `M01` (overhead gantry Z-mast) and `M03` (dual 5-DOF SCARA arms sweeping across `X = 270..300 mm`), `bed_level_inverted_anvil` clamps Module A inverted directly onto the `860 mm` deck sills (`160 mm` stack height to `Z = 1020 mm`) without overhead posts or cross-rails, measuring `Z Clearance` to the parked toolhead underside (`+260.3 mm` on `M01`, `+144.0 mm` on `M03`).
 
 ### 2.2 Six Functional Rig Modules (`R1`–`R6`)
 
 | Module | Title | Maps to BTP | Solids | Est. Mass (kg) | Scope |
 | --- | --- | --- | ---: | ---: | --- |
-| `R1` | Universal 3030/2020 Bridge & Deck Clamp Jaws | `BTP-01, BTP-02, BTP-07, BTP-08` | `34` | `5.038` | 3030 vertical columns, 2020 twin overhead slide rails, 4 CNC 6061-T6 corner gussets, 4 non-marring Shore-30A deck C-clamp jaws, and 4 reversible stepped PETG narrow-deck spacer blocks spanning all 8 machines (330-680 mm: M06..M08). |
+| `R1` | Universal 3030/2020 Bridge & Deck Clamp Jaws | `BTP-01, BTP-02, BTP-07, BTP-08` | `34` | `5.038` | 3030 vertical columns, 2020 twin overhead slide rails, 4 CNC 6061-T6 corner gussets, 4 non-marring Shore-30A deck C-clamp jaws, and 4 reversible stepped PETG narrow-deck spacer blocks spanning all 10 residential machines (330-680 mm: M06..M08, M01, M03). |
 | `R2` | Module A: BTP-01 S-Beam Pinch & Breakaway Anvil | `BTP-01` | `13` | `1.544` | Sliding PETG/POM bridge carriage, vertical Ø16 mm height mast, CNC clevis plate, 0-50 N aluminum S-beam load cell, Shore-30A compliance puck, and 10 mm articulated finger probe. |
 | `R3` | Module B: BTP-02/03 Optical Gate & BNC Relay Box | `BTP-02, BTP-03` | `12` | `2.478` | Dual slotted optical-interrupter timing tower (200 mm vertical pitch) and DIN-rail dual-channel safety relay breakout box with CNC TP1-TP6 BNC oscilloscope faceplate & test E-stop. |
 | `R4` | Module C: BTP-04 <5 kPa Manometer & Thermal Block | `BTP-04` | `6` | `0.943` | CNC 6061-T6 inline test manifold block with 0-15 kPa digital manometer port, Pitot flow port, Type-K thermocouple boss, and Ø16 mm quick-connect test barbs. |
@@ -170,7 +202,7 @@ Built from [`configs/btp_test_rig.json`](../configs/btp_test_rig.json) via `scri
 
 ## 3. Non-Mutating MuJoCo 4.1.0 Virtual Bench-Rig Rehearsals (`simulation_rehearsal_only: true`)
 
-Executed via [`src/diaper_machines/sim/bench_rig_sim.py`](../src/diaper_machines/sim/bench_rig_sim.py) (`24/24` digital rehearsal checks PASS; canonical `model.xml` files verified byte-identical before and after). **All physical hardware measurements remain `unmeasured` (`bench_measurements: []`).**
+Executed via [`src/diaper_machines/sim/bench_rig_sim.py`](../src/diaper_machines/sim/bench_rig_sim.py) (`30/30` digital rehearsal checks PASS; canonical `model.xml` files verified byte-identical before and after). **All physical hardware measurements remain `unmeasured` (`bench_measurements: []`).**
 
 | Machine | `BTP-01` Anvil Rehearsal (Sim) | `BTP-02` Retract Rehearsal (Sim) | `BTP-07/08` `557 N` Proof Load (Sim) | Hardware Status |
 | --- | --- | --- | --- | --- |
@@ -182,11 +214,13 @@ Executed via [`src/diaper_machines/sim/bench_rig_sim.py`](../src/diaper_machines
 | **`M08`** | Passive spring-limited transient peak `43.76 N` (`<= 65 N` sim ceiling) | `t90 = 0.526 s` (`<= 0.65 s`), post-cut `0.00 N` | Tilt `0.000 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
 | **`M06`** | Motorized force-capped transient peak `22.96 N` (`<= 65 N` sim ceiling) | `t90 = 0.494 s` (`<= 0.60 s`), post-cut `0.00 N` | Tilt `0.006 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
 | **`M13`** | Breakaway tripped=True (peak `24.45 N`, post-trip `11.92 N`) | `t90 = 0.552 s` (`<= 0.75 s`), post-cut `0.00 N` | Tilt `0.000 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
+| **`M01`** | Breakaway tripped=True (peak `17.79 N`, post-trip `5.80 N`) | `t90 = 0.036 s` (`<= 0.60 s`), post-cut `0.00 N` | Tilt `0.000 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
+| **`M03`** | Breakaway tripped=True (peak `14.35 N`, post-trip `5.47 N`) | `t90 = 0.112 s` (`<= 0.65 s`), post-cut `0.00 N` | Tilt `0.000 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
 
 ## 4. Reproduction & Verification Commands
 
 ```bash
-# Zero-dependency stock python3 check of all 8 bench-pack safety wiring netlists, SVGs, rig summary & docs:
+# Zero-dependency stock python3 check of all 10 residential bench-pack safety wiring netlists, SVGs, rig summary & docs:
 PYTHONPATH=src python3 -m diaper_machines.safety_wiring --check
 
 # Build full local BTP-01..08 test-rig STEP/DXF/STL/drawings pack under builds/btp_test_rig/:

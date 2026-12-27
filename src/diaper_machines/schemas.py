@@ -22,6 +22,8 @@ REQUIRED_STATUS_BOUNDARY = {
 
 VALID_DIAPER_MODES = ("standard_tabbed", "indexed_cassette")
 VALID_PHANTOM_PROFILES = ("newborn_p05", "nominal_12m", "toddler_p95")
+# Canonical ordered tuple of all 10 residential bench-prototype & safety-schematic machines (7 Tier A + 3 Tier B)
+BENCH_PACK_MACHINES: tuple[str, ...] = ("m11", "m12", "m14", "m05", "m02", "m08", "m06", "m13", "m01", "m03")
 VALID_PART_CATEGORIES = (
     "stock",
     "fabricated-study",

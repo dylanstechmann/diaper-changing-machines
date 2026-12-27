@@ -1,4 +1,4 @@
-"""MuJoCo 4.1.0 non-mutating virtual bench-rig rehearsal tests for all 8 bench-pack machines (M02, M05, M06, M08, M11, M12, M13, M14)."""
+"""MuJoCo 4.1.0 non-mutating virtual bench-rig rehearsal tests for all 10 residential bench-pack machines (M01, M02, M03, M05, M06, M08, M11, M12, M13, M14)."""
 
 from __future__ import annotations
 
@@ -12,8 +12,9 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 @pytest.mark.parametrize("mid", FLAGSHIP_RIG_MACHINES)
-def test_virtual_bench_rig_rehearsals_pass_and_stay_unmeasured(mid: str):
-    res = run_machine_bench_rig_rehearsal(mid, root=ROOT)
+def test_virtual_bench_rig_rehearsals_pass_and_stay_unmeasured(mid: str, sim_mjcf_cache):
+    asset = sim_mjcf_cache(mid)
+    res = run_machine_bench_rig_rehearsal(mid, root=ROOT, asset=asset)
     assert res["machine_id"] == mid
     assert res["model_xml_unmutated"] is True
     assert res["simulation_rehearsal_only"] is True
@@ -30,7 +31,7 @@ def test_virtual_bench_rig_rehearsals_pass_and_stay_unmeasured(mid: str):
         assert rec["hardware_status"] == "unmeasured"
         assert rec["bench_measurements"] == []
 
-    if mid in ("m11", "m12", "m13"):
+    if mid in ("m11", "m12", "m13", "m01", "m03"):
         assert r1["has_magnetic_breakaway"] is True
         assert r1["sim_breakaway_tripped"] is True
     else:

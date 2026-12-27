@@ -1,8 +1,10 @@
-"""Zero-dependency M11 Bench-Prototype Engineering Package generator and validator.
+"""Zero-dependency M11 Bench-Prototype Engineering Package & Unified 10-Machine CLI.
 
-Computes exact closed-form mechanical analyses directly from ``configs/m11.json``,
-``machines/m11/{profile.json,sub-bom.json,subsystem-evidence.json}``, and
-``machines/home-fit-summary.json``:
+Computes exact closed-form mechanical analyses for ``M11`` directly from
+``configs/m11.json``, ``machines/m11/{profile.json,sub-bom.json,subsystem-evidence.json}``,
+and ``machines/home-fit-summary.json``, and exposes the unified stdlib CLI
+(``python3 -m diaper_machines.bench_pack --machine <id|all> --generate|--check``)
+across all 10 residential bench-prototype packages (7 Tier A + 3 Tier B):
 
 1. Six 1D Worst-Case (WC) and Root-Sum-Square (RSS) tolerance stack-ups
    (rail fit, dual-rail parallelism, shuttle end-stop reserve, elevator
@@ -30,28 +32,27 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import re
 import sys
 from pathlib import Path
 from typing import Any
 
-from diaper_machines.home_fit import FORBIDDEN_CURRENCY_RE, validate_home_fit_summary
-from diaper_machines.ledger import (
+from diaper_machines.bench_pack_common import (
+    BENCH_PACK_MACHINES,
+    BENCH_PACK_SCHEMA,  # Re-exported for backwards compatibility
     REQUIRED_PROTECTIVE_FUNCTIONS,
-    load_machine_profile,
-    load_subsystem_evidence,
-    loads_strict_json,
-    validate_no_host_paths,
-    write_json_clean,
-)
-from diaper_machines.schemas import (
-    REQUIRED_STATUS_BOUNDARY,
     SchemaValidationError,
-    validate_status_boundary,
+    assemble_bench_pack_payload,
+    build_base_bom_snapshot,
+    compute_stackup_stats as _stackup_stats,
+    finalize_bench_pack_markdown,
+    load_pack_inputs,
+    repo_root as _repo_root,
+    validate_bench_pack_common,
+    validate_no_currency as _check_no_currency,
+    validate_no_host_paths,
+    write_bench_pack_files,
 )
-from diaper_machines.sub_bom import validate_machine_sub_bom
-
-BENCH_PACK_SCHEMA = "diaper-changing-machines/bench-prototype-pack/1"
+from diaper_machines.ledger import loads_strict_json
 
 # Six canonical functional subassemblies for M11 exploded drawings & assembly workflow
 M11_SUBASSEMBLY_GROUPS: tuple[dict[str, Any], ...] = (
@@ -99,63 +100,6 @@ M11_SUBASSEMBLY_GROUPS: tuple[dict[str, Any], ...] = (
         "notes": "Three slide-out washdown modular trays seating directly onto shuttle stringers and lifted individually by the open-center elevator fork.",
     },
 )
-
-
-def _repo_root() -> Path:
-    return Path(__file__).resolve().parents[2]
-
-
-def _check_no_currency(obj: Any, source: str) -> None:
-    if isinstance(obj, str):
-        m = FORBIDDEN_CURRENCY_RE.search(obj)
-        if m:
-            raise SchemaValidationError(f"{source}: currency/pricing string forbidden ({m.group(0)!r})")
-    elif isinstance(obj, dict):
-        for k, v in obj.items():
-            _check_no_currency(v, f"{source}.{k}")
-    elif isinstance(obj, list):
-        for i, item in enumerate(obj):
-            _check_no_currency(item, f"{source}[{i}]")
-
-
-def _stackup_stats(
-    stack_id: str,
-    title: str,
-    contributors: list[dict[str, Any]],
-    *,
-    min_acceptable_mm: float | None = None,
-    max_acceptable_mm: float | None = None,
-    mitigation: str,
-) -> dict[str, Any]:
-    """Compute exact 1D Worst-Case (WC) and Root-Sum-Square (RSS, 3-sigma) tolerance stack-up."""
-    nominal = sum(float(c["sign"]) * float(c["nominal_mm"]) for c in contributors)
-    wc_tol = sum(abs(float(c["tol_plus_minus_mm"])) for c in contributors)
-    rss_tol = math.sqrt(sum(float(c["tol_plus_minus_mm"]) ** 2 for c in contributors))
-    wc_min = nominal - wc_tol
-    wc_max = nominal + wc_tol
-    rss_min = nominal - rss_tol
-    rss_max = nominal + rss_tol
-
-    status = "pass"
-    if min_acceptable_mm is not None and wc_min < min_acceptable_mm - 1e-9:
-        status = "requires_adjustment_feature"
-    if max_acceptable_mm is not None and wc_max > max_acceptable_mm + 1e-9:
-        status = "requires_adjustment_feature"
-
-    return {
-        "stack_id": stack_id,
-        "title": title,
-        "nominal_mm": round(nominal, 4),
-        "wc_plus_minus_mm": round(wc_tol, 4),
-        "rss_plus_minus_mm": round(rss_tol, 4),
-        "wc_range_mm": [round(wc_min, 4), round(wc_max, 4)],
-        "rss_range_mm": [round(rss_min, 4), round(rss_max, 4)],
-        "min_acceptable_mm": min_acceptable_mm,
-        "max_acceptable_mm": max_acceptable_mm,
-        "analytical_status": status,
-        "design_mitigation": mitigation,
-        "contributors": contributors,
-    }
 
 
 def compute_m11_tolerance_stackups(cfg: dict[str, Any]) -> list[dict[str, Any]]:
@@ -589,14 +533,7 @@ def build_unmeasured_bench_test_protocol(evidence: dict[str, Any]) -> list[dict[
 def build_m11_bench_pack(root: Path | None = None) -> dict[str, Any]:
     """Assemble the deterministic M11 bench-prototype engineering package JSON."""
     base = root or _repo_root()
-    cfg = loads_strict_json((base / "configs" / "m11.json").read_text(encoding="utf-8"), source="configs/m11.json")
-    profile = load_machine_profile(base, "m11")
-    evidence = load_subsystem_evidence(base, "m11")
-    sb_raw = loads_strict_json((base / "machines" / "m11" / "sub-bom.json").read_text(encoding="utf-8"), source="machines/m11/sub-bom.json")
-    sub_bom = validate_machine_sub_bom(sb_raw, profile=profile)
-    hf_raw = loads_strict_json((base / "machines" / "home-fit-summary.json").read_text(encoding="utf-8"), source="machines/home-fit-summary.json")
-    home_fit = validate_home_fit_summary(hf_raw, root=base)
-    home_fit_m11 = next(r for r in home_fit["machines"] if r["machine_id"] == "m11")
+    cfg, profile, evidence, sub_bom, home_fit_m11 = load_pack_inputs(base, "m11")
 
     stackups = compute_m11_tolerance_stackups(cfg)
     loads = compute_m11_structural_and_drive_loads(cfg, profile, home_fit_m11)
@@ -623,97 +560,44 @@ def build_m11_bench_pack(root: Path | None = None) -> dict[str, Any]:
         {"dxf_name": "m11_cass_c_carrier_tray", "material": "aluminum_6061", "thickness_mm": 8.0, "process": "Waterjet / CNC mill"},
     ]
 
-    std = profile["diaper_mode_metrics"]["standard_tabbed"]
-    pack = {
-        "schema": BENCH_PACK_SCHEMA,
-        "schema_version": 1,
-        "machine_id": "m11",
-        "code": "M11",
-        "display_name": profile["display_name"],
-        "home_fit_tier": home_fit_m11["home_tier"],
-        "home_track": home_fit_m11["home_track"],
-        "status_boundary": dict(REQUIRED_STATUS_BOUNDARY),
-        "provenance": {
-            "project_framing": "personal_hobby_and_learning_ai_assisted_concept_study",
-            "analysis_origin": "agent_run_analytical_and_cad_study_pending_owner_review",
-            "source_config": "configs/m11.json",
-            "source_profile": "machines/m11/profile.json",
-            "source_sub_bom": "machines/m11/sub-bom.json",
-            "source_evidence": "machines/m11/subsystem-evidence.json",
-        },
-        "reconciled_bom_snapshot": {
-            "total_parts": int(sub_bom["cad_bom_totals"]["part_count"]),
-            "fabricated_parts": int(sub_bom["cad_bom_totals"]["fabricated_part_count"]),
-            "printable_parts": int(sub_bom["cad_bom_totals"]["printable_part_count"]),
-            "printable_stl_export_count": int(std["printable_part_count"]),
-            "cots_modeled_parts": int(sub_bom["cad_bom_totals"]["cots_modeled_part_count"]),
-            "soft_consumable_parts": int(sub_bom["cad_bom_totals"]["soft_consumable_part_count"]),
-            "total_estimated_mass_kg": float(std["total_estimated_mass_kg"]),
-            "overhead_moving_mass_kg": float(std["moving_mass_in_occupant_zone_kg"]),
-            "stowed_footprint_mm": list(std["stowed_footprint_mm"]),
-            "doorway_pass": bool(home_fit_m11["gates"]["doorway_pass"]),
-            "tip_threshold_n": float(home_fit_m11["home_stability_sim"]["tip_threshold_n"]),
-        },
-        "subassembly_groups": list(M11_SUBASSEMBLY_GROUPS),
-        "dxf_plate_catalog": dxf_plate_catalog,
-        "tolerance_stackups": stackups,
-        "structural_and_drive_calculations": loads,
-        "bench_test_protocol": protocol,
-    }
-    validate_no_host_paths(pack, source="machines/m11/bench-prototype-pack.json")
-    _check_no_currency(pack, "machines/m11/bench-prototype-pack.json")
-    return pack
+    snapshot = build_base_bom_snapshot(
+        profile,
+        sub_bom,
+        home_fit_m11,
+        include_deployed_footprint=False,
+        extra={"tip_threshold_n": float(home_fit_m11["home_stability_sim"]["tip_threshold_n"])},
+    )
+    return assemble_bench_pack_payload(
+        machine_id="m11",
+        code="M11",
+        profile=profile,
+        home_fit_row=home_fit_m11,
+        reconciled_bom_snapshot=snapshot,
+        subassembly_groups=M11_SUBASSEMBLY_GROUPS,
+        dxf_plate_catalog=dxf_plate_catalog,
+        tolerance_stackups=stackups,
+        structural_and_drive_calculations=loads,
+        bench_test_protocol=protocol,
+    )
 
 
-def validate_m11_bench_pack(data: dict[str, Any], root: Path | None = None) -> dict[str, Any]:
-    """Validate M11 bench-prototype pack schema, honesty invariants, and reconciliation."""
-    if not isinstance(data, dict):
-        raise SchemaValidationError("bench-prototype-pack must be a JSON object")
-    validate_no_host_paths(data, source="machines/m11/bench-prototype-pack.json")
-    _check_no_currency(data, "machines/m11/bench-prototype-pack.json")
-    if data.get("schema") != BENCH_PACK_SCHEMA:
-        raise SchemaValidationError(f"bench_pack.schema must be {BENCH_PACK_SCHEMA!r}")
-    if data.get("schema_version") != 1:
-        raise SchemaValidationError("bench_pack.schema_version must be 1")
-    validate_status_boundary(data.get("status_boundary", {}), require_all=True)
-
-    # Every bench test procedure must stay explicitly unmeasured with empty bench_measurements
-    protocol = data.get("bench_test_protocol")
-    if not isinstance(protocol, list) or len(protocol) < 6:
-        raise SchemaValidationError("bench_test_protocol must contain at least 6 procedures")
-    mapped_funcs = set()
-    for btp in protocol:
-        if btp.get("hardware_status") != "unmeasured":
-            raise SchemaValidationError(f"{btp.get('test_id')}: hardware_status must remain 'unmeasured'")
-        if btp.get("bench_measurements") != []:
-            raise SchemaValidationError(f"{btp.get('test_id')}: bench_measurements must remain empty until physical test")
-        if btp.get("maps_to_protective_function"):
-            mapped_funcs.add(btp["maps_to_protective_function"])
-    if mapped_funcs != set(REQUIRED_PROTECTIVE_FUNCTIONS):
-        raise SchemaValidationError(
-            f"bench_test_protocol must map all 6 protective functions; missing {set(REQUIRED_PROTECTIVE_FUNCTIONS) - mapped_funcs}"
-        )
-
-    # Fastener joints must remain unmeasured on hardware
-    joints = data.get("structural_and_drive_calculations", {}).get("fastener_joints", [])
-    if not joints:
-        raise SchemaValidationError("structural_and_drive_calculations.fastener_joints cannot be empty")
-    for j in joints:
-        if j.get("hardware_status") != "unmeasured":
-            raise SchemaValidationError(f"{j.get('joint_id')}: fastener joint hardware_status must remain 'unmeasured'")
-
-    # Backdrivability safety invariant: TR8x2 must be flagged non-backdrivable, SFU1204 backdrivable
+def _validate_m11_specific(data: dict[str, Any]) -> None:
     screws = data["structural_and_drive_calculations"]["elevator_columns_and_backdrivability"]["leadscrew_options"]
     if screws["TR8x2_single_start"]["backdrivable"] is not False:
         raise SchemaValidationError("TR8x2_single_start must be flagged backdrivable=False (self-locking)")
     if screws["SFU1204_ballscrew_recommended"]["backdrivable"] is not True:
         raise SchemaValidationError("SFU1204_ballscrew_recommended must be backdrivable=True")
 
-    if root is not None:
-        expected = build_m11_bench_pack(root)
-        if data != expected:
-            raise SchemaValidationError("machines/m11/bench-prototype-pack.json is out of sync with configs/m11.json or ledgers")
-    return data
+
+def validate_m11_bench_pack(data: dict[str, Any], root: Path | None = None) -> dict[str, Any]:
+    """Validate M11 bench-prototype pack schema, honesty invariants, and reconciliation."""
+    return validate_bench_pack_common(
+        data,
+        machine_id="m11",
+        root=root,
+        builder=build_m11_bench_pack,
+        extra_checks=_validate_m11_specific,
+    )
 
 
 def render_m11_bench_pack_markdown(pack: dict[str, Any]) -> str:
@@ -870,30 +754,39 @@ def render_m11_bench_pack_markdown(pack: dict[str, Any]) -> str:
             "",
         ]
     )
-    md = "\n".join(lines)
-    validate_no_host_paths(md, source="docs/M11_BENCH_PROTOTYPE.md")
-    _check_no_currency(md, "docs/M11_BENCH_PROTOTYPE.md")
-    return md
+    return finalize_bench_pack_markdown(lines, code="M11")
 
 
 def write_m11_bench_pack(root: Path | None = None) -> dict[str, Any]:
     """Generate and write ``machines/m11/bench-prototype-pack.json`` and ``docs/M11_BENCH_PROTOTYPE.md``."""
-    base = root or _repo_root()
-    pack = build_m11_bench_pack(base)
-    md = render_m11_bench_pack_markdown(pack)
-    write_json_clean(base / "machines" / "m11" / "bench-prototype-pack.json", pack)
-    md_path = base / "docs" / "M11_BENCH_PROTOTYPE.md"
-    md_path.parent.mkdir(parents=True, exist_ok=True)
-    md_path.write_text(md, encoding="utf-8")
-    return pack
+    return write_bench_pack_files(
+        machine_id="m11",
+        code="M11",
+        builder=build_m11_bench_pack,
+        validator=validate_m11_bench_pack,
+        renderer=render_m11_bench_pack_markdown,
+        root=root,
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
+    from diaper_machines.bench_pack_m01 import (
+        build_m01_bench_pack,
+        render_m01_bench_pack_markdown,
+        validate_m01_bench_pack,
+        write_m01_bench_pack,
+    )
     from diaper_machines.bench_pack_m02 import (
         build_m02_bench_pack,
         render_m02_bench_pack_markdown,
         validate_m02_bench_pack,
         write_m02_bench_pack,
+    )
+    from diaper_machines.bench_pack_m03 import (
+        build_m03_bench_pack,
+        render_m03_bench_pack_markdown,
+        validate_m03_bench_pack,
+        write_m03_bench_pack,
     )
     from diaper_machines.bench_pack_m05 import (
         build_m05_bench_pack,
@@ -934,20 +827,20 @@ def main(argv: list[str] | None = None) -> int:
 
     parser = argparse.ArgumentParser(
         prog="python3 -m diaper_machines.bench_pack",
-        description="Generate or verify all 8 bench-prototype engineering packages (7 Tier A + Tier B M13; stdlib only).",
+        description="Generate or verify all 10 residential bench-prototype engineering packages (7 Tier A + 3 Tier B; stdlib only).",
     )
     parser.add_argument("--root", type=Path, default=None, help="Repository root directory")
     parser.add_argument(
         "--machine",
         default="all",
-        choices=("m11", "m12", "m14", "m05", "m02", "m08", "m06", "m13", "all"),
+        choices=(*BENCH_PACK_MACHINES, "all"),
         help="Target machine bench-prototype package (default: all)",
     )
     parser.add_argument("--generate", action="store_true", help="Write machines/<id>/bench-prototype-pack.json and docs/<CODE>_BENCH_PROTOTYPE.md")
     parser.add_argument("--check", action="store_true", help="Verify checked-in bench-prototype pack JSON and Markdown dossier(s)")
     args = parser.parse_args(argv)
     base = args.root.resolve() if args.root is not None else _repo_root()
-    targets = ("m11", "m12", "m14", "m05", "m02", "m08", "m06", "m13") if args.machine == "all" else (args.machine,)
+    targets = BENCH_PACK_MACHINES if args.machine == "all" else (args.machine,)
 
     dispatch = {
         "m11": (
@@ -1014,14 +907,34 @@ def main(argv: list[str] | None = None) -> int:
             render_m13_bench_pack_markdown,
             write_m13_bench_pack,
         ),
+        "m01": (
+            "machines/m01/bench-prototype-pack.json",
+            "docs/M01_BENCH_PROTOTYPE.md",
+            build_m01_bench_pack,
+            validate_m01_bench_pack,
+            render_m01_bench_pack_markdown,
+            write_m01_bench_pack,
+        ),
+        "m03": (
+            "machines/m03/bench-prototype-pack.json",
+            "docs/M03_BENCH_PROTOTYPE.md",
+            build_m03_bench_pack,
+            validate_m03_bench_pack,
+            render_m03_bench_pack_markdown,
+            write_m03_bench_pack,
+        ),
     }
+    if set(dispatch.keys()) != set(BENCH_PACK_MACHINES):
+        raise RuntimeError(f"bench_pack dispatch mismatch: {sorted(dispatch)} vs {sorted(BENCH_PACK_MACHINES)}")
 
+    current_mid: str | None = None
     try:
         if args.generate and args.check:
             raise SchemaValidationError("Pass either --generate or --check, not both")
         if args.generate:
             summary: dict[str, Any] = {}
             for mid in targets:
+                current_mid = mid
                 _, _, _, _, _, writer = dispatch[mid]
                 pack = writer(base)
                 summary[mid] = {
@@ -1039,13 +952,14 @@ def main(argv: list[str] | None = None) -> int:
         if args.check:
             summary = {}
             for mid in targets:
+                current_mid = mid
                 json_rel, md_rel, _, validator, renderer, _ = dispatch[mid]
                 json_path = base / json_rel
                 md_path = base / md_rel
                 if not json_path.is_file():
-                    raise SchemaValidationError(f"Missing {json_rel}")
+                    raise SchemaValidationError(f"{mid}: missing {json_rel}")
                 if not md_path.is_file():
-                    raise SchemaValidationError(f"Missing {md_rel}")
+                    raise SchemaValidationError(f"{mid}: missing {md_rel}")
                 existing = loads_strict_json(json_path.read_text(encoding="utf-8"), source=json_rel)
                 validator(existing, root=base)
                 expected_md = renderer(existing)
@@ -1053,7 +967,21 @@ def main(argv: list[str] | None = None) -> int:
                 validate_no_host_paths(actual_md, source=md_rel)
                 _check_no_currency(actual_md, md_rel)
                 if actual_md != expected_md:
-                    raise SchemaValidationError(f"{md_rel} is out of sync with {json_rel}")
+                    actual_lines = actual_md.splitlines(keepends=True)
+                    expected_lines = expected_md.splitlines(keepends=True)
+                    first_diff = next(
+                        (
+                            i + 1
+                            for i in range(max(len(actual_lines), len(expected_lines)))
+                            if (actual_lines[i] if i < len(actual_lines) else None)
+                            != (expected_lines[i] if i < len(expected_lines) else None)
+                        ),
+                        max(len(actual_lines), len(expected_lines)),
+                    )
+                    raise SchemaValidationError(
+                        f"{mid}: {md_rel} is out of sync with {json_rel} (first diff at line {first_diff}); "
+                        f"run `PYTHONPATH=src python3 -m diaper_machines.bench_pack --machine {mid} --generate`"
+                    )
                 summary[mid] = {
                     "tolerance_stackups": len(existing["tolerance_stackups"]),
                     "dxf_plates": len(existing["dxf_plate_catalog"]),
@@ -1068,14 +996,21 @@ def main(argv: list[str] | None = None) -> int:
             return 0
 
         if len(targets) == 1:
+            current_mid = targets[0]
             pack = dispatch[targets[0]][2](base)
             print(json.dumps(pack, indent=2, allow_nan=False))
         else:
-            packs = {mid: dispatch[mid][2](base) for mid in targets}
+            packs: dict[str, Any] = {}
+            for mid in targets:
+                current_mid = mid
+                packs[mid] = dispatch[mid][2](base)
             print(json.dumps(packs, indent=2, allow_nan=False))
         return 0
-    except (SchemaValidationError, FileNotFoundError, OSError) as exc:
-        print(json.dumps({"status": "error", "error": str(exc)}, indent=2), file=sys.stderr)
+    except (SchemaValidationError, FileNotFoundError, OSError, KeyError, ValueError, TypeError, StopIteration) as exc:
+        err_payload: dict[str, Any] = {"status": "error", "error_type": type(exc).__name__, "error": str(exc)}
+        if current_mid is not None:
+            err_payload["machine_id"] = current_mid
+        print(json.dumps(err_payload, indent=2), file=sys.stderr)
         return 2
 
 

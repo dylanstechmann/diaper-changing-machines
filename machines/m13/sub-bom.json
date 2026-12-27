@@ -371,7 +371,7 @@
           "subsystem": "diaper_magazine_and_cradle",
           "material": "silicone_shore30a",
           "moving": false,
-          "printable": false,
+          "printable": true,
           "est_mass_kg": 0.0044,
           "description": "Compliant friction retention lip for loose standard tabbed diapers (left)"
         },
@@ -380,7 +380,7 @@
           "subsystem": "diaper_magazine_and_cradle",
           "material": "silicone_shore30a",
           "moving": false,
-          "printable": false,
+          "printable": true,
           "est_mass_kg": 0.0044,
           "description": "Compliant friction retention lip for loose standard tabbed diapers (right)"
         },

@@ -25,8 +25,8 @@ class ClosedLoopLedgerTests(unittest.TestCase):
         self.assertEqual(data["hardware_status"], "unmeasured")
         self.assertIs(data["software_safety_reliance"], False)
         self.assertEqual(data["bench_measurements"], [])
-        self.assertEqual(len(data["impedance_benchmark"]["machines"]), 6)
-        self.assertEqual(len(data["active_faults"]["fault_motor_stall"]), 6)
+        self.assertEqual(len(data["impedance_benchmark"]["machines"]), 8)
+        self.assertEqual(len(data["active_faults"]["fault_motor_stall"]), 8)
         self.assertEqual(len(data["flexcomp_cloth_suite"]["machines"]), 6)
         self.assertLess(data["active_faults"]["fault_stuck_blower_on"]["peak_manifold_pressure_kpa"], 5.0)
 

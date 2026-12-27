@@ -1,8 +1,10 @@
 """Wave 2 — M03: RoboNanny Stationary Bench with Dual 5-DOF Arms & Magnetic Tool Dock.
 
 Key engineering upgrades over the static M03_robonanny.blend concept blockout:
-- Normalized ~1,220 x 680 mm stationary nursery changing bench (860 mm deck, 900 mm pad top)
-  with lower cabinet drawers, left supply dispenser cabinet, and rear overhead status/light arch
+- Normalized 1,261 x 683 x 1,540 mm stationary nursery changing bench (860 mm deck, 900 mm pad
+  top, <= 760 mm residential doorway depth with rear ASTM-F2057 anti-tip brackets and left-end
+  tilt-and-roll wheels), removable CNC under-arm-bay washdown splash tray, 4 snap-on elastomeric
+  joint splash collars, lower cabinet drawers, and rear overhead status/light arch
 - Dual 5-DOF planar-plus-wrist bench arms (vertical column slide + shoulder yaw + elbow yaw +
   wrist yaw + tool pitch) anchored at right-front and right-rear foot corners so neither arm
   ever traverses the occupant head/torso keep-out zone
@@ -16,6 +18,7 @@ Key engineering upgrades over the static M03_robonanny.blend concept blockout:
 
 from __future__ import annotations
 
+from functools import lru_cache
 import json
 import math
 from pathlib import Path
@@ -54,9 +57,20 @@ from diaper_machines.subsystems._geom import (
     hollow_cabinet_box,
     hollow_cylinder_along,
     hollow_tube,
+    pocket_grid_2d as _pocket_grid_2d,
     pocketed_plate,
+    rect_2d as _rect_2d,
     rounded_plate,
+    rounded_rect_2d as _rounded_rect_2d,
 )
+
+
+@lru_cache(maxsize=16)
+def _dual_bore_z_turret_shape(col_dx: float, sh_dx: float) -> cq.Shape:
+    tur_base = cq.Workplane("XY").box(84.0, 44.0, 32.0)
+    b_col = cq.Workplane("XY").center(col_dx, 0.0).circle(16.3).extrude(36.0, both=True)
+    b_sh = cq.Workplane("XY").center(sh_dx, 0.0).circle(7.25).extrude(36.0, both=True)
+    return tur_base.cut(b_col).cut(b_sh).val()
 
 
 class M03Params(BaseMachineParams):
@@ -375,17 +389,84 @@ class M03RoboNannyBenchBuilder:
                 contacts.append(ContactRule(cn, f"bench_post_{side}_front", "mating"))
                 contacts.append(ContactRule(cn, f"bench_post_{side}_rear", "mating"))
 
+        # Rear ASTM-F2057 wall anti-tip tether brackets & left-end recessed tilt-and-roll nursery transport wheels
+        # (Left-end wheels allow lengthwise rolling through 760 mm interior doorways with <= 683 mm Y-depth!)
+        for side, sx in (("left", -1.0), ("right", 1.0)):
+            at_n = f"wall_antitip_bracket_{side}"
+            parts.append(
+                PartNode(
+                    name=at_n,
+                    shape=box_solid(30.0, 12.0, 48.0),
+                    location=make_location((sx * px, d / 2.0 + 6.2, h - 60.0)),
+                    category="cots-hardware",
+                    material="steel",
+                    description=f"Rear ASTM-F2057-style home nursery wall anti-tip tether bracket ({side})",
+                    color=(0.40, 0.44, 0.50),
+                    subsystem="bench_cabinet",
+                    dxf_profile_2d=_rect_2d(30.0, 48.0),
+                    dxf_holes_2d=[(0.0, -14.0, 6.5), (0.0, 14.0, 6.5)],
+                    dxf_name=f"m03_wall_antitip_bracket_{side}",
+                )
+            )
+            contacts.append(ContactRule(at_n, f"bench_post_{side}_rear", "mating"))
+
+        for side_y, sy in (("front", -1.0), ("rear", 1.0)):
+            wb_n = f"transport_wheel_bracket_{side_y}"
+            parts.append(
+                PartNode(
+                    name=wb_n,
+                    shape=box_solid(12.0, 24.0, 36.0),
+                    location=make_location((-w / 2.0 - 6.2, sy * py, foot_h + 20.0)),
+                    category="cots-hardware",
+                    material="steel",
+                    description=f"Left-end tilt-and-roll nursery transport wheel mounting plate ({side_y})",
+                    color=(0.44, 0.48, 0.54),
+                    subsystem="bench_cabinet",
+                    dxf_profile_2d=_rect_2d(24.0, 36.0),
+                    dxf_holes_2d=[(0.0, 10.0, 6.5), (0.0, -9.0, 8.2)],
+                    dxf_name=f"m03_transport_wheel_bracket_{side_y}",
+                )
+            )
+            tw_n = f"transport_wheel_{side_y}"
+            parts.append(
+                PartNode(
+                    name=tw_n,
+                    shape=cylinder_along(16.0, 18.0, axis="y"),
+                    location=make_location((-w / 2.0 - 31.0, sy * py, 20.5)),
+                    category="cots-hardware",
+                    material="pom_acetal",
+                    description=f"Recessed left-end tilt-and-roll doorway transport wheel ({side_y}, 2.5 mm floor clearance at rest)",
+                    color=(0.24, 0.27, 0.30),
+                    subsystem="bench_cabinet",
+                )
+            )
+            contacts.append(ContactRule(wb_n, f"bench_post_left_{side_y}", "mating"))
+            contacts.append(ContactRule(tw_n, wb_n, "mating"))
+
         bench_top_n = "bench_countertop_deck"
+        top_w = w + 24.0
+        top_d = d + 20.0
         parts.append(
             PartNode(
                 name=bench_top_n,
-                shape=rounded_plate(w + 24.0, d + 20.0, subdeck_t, corner_r_mm=12.0),
+                shape=rounded_plate(top_w, top_d, subdeck_t, corner_r_mm=12.0),
                 location=make_location((0.0, 0.0, h - subdeck_t / 2.0)),
                 category="fabricated-study",
                 material="birch_ply",
-                description=f"Stationary RoboNanny bench countertop ({w + 24:.0f}x{d + 20:.0f} mm)",
+                description=f"Stationary RoboNanny bench countertop ({top_w:.0f}x{top_d:.0f} mm)",
                 color=(0.90, 0.92, 0.94),
                 subsystem="bench_cabinet",
+                dxf_profile_2d=_rounded_rect_2d(top_w, top_d, 12.0),
+                dxf_holes_2d=[
+                    (sx * (w / 2.0 - 24.0), sy * (d / 2.0 - 24.0), 6.5)
+                    for sx in (-1.0, 0.0, 1.0)
+                    for sy in (-1.0, 1.0)
+                ]
+                + [
+                    (p.arm_base_x_mm + 36.0, sy * p.arm_base_y_half_mm, 32.5)
+                    for sy in (-1.0, 1.0)
+                ],
+                dxf_name="m03_bench_countertop_deck",
             )
         )
         for bn in ("bench_beam_top_long_front", "bench_beam_top_long_rear", "bench_beam_top_cross_left", "bench_beam_top_cross_right"):
@@ -393,18 +474,48 @@ class M03RoboNannyBenchBuilder:
         for pn in ("bench_post_left_front", "bench_post_left_rear", "bench_post_right_front", "bench_post_right_rear"):
             contacts.append(ContactRule(bench_top_n, pn, "mating"))
 
+        # Removable CNC 6061-T6 washdown drip/splash tray centered symmetrically (18 mm/side) between bed (+337) and column flanges (+463)
+        tray_n = "arm_bay_washdown_tray"
+        parts.append(
+            PartNode(
+                name=tray_n,
+                shape=pocketed_plate(90.0, 510.0, 6.0, corner_r_mm=8.0, rim_mm=10.0, skin_t_mm=2.5, n_x=1, n_y=3, rib_mm=10.0),
+                location=make_location((400.0, 0.0, h + 3.2)),
+                category="fabricated-study",
+                material="aluminum_6061",
+                description="Removable CNC 6061-T6 under-arm-bay washdown splash and drip tray between bed and dual columns",
+                color=(0.74, 0.80, 0.84),
+                subsystem="bench_cabinet",
+                dxf_profile_2d=_rounded_rect_2d(90.0, 510.0, 8.0),
+                dxf_cutouts_2d=_pocket_grid_2d(90.0, 510.0, rim=10.0, rib=10.0, n_x=1, n_y=3),
+                dxf_holes_2d=[(-38.0, -246.0, 5.5), (38.0, -246.0, 5.5), (38.0, 246.0, 5.5), (-38.0, 246.0, 5.5)],
+                dxf_name="m03_arm_bay_washdown_tray",
+            )
+        )
+        contacts.append(ContactRule(tray_n, bench_top_n, "mating"))
+
         lower_shelf_n = "bench_lower_shelf"
         shelf_z = foot_h + f + 3.2
+        ls_w = w - 2.0 * f - 2.0
+        ls_d = d - 2.0 * f + 24.0
         parts.append(
             PartNode(
                 name=lower_shelf_n,
-                shape=pocketed_plate(w - 2.0 * f - 2.0, d - 2.0 * f + 24.0, 6.0, corner_r_mm=8.0, rim_mm=36.0, skin_t_mm=2.5, n_x=3, n_y=2, rib_mm=16.0),
+                shape=pocketed_plate(ls_w, ls_d, 6.0, corner_r_mm=8.0, rim_mm=36.0, skin_t_mm=2.5, n_x=3, n_y=2, rib_mm=16.0),
                 location=make_location((0.0, 0.0, shelf_z)),
                 category="fabricated-study",
                 material="aluminum_6061",
                 description="Ribbed lower bench structural base shelf",
                 color=(0.74, 0.78, 0.82),
                 subsystem="bench_cabinet",
+                dxf_profile_2d=_rounded_rect_2d(ls_w, ls_d, 8.0),
+                dxf_cutouts_2d=_pocket_grid_2d(ls_w, ls_d, rim=36.0, rib=16.0, n_x=3, n_y=2),
+                dxf_holes_2d=[
+                    (sx * (ls_w / 2.0 - 18.0), sy * (ls_d / 2.0 - 18.0), 6.5)
+                    for sx in (-1.0, 0.0, 1.0)
+                    for sy in (-1.0, 1.0)
+                ],
+                dxf_name="m03_bench_lower_shelf",
             )
         )
         contacts.append(ContactRule(lower_shelf_n, "bench_beam_bottom_long_front", "mating"))
@@ -426,6 +537,13 @@ class M03RoboNannyBenchBuilder:
                     description=f"Bench front nursery storage drawer fascia #{idx + 1}",
                     color=(0.88, 0.90, 0.92),
                     subsystem="bench_cabinet",
+                    dxf_profile_2d=_rounded_rect_2d(310.0, pan_h, 6.0),
+                    dxf_holes_2d=[
+                        (hx * 130.0, hy * (pan_h / 2.0 - 24.0), 5.5)
+                        for hx in (-1.0, 1.0)
+                        for hy in (-1.0, 1.0)
+                    ],
+                    dxf_name=f"m03_bench_front_drawer_panel_{idx + 1}",
                 )
             )
             contacts.append(ContactRule(dn, "bench_beam_bottom_long_front", "mating"))
@@ -465,6 +583,7 @@ class M03RoboNannyBenchBuilder:
             pad_width_mm=p.pad_width_mm,
             include_perineal_aperture=False,
             include_thigh_tilt_bolster=False,
+            deck_dxf_name="m03_bed_structural_deck",
         )
         parts.extend(bed_parts)
         contacts.extend(bed_contacts)
@@ -621,6 +740,15 @@ class M03RoboNannyBenchBuilder:
                     description=f"Vertical Z-column top lift-motor mounting cap ({side})",
                     color=(0.48, 0.54, 0.60),
                     subsystem=f"bench_arm_{side}",
+                    dxf_profile_2d=_rounded_rect_2d(54.0, 54.0, 6.0),
+                    dxf_holes_2d=[
+                        (0.0, 0.0, 22.2),
+                        (-15.5, -15.5, 3.5),
+                        (15.5, -15.5, 3.5),
+                        (15.5, 15.5, 3.5),
+                        (-15.5, 15.5, 3.5),
+                    ],
+                    dxf_name=f"m03_arm_{side}_column_top_cap",
                 )
             )
             contacts.append(ContactRule(ctop_n, col_n, "mating"))
@@ -643,14 +771,11 @@ class M03RoboNannyBenchBuilder:
             # DOF #1: Dual-bore vertical Z-slide turret collar (column bore at col_x, shoulder bore at bx!)
             z_arm = ik["z_slide_mm"]
             tur_xc = 0.5 * (bx + col_x)
-            tur_base = cq.Workplane("XY").box(84.0, 44.0, 32.0)
-            b_col = cq.Workplane("XY").center(col_x - tur_xc, 0.0).circle(16.3).extrude(36.0, both=True)
-            b_sh = cq.Workplane("XY").center(bx - tur_xc, 0.0).circle(7.25).extrude(36.0, both=True)
             tur_n = f"arm_{side}_z_turret"
             parts.append(
                 PartNode(
                     name=tur_n,
-                    shape=tur_base.cut(b_col).cut(b_sh).val(),
+                    shape=_dual_bore_z_turret_shape(round(col_x - tur_xc, 4), round(bx - tur_xc, 4)),
                     location=make_location((tur_xc, by, z_arm)),
                     category="printable-study",
                     material="pom_acetal",
@@ -699,6 +824,26 @@ class M03RoboNannyBenchBuilder:
             contacts.append(ContactRule(sh_pin_n, l1_n, "sliding", min_clearance_mm=0.2))
             contacts.append(ContactRule(sh_pin_n, tur_n, "sliding", min_clearance_mm=0.2))
 
+            # Snap-on washable elastomeric shoulder joint splash collar shielding the turret-to-Link1 seam
+            sh_col_n = f"arm_{side}_shoulder_splash_collar"
+            parts.append(
+                PartNode(
+                    name=sh_col_n,
+                    shape=hollow_cylinder_along(3.2, 15.0, 7.3, axis="z"),
+                    location=make_location((bx, by, z_arm + 18.0)),
+                    category="printable-study",
+                    material="silicone_shore30a",
+                    description=f"Snap-on washable elastomeric shoulder joint splash collar ({side})",
+                    moving=True,
+                    color=(0.30, 0.68, 0.64),
+                    subsystem=f"bench_arm_{side}",
+                    printable=True,
+                )
+            )
+            contacts.append(ContactRule(sh_col_n, sh_pin_n, "sliding", min_clearance_mm=0.2))
+            contacts.append(ContactRule(sh_col_n, tur_n, "mating"))
+            contacts.append(ContactRule(sh_col_n, l1_n, "mating"))
+
             # DOF #3: Elbow Link 2 stepped cleanly below Link 1 (z = z_l1 - 15 mm)
             ex, ey = ik["elbow_xy_mm"]
             z_l2 = z_l1 - 15.0
@@ -735,6 +880,26 @@ class M03RoboNannyBenchBuilder:
             )
             contacts.append(ContactRule(el_pin_n, l1_n, "sliding", min_clearance_mm=0.2))
             contacts.append(ContactRule(el_pin_n, l2_n, "sliding", min_clearance_mm=0.2))
+
+            # Snap-on washable elastomeric elbow joint splash collar shielding the Link1-to-Link2 seam
+            el_col_n = f"arm_{side}_elbow_splash_collar"
+            parts.append(
+                PartNode(
+                    name=el_col_n,
+                    shape=hollow_cylinder_along(3.2, 13.0, 5.3, axis="z"),
+                    location=make_location((ex, ey, z_l1 - 8.0)),
+                    category="printable-study",
+                    material="silicone_shore30a",
+                    description=f"Snap-on washable elastomeric elbow joint splash collar ({side})",
+                    moving=True,
+                    color=(0.30, 0.68, 0.64),
+                    subsystem=f"bench_arm_{side}",
+                    printable=True,
+                )
+            )
+            contacts.append(ContactRule(el_col_n, el_pin_n, "sliding", min_clearance_mm=0.2))
+            contacts.append(ContactRule(el_col_n, l1_n, "mating"))
+            contacts.append(ContactRule(el_col_n, l2_n, "mating"))
 
             # DOF #4 + #5: Wrist yaw bracket + pitched magnetic quick-change breakaway collar + compact tool head
             wx, wy = ik["wrist_xy_mm"]
@@ -886,6 +1051,7 @@ class M03RoboNannyBenchBuilder:
                 "dual_magnetic_breakaway_quick_change_wrists",
                 "foot_corner_arm_mounting_clears_head_torso_keepout",
                 "analytic_5dof_ik_and_arm_to_arm_anticollision_envelopes",
+                "rear_astm_f2057_wall_antitip_brackets_and_doorway_tilt_wheels",
             ],
             overhead_moving_mass_kg=masses["overhead_moving_mass_kg"],
             total_estimated_mass_kg=masses["total_estimated_mass_kg"],

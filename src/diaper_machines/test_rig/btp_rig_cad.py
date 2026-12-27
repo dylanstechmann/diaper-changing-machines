@@ -1,8 +1,10 @@
 """Parametric CadQuery B-Rep builder for the Universal BTP-01..BTP-08 Bench-Test Rig.
 
 One modular 2020/3030 aluminum extrusion clamp-on bridge fixture (620 mm clear Y span
-with 4 reversible stepped PETG narrow-deck clamp spacers) adapts cleanly across all 8
-bench-pack machines (M06 342 mm through M08 580 mm, including wall-mounted M05 and M13).
+with 4 reversible stepped PETG narrow-deck clamp spacers) adapts cleanly across all 10
+residential bench-pack machines (7 Tier A + 3 Tier B: M06 342 mm through M08 580 mm,
+using the overhead bridge on 8 machines and a bed-level inverted Module A anvil mount
+on overhead-gantry M01 and dual-5-DOF-arm M03 so overhead mechanisms travel unobstructed).
 
 Six canonical functional subassemblies (R1..R6):
 - R1: Universal 3030/2020 Extrusion Clamp-On Bridge & Non-Marring Deck Jaws
@@ -22,6 +24,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -31,6 +34,7 @@ import ezdxf
 from pydantic import BaseModel, Field
 
 from diaper_machines import STATUS_BOUNDARY
+from diaper_machines.schemas import BENCH_PACK_MACHINES
 from diaper_machines.core.collisions import (
     aabb_of_shape,
     bounds_dict,
@@ -62,6 +66,8 @@ from diaper_machines.subsystems._geom import (
     hollow_cylinder_along,
     hollow_tube,
     pocketed_plate,
+    rect_2d as _rect_2d,
+    rect_at_2d as _rect_at_2d,
     rounded_plate,
 )
 
@@ -76,16 +82,6 @@ _COL_BRASS = (0.85, 0.64, 0.18)
 _COL_ESTOP = (0.86, 0.16, 0.16)
 _COL_GAUGE = (0.16, 0.64, 0.48)
 _COL_DATUM = (0.48, 0.52, 0.60)
-
-
-def _rect_2d(w: float, h: float) -> list[tuple[float, float]]:
-    hw, hh = w / 2.0, h / 2.0
-    return [(-hw, -hh), (hw, -hh), (hw, hh), (-hw, hh)]
-
-
-def _rect_at_2d(cx: float, cy: float, w: float, h: float) -> list[tuple[float, float]]:
-    hw, hh = w / 2.0, h / 2.0
-    return [(cx - hw, cy - hh), (cx + hw, cy - hh), (cx + hw, cy + hh), (cx - hw, cy + hh)]
 
 
 def _gusset_l_2d(leg: float) -> list[tuple[float, float]]:
@@ -135,7 +131,7 @@ class BTPTestRigParams(BaseModel):
     antitip_pull_target_n: float = Field(default=250.0, ge=150.0, le=400.0)
     mannequin_reference_mass_kg: float = Field(default=12.5, ge=5.0, le=16.0)
     supported_target_machines: list[str] = Field(
-        default_factory=lambda: ["m11", "m12", "m14", "m05", "m02", "m08", "m06", "m13"]
+        default_factory=lambda: list(BENCH_PACK_MACHINES)
     )
 
 
@@ -146,7 +142,7 @@ BTP_RIG_SUBASSEMBLY_GROUPS: tuple[dict[str, Any], ...] = (
         "explode_offset_mm": [0.0, 0.0, -90.0],
         "subsystems": ["rig_bridge_frame"],
         "maps_to_btp": ["BTP-01", "BTP-02", "BTP-07", "BTP-08"],
-        "notes": "3030 vertical columns, 2020 twin overhead slide rails, 4 CNC 6061-T6 corner gussets, 4 non-marring Shore-30A deck C-clamp jaws, and 4 reversible stepped PETG narrow-deck spacer blocks spanning all 8 machines (330-680 mm: M06..M08).",
+        "notes": "3030 vertical columns, 2020 twin overhead slide rails, 4 CNC 6061-T6 corner gussets, 4 non-marring Shore-30A deck C-clamp jaws, and 4 reversible stepped PETG narrow-deck spacer blocks spanning all 10 residential machines (330-680 mm: M06..M08, M01, M03).",
     },
     {
         "group_id": "R2",
@@ -200,14 +196,14 @@ def load_btp_rig_params(root: Path | None = None, patch: dict[str, Any] | None =
 
 
 def check_rig_deck_fit(params: BTPTestRigParams, root: Path | None = None) -> dict[str, dict[str, Any]]:
-    """Analytically verify bridge Y-span, X-rail travel, and Z-clearance across all 8 bench-pack machines."""
+    """Analytically verify bridge Y-span, X-rail travel, and Z-clearance across all 10 residential bench-pack machines."""
     base = root or project_root()
     fit: dict[str, dict[str, Any]] = {}
     for mid in params.supported_target_machines:
         cfg = json.loads((base / "configs" / f"{mid}.json").read_text(encoding="utf-8"))
         if "pad_width_mm" in cfg:
             pad_w = float(cfg["pad_width_mm"])
-            deck_w = float(cfg.get("cradle_width_mm", pad_w + 44.0))
+            deck_w = float(cfg.get("cradle_width_mm", pad_w + 24.0))
         elif mid == "m05":
             pad_w = float(cfg["table_depth_mm"]) - 40.0
             deck_w = float(cfg["table_depth_mm"])
@@ -230,9 +226,14 @@ def check_rig_deck_fit(params: BTPTestRigParams, root: Path | None = None) -> di
             target_x = 120.0
         elif mid == "m13":
             target_x = float(cfg["carm_plane_x_mm"])
+        elif mid == "m01":
+            target_x = 0.5 * (float(cfg["x_work_min_mm"]) + float(cfg["x_work_max_mm"]))
+        elif mid == "m03":
+            target_x = 0.5 * (float(cfg["front_service_x_mm"]) + float(cfg["rear_service_x_mm"]))
         else:
             target_x = float(cfg.get("aperture_center_x_mm", cfg.get("parallel_center_x_mm", 90.0)))
 
+        mount_mode = "overhead_bridge"
         if mid == "m12":
             bolster_or_plunge_z = 355.0
         elif mid == "m13":
@@ -243,16 +244,41 @@ def check_rig_deck_fit(params: BTPTestRigParams, root: Path | None = None) -> di
             bolster_or_plunge_z = float(cfg["arm_deploy_rise_mm"])
         elif mid == "m08":
             bolster_or_plunge_z = 120.0
+        elif mid == "m01":
+            # M01's overhead gantry Z-mast rises continuously to ~749 mm above the 860 mm deck,
+            # so clamping the 460 mm overhead bridge over M01's deck would collide with the
+            # retracted breakaway collar & Z-mast. Instead, M01 uses a bed-level inverted
+            # Module A S-beam anvil stack (160 mm above deck = Z 1020 mm) clamped directly
+            # onto the deck sills without overhead cross-rails; retracted wipe-roller bottom
+            # sits at gantry_height_mm - 259.72 mm (1280.28 mm, 420.28 mm above deck).
+            mount_mode = "bed_level_inverted_anvil"
+            retracted_toolhead_above_deck_mm = (float(cfg["gantry_height_mm"]) - 259.72) - float(cfg["deck_height_mm"])
+            bed_level_anvil_stack_mm = 160.0
+            bolster_or_plunge_z = bed_level_anvil_stack_mm
+        elif mid == "m03":
+            # M03's dual 5-DOF SCARA arms sweep across X=270..300 mm (where unshifted overhead
+            # bridge posts would stand) and park at Z_top=1291 mm (431 mm above the 860 mm deck).
+            # Mounting Module A inverted at bed level (160 mm above deck = Z 1020 mm) with no
+            # overhead posts/cross-rails clears both arms across all 5 phases; parked toolhead
+            # bottoms sit at arm_park_z_mm - 91.0 mm (1164.0 mm, 304.0 mm above deck).
+            mount_mode = "bed_level_inverted_anvil"
+            retracted_toolhead_above_deck_mm = (float(cfg["arm_park_z_mm"]) - 91.0) - float(cfg["deck_height_mm"])
+            bed_level_anvil_stack_mm = 160.0
+            bolster_or_plunge_z = bed_level_anvil_stack_mm
         else:
             bolster_or_plunge_z = 110.0
 
         y_clear_mm = round(params.inner_span_y_mm - deck_w, 2)
         x_half_rail = params.rail_span_x_mm / 2.0 - 50.0
         x_margin_mm = round(x_half_rail - abs(target_x), 2)
-        z_margin_mm = round(params.bridge_clear_height_mm - bolster_or_plunge_z, 2)
+        if mount_mode == "bed_level_inverted_anvil":
+            z_margin_mm = round(retracted_toolhead_above_deck_mm - bolster_or_plunge_z, 2)
+        else:
+            z_margin_mm = round(params.bridge_clear_height_mm - bolster_or_plunge_z, 2)
         clamp_ok = params.clamp_jaw_min_span_y_mm <= deck_w <= params.clamp_jaw_max_span_y_mm
         uses_narrow_spacer = deck_w < 460.0
         fit[mid] = {
+            "mount_mode": mount_mode,
             "pad_width_mm": round(pad_w, 2),
             "structural_deck_width_mm": round(deck_w, 2),
             "target_zone_x_mm": round(target_x, 2),
@@ -1062,7 +1088,7 @@ def export_btp_test_rig_pack(
             direction,
             svg_p,
             title=f"BTP-01..08 Bench Test Rig — {vname.title()} View",
-            subtitle=f"SIMULATION ONLY | {len(nom_graph.parts)} Solids | Fits 8/8 Machines ({params.inner_span_y_mm:.0f} mm Y)",
+            subtitle=f"SIMULATION ONLY | {len(nom_graph.parts)} Solids | Fits {len(params.supported_target_machines)}/{len(params.supported_target_machines)} Machines ({params.inner_span_y_mm:.0f} mm Y)",
         )
         if svg_p.is_file():
             svg_p.unlink()

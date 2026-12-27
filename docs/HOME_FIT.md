@@ -19,7 +19,7 @@
 ## 2. Published Home-Fit Gate Rules (Zero Hidden Weights)
 
 - **Tier A (Home-Ready Candidate — Simulation Only):** Doorway PASS (`d_min <= 760 mm`), deployed area `<= 1.00 m^2`, household power compatible, overhead moving mass `<= 0.75 kg`, washdown `medium/high`, and dynamic MuJoCo bump/tip stability PASS (`tip >= 100 N` and caregiver edge-lean tilt `< 3.0 deg`, or wall-stud anchored).
-- **Tier B (Conditional Home Fit):** Passes doorway and household power, but carries one or more explicit trade-offs (e.g., overhead moving mass `> 0.75 kg` on `M01`/`M03`, or `low` washdown modularity on `M03`).
+- **Tier B (Conditional Home Fit):** Passes doorway and household power, but carries one or more explicit trade-offs (e.g., overhead moving mass `> 0.75 kg` on `M01`/`M03`/`M13`).
 - **Tier C (Not Home-Class):** Fails `760 mm` doorway, requires commercial multi-bay installation (`M04`, `M07`, `M10`), or is an unbuilt/unqualified humanoid concept (`REF-H1`, `REF-H2`).
 
 ## 3. Track 1 — Automated Powered Home Changers (Ranked by Tier, Overhead Mass & Footprint)
@@ -31,9 +31,9 @@
 | **M02** | ChangePod | **Tier A** | PASS (233 mm) | 21.66 kg (<=23 kg (1-person)) | 0.48 m^2 | 12 V battery / 120 V | 5->4 / 2m | 0.463 kg | Medium | Slide 120 N / Tip 230 N (-X_rear) / Lean 0.00 deg | gravity anti slip feet |
 | **M12** | Pneumatic Parallel Frame | **Tier A** | PASS (720 mm) | 49.65 kg (<=55 kg (2-person)) | 0.78 m^2 | 120 V outlet | 4->3 / 0m | 0.570 kg | High | Slide 214 N / Tip 230 N (-X_rear) / Lean 0.00 deg | rear astm f2057 wall antitip brackets and tilt wheels |
 | **M05** | WallMount Foldaway | **Tier A** | PASS (151 mm) | 44.43 kg (<=55 kg (2-person)) | 0.69 m^2 | 120 V outlet | 4->3 / 1m | 0.713 kg | Medium | Wall-anchored: 662 N shear / 233 N/bolt pull-out (lean 0.00 deg) | wall stud french cleat rails |
-| **M03** | RoboNanny Bench | **Tier B** | PASS (681 mm) | 56.49 kg (<=80 kg (rollable)) | 0.83 m^2 | 120 V outlet | 10->8 / 0m | 1.331 kg | Low | Slide 274 N / Tip 273 N (+X_front) / Lean 0.00 deg | gravity anti slip feet; flags: overhead_moving_mass_gt_0.75kg, washdown_tier_low |
+| **M03** | RoboNanny Bench | **Tier B** | PASS (683 mm) | 57.32 kg (<=80 kg (rollable)) | 0.86 m^2 | 120 V outlet | 10->8 / 0m | 1.338 kg | Medium | Slide 278 N / Tip 277 N (+X_front) / Lean 0.00 deg | rear astm f2057 wall antitip brackets and doorway tilt wheels; flags: overhead_moving_mass_gt_0.75kg |
 | **M13** | Counterbalanced C-Arm | **Tier B** | PASS (741 mm) | 59.92 kg (<=80 kg (rollable)) | 0.80 m^2 | 120 V outlet | 3->2 / 0m | 3.916 kg | High | Slide 267 N / Tip 289 N (-X_rear) / Lean 0.00 deg | rear astm f2057 wall antitip brackets and doorway tilt wheels; flags: overhead_moving_mass_gt_0.75kg |
-| **M01** | Gantry-Changer | **Tier B** | PASS (641 mm) | 68.33 kg (<=80 kg (rollable)) | 0.94 m^2 | 120 V outlet | 5->4 / 0m | 7.643 kg | Medium | Slide 292 N / Tip 277 N (+X_front) / Lean 0.00 deg | gravity anti slip feet; flags: overhead_moving_mass_gt_0.75kg |
+| **M01** | Gantry-Changer | **Tier B** | PASS (643 mm) | 68.81 kg (<=80 kg (rollable)) | 0.94 m^2 | 120 V outlet | 5->4 / 0m | 7.643 kg | Medium | Slide 292 N / Tip 281 N (+X_front) / Lean 0.00 deg | rear astm f2057 wall antitip brackets and doorway tilt wheels; flags: overhead_moving_mass_gt_0.75kg |
 | **M09** | NeoPod Continuum | **Tier C** | FAIL (1068 mm) | 78.02 kg (<=80 kg (rollable)) | 1.25 m^2 | 120 V outlet | 6->4 / 1m | 11.975 kg | Medium | Slide 341 N / Tip 500 N (+X_front) / Lean 0.00 deg | gravity anti slip feet; flags: doorway_width_gt_760mm, deployed_area_gt_1.00m2, overhead_moving_mass_gt_0.75kg |
 
 ## 4. Track 2 — Zero-Electronics Caregiver Home Aids (`0` Motors, `0 W`)

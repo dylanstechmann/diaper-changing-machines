@@ -20,7 +20,7 @@
 
 ## 2. Six-Subassembly Exploded Grouping (`G1`–`G6`)
 
-Generated in the deployed working stance (`-14 deg` splayed legs + extended `255 mm` Y-outriggers + `95 deg` lid + `155 mm` extended head/foot wings + elevated corner arm) via `python3 scripts/build_m06_bench_pack.py` (`builds/m06_bench_pack/drawings/`).
+Generated in the deployed working stance (`-14 deg` splayed legs + extended `255 mm` Y-outriggers + `95 deg` lid + `155 mm` extended head/foot wings + elevated corner arm) via `uv run --extra cad --extra geom python scripts/build_m06_bench_pack.py` (`builds/m06_bench_pack/drawings/`).
 
 | Group | Subassembly | Explode Offset (mm) | Engineering Scope |
 | --- | --- | --- | --- |
@@ -129,9 +129,9 @@ Every physical qualification step below remains **`unmeasured`** (`bench_measure
 
 ```bash
 # Regenerate & verify M06 bench-prototype JSON + Markdown dossier (stock python3)
-python3 -m diaper_machines.bench_pack --machine m06 --generate
-python3 -m diaper_machines.bench_pack --machine m06 --check
+PYTHONPATH=src python3 -m diaper_machines.bench_pack --machine m06 --generate
+PYTHONPATH=src python3 -m diaper_machines.bench_pack --machine m06 --check
 
 # Build fail-closed M06 drawings, 7 STEPs, 16 multi-layer DXFs, 11 PrusaSlicer-verified STLs & CSV schedules
-.venv/bin/python scripts/build_m06_bench_pack.py
+uv run --extra cad --extra geom python scripts/build_m06_bench_pack.py
 ```

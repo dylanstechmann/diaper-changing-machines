@@ -1,11 +1,12 @@
-"""Non-mutating MuJoCo 4.1.0 Virtual Bench-Rig Rehearsals for all 8 Bench-Pack Machines.
+"""Non-mutating MuJoCo 4.1.0 Virtual Bench-Rig Rehearsals for all 10 Residential Bench-Pack Machines.
 
-Covers ``M11``, ``M12``, ``M14``, ``M05``, ``M02``, ``M08``, ``M06``, and ``M13`` by
-executing simulated digital rehearsals of three core BTP qualification procedures
-using the compiled machine MJCF assets WITHOUT mutating canonical ``model.xml`` files:
+Covers ``M11``, ``M12``, ``M14``, ``M05``, ``M02``, ``M08``, ``M06``, ``M13``,
+``M01``, and ``M03`` by executing simulated digital rehearsals of three core BTP
+qualification procedures using the compiled machine MJCF assets WITHOUT mutating
+canonical ``model.xml`` files:
 1. ``BTP-01`` Breakaway / Pinch Anvil Rehearsal (S-beam compliance anvil placed in
-   the active perineal stroke verifying magnetic breakaway trip on M11/M12/M13, passive
-   spring ceiling on M08/M14, or motorized force-capped ceiling on M02/M05/M06).
+   the active perineal stroke verifying magnetic breakaway trip on M11/M12/M13/M01/M03,
+   passive spring ceiling on M08/M14, or motorized force-capped ceiling on M02/M05/M06).
 2. ``BTP-02`` Power-Loss / Release Retraction Timing Rehearsal (true zero-gain/zero-bias
    power cut measuring simulated settling time to 90% passive retraction travel).
 3. ``BTP-07/08`` 557 N (2.5x) Distributed Static Proof-Load Stability Rehearsal
@@ -29,6 +30,7 @@ import mujoco
 import numpy as np
 
 from diaper_machines import STATUS_BOUNDARY
+from diaper_machines.schemas import BENCH_PACK_MACHINES
 from diaper_machines.core.collisions import aabb_of_shape, bounds_dict, check_assembly_connectivity, validate_assembly_pose
 from diaper_machines.core.params import estimate_assembly_masses, load_hardware_reference, material_density_kg_m3, project_root
 from diaper_machines.ledger import validate_no_host_paths, write_json_clean
@@ -56,7 +58,7 @@ from diaper_machines.test_rig.btp_rig_cad import (
 )
 
 BTP_TEST_RIG_SUMMARY_SCHEMA = "diaper-changing-machines/btp-test-rig-summary/1"
-FLAGSHIP_RIG_MACHINES: tuple[str, ...] = ("m11", "m12", "m14", "m05", "m02", "m08", "m06", "m13")
+FLAGSHIP_RIG_MACHINES: tuple[str, ...] = BENCH_PACK_MACHINES
 
 # BTP-02 target retraction settling windows from docs/M*_BENCH_PROTOTYPE.md
 _BTP02_MAX_RETRACT_TIME_S: dict[str, float] = {
@@ -68,6 +70,8 @@ _BTP02_MAX_RETRACT_TIME_S: dict[str, float] = {
     "m08": 0.65,
     "m06": 0.60,
     "m13": 0.75,
+    "m01": 0.60,
+    "m03": 0.65,
 }
 
 _BTP02_EXPECTED_DIRECTION: dict[str, str] = {
@@ -79,6 +83,8 @@ _BTP02_EXPECTED_DIRECTION: dict[str, str] = {
     "m08": "passive_gravity_spring_return_bolster_to_0deg",
     "m06": "passive_upward_suitcase_arm_spring_retract",
     "m13": "counterweight_passive_rear_detent_swing_and_radial_retract",
+    "m01": "passive_upward_spring_return_z_mast_retract",
+    "m03": "passive_upward_twin_z_column_spring_retract",
 }
 
 
@@ -199,12 +205,17 @@ def _run_btp02_timed_retract_rehearsal(
         )
 
     target_max_s = _BTP02_MAX_RETRACT_TIME_S[mid]
-    passed = bool(
-        monitor.summary()["nan_free"]
-        and all_retracted
-        and worst_retract_time_s <= target_max_s
-        and post_cut_peak_contact_n <= 6.0
-    )
+    nan_free = bool(monitor.summary()["nan_free"])
+    failures: list[str] = []
+    if not nan_free:
+        failures.append("non_finite_state")
+    if not all_retracted:
+        failures.append("incomplete_passive_retraction")
+    if worst_retract_time_s > target_max_s:
+        failures.append(f"retract_time_exceeded:{worst_retract_time_s:.4f}s>{target_max_s:.2f}s")
+    if post_cut_peak_contact_n > 6.0:
+        failures.append(f"post_cut_contact_exceeded:{post_cut_peak_contact_n:.2f}N>6.0N")
+    passed = len(failures) == 0
     return {
         "test_id": "BTP-02",
         "rig_module": "R3 (Module B Optical Retraction Gate)",
@@ -214,6 +225,8 @@ def _run_btp02_timed_retract_rehearsal(
         "sim_post_cut_peak_contact_n": round(post_cut_peak_contact_n, 4),
         "bladder_pressure_cap_kpa": asset.bladder_pressure_cap_kpa,
         "joint_retract_telemetry": joint_results,
+        "nan_free": nan_free,
+        "failures": failures,
         "rehearsal_status": "pass" if passed else "fail",
         "simulation_rehearsal_only": True,
         "hardware_status": "unmeasured",
@@ -316,7 +329,16 @@ def _run_btp07_08_proof_load_rehearsal(
             "sim_per_upper_lag_bolt_pullout_n": round(per_upper_bolt_pull_n, 2),
         }
 
-    passed = bool(nan_free and max_tilt_deg < 3.0 and max_slip_mm < 5.0 and wall_ok)
+    failures: list[str] = []
+    if not nan_free:
+        failures.append("non_finite_state")
+    if max_tilt_deg >= 3.0:
+        failures.append(f"chassis_tilt_exceeded:{max_tilt_deg:.4f}deg>=3.0deg")
+    if max_slip_mm >= 5.0:
+        failures.append(f"horizontal_slip_exceeded:{max_slip_mm:.3f}mm>=5.0mm")
+    if not wall_ok:
+        failures.append(f"wall_shear_equilibrium_error:{extra_wall.get('shear_equilibrium_error_pct')}%")
+    passed = len(failures) == 0
     return {
         "test_id": "BTP-07/BTP-08",
         "rig_module": (
@@ -328,6 +350,7 @@ def _run_btp07_08_proof_load_rehearsal(
         "sim_max_chassis_tilt_deg": round(max_tilt_deg, 4),
         "sim_max_horizontal_slip_mm": round(max_slip_mm, 3),
         "nan_free": nan_free,
+        "failures": failures,
         **extra_wall,
         "rehearsal_status": "pass" if passed else "fail",
         "simulation_rehearsal_only": True,
@@ -364,9 +387,13 @@ def run_machine_bench_rig_rehearsal(
         "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
         "has_magnetic_breakaway": bool(compiled.breakaway_welds),
         "sim_breakaway_tripped": bool(intr_sum["breakaway_tripped"]),
+        "breakaway_trip_weld": intr_sum.get("breakaway_trip_weld"),
+        "breakaway_trip_time_s": intr_sum.get("breakaway_trip_time_s"),
         "sim_peak_anvil_contact_n": round(float(intr_sum["peak_obstacle_contact_normal_n"]), 4),
         "sim_post_trip_residual_n": round(float(intr_sum["post_trip_peak_obstacle_normal_n"]), 4),
         "sim_peak_breakaway_load_n": round(float(intr_sum["peak_breakaway_load_n"]), 4),
+        "nan_free": bool(intr_sum["nan_free"]),
+        "failures": list(intr_rep.get("failures", [])),
         "rehearsal_status": str(intr_rep["status"]),
         "simulation_rehearsal_only": True,
         "hardware_status": "unmeasured",
@@ -387,6 +414,7 @@ def run_machine_bench_rig_rehearsal(
     return {
         "machine_id": mid,
         "code": mid.upper(),
+        "model_xml_sha256": xml_sha_before,
         "model_xml_unmutated": True,
         "simulation_rehearsal_only": True,
         "hardware_status": "unmeasured",
@@ -409,6 +437,15 @@ def build_and_write_btp_test_rig_summary(root: Path | None = None) -> dict[str, 
     val = validate_assembly_pose(rig_graph, min_clearance_mm=0.0)
     conn = check_assembly_connectivity(rig_graph, max_gap_mm=2.5)
     deck_fit = check_rig_deck_fit(params, base)
+    if conn["component_count"] != 1 or conn["floor_clips"] or val["failures"]:
+        raise RuntimeError(
+            f"BTP test rig CAD failed integrity gate (aborting rehearsals): "
+            f"components={conn['component_count']}, floor_clips={conn['floor_clips']}, "
+            f"interferences={val['failures']}"
+        )
+    failed_fits = [mid for mid, df in deck_fit.items() if not df["fit_pass"]]
+    if failed_fits:
+        raise RuntimeError(f"BTP test rig CAD failed multi-machine deck fit (aborting rehearsals): {failed_fits}")
     grouped = partition_btp_rig_subassemblies(rig_graph)
     masses = estimate_assembly_masses(rig_graph)
     rig_bounds = bounds_dict(aabb_of_shape(rig_graph.to_compound()))
@@ -474,9 +511,23 @@ def build_and_write_btp_test_rig_summary(root: Path | None = None) -> dict[str, 
     )
     total_count = sum(len(mrec["rehearsals"]) for mrec in rehearsals_by_machine.values())
 
+    if passed_count != total_count or any(not df["fit_pass"] for df in deck_fit.values()):
+        failed_details = [
+            f"{mid}.{rname}:{r.get('failures', ['failed'])}"
+            for mid, mrec in rehearsals_by_machine.items()
+            for rname, r in mrec["rehearsals"].items()
+            if r["rehearsal_status"] != "pass"
+        ]
+        failed_fits = [mid for mid, df in deck_fit.items() if not df["fit_pass"]]
+        raise RuntimeError(
+            f"BTP test rig summary failed checks (not written): rehearsals={passed_count}/{total_count} "
+            f"({failed_details}), failed_deck_fits={failed_fits}"
+        )
+
     payload = {
         "schema": BTP_TEST_RIG_SUMMARY_SCHEMA,
         "schema_version": 1,
+        "mujoco_version": str(mujoco.__version__),
         "status_boundary": dict(STATUS_BOUNDARY),
         "simulation_rehearsal_only": True,
         "hardware_status": "unmeasured",
@@ -505,6 +556,9 @@ def build_and_write_btp_test_rig_summary(root: Path | None = None) -> dict[str, 
             "machines": rehearsals_by_machine,
         },
     }
+    from diaper_machines.safety_wiring import validate_btp_test_rig_summary
+
     validate_no_host_paths(payload, source="machines/btp-test-rig-summary.json")
+    validate_btp_test_rig_summary(payload)
     write_json_clean(base / "machines" / "btp-test-rig-summary.json", payload)
     return payload

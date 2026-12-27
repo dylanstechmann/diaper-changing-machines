@@ -14,8 +14,10 @@ from ._geom import (
     bored_block,
     cylinder_along,
     extruded_polygon,
+    pocket_grid_2d,
     pocketed_plate,
     rounded_plate,
+    rounded_rect_2d,
     stadium_2d,
 )
 
@@ -109,6 +111,7 @@ def build_changing_bed(
     thigh_bolster_x_mm: float = 215.0,
     thigh_tilt_deg: float = 0.0,
     moving_bed: bool = False,
+    deck_dxf_name: str | None = None,
 ) -> tuple[list[PartNode], list[ContactRule]]:
     """Build normalized changing bed in local coords with deck bottom at z=0,
     mattress top at z = deck_thickness_mm + mattress_thickness_mm.
@@ -125,9 +128,11 @@ def build_changing_bed(
         return compose_locations(base_loc, make_location(xyz, rot_axis, rot_deg))
 
     # 1. Ribbed lightweight structural aluminum deck plate with optional aperture cutout
+    deck_x = round(float(pad_length_mm + 24.0), 4)
+    deck_y = round(float(pad_width_mm + 24.0), 4)
     deck_shape = _build_deck_plate_shape(
-        round(float(pad_length_mm + 24.0), 4),
-        round(float(pad_width_mm + 24.0), 4),
+        deck_x,
+        deck_y,
         round(float(deck_thickness_mm), 4),
         bool(include_perineal_aperture),
         round(float(aperture_center_x_mm), 4),
@@ -137,6 +142,24 @@ def build_changing_bed(
 
     deck_name = f"{prefix}_structural_deck"
     deck_color = (0.84, 0.76, 0.64) if deck_material == "birch_ply" else (0.82, 0.85, 0.88)
+    deck_dxf_kwargs: dict[str, object] = {}
+    if deck_dxf_name:
+        deck_dxf_kwargs = {
+            "dxf_profile_2d": rounded_rect_2d(deck_x, deck_y, 14.0),
+            "dxf_cutouts_2d": (
+                [
+                    [(x + aperture_center_x_mm, y) for x, y in stadium_2d(aperture_length_mm + 16.0, aperture_width_mm + 16.0, segments=10)]
+                ]
+                if include_perineal_aperture
+                else pocket_grid_2d(deck_x, deck_y, rim=44.0, rib=16.0, n_x=3, n_y=2)
+            ),
+            "dxf_holes_2d": [
+                (sx * (deck_x / 2.0 - 22.0), sy * (deck_y / 2.0 - 22.0), 6.5)
+                for sx in (-1.0, 0.0, 1.0)
+                for sy in (-1.0, 1.0)
+            ],
+            "dxf_name": deck_dxf_name,
+        }
     parts.append(
         PartNode(
             name=deck_name,
@@ -148,6 +171,7 @@ def build_changing_bed(
             moving=moving_bed,
             color=deck_color,
             subsystem="bed_and_bolsters",
+            **deck_dxf_kwargs,
         )
     )
 

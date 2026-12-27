@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-26T21:37:07.604757+00:00",
+  "generated_at_utc": "2026-12-27T21:21:17.345977+00:00",
   "status_boundary": {
     "simulation_only": true,
     "physical_operation_authorized": false,
@@ -34,12 +34,12 @@
         ],
         "max_mm": [
           739.0,
-          320.5,
+          322.2,
           1686.5
         ],
         "size_mm": [
           1468.5,
-          641.0,
+          642.7,
           1686.5
         ]
       },
@@ -51,22 +51,22 @@
         ],
         "max_mm": [
           739.0,
-          320.5,
+          322.2,
           1686.5
         ],
         "size_mm": [
           1468.5,
-          641.0,
+          642.7,
           1686.5
         ]
       },
       "mass_summary": {
-        "part_count": 124,
+        "part_count": 130,
         "printable_part_count": 33,
-        "total_estimated_mass_kg": 68.326,
+        "total_estimated_mass_kg": 68.806,
         "moving_estimated_mass_kg": 7.643,
         "overhead_moving_mass_kg": 7.643,
-        "mjcf_total_estimated_mass_kg": 68.326
+        "mjcf_total_estimated_mass_kg": 68.806
       },
       "dof": {
         "active_dof": 5,
@@ -104,7 +104,8 @@
         "calibrated_magnetic_breakaway_tool_collar",
         "upward_spring_retract_z_mast_hard_stops",
         "pinch_guard_accordion_bellows",
-        "strict_head_torso_keepout_exclusion"
+        "strict_head_torso_keepout_exclusion",
+        "rear_astm_f2057_wall_antitip_brackets_and_doorway_tilt_wheels"
       ],
       "kinematic_highlights": [
         {
@@ -182,6 +183,7 @@
       "assets": {
         "default_glb": "assets/m01/phase_00.glb",
         "keepout_glb": "assets/m01/keepout.glb",
+        "exploded_glb": "assets/m01/exploded.glb",
         "keepout_phase_label": "Start \u2014 load",
         "keepout_dof_values": {
           "x_mm": 270.0,
@@ -282,7 +284,7 @@
           "printable": false,
           "volume_mm3": 2953104.0,
           "est_mass_kg": 7.9734,
-          "description": "Ribbed lightweight changing deck pan (820x460 mm nominal pad envelope)"
+          "description": "Ribbed lightweight changing deck pan (820x460 mm nominal pad envelope, aluminum_6061)"
         },
         {
           "name": "base_beam_bottom_cross_left",
@@ -580,6 +582,72 @@
           "volume_mm3": 211200.0,
           "est_mass_kg": 0.5702,
           "description": "Left-side cabinet mounting crossbeam carrying side diaper magazine"
+        },
+        {
+          "name": "transport_wheel_bracket_front",
+          "subsystem": "cabinet_base",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 10368.0,
+          "est_mass_kg": 0.0814,
+          "description": "Left-end tilt-and-roll nursery transport wheel mounting plate (front)"
+        },
+        {
+          "name": "transport_wheel_bracket_rear",
+          "subsystem": "cabinet_base",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 10368.0,
+          "est_mass_kg": 0.0814,
+          "description": "Left-end tilt-and-roll nursery transport wheel mounting plate (rear)"
+        },
+        {
+          "name": "transport_wheel_front",
+          "subsystem": "cabinet_base",
+          "category": "cots-hardware",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 16286.02,
+          "est_mass_kg": 0.023,
+          "description": "Recessed left-end tilt-and-roll doorway transport wheel (front, 2.5 mm floor clearance at rest)"
+        },
+        {
+          "name": "transport_wheel_rear",
+          "subsystem": "cabinet_base",
+          "category": "cots-hardware",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 16286.02,
+          "est_mass_kg": 0.023,
+          "description": "Recessed left-end tilt-and-roll doorway transport wheel (rear, 2.5 mm floor clearance at rest)"
+        },
+        {
+          "name": "wall_antitip_bracket_left",
+          "subsystem": "cabinet_base",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 17280.0,
+          "est_mass_kg": 0.1356,
+          "description": "Rear ASTM-F2057-style home nursery wall anti-tip tether bracket (left)"
+        },
+        {
+          "name": "wall_antitip_bracket_right",
+          "subsystem": "cabinet_base",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 17280.0,
+          "est_mass_kg": 0.1356,
+          "description": "Rear ASTM-F2057-style home nursery wall anti-tip tether bracket (right)"
         },
         {
           "name": "side_mag_escapement_shuttle",
@@ -1569,21 +1637,21 @@
         ],
         "gates": {
           "doorway_pass": true,
-          "stowed_min_dim_mm": 641.0,
+          "stowed_min_dim_mm": 642.7,
           "stowed_mid_dim_mm": 1468.5,
           "stowed_footprint_mm": [
             1468.5,
-            641.0,
+            642.7,
             1686.5
           ],
           "deployed_footprint_mm": [
             1468.5,
-            641.0,
+            642.7,
             1686.5
           ],
-          "deployed_area_m2": 0.941,
+          "deployed_area_m2": 0.944,
           "area_tier": "standard_nursery_dresser_le_1.00m2",
-          "total_mass_kg": 68.326,
+          "total_mass_kg": 68.806,
           "mass_tier": "rollable_nursery_furniture_le_80kg",
           "single_person_carryable": false,
           "power_class": "standard_120v_household_outlet",
@@ -1595,7 +1663,7 @@
           "seamless_washdown_bed": true,
           "removable_sealed_waste_unit": true,
           "stability_pass": true,
-          "stability_summary": "tip=277 N, smooth_slide=292 N"
+          "stability_summary": "tip=281 N, smooth_slide=292 N (+ wall anti-tip brackets)"
         },
         "operation": {
           "active_dof_standard": 5,
@@ -1604,23 +1672,23 @@
           "hands_free_automation": true,
           "electronics_required": true,
           "power_loss_retraction": "upward_spring_retract_away_from_occupant",
-          "home_anchoring_feature": "gravity_anti_slip_feet"
+          "home_anchoring_feature": "rear_astm_f2057_wall_antitip_brackets_and_doorway_tilt_wheels"
         },
         "home_stability_sim": {
           "machine_id": "m01",
           "stability_scope": "floating_base_home_sim",
           "phantom_size": "toddler_p95",
           "finite": true,
-          "loaded_total_mass_kg": 81.41,
-          "loaded_com_z_m": 0.7396,
+          "loaded_total_mass_kg": 81.89,
+          "loaded_com_z_m": 0.738,
           "push_height_z_m": 0.9,
           "support_span_x_m": 0.0,
           "support_span_y_m": 0.0,
-          "analytic_smooth_slide_n": 319.45,
-          "analytic_min_tip_n": 177.47,
+          "analytic_smooth_slide_n": 321.34,
+          "analytic_min_tip_n": 178.52,
           "slide_threshold_n": 291.8,
           "weakest_slide_direction": "-X_rear",
-          "tip_threshold_n": 277.34,
+          "tip_threshold_n": 281.25,
           "weakest_tip_direction": "+X_front",
           "max_tilt_at_100n_bump_deg": 0.0,
           "edge_lean_max_tilt_deg": 0.0,
@@ -1629,11 +1697,11 @@
           "per_direction_slide_n": {
             "+X_front": 362.11,
             "-X_rear": 291.8,
-            "+Y_foot": 319.92,
-            "-Y_head": 319.92
+            "+Y_foot": 323.44,
+            "-Y_head": 323.44
           },
           "per_direction_tip_n": {
-            "+X_front": 277.34,
+            "+X_front": 281.25,
             "-X_rear": 335.94,
             "+Y_foot": 500.0,
             "-Y_head": 500.0
@@ -1656,7 +1724,7 @@
         "peak_simulated_bolster_force_n": 0.0,
         "peak_simulated_pinch_opposing_force_n": 0.0,
         "peak_simulated_intrusion_obstacle_force_n": 17.791,
-        "peak_simulated_post_trip_obstacle_force_n": 4.056,
+        "peak_simulated_post_trip_obstacle_force_n": 5.796,
         "min_simulated_head_clearance_mm": 370.52,
         "min_simulated_torso_clearance_mm": 264.01,
         "power_loss_retraction_direction": "upward_spring_retract_away_from_occupant",
@@ -1674,7 +1742,501 @@
         },
         "protective_hardware_all_unmeasured": true
       },
-      "bench_pack": null
+      "bench_pack": {
+        "has_bench_pack": true,
+        "code": "M01",
+        "doc_path": "docs/M01_BENCH_PROTOTYPE.md",
+        "json_path": "machines/m01/bench-prototype-pack.json",
+        "reconciled_bom_snapshot": {
+          "total_parts": 130,
+          "fabricated_parts": 48,
+          "printable_parts": 33,
+          "printable_stl_export_count": 31,
+          "cots_modeled_parts": 35,
+          "soft_consumable_parts": 14,
+          "total_estimated_mass_kg": 68.806,
+          "overhead_moving_mass_kg": 7.643,
+          "stowed_footprint_mm": [
+            1468.5,
+            642.7,
+            1686.5
+          ],
+          "deployed_footprint_mm": [
+            1468.5,
+            642.7,
+            1686.5
+          ],
+          "doorway_pass": true,
+          "mujoco_tip_threshold_n": 281.25,
+          "mujoco_slide_threshold_n": 291.8
+        },
+        "subassembly_groups": [
+          {
+            "group_id": "G1",
+            "title": "Cabinet Frame, Subdecks, Base CoreXY Drives, Anti-Tip & Tilt Wheels",
+            "explode_offset_mm": [
+              0.0,
+              0.0,
+              -140.0
+            ],
+            "notes": "35x35x3 mm 6061-T6 cabinet frame, pocketed structural top subdeck & lower motor shelf, base-mounted NEMA-23 CoreXY drives + GT2 pulleys, front doors, Shore-30A feet, rear ASTM-F2057 wall anti-tip brackets, and left-end doorway tilt wheels."
+          },
+          {
+            "group_id": "G2",
+            "title": "Seamless Contoured Changing Bed & Containment Bolsters",
+            "explode_offset_mm": [
+              0.0,
+              -140.0,
+              120.0
+            ],
+            "notes": "Pocketed 6061-T6 bed structural deck pan, sealed perimeter drain curbs, contoured closed-cell PU washdown mattress (900 mm top), and 92 mm tapered side containment bolsters."
+          },
+          {
+            "group_id": "G3",
+            "title": "Left Diaper Magazine & Right Sealed Twist-Bagger Waste Chute",
+            "explode_offset_mm": [
+              0.0,
+              0.0,
+              -180.0
+            ],
+            "notes": "Left cantilevered dual-mode supply magazine on cabinet wall rail (-180 mm X fan) and right floor-grounded sealed waste pail plinth, frame tie bar, peel rockers, odor-seal flap, and drop chute (+180 mm X fan)."
+          },
+          {
+            "group_id": "G4",
+            "title": "Overhead Gantry Uprights, Y-Rails, Corner Idlers & Console",
+            "explode_offset_mm": [
+              0.0,
+              140.0,
+              160.0
+            ],
+            "notes": "Four 35x35x3 mm 6061-T6 gantry columns, Y-side tie beams, twin 16 mm hardened steel Y-guide shafts with printable PETG end supports, 4 flanged GT2 CoreXY corner idlers, status beacon mast, and caregiver console."
+          },
+          {
+            "group_id": "G5",
+            "title": "Moving X-Y Bridge, Carriage, Spring-Retract Z-Mast & Bellows",
+            "explode_offset_mm": [
+              0.0,
+              0.0,
+              260.0
+            ],
+            "notes": "Moving POM Y-trucks, CNC bridge end riser plates, twin 16 mm hardened steel X-bridge shafts, CNC X-carriage plate + bearings, passive upward return spring stop, Z-plunge mast, and 4-pleat pinch-guard accordion bellows."
+          },
+          {
+            "group_id": "G6",
+            "title": "12 N Breakaway Collar, Wipe-Web Cassette, Mist/Air Manifold & Gripper",
+            "explode_offset_mm": [
+              140.0,
+              -140.0,
+              220.0
+            ],
+            "notes": "Calibrated 12 N N52 magnetic breakaway tool collar, CNC 6061-T6 toolhead carrier plate, quick-release compact wipe-web cassette (one-way ratchet), warm-mist/laminar air-knife manifold, and dual-mode tab effector."
+          }
+        ],
+        "dxf_plate_count": 22,
+        "dxf_plate_catalog": [
+          {
+            "dxf_name": "m01_cabinet_top_subdeck",
+            "material": "aluminum_6061",
+            "thickness_mm": 12.0,
+            "process": "3-axis CNC mill (6 weight-relief pockets on INNER_CUTOUTS + 6 M6 bolt holes)"
+          },
+          {
+            "dxf_name": "m01_cabinet_lower_motor_shelf",
+            "material": "aluminum_6061",
+            "thickness_mm": 6.0,
+            "process": "3-axis CNC mill (6 pockets + dual NEMA-23 CoreXY base motor bolt patterns)"
+          },
+          {
+            "dxf_name": "m01_cabinet_front_door_left",
+            "material": "aluminum_6061",
+            "thickness_mm": 5.0,
+            "process": "Laser / router front access door panel (left, 4x M5 hinge/latch holes)"
+          },
+          {
+            "dxf_name": "m01_cabinet_front_door_right",
+            "material": "aluminum_6061",
+            "thickness_mm": 5.0,
+            "process": "Laser / router front access door panel (right, 4x M5 hinge/latch holes)"
+          },
+          {
+            "dxf_name": "m01_bed_structural_deck",
+            "material": "aluminum_6061",
+            "thickness_mm": 16.0,
+            "process": "3-axis CNC mill changing bed pan (844x484x16 mm, 6 weight-relief pockets + 6 M6 mount holes)"
+          },
+          {
+            "dxf_name": "m01_side_mag_mount_bracket_front",
+            "material": "aluminum_6061",
+            "thickness_mm": 14.0,
+            "process": "CNC / waterjet left diaper magazine cantilevered bracket (front, 3x M6 holes)"
+          },
+          {
+            "dxf_name": "m01_side_mag_mount_bracket_rear",
+            "material": "aluminum_6061",
+            "thickness_mm": 14.0,
+            "process": "CNC / waterjet left diaper magazine cantilevered bracket (rear, 3x M6 holes)"
+          },
+          {
+            "dxf_name": "m01_side_waste_floor_plinth",
+            "material": "aluminum_6061",
+            "thickness_mm": 16.0,
+            "process": "Waterjet / CNC right-side waste pail floor plinth (4x M6 anchor holes)"
+          },
+          {
+            "dxf_name": "m01_side_waste_frame_tie",
+            "material": "aluminum_6061",
+            "thickness_mm": 14.0,
+            "process": "CNC / laser structural tie bar joining waste plinth to cabinet (2x M6 holes)"
+          },
+          {
+            "dxf_name": "m01_operator_console_mount_arm",
+            "material": "aluminum_6061",
+            "thickness_mm": 7.1,
+            "process": "Laser / CNC operator display console mounting bracket (2x M5 holes)"
+          },
+          {
+            "dxf_name": "m01_bridge_end_plate_left",
+            "material": "aluminum_6061",
+            "thickness_mm": 24.0,
+            "process": "3-axis CNC mill X-bridge end riser plate (left, twin 16.2 mm shaft bores + 2x M6)"
+          },
+          {
+            "dxf_name": "m01_bridge_end_plate_right",
+            "material": "aluminum_6061",
+            "thickness_mm": 24.0,
+            "process": "3-axis CNC mill X-bridge end riser plate (right, twin 16.2 mm shaft bores + 2x M6)"
+          },
+          {
+            "dxf_name": "m01_x_carriage_plate",
+            "material": "aluminum_6061",
+            "thickness_mm": 10.0,
+            "process": "3-axis CNC mill X-carriage top plate carrying spring-return Z-mast (4x M5 holes)"
+          },
+          {
+            "dxf_name": "m01_toolhead_carrier_plate",
+            "material": "aluminum_6061",
+            "thickness_mm": 12.0,
+            "process": "3-axis CNC mill breakaway multi-function toolhead carrier plate (8x M5 holes)"
+          },
+          {
+            "dxf_name": "m01_wall_antitip_bracket_left",
+            "material": "steel",
+            "thickness_mm": 12.0,
+            "process": "Laser-cut steel ASTM-F2057 rear wall anti-tip tether bracket (left, 2x M6 holes)"
+          },
+          {
+            "dxf_name": "m01_wall_antitip_bracket_right",
+            "material": "steel",
+            "thickness_mm": 12.0,
+            "process": "Laser-cut steel ASTM-F2057 rear wall anti-tip tether bracket (right, 2x M6 holes)"
+          },
+          {
+            "dxf_name": "m01_transport_wheel_bracket_front",
+            "material": "steel",
+            "thickness_mm": 12.0,
+            "process": "Laser-cut left-end doorway tilt-wheel bracket (front, M6 + 8.2 mm axle hole)"
+          },
+          {
+            "dxf_name": "m01_transport_wheel_bracket_rear",
+            "material": "steel",
+            "thickness_mm": 12.0,
+            "process": "Laser-cut left-end doorway tilt-wheel bracket (rear, M6 + 8.2 mm axle hole)"
+          },
+          {
+            "dxf_name": "side_waste_peel_rocker_front",
+            "material": "silicone_shore30a",
+            "thickness_mm": 24.0,
+            "process": "Molded / FDM compliant waste chute peel rocker (front, 6.6 mm pivot bore)"
+          },
+          {
+            "dxf_name": "side_waste_peel_rocker_rear",
+            "material": "silicone_shore30a",
+            "thickness_mm": 24.0,
+            "process": "Molded / FDM compliant waste chute peel rocker (rear, 6.6 mm pivot bore)"
+          },
+          {
+            "dxf_name": "th_wipe_ratchet_wheel",
+            "material": "pom_acetal",
+            "thickness_mm": 5.6,
+            "process": "CNC / laser 14-tooth one-way anti-backfeed wipe-web ratchet wheel"
+          },
+          {
+            "dxf_name": "th_wipe_ratchet_pawl",
+            "material": "pom_acetal",
+            "thickness_mm": 5.2,
+            "process": "CNC / laser anti-reverse wipe-web ratchet pawl"
+          }
+        ],
+        "tolerance_stackups": [
+          {
+            "stack_id": "TS-01",
+            "title": "Residential Doorway Y-Depth Margin (vs. 760.0 mm Standard 30-in Interior Doorway)",
+            "nominal_mm": 117.3,
+            "wc_range_mm": [
+              112.55,
+              122.05
+            ],
+            "rss_range_mm": [
+              114.0546,
+              120.5454
+            ],
+            "min_acceptable_mm": 20.0,
+            "max_acceptable_mm": null,
+            "analytical_status": "pass",
+            "design_mitigation": "117.30 mm nominal doorway clearance (112.55 mm WC min; exact 642.7 mm full B-Rep Y envelope) enables rolling M01 lengthwise on left-end tilt wheels through 760 mm interior doorways."
+          },
+          {
+            "stack_id": "TS-02",
+            "title": "Twin 16.0 mm Hardened Steel X-Bridge Shaft to POM Bearing Bore Radial Clearance",
+            "nominal_mm": 0.253,
+            "wc_range_mm": [
+              0.1875,
+              0.3185
+            ],
+            "rss_range_mm": [
+              0.2017,
+              0.3043
+            ],
+            "min_acceptable_mm": 0.08,
+            "max_acceptable_mm": 0.45,
+            "analytical_status": "pass",
+            "design_mitigation": "0.253 mm nominal radial clearance (0.188..0.319 mm WC), or press-fit COTS LM16UU linear ball bearings into the POM housing for low-friction CoreXY motion."
+          },
+          {
+            "stack_id": "TS-03",
+            "title": "Overhead Y-Rail Span Parallelism Across 960.0 mm Gantry Uprights (Fixed-Left / Floating-Right)",
+            "nominal_mm": 0.95,
+            "wc_range_mm": [
+              0.25,
+              1.65
+            ],
+            "rss_range_mm": [
+              0.5199,
+              1.3801
+            ],
+            "min_acceptable_mm": 0.2,
+            "max_acceptable_mm": 2.4,
+            "analytical_status": "pass",
+            "design_mitigation": "0.95 mm nominal float reserve (0.25..1.65 mm WC); tighten right Y-truck bolts only after sweeping Y-bridge end-to-end so the bridge cannot bind."
+          },
+          {
+            "stack_id": "TS-04",
+            "title": "X-Carriage Right-End Travel Envelope Reserve Inside Gantry Uprights",
+            "nominal_mm": 73.0,
+            "wc_range_mm": [
+              71.35,
+              74.65
+            ],
+            "rss_range_mm": [
+              71.9938,
+              74.0062
+            ],
+            "min_acceptable_mm": 20.0,
+            "max_acceptable_mm": null,
+            "analytical_status": "pass",
+            "design_mitigation": "73.00 mm nominal reserve (71.35 mm WC min) accommodates physical elastomer end bumpers ahead of the gantry uprights."
+          },
+          {
+            "stack_id": "TS-05",
+            "title": "12 N Z-Mast Magnetic Breakaway Collar Upper-to-Lower Seat Concentricity Clearance",
+            "nominal_mm": 0.25,
+            "wc_range_mm": [
+              0.12,
+              0.38
+            ],
+            "rss_range_mm": [
+              0.1557,
+              0.3443
+            ],
+            "min_acceptable_mm": 0.08,
+            "max_acceptable_mm": 0.45,
+            "analytical_status": "pass",
+            "design_mitigation": "0.250 mm nominal radial clearance (0.12..0.38 mm WC) ensures snag-free magnetic shear/tilt decoupling at <= 12 N across oblique X-Y-Z contacts."
+          },
+          {
+            "stack_id": "TS-06",
+            "title": "Full-Plunge Toolhead Wipe-Roller Clearance Above toddler_p95 Torso Envelope (110 mm Mechanical Hard Stop)",
+            "nominal_mm": 80.28,
+            "wc_range_mm": [
+              76.68,
+              83.88
+            ],
+            "rss_range_mm": [
+              77.7188,
+              82.8412
+            ],
+            "min_acceptable_mm": 40.0,
+            "max_acceptable_mm": null,
+            "analytical_status": "pass",
+            "design_mitigation": "80.28 mm nominal vertical clearance above toddler_p95 torso datum at mechanical Z hard stop (76.68 mm WC min) while X workzone remains confined to perineal zone [110, 270] mm."
+          }
+        ],
+        "safety_screenings": [
+          {
+            "category": "Bridge Rails And Corexy Drive",
+            "option_id": "self_locking_tr8x2_z_screw_rejected",
+            "status": "rejected",
+            "verdict": "REJECTED \u2014 self-locking TR8x2 screw jams Z-mast downward over bed on AC mains loss",
+            "metrics": {
+              "passive_upward_retract_safe": false
+            }
+          },
+          {
+            "category": "Bridge Rails And Corexy Drive",
+            "option_id": "overhead_carriage_mounted_motors_rejected",
+            "status": "rejected",
+            "verdict": "REJECTED \u2014 mounting NEMA-23 motors on the moving X-bridge adds >2.2 kg unnecessary overhead inertia",
+            "metrics": {
+              "passive_upward_retract_safe": false
+            }
+          },
+          {
+            "category": "Bridge Rails And Corexy Drive",
+            "option_id": "base_corexy_plus_spring_return_z_mast_recommended",
+            "status": "recommended",
+            "verdict": "RECOMMENDED \u2014 lower-cabinet CoreXY NEMA-23 drives (SF=3.36) + backdrivable belt/spring Z-mast delivers +40.6 N net upward passive retract on STO cut (unmeasured)",
+            "metrics": {
+              "passive_upward_retract_safe": true
+            }
+          }
+        ],
+        "fastener_joints": [
+          {
+            "joint_id": "FJ-01",
+            "location": "35x35x3 mm 6061-T6 cabinet base, top subdeck & 4 overhead gantry uprights",
+            "fastener": "M6x20 ISO 4762 A2-70 SHCS + corner gussets",
+            "qty": 48,
+            "governing_load_n": 556.6,
+            "per_bolt_working_shear_n": 69.6,
+            "analytical_safety_factor": 130.0,
+            "recommended_torque_nm": 6.5,
+            "hardware_status": "unmeasured"
+          },
+          {
+            "joint_id": "FJ-02",
+            "location": "Lower-cabinet CoreXY NEMA-23 drive motor flanges (2x) & corner GT2 idlers (4x)",
+            "fastener": "M5x16 ISO 4762 A2-70 SHCS + M8 idler shoulder studs",
+            "qty": 12,
+            "governing_load_n": 180.0,
+            "per_bolt_working_shear_n": 22.5,
+            "analytical_safety_factor": 284.4,
+            "recommended_torque_nm": 5.0,
+            "hardware_status": "unmeasured"
+          },
+          {
+            "joint_id": "FJ-03",
+            "location": "X-bridge end riser plates (2x), 16 mm shaft clamps & X-carriage bearing blocks",
+            "fastener": "M6x25 ISO 4762 A2-70 SHCS + nyloc nuts",
+            "qty": 16,
+            "governing_load_n": 140.0,
+            "per_bolt_working_shear_n": 17.5,
+            "analytical_safety_factor": 516.9,
+            "recommended_torque_nm": 6.5,
+            "hardware_status": "unmeasured"
+          },
+          {
+            "joint_id": "FJ-04",
+            "location": "Z-mast magnetic breakaway upper flange & toolhead carrier plate",
+            "fastener": "M5x14 ISO 4762 A2-70 SHCS + medium threadlocker",
+            "qty": 12,
+            "governing_load_n": 60.0,
+            "per_bolt_working_shear_n": 15.0,
+            "analytical_safety_factor": 426.7,
+            "recommended_torque_nm": 4.2,
+            "hardware_status": "unmeasured"
+          },
+          {
+            "joint_id": "FJ-05",
+            "location": "Rear ASTM-F2057 wall anti-tip brackets (2x) & left-end doorway tilt-wheel brackets (2x)",
+            "fastener": "8x M6x20 SHCS + 2x 5/16 in x 3 in wood-stud lag screws + 2x M8 wheel axles",
+            "qty": 12,
+            "governing_load_n": 675.0,
+            "per_bolt_working_shear_n": 337.5,
+            "analytical_safety_factor": 26.8,
+            "recommended_torque_nm": 6.5,
+            "hardware_status": "unmeasured"
+          }
+        ],
+        "bench_test_protocol": [
+          {
+            "test_id": "BTP-01",
+            "title": "12 N Magnetic Breakaway Toolhead Collar & Pinch-Guard Accordion Bellows Characterization",
+            "maps_to_protective_function": "pinch_force_limit",
+            "hardware_status": "unmeasured",
+            "bench_measurements": [],
+            "acceptance_criteria": "Peak breakaway force <= 12.0 N nominal (<= 15.0 N worst-case eccentric); post-decouple residual <= 2.0 N; zero 10 mm finger pinch gap."
+          },
+          {
+            "test_id": "BTP-02",
+            "title": "Power-Loss Upward Spring-Return Z-Mast Retraction Timing Verification",
+            "maps_to_protective_function": "power_loss_retraction",
+            "hardware_status": "unmeasured",
+            "bench_measurements": [],
+            "acceptance_criteria": "Z-mast retracts passively upward away from occupant in <= 0.60 s with zero downward creep or post-cut contact."
+          },
+          {
+            "test_id": "BTP-03",
+            "title": "Hardware E-Stop Dual-Channel 24 V STO Safety Relay & CoreXY/Z Bus Cutoff Latency",
+            "maps_to_protective_function": "e_stop_latency",
+            "hardware_status": "unmeasured",
+            "bench_measurements": [],
+            "acceptance_criteria": "Electrical STO <= 25 ms completely independent of MCU firmware; single welded relay contact locks out restart."
+          },
+          {
+            "test_id": "BTP-04",
+            "title": "Warm-Mist Gravity Tank, 40 C Bimetallic Thermal Fuse & 38 C Mechanical Mixing Valve Audit",
+            "maps_to_protective_function": "scald_pressure_cutoff",
+            "hardware_status": "unmeasured",
+            "bench_measurements": [],
+            "acceptance_criteria": "Outlet mist <= 38.0 C and <= 15.0 kPa under normal and shorted-FET fault; warm air-knife <= 40.0 C."
+          },
+          {
+            "test_id": "BTP-05",
+            "title": "UV-C Emitter Non-Applicability Confirmation",
+            "maps_to_protective_function": "uv_shutter_interlock",
+            "hardware_status": "unmeasured",
+            "bench_measurements": [],
+            "acceptance_criteria": "Confirmed zero UV-C emitters installed."
+          },
+          {
+            "test_id": "BTP-06",
+            "title": "Washdown Bed, Quick-Release Wipe Cassette, Sealed Waste Chute & Lower-Cabinet Splash Isolation",
+            "maps_to_protective_function": "sanitization_barrier",
+            "hardware_status": "unmeasured",
+            "bench_measurements": [],
+            "acceptance_criteria": "Zero tracer ingress into lower-cabinet CoreXY motor bay; zero soiled wipe back-feed across ratchet pawl."
+          },
+          {
+            "test_id": "BTP-07",
+            "title": "Twin 16 mm X-Bridge Static Deflection & CoreXY Belt Tension / Idler Endurance Test",
+            "maps_to_protective_function": null,
+            "hardware_status": "unmeasured",
+            "bench_measurements": [],
+            "acceptance_criteria": "Measured mid-span deflection <= 0.50 mm; zero belt derailment, bearing binding, or shaft scoring."
+          },
+          {
+            "test_id": "BTP-08",
+            "title": "2.5x Static Bed Proof Load (557 N), 760 mm Doorway Roll-Through & 250 N Rear Wall Anti-Tip Pull Test",
+            "maps_to_protective_function": null,
+            "hardware_status": "unmeasured",
+            "bench_measurements": [],
+            "acceptance_criteria": "Clean 760 mm doorway passage (642.7 mm Y depth); deck permanent set <= 0.10 mm; bump tilt < 3.0 deg; rear wall brackets hold 250 N for 60 s."
+          }
+        ],
+        "exploded_views": {
+          "isometric": "assets/m01/exploded_isometric.png",
+          "front": "assets/m01/exploded_front.png",
+          "side": "assets/m01/exploded_side.png"
+        },
+        "subassembly_views": {
+          "G1": "assets/m01/G1_isometric.png",
+          "G2": "assets/m01/G2_isometric.png",
+          "G3": "assets/m01/G3_isometric.png",
+          "G4": "assets/m01/G4_isometric.png",
+          "G5": "assets/m01/G5_isometric.png",
+          "G6": "assets/m01/G6_isometric.png"
+        }
+      }
     },
     {
       "machine_id": "m02",
@@ -3013,45 +3575,45 @@
       "floor_clip_count": 0,
       "bounds_mm": {
         "min_mm": [
-          -612.0,
+          -649.0,
           -340.5,
           -0.0
         ],
         "max_mm": [
           612.0,
-          340.5,
+          342.2,
           1540.2
         ],
         "size_mm": [
-          1224.0,
-          681.0,
+          1261.0,
+          682.7,
           1540.2
         ]
       },
       "nominal_bounds_mm": {
         "min_mm": [
-          -612.0,
+          -649.0,
           -340.5,
           -0.0
         ],
         "max_mm": [
           612.0,
-          340.5,
+          342.2,
           1540.2
         ],
         "size_mm": [
-          1224.0,
-          681.0,
+          1261.0,
+          682.7,
           1540.2
         ]
       },
       "mass_summary": {
-        "part_count": 90,
-        "printable_part_count": 22,
-        "total_estimated_mass_kg": 56.493,
-        "moving_estimated_mass_kg": 1.331,
-        "overhead_moving_mass_kg": 1.331,
-        "mjcf_total_estimated_mass_kg": 56.493
+        "part_count": 101,
+        "printable_part_count": 26,
+        "total_estimated_mass_kg": 57.322,
+        "moving_estimated_mass_kg": 1.338,
+        "overhead_moving_mass_kg": 1.338,
+        "mjcf_total_estimated_mass_kg": 57.322
       },
       "dof": {
         "active_dof": 10,
@@ -3087,7 +3649,8 @@
       "passive_safety_features": [
         "dual_magnetic_breakaway_quick_change_wrists",
         "foot_corner_arm_mounting_clears_head_torso_keepout",
-        "analytic_5dof_ik_and_arm_to_arm_anticollision_envelopes"
+        "analytic_5dof_ik_and_arm_to_arm_anticollision_envelopes",
+        "rear_astm_f2057_wall_antitip_brackets_and_doorway_tilt_wheels"
       ],
       "kinematic_highlights": [
         {
@@ -3194,6 +3757,7 @@
       "assets": {
         "default_glb": "assets/m03/phase_00.glb",
         "keepout_glb": "assets/m03/keepout.glb",
+        "exploded_glb": "assets/m03/exploded.glb",
         "keepout_phase_label": "Start \u2014 dock pickup",
         "keepout_dof_values": {
           "fx": 479.0,
@@ -3299,7 +3863,7 @@
           "printable": false,
           "volume_mm3": 2953104.0,
           "est_mass_kg": 7.9734,
-          "description": "Ribbed lightweight changing deck pan (820x460 mm nominal pad envelope)"
+          "description": "Ribbed lightweight changing deck pan (820x460 mm nominal pad envelope, aluminum_6061)"
         },
         {
           "name": "arm_front_column_base_flange",
@@ -3357,6 +3921,17 @@
           "description": "5-DOF arm elbow pivot pin (front)"
         },
         {
+          "name": "arm_front_elbow_splash_collar",
+          "subsystem": "bench_arm_front",
+          "category": "printable-study",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "volume_mm3": 1416.58,
+          "est_mass_kg": 0.0016,
+          "description": "Snap-on washable elastomeric elbow joint splash collar (front)"
+        },
+        {
           "name": "arm_front_link1",
           "subsystem": "bench_arm_front",
           "category": "fabricated-study",
@@ -3388,6 +3963,17 @@
           "volume_mm3": 7696.9,
           "est_mass_kg": 0.0604,
           "description": "5-DOF arm shoulder pivot pin spanning turret and Link 1 (front)"
+        },
+        {
+          "name": "arm_front_shoulder_splash_collar",
+          "subsystem": "bench_arm_front",
+          "category": "printable-study",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "volume_mm3": 1726.22,
+          "est_mass_kg": 0.0019,
+          "description": "Snap-on washable elastomeric shoulder joint splash collar (front)"
         },
         {
           "name": "arm_front_wipe_web_tool",
@@ -3489,6 +4075,17 @@
           "description": "5-DOF arm elbow pivot pin (rear)"
         },
         {
+          "name": "arm_rear_elbow_splash_collar",
+          "subsystem": "bench_arm_rear",
+          "category": "printable-study",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "volume_mm3": 1416.58,
+          "est_mass_kg": 0.0016,
+          "description": "Snap-on washable elastomeric elbow joint splash collar (rear)"
+        },
+        {
           "name": "arm_rear_link1",
           "subsystem": "bench_arm_rear",
           "category": "fabricated-study",
@@ -3520,6 +4117,17 @@
           "volume_mm3": 7696.9,
           "est_mass_kg": 0.0604,
           "description": "5-DOF arm shoulder pivot pin spanning turret and Link 1 (rear)"
+        },
+        {
+          "name": "arm_rear_shoulder_splash_collar",
+          "subsystem": "bench_arm_rear",
+          "category": "printable-study",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "volume_mm3": 1726.22,
+          "est_mass_kg": 0.0019,
+          "description": "Snap-on washable elastomeric shoulder joint splash collar (rear)"
         },
         {
           "name": "arm_rear_std_finger_a",
@@ -3586,6 +4194,17 @@
           "volume_mm3": 86277.77,
           "est_mass_kg": 0.1217,
           "description": "5-DOF arm dual-bore vertical Z-slide turret collar (rear)"
+        },
+        {
+          "name": "arm_bay_washdown_tray",
+          "subsystem": "bench_cabinet",
+          "category": "fabricated-study",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 126582.0,
+          "est_mass_kg": 0.3418,
+          "description": "Removable CNC 6061-T6 under-arm-bay washdown splash and drip tray between bed and dual columns"
         },
         {
           "name": "bench_beam_bottom_cross_left",
@@ -3817,6 +4436,72 @@
           "volume_mm3": 39408.14,
           "est_mass_kg": 0.0441,
           "description": "Anti-slip bench leveling foot (right_rear)"
+        },
+        {
+          "name": "transport_wheel_bracket_front",
+          "subsystem": "bench_cabinet",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 10368.0,
+          "est_mass_kg": 0.0814,
+          "description": "Left-end tilt-and-roll nursery transport wheel mounting plate (front)"
+        },
+        {
+          "name": "transport_wheel_bracket_rear",
+          "subsystem": "bench_cabinet",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 10368.0,
+          "est_mass_kg": 0.0814,
+          "description": "Left-end tilt-and-roll nursery transport wheel mounting plate (rear)"
+        },
+        {
+          "name": "transport_wheel_front",
+          "subsystem": "bench_cabinet",
+          "category": "cots-hardware",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 16286.02,
+          "est_mass_kg": 0.023,
+          "description": "Recessed left-end tilt-and-roll doorway transport wheel (front, 2.5 mm floor clearance at rest)"
+        },
+        {
+          "name": "transport_wheel_rear",
+          "subsystem": "bench_cabinet",
+          "category": "cots-hardware",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 16286.02,
+          "est_mass_kg": 0.023,
+          "description": "Recessed left-end tilt-and-roll doorway transport wheel (rear, 2.5 mm floor clearance at rest)"
+        },
+        {
+          "name": "wall_antitip_bracket_left",
+          "subsystem": "bench_cabinet",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 17280.0,
+          "est_mass_kg": 0.1356,
+          "description": "Rear ASTM-F2057-style home nursery wall anti-tip tether bracket (left)"
+        },
+        {
+          "name": "wall_antitip_bracket_right",
+          "subsystem": "bench_cabinet",
+          "category": "cots-hardware",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "volume_mm3": 17280.0,
+          "est_mass_kg": 0.1356,
+          "description": "Rear ASTM-F2057-style home nursery wall anti-tip tether bracket (right)"
         },
         {
           "name": "bench_mag_escapement_shuttle",
@@ -4208,38 +4893,37 @@
         "home_tier": "Tier B",
         "home_track": "automated_home",
         "failed_tier_a_gates": [
-          "overhead_moving_mass_gt_0.75kg",
-          "washdown_tier_low"
+          "overhead_moving_mass_gt_0.75kg"
         ],
         "gates": {
           "doorway_pass": true,
-          "stowed_min_dim_mm": 681.0,
-          "stowed_mid_dim_mm": 1224.0,
+          "stowed_min_dim_mm": 682.7,
+          "stowed_mid_dim_mm": 1261.0,
           "stowed_footprint_mm": [
-            1224.0,
-            681.0,
+            1261.0,
+            682.7,
             1540.2
           ],
           "deployed_footprint_mm": [
-            1224.0,
-            681.0,
+            1261.0,
+            682.7,
             1540.2
           ],
-          "deployed_area_m2": 0.834,
+          "deployed_area_m2": 0.861,
           "area_tier": "standard_nursery_dresser_le_1.00m2",
-          "total_mass_kg": 56.493,
+          "total_mass_kg": 57.322,
           "mass_tier": "rollable_nursery_furniture_le_80kg",
           "single_person_carryable": false,
           "power_class": "standard_120v_household_outlet",
           "household_power_ok": true,
-          "overhead_moving_mass_kg": 1.331,
+          "overhead_moving_mass_kg": 1.338,
           "overhead_mass_pass": false,
-          "washdown_tier": "low",
+          "washdown_tier": "medium",
           "removable_wipe_web_cassette": true,
           "seamless_washdown_bed": true,
           "removable_sealed_waste_unit": true,
           "stability_pass": true,
-          "stability_summary": "tip=273 N, smooth_slide=274 N"
+          "stability_summary": "tip=277 N, smooth_slide=278 N (+ wall anti-tip brackets)"
         },
         "operation": {
           "active_dof_standard": 10,
@@ -4248,38 +4932,38 @@
           "hands_free_automation": true,
           "electronics_required": true,
           "power_loss_retraction": "upward_spring_retract_away_from_occupant",
-          "home_anchoring_feature": "gravity_anti_slip_feet"
+          "home_anchoring_feature": "rear_astm_f2057_wall_antitip_brackets_and_doorway_tilt_wheels"
         },
         "home_stability_sim": {
           "machine_id": "m03",
           "stability_scope": "floating_base_home_sim",
           "phantom_size": "toddler_p95",
           "finite": true,
-          "loaded_total_mass_kg": 69.578,
-          "loaded_com_z_m": 0.7513,
+          "loaded_total_mass_kg": 70.407,
+          "loaded_com_z_m": 0.7499,
           "push_height_z_m": 0.9,
           "support_span_x_m": 0.0,
           "support_span_y_m": 0.0,
-          "analytic_smooth_slide_n": 273.02,
-          "analytic_min_tip_n": 151.68,
-          "slide_threshold_n": 274.22,
+          "analytic_smooth_slide_n": 276.28,
+          "analytic_min_tip_n": 153.49,
+          "slide_threshold_n": 277.73,
           "weakest_slide_direction": "+Y_foot",
-          "tip_threshold_n": 273.44,
+          "tip_threshold_n": 277.34,
           "weakest_tip_direction": "+X_front",
           "max_tilt_at_100n_bump_deg": 0.0,
           "edge_lean_max_tilt_deg": 0.0,
           "edge_lean_max_slide_mm": 0.0,
           "edge_lean_pass": true,
           "per_direction_slide_n": {
-            "+X_front": 344.53,
-            "-X_rear": 351.56,
-            "+Y_foot": 274.22,
-            "-Y_head": 274.22
+            "+X_front": 348.05,
+            "-X_rear": 355.08,
+            "+Y_foot": 277.73,
+            "-Y_head": 277.73
           },
           "per_direction_tip_n": {
-            "+X_front": 273.44,
-            "-X_rear": 281.25,
-            "+Y_foot": 441.41,
+            "+X_front": 277.34,
+            "-X_rear": 285.16,
+            "+Y_foot": 445.31,
             "-Y_head": 500.0
           }
         }
@@ -4299,10 +4983,10 @@
         "peak_simulated_phantom_shear_force_n": 0.0,
         "peak_simulated_bolster_force_n": 0.0,
         "peak_simulated_pinch_opposing_force_n": 0.0,
-        "peak_simulated_intrusion_obstacle_force_n": 14.235,
-        "peak_simulated_post_trip_obstacle_force_n": 5.426,
-        "min_simulated_head_clearance_mm": 466.91,
-        "min_simulated_torso_clearance_mm": 302.7,
+        "peak_simulated_intrusion_obstacle_force_n": 14.353,
+        "peak_simulated_post_trip_obstacle_force_n": 5.469,
+        "min_simulated_head_clearance_mm": 466.9,
+        "min_simulated_torso_clearance_mm": 302.69,
         "power_loss_retraction_direction": "upward_spring_retract_away_from_occupant",
         "power_loss_retraction_sim_verified": true,
         "intrusion_fault_sim_verified": true,
@@ -4310,15 +4994,491 @@
         "magnetic_breakaway_threshold_n": 12.0,
         "bladder_pressure_cap_kpa": null,
         "washdown_and_cassette_modularity": {
-          "tier": "low",
+          "tier": "medium",
           "removable_wipe_web_cassette": true,
           "seamless_washdown_bed": true,
           "removable_sealed_waste_unit": true,
-          "notes": "Swappable magnetic tool heads and under-bench sealed waste pail, but dual 5-DOF articulated joints introduce multiple cleaning seams near the bed."
+          "notes": "Swappable magnetic tool heads, under-bench sealed waste pail, removable CNC under-arm-bay washdown splash tray, and 4 snap-on elastomeric joint splash collars covering shoulder and elbow pivot seams."
         },
         "protective_hardware_all_unmeasured": true
       },
-      "bench_pack": null
+      "bench_pack": {
+        "has_bench_pack": true,
+        "code": "M03",
+        "doc_path": "docs/M03_BENCH_PROTOTYPE.md",
+        "json_path": "machines/m03/bench-prototype-pack.json",
+        "reconciled_bom_snapshot": {
+          "total_parts": 101,
+          "fabricated_parts": 39,
+          "printable_parts": 26,
+          "printable_stl_export_count": 24,
+          "cots_modeled_parts": 29,
+          "soft_consumable_parts": 7,
+          "total_estimated_mass_kg": 57.322,
+          "overhead_moving_mass_kg": 1.338,
+          "stowed_footprint_mm": [
+            1261.0,
+            682.7,
+            1540.2
+          ],
+          "deployed_footprint_mm": [
+            1261.0,
+            682.7,
+            1540.2
+          ],
+          "doorway_pass": true,
+          "mujoco_tip_threshold_n": 277.34,
+          "mujoco_slide_threshold_n": 277.73
+        },
+        "subassembly_groups": [
+          {
+            "group_id": "G1",
+            "title": "Bench Cabinet, Countertop, Washdown Drip Tray, Anti-Tip & Tilt Wheels",
+            "explode_offset_mm": [
+              0.0,
+              0.0,
+              -140.0
+            ],
+            "notes": "35x35x3 mm 6061-T6 stationary nursery bench frame, birch-ply countertop & 3 front drawer fascia panels, ribbed lower shelf, removable CNC 6061-T6 under-arm-bay washdown splash tray, rear ASTM-F2057 anti-tip brackets, and left-end doorway tilt wheels."
+          },
+          {
+            "group_id": "G2",
+            "title": "Seamless Contoured Changing Bed & Containment Bolsters",
+            "explode_offset_mm": [
+              -120.0,
+              -140.0,
+              120.0
+            ],
+            "notes": "Pocketed 6061-T6 bed structural deck shifted -85 mm left for dual-arm work bay, sealed perimeter drain curbs, contoured closed-cell PU washdown pad (900 mm top), and 92 mm containment bolsters."
+          },
+          {
+            "group_id": "G3",
+            "title": "Under-Bench Diaper Magazine & Sealed Twist-Bagger Waste Pail",
+            "explode_offset_mm": [
+              0.0,
+              -200.0,
+              -230.0
+            ],
+            "notes": "Under-bench dual-mode supply magazine (-160 mm X fan) and removable baffled drop chute, compliant tab-peeler rockers, odor-seal flap, and sealed waste pail (+160 mm X fan)."
+          },
+          {
+            "group_id": "G4",
+            "title": "Rear Overhead Lighting Arch & 3-Station Magnetic Tool Dock Wall",
+            "explode_offset_mm": [
+              160.0,
+              180.0,
+              180.0
+            ],
+            "notes": "30x30x2.5 mm aluminum rear task-light arch plus flanged right-side magnetic quick-change tool dock wall with 3 POM bay sockets and steel kinematic alignment dowel pins."
+          },
+          {
+            "group_id": "G5",
+            "title": "Front 5-DOF Bench Arm, Column Lift, Splash Collars & Wipe-Web Wrist",
+            "explode_offset_mm": [
+              180.0,
+              -180.0,
+              160.0
+            ],
+            "notes": "Front \u00d832 mm vertical Z-column, top NEMA-17 lift drive, dual-bore POM turret, DXF-cut 6061-T6 SCARA Link 1 & Link 2, 2 snap-on Shore-30A joint splash collars, 12 N magnetic quick-change breakaway wrist, and wipe-web roller tool."
+          },
+          {
+            "group_id": "G6",
+            "title": "Rear 5-DOF Bench Arm, Column Lift, Splash Collars & Dual-Mode Tab Wrist",
+            "explode_offset_mm": [
+              180.0,
+              180.0,
+              200.0
+            ],
+            "notes": "Rear \u00d832 mm vertical Z-column, top NEMA-17 lift drive, dual-bore POM turret, DXF-cut 6061-T6 SCARA Link 1 & Link 2, 2 snap-on Shore-30A joint splash collars, 12 N magnetic quick-change breakaway wrist, and dual-mode tab effector."
+          }
+        ],
+        "dxf_plate_count": 19,
+        "dxf_plate_catalog": [
+          {
+            "dxf_name": "m03_bench_countertop_deck",
+            "material": "birch_ply",
+            "thickness_mm": 16.0,
+            "process": "CNC router birch-ply nursery bench countertop (6 frame holes + 2x 32.5 mm Z-column bores)"
+          },
+          {
+            "dxf_name": "m03_arm_bay_washdown_tray",
+            "material": "aluminum_6061",
+            "thickness_mm": 6.0,
+            "process": "3-axis CNC mill removable under-arm-bay washdown splash tray (3 drip pockets + 4 locator holes)"
+          },
+          {
+            "dxf_name": "m03_bench_lower_shelf",
+            "material": "aluminum_6061",
+            "thickness_mm": 6.0,
+            "process": "3-axis CNC mill ribbed lower bench shelf (6 weight-relief pockets + 6 M6 holes)"
+          },
+          {
+            "dxf_name": "m03_bench_front_drawer_panel_1",
+            "material": "birch_ply",
+            "thickness_mm": 6.0,
+            "process": "CNC router front storage drawer fascia #1 (4x M5 mount holes)"
+          },
+          {
+            "dxf_name": "m03_bench_front_drawer_panel_2",
+            "material": "birch_ply",
+            "thickness_mm": 6.0,
+            "process": "CNC router front storage drawer fascia #2 (4x M5 mount holes)"
+          },
+          {
+            "dxf_name": "m03_bench_front_drawer_panel_3",
+            "material": "birch_ply",
+            "thickness_mm": 6.0,
+            "process": "CNC router front storage drawer fascia #3 (4x M5 mount holes)"
+          },
+          {
+            "dxf_name": "m03_bed_structural_deck",
+            "material": "aluminum_6061",
+            "thickness_mm": 16.0,
+            "process": "3-axis CNC mill changing bed structural deck pan (844x484x16 mm, 6 pockets + 6 M6 holes)"
+          },
+          {
+            "dxf_name": "m03_arm_front_column_top_cap",
+            "material": "aluminum_6061",
+            "thickness_mm": 10.0,
+            "process": "CNC mill front Z-column NEMA-17 lift-motor top cap (22.2 mm pilot + 4x M3)"
+          },
+          {
+            "dxf_name": "m03_arm_rear_column_top_cap",
+            "material": "aluminum_6061",
+            "thickness_mm": 10.0,
+            "process": "CNC mill rear Z-column NEMA-17 lift-motor top cap (22.2 mm pilot + 4x M3)"
+          },
+          {
+            "dxf_name": "m03_arm_front_link1",
+            "material": "aluminum_6061",
+            "thickness_mm": 12.0,
+            "process": "Waterjet / 3-axis CNC mill front 5-DOF SCARA Link 1 (L=225 mm, 14.5 & 10.5 mm bores)"
+          },
+          {
+            "dxf_name": "m03_arm_front_link2",
+            "material": "aluminum_6061",
+            "thickness_mm": 10.0,
+            "process": "Waterjet / 3-axis CNC mill front 5-DOF SCARA Link 2 (L=205 mm, twin 10.5 mm bores)"
+          },
+          {
+            "dxf_name": "m03_arm_rear_link1",
+            "material": "aluminum_6061",
+            "thickness_mm": 12.0,
+            "process": "Waterjet / 3-axis CNC mill rear 5-DOF SCARA Link 1 (L=225 mm, 14.5 & 10.5 mm bores)"
+          },
+          {
+            "dxf_name": "m03_arm_rear_link2",
+            "material": "aluminum_6061",
+            "thickness_mm": 10.0,
+            "process": "Waterjet / 3-axis CNC mill rear 5-DOF SCARA Link 2 (L=205 mm, twin 10.5 mm bores)"
+          },
+          {
+            "dxf_name": "m03_wall_antitip_bracket_left",
+            "material": "steel",
+            "thickness_mm": 12.0,
+            "process": "Laser-cut steel ASTM-F2057 rear wall anti-tip tether bracket (left, 2x M6 holes)"
+          },
+          {
+            "dxf_name": "m03_wall_antitip_bracket_right",
+            "material": "steel",
+            "thickness_mm": 12.0,
+            "process": "Laser-cut steel ASTM-F2057 rear wall anti-tip tether bracket (right, 2x M6 holes)"
+          },
+          {
+            "dxf_name": "m03_transport_wheel_bracket_front",
+            "material": "steel",
+            "thickness_mm": 12.0,
+            "process": "Laser-cut left-end doorway tilt-wheel bracket (front, M6 + 8.2 mm axle hole)"
+          },
+          {
+            "dxf_name": "m03_transport_wheel_bracket_rear",
+            "material": "steel",
+            "thickness_mm": 12.0,
+            "process": "Laser-cut left-end doorway tilt-wheel bracket (rear, M6 + 8.2 mm axle hole)"
+          },
+          {
+            "dxf_name": "bench_waste_peel_rocker_front",
+            "material": "silicone_shore30a",
+            "thickness_mm": 24.0,
+            "process": "Molded / FDM compliant under-bench waste peel rocker (front, 6.6 mm pivot bore)"
+          },
+          {
+            "dxf_name": "bench_waste_peel_rocker_rear",
+            "material": "silicone_shore30a",
+            "thickness_mm": 24.0,
+            "process": "Molded / FDM compliant under-bench waste peel rocker (rear, 6.6 mm pivot bore)"
+          }
+        ],
+        "tolerance_stackups": [
+          {
+            "stack_id": "TS-01",
+            "title": "Residential Doorway Y-Depth Margin (vs. 760.0 mm Standard 30-in Interior Doorway)",
+            "nominal_mm": 77.3,
+            "wc_range_mm": [
+              72.5,
+              82.1
+            ],
+            "rss_range_mm": [
+              74.0412,
+              80.5588
+            ],
+            "min_acceptable_mm": 20.0,
+            "max_acceptable_mm": null,
+            "analytical_status": "pass",
+            "design_mitigation": "77.30 mm nominal doorway clearance (72.50 mm WC min; exact 682.7 mm full B-Rep Y envelope) allows rolling M03 lengthwise on left-end tilt wheels straight through 760 mm interior doorways."
+          },
+          {
+            "stack_id": "TS-02",
+            "title": "Dual 5-DOF Arm-to-Arm XY Anti-Collision Separation Reserve Above 45.0 mm Minimum Policy",
+            "nominal_mm": 141.0,
+            "wc_range_mm": [
+              138.4,
+              143.6
+            ],
+            "rss_range_mm": [
+              139.1561,
+              142.8439
+            ],
+            "min_acceptable_mm": 40.0,
+            "max_acceptable_mm": null,
+            "analytical_status": "pass",
+            "design_mitigation": "141.00 mm nominal reserve above the 45.0 mm policy floor (138.40 mm WC min) prevents front and rear 5-DOF SCARA arms from colliding during coordinated peel/wipe passes."
+          },
+          {
+            "stack_id": "TS-03",
+            "title": "Vertical Z-Column 32.0 mm Steel Mast to Dual-Bore 32.6 mm POM Turret Radial Clearance",
+            "nominal_mm": 0.305,
+            "wc_range_mm": [
+              0.223,
+              0.387
+            ],
+            "rss_range_mm": [
+              0.2429,
+              0.3671
+            ],
+            "min_acceptable_mm": 0.1,
+            "max_acceptable_mm": 0.5,
+            "analytical_status": "pass",
+            "design_mitigation": "0.305 mm nominal radial clearance (0.223..0.387 mm WC), or press-fit COTS \u00d832 mm ID flanged polymer/bronze sleeve bushings to guarantee low-drag passive upward spring lift."
+          },
+          {
+            "stack_id": "TS-04",
+            "title": "Shoulder & Elbow 4.0 mm Joint Seam Axial Running Clearance Around 3.2 mm Elastomeric Splash Collar",
+            "nominal_mm": 0.8,
+            "wc_range_mm": [
+              0.46,
+              1.14
+            ],
+            "rss_range_mm": [
+              0.5592,
+              1.0408
+            ],
+            "min_acceptable_mm": 0.15,
+            "max_acceptable_mm": 1.4,
+            "analytical_status": "pass",
+            "design_mitigation": "0.80 mm total nominal axial play (0.40 mm/side; 0.46..1.14 mm WC) shields shoulder/elbow bearing seams from washdown spray without adding rotational drag."
+          },
+          {
+            "stack_id": "TS-05",
+            "title": "12 N Quick-Change Magnetic Breakaway Wrist Upper-to-Lower Seat Concentricity Clearance",
+            "nominal_mm": 0.25,
+            "wc_range_mm": [
+              0.13,
+              0.37
+            ],
+            "rss_range_mm": [
+              0.164,
+              0.336
+            ],
+            "min_acceptable_mm": 0.08,
+            "max_acceptable_mm": 0.45,
+            "analytical_status": "pass",
+            "design_mitigation": "0.250 mm nominal radial clearance (0.13..0.37 mm WC) allows crisp magnetic redocking at the 3-station dock wall and snag-free <= 12 N decouple on impact."
+          },
+          {
+            "stack_id": "TS-06",
+            "title": "Removable 90.0 mm CNC Under-Arm-Bay Washdown Splash Tray Total Bilateral Clearance (Bed to Column Flanges)",
+            "nominal_mm": 36.0,
+            "wc_range_mm": [
+              34.85,
+              37.15
+            ],
+            "rss_range_mm": [
+              35.0659,
+              36.9341
+            ],
+            "min_acceptable_mm": 12.0,
+            "max_acceptable_mm": null,
+            "analytical_status": "pass",
+            "design_mitigation": "36.00 mm total nominal bilateral gap (symmetric 18.0 mm per side at X=400 mm; 34.85 mm WC min) allows effortless tool-free lift-out cleaning of the washdown drip tray between changes."
+          }
+        ],
+        "safety_screenings": [
+          {
+            "category": "Dual 5Dof Arm Kinematics And Drive",
+            "option_id": "self_locking_tr8x2_column_screw_rejected",
+            "status": "rejected",
+            "verdict": "REJECTED \u2014 single-start TR8x2 screw is self-locking and stalls both 5-DOF arms over the changing pad on AC power loss",
+            "metrics": {
+              "passive_upward_retract_safe": false
+            }
+          },
+          {
+            "category": "Dual 5Dof Arm Kinematics And Drive",
+            "option_id": "rigid_bolted_tool_no_breakaway_rejected",
+            "status": "rejected",
+            "verdict": "REJECTED \u2014 removing the 12 N magnetic quick-change wrist collar allows rigid SCARA contact spikes on motor stall",
+            "metrics": {
+              "passive_upward_retract_safe": false
+            }
+          },
+          {
+            "category": "Dual 5Dof Arm Kinematics And Drive",
+            "option_id": "backdrivable_tr8x8_plus_upward_spring_and_12n_magnetic_dock_recommended",
+            "status": "recommended",
+            "verdict": "RECOMMENDED \u2014 4-start TR8x8 leadscrew (tan(lambda)=0.364 > mu=0.14) + upward return spring (+19.3 N net lift/arm) + 12 N magnetic quick-change wrists guarantee passive upward clear on STO cut (unmeasured)",
+            "metrics": {
+              "passive_upward_retract_safe": true
+            }
+          }
+        ],
+        "fastener_joints": [
+          {
+            "joint_id": "FJ-01",
+            "location": "35x35x3 mm 6061-T6 bench cabinet frame, birch countertop & pocketed bed pan",
+            "fastener": "M6x20 ISO 4762 A2-70 SHCS + corner gussets",
+            "qty": 44,
+            "governing_load_n": 556.6,
+            "per_bolt_working_shear_n": 69.6,
+            "analytical_safety_factor": 130.0,
+            "recommended_torque_nm": 6.5,
+            "hardware_status": "unmeasured"
+          },
+          {
+            "joint_id": "FJ-02",
+            "location": "Twin \u00d832 mm Z-column base flanges (2x) & top NEMA-17 lift-motor caps (2x)",
+            "fastener": "M6x20 SHCS (flanges) + M3x10 SHCS (NEMA-17 caps)",
+            "qty": 16,
+            "governing_load_n": 220.0,
+            "per_bolt_working_shear_n": 27.5,
+            "analytical_safety_factor": 328.9,
+            "recommended_torque_nm": 6.5,
+            "hardware_status": "unmeasured"
+          },
+          {
+            "joint_id": "FJ-03",
+            "location": "Front & rear SCARA shoulder/elbow pivot pins, 608-2RS retainers & wrist adapter discs",
+            "fastener": "M5 shoulder lock screws + hardened steel dowel pins",
+            "qty": 12,
+            "governing_load_n": 90.0,
+            "per_bolt_working_shear_n": 15.0,
+            "analytical_safety_factor": 426.7,
+            "recommended_torque_nm": 4.2,
+            "hardware_status": "unmeasured"
+          },
+          {
+            "joint_id": "FJ-04",
+            "location": "Right-side 3-station magnetic tool dock wall & rear overhead task-light arch",
+            "fastener": "M6x20 ISO 4762 A2-70 SHCS + flanged locknuts",
+            "qty": 12,
+            "governing_load_n": 120.0,
+            "per_bolt_working_shear_n": 20.0,
+            "analytical_safety_factor": 452.2,
+            "recommended_torque_nm": 6.5,
+            "hardware_status": "unmeasured"
+          },
+          {
+            "joint_id": "FJ-05",
+            "location": "Rear ASTM-F2057 wall anti-tip brackets (2x) & left-end doorway tilt-wheel brackets (2x)",
+            "fastener": "8x M6x20 SHCS + 2x 5/16 in x 3 in wood-stud lag screws + 2x M8 wheel axles",
+            "qty": 12,
+            "governing_load_n": 562.3,
+            "per_bolt_working_shear_n": 281.2,
+            "analytical_safety_factor": 32.2,
+            "recommended_torque_nm": 6.5,
+            "hardware_status": "unmeasured"
+          }
+        ],
+        "bench_test_protocol": [
+          {
+            "test_id": "BTP-01",
+            "title": "Dual 12 N Magnetic Quick-Change Breakaway Wrists & SCARA Pinch Force Characterization",
+            "maps_to_protective_function": "pinch_force_limit",
+            "hardware_status": "unmeasured",
+            "bench_measurements": [],
+            "acceptance_criteria": "Peak breakaway force <= 12.0 N nominal (<= 15.0 N eccentric worst-case); post-decouple residual <= 2.0 N on both arms."
+          },
+          {
+            "test_id": "BTP-02",
+            "title": "Power-Loss Passive Upward Twin Z-Column Spring Retraction Timing",
+            "maps_to_protective_function": "power_loss_retraction",
+            "hardware_status": "unmeasured",
+            "bench_measurements": [],
+            "acceptance_criteria": "Both front and rear Z-columns passively retract upward >= 90% travel in <= 0.65 s with zero downward fall onto pad."
+          },
+          {
+            "test_id": "BTP-03",
+            "title": "Hardware E-Stop Dual-Channel 24 V STO Safety Relay & Dual-Arm Drive Bus Cutoff Latency",
+            "maps_to_protective_function": "e_stop_latency",
+            "hardware_status": "unmeasured",
+            "bench_measurements": [],
+            "acceptance_criteria": "Electrical STO <= 25 ms completely independent of firmware; single welded relay contact prevents restart."
+          },
+          {
+            "test_id": "BTP-04",
+            "title": "Zero-Heater / Non-Pressurized Damp Wipe Confirmation & Column Motor Thermal Audit",
+            "maps_to_protective_function": "scald_pressure_cutoff",
+            "hardware_status": "unmeasured",
+            "bench_measurements": [],
+            "acceptance_criteria": "Confirmed zero scald/pressurized-spray paths; accessible touch surfaces <= 40.0 C."
+          },
+          {
+            "test_id": "BTP-05",
+            "title": "UV-C Emitter Non-Applicability Confirmation",
+            "maps_to_protective_function": "uv_shutter_interlock",
+            "hardware_status": "unmeasured",
+            "bench_measurements": [],
+            "acceptance_criteria": "Confirmed zero UV-C emitters installed."
+          },
+          {
+            "test_id": "BTP-06",
+            "title": "Medium-Tier Washdown Audit: Removable Drip Tray, 4 Joint Splash Collars & Sealed Waste Pail",
+            "maps_to_protective_function": "sanitization_barrier",
+            "hardware_status": "unmeasured",
+            "bench_measurements": [],
+            "acceptance_criteria": "Zero tracer ingress inside shoulder/elbow 608-2RS bearings or column base flanges; splash tray and waste pail detach cleanly tool-free."
+          },
+          {
+            "test_id": "BTP-07",
+            "title": "3-Station Magnetic Tool-Dock Repeatability, Arm Anti-Collision & Splash-Collar Endurance",
+            "maps_to_protective_function": null,
+            "hardware_status": "unmeasured",
+            "bench_measurements": [],
+            "acceptance_criteria": "Dock seating repeatability <= 0.30 mm; zero accidental undock during sweep; >= 45 mm arm separation maintained; zero collar tearing."
+          },
+          {
+            "test_id": "BTP-08",
+            "title": "2.5x Static Bed Proof Load (557 N), 760 mm Doorway Roll-Through & 250 N Rear Wall Anti-Tip Pull Test",
+            "maps_to_protective_function": null,
+            "hardware_status": "unmeasured",
+            "bench_measurements": [],
+            "acceptance_criteria": "Clean 760 mm doorway passage (682.7 mm Y depth); deck permanent set <= 0.10 mm; bump tilt < 3.0 deg; rear wall brackets hold 250 N for 60 s."
+          }
+        ],
+        "exploded_views": {
+          "isometric": "assets/m03/exploded_isometric.png",
+          "front": "assets/m03/exploded_front.png",
+          "side": "assets/m03/exploded_side.png"
+        },
+        "subassembly_views": {
+          "G1": "assets/m03/G1_isometric.png",
+          "G2": "assets/m03/G2_isometric.png",
+          "G3": "assets/m03/G3_isometric.png",
+          "G4": "assets/m03/G4_isometric.png",
+          "G5": "assets/m03/G5_isometric.png",
+          "G6": "assets/m03/G6_isometric.png"
+        }
+      }
     },
     {
       "machine_id": "m04",
@@ -12412,8 +13572,6 @@
           "soft_consumable_parts": 9,
           "total_estimated_mass_kg": 41.171,
           "overhead_moving_mass_kg": 0.0,
-          "motors_count": 0,
-          "electronics_required": false,
           "stowed_footprint_mm": [
             1020.0,
             744.2,
@@ -12425,6 +13583,8 @@
             1090.2
           ],
           "doorway_pass": true,
+          "motors_count": 0,
+          "electronics_required": false,
           "mujoco_tip_threshold_n": 183.59,
           "mujoco_slide_threshold_n": 186.33
         },
@@ -20176,7 +21336,7 @@
           {
             "dxf_name": "m12_bed_structural_deck",
             "material": "aluminum_6061",
-            "thickness_mm": 14.0,
+            "thickness_mm": 16.0,
             "process": "3-axis CNC mill (6 weight-relief pockets on INNER_CUTOUTS + 6 bolt holes)"
           },
           {
@@ -22128,7 +23288,7 @@
           {
             "dxf_name": "m13_bed_structural_deck",
             "material": "aluminum_6061",
-            "thickness_mm": 14.0,
+            "thickness_mm": 16.0,
             "process": "3-axis CNC mill (6 weight-relief pockets on INNER_CUTOUTS + 6 bolt holes)"
           },
           {
@@ -24279,7 +25439,9 @@
     }
   ],
   "bench_pack_machine_ids": [
+    "m01",
     "m02",
+    "m03",
     "m05",
     "m06",
     "m08",
@@ -24568,7 +25730,9 @@
     "simulation_rehearsal_only": true,
     "hardware_status": "unmeasured",
     "schematic_machine_ids": [
+      "m01",
       "m02",
+      "m03",
       "m05",
       "m06",
       "m08",
@@ -28102,6 +29266,895 @@
             "bench_measurements": []
           }
         ]
+      },
+      "m01": {
+        "machine_id": "m01",
+        "code": "M01",
+        "display_name": "M01 Full Normalized 3-DOF Gantry Changer",
+        "architecture_class": "dual_channel_24v_sto_plus_upward_spring_and_passive_thermal",
+        "svg_path": "schematics/m01_safety_schematic.svg",
+        "json_path": "machines/m01/safety-wiring.json",
+        "hardware_status": "unmeasured",
+        "power_domains": [
+          {
+            "domain_id": "DOM-AC-IN",
+            "name": "120 V AC Residential GFCI -> 24 V DC Class-II PSU",
+            "nominal_rating": "120 V AC GFCI + 5 A fuse -> UL Class-II 24 V 10 A supply",
+            "safety_isolated": true,
+            "notes": "Double-insulated enclosed PSU in dry lower cabinet; zero AC mains on overhead gantry."
+          },
+          {
+            "domain_id": "DOM-24V-SAFE",
+            "name": "Switched 24 V DC Hardware-STO CoreXY & Z-Mast Bus",
+            "nominal_rating": "24 V DC, 8 A fuse, cut <= 25 ms by dual-NC E-stop + force-guided safety relay",
+            "safety_isolated": true,
+            "notes": "De-energizes lower-cabinet CoreXY NEMA-23 drives and Z-plunge actuator simultaneously; triggers passive upward Z-mast spring retraction."
+          },
+          {
+            "domain_id": "DOM-THERM-PASSIVE",
+            "name": "Gravity-Head Warm Mist, 40 C Thermal Fuse & 38 C Mixing Valve",
+            "nominal_rating": "<= 15 kPa static gravity head, 40 C bimetallic heater cutoff, 38 C mechanical wax TMV",
+            "safety_isolated": true,
+            "notes": "Prevents scald or high-pressure spray even on shorted heater MOSFET; zero firmware in thermal safety loop."
+          },
+          {
+            "domain_id": "DOM-5V-LOGIC",
+            "name": "Isolated 5 V DC Non-Safety 3-DOF Gantry Controller",
+            "nominal_rating": "5 V DC, 2 A isolated buck (optocoupled Step/Dir + console)",
+            "safety_isolated": false,
+            "notes": "Strictly non-safety: firmware cannot hold 24 V bus energized or defeat 12 N magnetic breakaway / thermal cutoff."
+          }
+        ],
+        "components": [
+          {
+            "id": "GFCI1",
+            "label": "120 V AC GFCI + 24 V PSU",
+            "domain": "DOM-AC-IN",
+            "safety_role": "power_source",
+            "spec": "120 V AC GFCI + 5 A fuse + enclosed Class-II 24 V 10 A PSU",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "ESTOP1",
+            "label": "Dual-NC Mushroom E-Stop",
+            "domain": "DOM-24V-SAFE",
+            "safety_role": "hardware_cutoff",
+            "spec": "2x positive-opening NC contacts (CH1 + CH2), latching twist-release",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "KSAFE1",
+            "label": "Force-Guided Safety Relay",
+            "domain": "DOM-24V-SAFE",
+            "safety_role": "hardware_cutoff",
+            "spec": "24 V dual-channel force-guided STO relay (<= 25 ms cut)",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "DRV_XY",
+            "label": "Base CoreXY + Z-Mast Drives",
+            "domain": "DOM-24V-SAFE",
+            "safety_role": "actuator",
+            "spec": "2x lower-cabinet NEMA-23 CoreXY drives + backdrivable Z-plunge actuator",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "MAG12",
+            "label": "12 N Breakaway + Upward Spring",
+            "domain": "DOM-24V-SAFE",
+            "safety_role": "passive_mechanical",
+            "spec": "12 N N52 magnetic tool collar + 72 N upward return spring + bellows shroud",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "THRM1",
+            "label": "40 C Thermal Fuse + 38 C TMV",
+            "domain": "DOM-THERM-PASSIVE",
+            "safety_role": "hardware_cutoff",
+            "spec": "Series bimetallic thermal cutoff + mechanical wax mixing valve + <= 15 kPa gravity tank",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "ANTIP2",
+            "label": "Wall Anti-Tip + Tilt Wheels",
+            "domain": "DOM-24V-SAFE",
+            "safety_role": "passive_mechanical",
+            "spec": "2x rear ASTM-F2057 wall brackets + left-end tilt wheels (643 mm doorway)",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "MCU1",
+            "label": "5 V 3-DOF Gantry MCU",
+            "domain": "DOM-5V-LOGIC",
+            "safety_role": "logic_non_safety",
+            "spec": "Isolated 5 V controller emitting optocoupled Step/Dir only",
+            "hardware_status": "unmeasured"
+          }
+        ],
+        "nets": [
+          {
+            "net_id": "NET-M01-AC-IN",
+            "from": "GFCI1",
+            "to": "ESTOP1",
+            "medium": "16 AWG + 8 A fuse",
+            "rating": "24 V DC / 8 A",
+            "channel": "DC_IN",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M01-ESTOP-CH1",
+            "from": "ESTOP1",
+            "to": "KSAFE1",
+            "medium": "20 AWG NC1 loop",
+            "rating": "24 V DC / 0.2 A",
+            "channel": "CH1",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M01-ESTOP-CH2",
+            "from": "ESTOP1",
+            "to": "KSAFE1",
+            "medium": "20 AWG NC2 loop",
+            "rating": "24 V DC / 0.2 A",
+            "channel": "CH2",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M01-24V-SW",
+            "from": "KSAFE1",
+            "to": "DRV_XY",
+            "medium": "14 AWG switched STO bus",
+            "rating": "24 V DC / 8 A (<= 25 ms)",
+            "channel": "STO_BUS",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M01-UP-RETRACT",
+            "from": "DRV_XY",
+            "to": "MAG12",
+            "medium": "72 N upward spring return",
+            "rating": "+40.6 N net lift (<= 0.60 s)",
+            "channel": "MECH_RET",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M01-MECH-BREAKAWAY",
+            "from": "MAG12",
+            "to": "Toolhead Carrier",
+            "medium": "N52 collar + 4-pleat bellows",
+            "rating": "<= 12.0 N decouple",
+            "channel": "MECH",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M01-THERM-CUTOFF",
+            "from": "KSAFE1",
+            "to": "THRM1",
+            "medium": "16 AWG + 40 C bimetallic fuse",
+            "rating": "24 V / 3 A heater cut <= 40 C",
+            "channel": "THERM",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M01-GRAV-MIST",
+            "from": "THRM1",
+            "to": "Toolhead Mist Bar",
+            "medium": "Gravity silicone tube + 38 C TMV",
+            "rating": "<= 38 C / <= 15 kPa",
+            "channel": "FLUID",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M01-WALL-ANTITIP",
+            "from": "ANTIP2",
+            "to": "Nursery Wall Studs",
+            "medium": "2x ASTM-F2057 steel brackets",
+            "rating": ">= 250 N pull, 643 mm width",
+            "channel": "STRUCT",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M01-LOGIC-CTRL",
+            "from": "MCU1",
+            "to": "DRV_XY",
+            "medium": "24 AWG optocoupled Step/Dir",
+            "rating": "5 V DC logic",
+            "channel": "LOGIC",
+            "safety_critical": false,
+            "bypassable_by_firmware": true
+          }
+        ],
+        "test_points": [
+          {
+            "tp_id": "TP1",
+            "signal": "ESTOP1 CH1/CH2 NC Loop",
+            "instrument": "Oscilloscope CH1",
+            "expected_range": "24 V -> 0 V (< 2 ms)",
+            "maps_to_btp": "BTP-03"
+          },
+          {
+            "tp_id": "TP2",
+            "signal": "KSAFE1 Safety Relay Coil",
+            "instrument": "Oscilloscope CH2",
+            "expected_range": "24 V -> 0 V on E-stop open",
+            "maps_to_btp": "BTP-03"
+          },
+          {
+            "tp_id": "TP3",
+            "signal": "Switched 24 V CoreXY & Z Bus",
+            "instrument": "Oscilloscope CH3",
+            "expected_range": "24 V -> < 1 V in <= 25 ms",
+            "maps_to_btp": "BTP-02, BTP-03"
+          },
+          {
+            "tp_id": "TP4",
+            "signal": "CoreXY/Z Shunt & R3 Upward Retract Gate",
+            "instrument": "Oscilloscope CH4 + R3 Gate",
+            "expected_range": "< 5% current; upward Z retract <= 0.60 s",
+            "maps_to_btp": "BTP-02, BTP-03, BTP-07"
+          },
+          {
+            "tp_id": "TP5",
+            "signal": "R2 S-Beam 12 N Toolhead Breakaway Anvil",
+            "instrument": "1 kHz Strain DAQ",
+            "expected_range": "<= 12.0 N nom decouple; residual <= 2.0 N",
+            "maps_to_btp": "BTP-01"
+          },
+          {
+            "tp_id": "TP6",
+            "signal": "R4 Inline Type-K & 0-15 kPa Mist Block",
+            "instrument": "Thermocouple + Manometer",
+            "expected_range": "<= 38 C outlet / <= 15 kPa gravity head",
+            "maps_to_btp": "BTP-04"
+          }
+        ],
+        "single_fault_fmea": [
+          {
+            "fault_id": "FMEA-M01-01",
+            "fault_mode": "Mid-cycle AC mains loss at full 110 mm Z-mast plunge",
+            "affected_domain": "DOM-24V-SAFE",
+            "hardware_mitigation": "Backdrivable Z-mast drops motor torque instantly; 72 N upward return spring lifts 3.2 kg toolhead clear above bed.",
+            "firmware_required": false,
+            "safe_state": "Z-mast retracted upward to home stop <= 0.60 s.",
+            "verification_btp": "BTP-02",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M01-02",
+            "fault_mode": "MCU lockup driving Z-mast or X-Y bridge into obstruction",
+            "affected_domain": "DOM-5V-LOGIC",
+            "hardware_mitigation": "12 N N52 magnetic breakaway tool collar decouples immediately; ESTOP1 + KSAFE1 cut 24 V bus upstream.",
+            "firmware_required": false,
+            "safe_state": "Toolhead decoupled <= 12 N; STO <= 25 ms.",
+            "verification_btp": "BTP-01, BTP-03",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M01-03",
+            "fault_mode": "Single safety relay contact welded closed",
+            "affected_domain": "DOM-24V-SAFE",
+            "hardware_mitigation": "Dual-channel force-guided KSAFE1 opens redundant series contactor and blocks restart.",
+            "firmware_required": false,
+            "safe_state": "24 V CoreXY/Z and heater bus interrupted.",
+            "verification_btp": "BTP-03",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M01-04",
+            "fault_mode": "Warm-mist heater MOSFET shorted ON",
+            "affected_domain": "DOM-THERM-PASSIVE",
+            "hardware_mitigation": "Series 40 C bimetallic thermal cutoff opens heater supply directly; 38 C wax TMV and <= 15 kPa gravity tank bound spray.",
+            "firmware_required": false,
+            "safe_state": "Mist capped <= 38 C and <= 15 kPa.",
+            "verification_btp": "BTP-04",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M01-05",
+            "fault_mode": "Finger intrusion near moving Z-plunge mast",
+            "affected_domain": "DOM-24V-SAFE",
+            "hardware_mitigation": "4-pleat accordion bellows shroud shields Z-mast tube; 110 mm mechanical stop restricts Z travel.",
+            "firmware_required": false,
+            "safe_state": "Zero 10 mm probe pinch entry.",
+            "verification_btp": "BTP-01",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M01-06",
+            "fault_mode": "Caregiver bump or 250 N pull on 68.8 kg gantry cabinet",
+            "affected_domain": "DOM-24V-SAFE",
+            "hardware_mitigation": "Twin rear ASTM-F2057 wall anti-tip brackets anchored to wood studs + left-end tilt wheels (643 mm doorway).",
+            "firmware_required": false,
+            "safe_state": "Zero tip-over; clean 760 mm doorway roll.",
+            "verification_btp": "BTP-08",
+            "hardware_status": "unmeasured"
+          }
+        ],
+        "rejected_safety_antipatterns": [
+          {
+            "pattern_id": "REJ-M01-TR8X2-Z",
+            "description": "Self-locking TR8x2 leadscrew on overhead Z-plunge mast",
+            "reason": "REJECTED \u2014 blocks passive upward spring retraction on power loss."
+          },
+          {
+            "pattern_id": "REJ-M01-PID-HEATER",
+            "description": "MCU PID-only water heater without series 40 C bimetallic thermal fuse",
+            "reason": "REJECTED \u2014 shorted FET creates scald hazard independent of software."
+          },
+          {
+            "pattern_id": "REJ-M01-SW-ESTOP",
+            "description": "Firmware-polled E-stop without force-guided dual-channel STO relay",
+            "reason": "REJECTED \u2014 frozen MCU leaves 24 V CoreXY and Z motors energized."
+          }
+        ],
+        "btp_traceability": [
+          {
+            "test_id": "BTP-01",
+            "title": "12 N Magnetic Breakaway Toolhead Collar & Pinch-Guard Accordion Bellows Characterization",
+            "maps_to_protective_function": "pinch_force_limit",
+            "rig_module": "R2 (Module A S-Beam 0-50 N Anvil + 10 mm Finger Probe)",
+            "test_points": [
+              "TP5"
+            ],
+            "verified_nets": [
+              "NET-M01-MECH-BREAKAWAY"
+            ],
+            "acceptance_criteria": "Peak breakaway force <= 12.0 N nominal (<= 15.0 N worst-case eccentric); post-decouple residual <= 2.0 N; zero 10 mm finger pinch gap.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-02",
+            "title": "Power-Loss Upward Spring-Return Z-Mast Retraction Timing Verification",
+            "maps_to_protective_function": "power_loss_retraction",
+            "rig_module": "R3 (Module B Optical Retract Gate)",
+            "test_points": [
+              "TP3",
+              "TP4"
+            ],
+            "verified_nets": [
+              "NET-M01-24V-SW",
+              "NET-M01-UP-RETRACT"
+            ],
+            "acceptance_criteria": "Z-mast retracts passively upward away from occupant in <= 0.60 s with zero downward creep or post-cut contact.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-03",
+            "title": "Hardware E-Stop Dual-Channel 24 V STO Safety Relay & CoreXY/Z Bus Cutoff Latency",
+            "maps_to_protective_function": "e_stop_latency",
+            "rig_module": "R3 (Module B BNC Relay Probe Box)",
+            "test_points": [
+              "TP1",
+              "TP2",
+              "TP3",
+              "TP4"
+            ],
+            "verified_nets": [
+              "NET-M01-ESTOP-CH1",
+              "NET-M01-ESTOP-CH2",
+              "NET-M01-24V-SW"
+            ],
+            "acceptance_criteria": "Electrical STO <= 25 ms completely independent of MCU firmware; single welded relay contact locks out restart.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-04",
+            "title": "Warm-Mist Gravity Tank, 40 C Bimetallic Thermal Fuse & 38 C Mechanical Mixing Valve Audit",
+            "maps_to_protective_function": "scald_pressure_cutoff",
+            "rig_module": "R4 (Module C Thermal/Pressure Block \u2014 Warm Mist & Air Knife)",
+            "test_points": [
+              "TP6"
+            ],
+            "verified_nets": [
+              "NET-M01-THERM-CUTOFF",
+              "NET-M01-GRAV-MIST"
+            ],
+            "acceptance_criteria": "Outlet mist <= 38.0 C and <= 15.0 kPa under normal and shorted-FET fault; warm air-knife <= 40.0 C.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-05",
+            "title": "UV-C Emitter Non-Applicability Confirmation",
+            "maps_to_protective_function": "uv_shutter_interlock",
+            "rig_module": "Physical Zero-UV Audit",
+            "test_points": [],
+            "verified_nets": [],
+            "acceptance_criteria": "Confirmed zero UV-C emitters installed.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-06",
+            "title": "Washdown Bed, Quick-Release Wipe Cassette, Sealed Waste Chute & Lower-Cabinet Splash Isolation",
+            "maps_to_protective_function": "sanitization_barrier",
+            "rig_module": "R6 (Inert Datum + Tracer & Lower-Cabinet Splash Audit)",
+            "test_points": [],
+            "verified_nets": [],
+            "acceptance_criteria": "Zero tracer ingress into lower-cabinet CoreXY motor bay; zero soiled wipe back-feed across ratchet pawl.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-07",
+            "title": "Twin 16 mm X-Bridge Static Deflection & CoreXY Belt Tension / Idler Endurance Test",
+            "maps_to_protective_function": null,
+            "rig_module": "Dial Indicator X-Bridge Deflection & CoreXY Belt Endurance Rig",
+            "test_points": [
+              "TP4"
+            ],
+            "verified_nets": [
+              "NET-M01-24V-SW"
+            ],
+            "acceptance_criteria": "Measured mid-span deflection <= 0.50 mm; zero belt derailment, bearing binding, or shaft scoring.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-08",
+            "title": "2.5x Static Bed Proof Load (557 N), 760 mm Doorway Roll-Through & 250 N Rear Wall Anti-Tip Pull Test",
+            "maps_to_protective_function": null,
+            "rig_module": "R5 + R6 (557 N Saddle, 760 mm Doorway & 250 N Pull)",
+            "test_points": [],
+            "verified_nets": [
+              "NET-M01-WALL-ANTITIP"
+            ],
+            "acceptance_criteria": "Clean 760 mm doorway passage (642.7 mm Y depth); deck permanent set <= 0.10 mm; bump tilt < 3.0 deg; rear wall brackets hold 250 N for 60 s.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          }
+        ]
+      },
+      "m03": {
+        "machine_id": "m03",
+        "code": "M03",
+        "display_name": "M03 RoboNanny Dual 5-DOF Bench Changer + Magnetic Tool Dock",
+        "architecture_class": "dual_channel_24v_sto_plus_dual_breakaway_and_spring_z_columns",
+        "svg_path": "schematics/m03_safety_schematic.svg",
+        "json_path": "machines/m03/safety-wiring.json",
+        "hardware_status": "unmeasured",
+        "power_domains": [
+          {
+            "domain_id": "DOM-AC-IN",
+            "name": "120 V AC Residential GFCI -> 24 V DC Class-II PSU",
+            "nominal_rating": "120 V AC GFCI + 5 A fuse -> UL Class-II 24 V 10 A supply",
+            "safety_isolated": true,
+            "notes": "Enclosed PSU inside lower bench cabinet; zero AC mains on tabletop or dual 5-DOF arms."
+          },
+          {
+            "domain_id": "DOM-24V-SAFE",
+            "name": "Switched 24 V DC Hardware-STO Dual 5-DOF Arm Bus",
+            "nominal_rating": "24 V DC, 8 A fuse, cut <= 25 ms by dual-NC E-stop + force-guided safety relay",
+            "safety_isolated": true,
+            "notes": "De-energizes front and rear arm Z-column and SCARA drives together; triggers passive upward spring lift on both TR8x8 columns."
+          },
+          {
+            "domain_id": "DOM-MECH-ARMS",
+            "name": "Dual 12 N Magnetic Quick-Change Wrists, Splash Collars & Wall Anti-Tip",
+            "nominal_rating": "2x 12 N N52 magnetic tool wrists, >= 45 mm arm separation, 4 joint splash collars + removable drip tray",
+            "safety_isolated": true,
+            "notes": "Purely passive impact decoupling and washdown barrier requiring zero software."
+          },
+          {
+            "domain_id": "DOM-5V-LOGIC",
+            "name": "Isolated 5 V DC Non-Safety Dual-Arm Analytic IK Controller",
+            "nominal_rating": "5 V DC, 2 A isolated buck (optocoupled Step/Dir only)",
+            "safety_isolated": false,
+            "notes": "Strictly non-safety: firmware cannot keep 24 V bus powered or defeat 12 N quick-change wrist breakaways."
+          }
+        ],
+        "components": [
+          {
+            "id": "GFCI1",
+            "label": "120 V AC GFCI + 24 V PSU",
+            "domain": "DOM-AC-IN",
+            "safety_role": "power_source",
+            "spec": "120 V AC GFCI + 5 A fuse + enclosed Class-II 24 V 10 A PSU",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "ESTOP1",
+            "label": "Dual-NC Mushroom E-Stop",
+            "domain": "DOM-24V-SAFE",
+            "safety_role": "hardware_cutoff",
+            "spec": "2x positive-opening NC contacts (CH1 + CH2), latching twist-release",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "KSAFE1",
+            "label": "Force-Guided Safety Relay",
+            "domain": "DOM-24V-SAFE",
+            "safety_role": "hardware_cutoff",
+            "spec": "24 V dual-channel force-guided STO relay (<= 25 ms cut)",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "DRV_2A",
+            "label": "Dual 5-DOF Arm + Z Drives",
+            "domain": "DOM-24V-SAFE",
+            "safety_role": "actuator",
+            "spec": "Front & rear backdrivable TR8x8 Z-column NEMA-17 + SCARA joint drives",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "SPR_Z2",
+            "label": "Twin Upward Column Springs",
+            "domain": "DOM-MECH-ARMS",
+            "safety_role": "passive_mechanical",
+            "spec": "2x 26 N passive upward column return springs (+19.3 N net lift/arm)",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "MAG_2W",
+            "label": "2x 12 N Quick-Change Wrists",
+            "domain": "DOM-MECH-ARMS",
+            "safety_role": "passive_mechanical",
+            "spec": "Dual 12 N N52 magnetic breakaway tool collars + 3-station kinematic dock",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "WASH_M",
+            "label": "Drip Tray, Collars & Anti-Tip",
+            "domain": "DOM-MECH-ARMS",
+            "safety_role": "passive_mechanical",
+            "spec": "Removable CNC washdown tray + 4 elastomeric joint collars + rear wall brackets",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "id": "MCU1",
+            "label": "5 V Dual-Arm IK MCU",
+            "domain": "DOM-5V-LOGIC",
+            "safety_role": "logic_non_safety",
+            "spec": "Isolated 5 V controller emitting optocoupled Step/Dir only",
+            "hardware_status": "unmeasured"
+          }
+        ],
+        "nets": [
+          {
+            "net_id": "NET-M03-AC-IN",
+            "from": "GFCI1",
+            "to": "ESTOP1",
+            "medium": "16 AWG + 8 A fuse",
+            "rating": "24 V DC / 8 A",
+            "channel": "DC_IN",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M03-ESTOP-CH1",
+            "from": "ESTOP1",
+            "to": "KSAFE1",
+            "medium": "20 AWG NC1 loop",
+            "rating": "24 V DC / 0.2 A",
+            "channel": "CH1",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M03-ESTOP-CH2",
+            "from": "ESTOP1",
+            "to": "KSAFE1",
+            "medium": "20 AWG NC2 loop",
+            "rating": "24 V DC / 0.2 A",
+            "channel": "CH2",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M03-24V-SW",
+            "from": "KSAFE1",
+            "to": "DRV_2A",
+            "medium": "14 AWG switched STO bus",
+            "rating": "24 V DC / 8 A (<= 25 ms)",
+            "channel": "STO_BUS",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M03-UP-RETRACT",
+            "from": "DRV_2A",
+            "to": "SPR_Z2",
+            "medium": "2x TR8x8 + 26 N upward spring",
+            "rating": "+19.3 N/arm lift (<= 0.65 s)",
+            "channel": "MECH_RET",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M03-MECH-BREAKAWAY",
+            "from": "DRV_2A",
+            "to": "MAG_2W",
+            "medium": "Dual 12 N N52 quick-change wrists",
+            "rating": "<= 12.0 N decouple/arm",
+            "channel": "MECH",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M03-WASHDOWN-MED",
+            "from": "WASH_M",
+            "to": "Arm Joint Seams & Bay",
+            "medium": "4x Shore-30A collars + CNC drip tray",
+            "rating": "Medium washdown tier",
+            "channel": "BARRIER",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M03-WALL-ANTITIP",
+            "from": "WASH_M",
+            "to": "Nursery Wall Studs",
+            "medium": "2x ASTM-F2057 steel brackets",
+            "rating": ">= 250 N pull, 683 mm width",
+            "channel": "STRUCT",
+            "safety_critical": true,
+            "bypassable_by_firmware": false
+          },
+          {
+            "net_id": "NET-M03-LOGIC-CTRL",
+            "from": "MCU1",
+            "to": "DRV_2A",
+            "medium": "24 AWG optocoupled Step/Dir",
+            "rating": "5 V DC logic",
+            "channel": "LOGIC",
+            "safety_critical": false,
+            "bypassable_by_firmware": true
+          }
+        ],
+        "test_points": [
+          {
+            "tp_id": "TP1",
+            "signal": "ESTOP1 CH1/CH2 NC Loop",
+            "instrument": "Oscilloscope CH1",
+            "expected_range": "24 V -> 0 V (< 2 ms)",
+            "maps_to_btp": "BTP-03"
+          },
+          {
+            "tp_id": "TP2",
+            "signal": "KSAFE1 Safety Relay Coil",
+            "instrument": "Oscilloscope CH2",
+            "expected_range": "24 V -> 0 V on E-stop open",
+            "maps_to_btp": "BTP-03"
+          },
+          {
+            "tp_id": "TP3",
+            "signal": "Switched 24 V Dual-Arm Bus",
+            "instrument": "Oscilloscope CH3",
+            "expected_range": "24 V -> < 1 V in <= 25 ms",
+            "maps_to_btp": "BTP-02, BTP-03"
+          },
+          {
+            "tp_id": "TP4",
+            "signal": "Dual Z-Column Shunt & R3 Upward Gate",
+            "instrument": "Oscilloscope CH4 + R3 Gate",
+            "expected_range": "< 5% current; twin upward retract <= 0.65 s",
+            "maps_to_btp": "BTP-02, BTP-03"
+          },
+          {
+            "tp_id": "TP5",
+            "signal": "R2 S-Beam Dual 12 N Breakaway Wrist Anvil",
+            "instrument": "1 kHz Strain DAQ",
+            "expected_range": "<= 12.0 N nom decouple; residual <= 2.0 N",
+            "maps_to_btp": "BTP-01"
+          },
+          {
+            "tp_id": "TP6",
+            "signal": "3-Station Dock Repeatability & Zero-Heater Audit",
+            "instrument": "Dial Indicator + Type-K",
+            "expected_range": "<= 0.30 mm dock repeat; <= 40 C motors; 0 heaters",
+            "maps_to_btp": "BTP-04, BTP-07"
+          }
+        ],
+        "single_fault_fmea": [
+          {
+            "fault_id": "FMEA-M03-01",
+            "fault_mode": "Mid-cycle AC mains loss with both 5-DOF arms lowered over pad",
+            "affected_domain": "DOM-24V-SAFE",
+            "hardware_mitigation": "Backdrivable TR8x8 Z-columns unload immediately; twin 26 N upward springs lift both arms clear above pad.",
+            "firmware_required": false,
+            "safe_state": "Front & rear arms retracted upward <= 0.65 s.",
+            "verification_btp": "BTP-02",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M03-02",
+            "fault_mode": "MCU lockup driving front or rear SCARA arm into obstacle",
+            "affected_domain": "DOM-5V-LOGIC",
+            "hardware_mitigation": "Dual 12 N N52 magnetic quick-change wrists decouple toolhead immediately; ESTOP1 + KSAFE1 drop 24 V upstream.",
+            "firmware_required": false,
+            "safe_state": "Wrist decoupled <= 12 N; STO <= 25 ms.",
+            "verification_btp": "BTP-01, BTP-03",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M03-03",
+            "fault_mode": "Single safety relay contact welded closed",
+            "affected_domain": "DOM-24V-SAFE",
+            "hardware_mitigation": "Dual-channel force-guided KSAFE1 opens redundant series contactor and blocks restart.",
+            "firmware_required": false,
+            "safe_state": "24 V dual-arm bus interrupted.",
+            "verification_btp": "BTP-03",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M03-04",
+            "fault_mode": "Coordinated trajectory drift threatening arm-to-arm contact",
+            "affected_domain": "DOM-MECH-ARMS",
+            "hardware_mitigation": "Foot-corner mounting + physical shoulder hard stops + 12 N magnetic wrists bound contact even on software fault.",
+            "firmware_required": false,
+            "safe_state": "Head/torso keep-out untouched; wrists yield <= 12 N.",
+            "verification_btp": "BTP-01, BTP-07",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M03-05",
+            "fault_mode": "Fluid splash near articulated shoulder/elbow seams or arm bay",
+            "affected_domain": "DOM-MECH-ARMS",
+            "hardware_mitigation": "4 snap-on Shore-30A elastomeric joint splash collars + removable CNC 6061-T6 under-arm-bay drip tray contain liquid.",
+            "firmware_required": false,
+            "safe_state": "Zero tracer ingress into bearings or cabinet.",
+            "verification_btp": "BTP-06",
+            "hardware_status": "unmeasured"
+          },
+          {
+            "fault_id": "FMEA-M03-06",
+            "fault_mode": "Caregiver bump or 250 N pull on stationary bench",
+            "affected_domain": "DOM-MECH-ARMS",
+            "hardware_mitigation": "Twin rear ASTM-F2057 wall anti-tip brackets anchored to wood studs + left-end doorway tilt wheels (683 mm width).",
+            "firmware_required": false,
+            "safe_state": "Zero tip-over; clean 760 mm doorway roll.",
+            "verification_btp": "BTP-08",
+            "hardware_status": "unmeasured"
+          }
+        ],
+        "rejected_safety_antipatterns": [
+          {
+            "pattern_id": "REJ-M03-TR8X2-COL",
+            "description": "Self-locking TR8x2 leadscrews on twin Z-columns",
+            "reason": "REJECTED \u2014 prevents passive upward arm retraction when 24 V bus drops."
+          },
+          {
+            "pattern_id": "REJ-M03-RIGID-WRIST",
+            "description": "Bolting wipe/peel tools rigidly without 12 N magnetic quick-change breakaways",
+            "reason": "REJECTED \u2014 exposes changing zone to rigid SCARA stall spikes."
+          },
+          {
+            "pattern_id": "REJ-M03-OPEN-JOINTS",
+            "description": "Leaving shoulder/elbow seams and arm bay unshielded during washdown",
+            "reason": "REJECTED \u2014 replaced with removable CNC drip tray + 4 snap-on elastomeric joint splash collars."
+          }
+        ],
+        "btp_traceability": [
+          {
+            "test_id": "BTP-01",
+            "title": "Dual 12 N Magnetic Quick-Change Breakaway Wrists & SCARA Pinch Force Characterization",
+            "maps_to_protective_function": "pinch_force_limit",
+            "rig_module": "R2 (Module A S-Beam 0-50 N Anvil \u2014 Both Arms)",
+            "test_points": [
+              "TP5"
+            ],
+            "verified_nets": [
+              "NET-M03-MECH-BREAKAWAY"
+            ],
+            "acceptance_criteria": "Peak breakaway force <= 12.0 N nominal (<= 15.0 N eccentric worst-case); post-decouple residual <= 2.0 N on both arms.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-02",
+            "title": "Power-Loss Passive Upward Twin Z-Column Spring Retraction Timing",
+            "maps_to_protective_function": "power_loss_retraction",
+            "rig_module": "R3 (Module B Optical Retract Gate \u2014 Twin Z-Columns)",
+            "test_points": [
+              "TP3",
+              "TP4"
+            ],
+            "verified_nets": [
+              "NET-M03-24V-SW",
+              "NET-M03-UP-RETRACT"
+            ],
+            "acceptance_criteria": "Both front and rear Z-columns passively retract upward >= 90% travel in <= 0.65 s with zero downward fall onto pad.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-03",
+            "title": "Hardware E-Stop Dual-Channel 24 V STO Safety Relay & Dual-Arm Drive Bus Cutoff Latency",
+            "maps_to_protective_function": "e_stop_latency",
+            "rig_module": "R3 (Module B BNC Relay Probe Box)",
+            "test_points": [
+              "TP1",
+              "TP2",
+              "TP3",
+              "TP4"
+            ],
+            "verified_nets": [
+              "NET-M03-ESTOP-CH1",
+              "NET-M03-ESTOP-CH2",
+              "NET-M03-24V-SW"
+            ],
+            "acceptance_criteria": "Electrical STO <= 25 ms completely independent of firmware; single welded relay contact prevents restart.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-04",
+            "title": "Zero-Heater / Non-Pressurized Damp Wipe Confirmation & Column Motor Thermal Audit",
+            "maps_to_protective_function": "scald_pressure_cutoff",
+            "rig_module": "Physical Zero-Heater Audit + Type-K Column Motor Check",
+            "test_points": [
+              "TP6"
+            ],
+            "verified_nets": [],
+            "acceptance_criteria": "Confirmed zero scald/pressurized-spray paths; accessible touch surfaces <= 40.0 C.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-05",
+            "title": "UV-C Emitter Non-Applicability Confirmation",
+            "maps_to_protective_function": "uv_shutter_interlock",
+            "rig_module": "Physical Zero-UV Audit",
+            "test_points": [],
+            "verified_nets": [],
+            "acceptance_criteria": "Confirmed zero UV-C emitters installed.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-06",
+            "title": "Medium-Tier Washdown Audit: Removable Drip Tray, 4 Joint Splash Collars & Sealed Waste Pail",
+            "maps_to_protective_function": "sanitization_barrier",
+            "rig_module": "R6 (Inert Datum + Tracer, Drip Tray & 4 Splash Collars Audit)",
+            "test_points": [],
+            "verified_nets": [
+              "NET-M03-WASHDOWN-MED"
+            ],
+            "acceptance_criteria": "Zero tracer ingress inside shoulder/elbow 608-2RS bearings or column base flanges; splash tray and waste pail detach cleanly tool-free.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-07",
+            "title": "3-Station Magnetic Tool-Dock Repeatability, Arm Anti-Collision & Splash-Collar Endurance",
+            "maps_to_protective_function": null,
+            "rig_module": "3-Station Magnetic Dock Repeatability & Arm Separation Rig",
+            "test_points": [
+              "TP6"
+            ],
+            "verified_nets": [
+              "NET-M03-MECH-BREAKAWAY"
+            ],
+            "acceptance_criteria": "Dock seating repeatability <= 0.30 mm; zero accidental undock during sweep; >= 45 mm arm separation maintained; zero collar tearing.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          },
+          {
+            "test_id": "BTP-08",
+            "title": "2.5x Static Bed Proof Load (557 N), 760 mm Doorway Roll-Through & 250 N Rear Wall Anti-Tip Pull Test",
+            "maps_to_protective_function": null,
+            "rig_module": "R5 + R6 (557 N Saddle, 760 mm Doorway & 250 N Pull)",
+            "test_points": [],
+            "verified_nets": [
+              "NET-M03-WALL-ANTITIP"
+            ],
+            "acceptance_criteria": "Clean 760 mm doorway passage (682.7 mm Y depth); deck permanent set <= 0.10 mm; bump tilt < 3.0 deg; rear wall brackets hold 250 N for 60 s.",
+            "hardware_status": "unmeasured",
+            "bench_measurements": []
+          }
+        ]
       }
     },
     "test_rig": {
@@ -28135,10 +30188,11 @@
       "interference_count": 0,
       "deck_fit_verification": {
         "m11": {
+          "mount_mode": "overhead_bridge",
           "pad_width_mm": 460.0,
-          "structural_deck_width_mm": 504.0,
+          "structural_deck_width_mm": 484.0,
           "target_zone_x_mm": 60.0,
-          "bridge_y_clearance_mm": 116.0,
+          "bridge_y_clearance_mm": 136.0,
           "rail_x_travel_margin_mm": 190.0,
           "bridge_z_clearance_mm": 350.0,
           "clamp_jaw_range_fit": true,
@@ -28146,10 +30200,11 @@
           "fit_pass": true
         },
         "m12": {
+          "mount_mode": "overhead_bridge",
           "pad_width_mm": 460.0,
-          "structural_deck_width_mm": 504.0,
+          "structural_deck_width_mm": 484.0,
           "target_zone_x_mm": 165.0,
-          "bridge_y_clearance_mm": 116.0,
+          "bridge_y_clearance_mm": 136.0,
           "rail_x_travel_margin_mm": 85.0,
           "bridge_z_clearance_mm": 105.0,
           "clamp_jaw_range_fit": true,
@@ -28157,6 +30212,7 @@
           "fit_pass": true
         },
         "m14": {
+          "mount_mode": "overhead_bridge",
           "pad_width_mm": 460.0,
           "structural_deck_width_mm": 500.0,
           "target_zone_x_mm": 95.0,
@@ -28168,6 +30224,7 @@
           "fit_pass": true
         },
         "m05": {
+          "mount_mode": "overhead_bridge",
           "pad_width_mm": 480.0,
           "structural_deck_width_mm": 520.0,
           "target_zone_x_mm": 90.0,
@@ -28179,6 +30236,7 @@
           "fit_pass": true
         },
         "m02": {
+          "mount_mode": "overhead_bridge",
           "pad_width_mm": 420.0,
           "structural_deck_width_mm": 440.0,
           "target_zone_x_mm": 185.0,
@@ -28190,6 +30248,7 @@
           "fit_pass": true
         },
         "m08": {
+          "mount_mode": "overhead_bridge",
           "pad_width_mm": 390.0,
           "structural_deck_width_mm": 580.0,
           "target_zone_x_mm": 90.0,
@@ -28201,6 +30260,7 @@
           "fit_pass": true
         },
         "m06": {
+          "mount_mode": "overhead_bridge",
           "pad_width_mm": 320.0,
           "structural_deck_width_mm": 342.0,
           "target_zone_x_mm": 120.0,
@@ -28212,12 +30272,37 @@
           "fit_pass": true
         },
         "m13": {
+          "mount_mode": "overhead_bridge",
           "pad_width_mm": 460.0,
-          "structural_deck_width_mm": 504.0,
+          "structural_deck_width_mm": 484.0,
           "target_zone_x_mm": 175.0,
-          "bridge_y_clearance_mm": 116.0,
+          "bridge_y_clearance_mm": 136.0,
           "rail_x_travel_margin_mm": 75.0,
           "bridge_z_clearance_mm": 95.0,
+          "clamp_jaw_range_fit": true,
+          "uses_narrow_deck_spacer": false,
+          "fit_pass": true
+        },
+        "m01": {
+          "mount_mode": "bed_level_inverted_anvil",
+          "pad_width_mm": 460.0,
+          "structural_deck_width_mm": 484.0,
+          "target_zone_x_mm": 190.0,
+          "bridge_y_clearance_mm": 136.0,
+          "rail_x_travel_margin_mm": 60.0,
+          "bridge_z_clearance_mm": 260.28,
+          "clamp_jaw_range_fit": true,
+          "uses_narrow_deck_spacer": false,
+          "fit_pass": true
+        },
+        "m03": {
+          "mount_mode": "bed_level_inverted_anvil",
+          "pad_width_mm": 460.0,
+          "structural_deck_width_mm": 484.0,
+          "target_zone_x_mm": 205.0,
+          "bridge_y_clearance_mm": 136.0,
+          "rail_x_travel_margin_mm": 45.0,
+          "bridge_z_clearance_mm": 144.0,
           "clamp_jaw_range_fit": true,
           "uses_narrow_deck_spacer": false,
           "fit_pass": true
@@ -28240,7 +30325,7 @@
           ],
           "part_count": 34,
           "est_mass_kg": 5.038,
-          "notes": "3030 vertical columns, 2020 twin overhead slide rails, 4 CNC 6061-T6 corner gussets, 4 non-marring Shore-30A deck C-clamp jaws, and 4 reversible stepped PETG narrow-deck spacer blocks spanning all 8 machines (330-680 mm: M06..M08)."
+          "notes": "3030 vertical columns, 2020 twin overhead slide rails, 4 CNC 6061-T6 corner gussets, 4 non-marring Shore-30A deck C-clamp jaws, and 4 reversible stepped PETG narrow-deck spacer blocks spanning all 10 residential machines (330-680 mm: M06..M08, M01, M03)."
         },
         {
           "group_id": "R2",
@@ -28425,14 +30510,15 @@
       }
     },
     "mujoco_virtual_rehearsals": {
-      "passed_checks": 24,
-      "total_checks": 24,
+      "passed_checks": 30,
+      "total_checks": 30,
       "simulation_rehearsal_only": true,
       "hardware_status": "unmeasured",
       "machines": {
         "m11": {
           "machine_id": "m11",
           "code": "M11",
+          "model_xml_sha256": "26531df2bf9f531dea5afa35ed2d409d262f18e864bed2f5d5f4b76b8fbeea7a",
           "model_xml_unmutated": true,
           "simulation_rehearsal_only": true,
           "hardware_status": "unmeasured",
@@ -28443,9 +30529,13 @@
               "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
               "has_magnetic_breakaway": true,
               "sim_breakaway_tripped": true,
+              "breakaway_trip_weld": "m11_force_limiter_magnetic_breakaway_weld",
+              "breakaway_trip_time_s": 0.976,
               "sim_peak_anvil_contact_n": 77.169,
               "sim_post_trip_residual_n": 0.0,
               "sim_peak_breakaway_load_n": 77.169,
+              "nan_free": true,
+              "failures": [],
               "rehearsal_status": "pass",
               "simulation_rehearsal_only": true,
               "hardware_status": "unmeasured",
@@ -28467,6 +30557,8 @@
                   "retracted_away": true
                 }
               ],
+              "nan_free": true,
+              "failures": [],
               "rehearsal_status": "pass",
               "simulation_rehearsal_only": true,
               "hardware_status": "unmeasured",
@@ -28479,6 +30571,7 @@
               "sim_max_chassis_tilt_deg": 0.0,
               "sim_max_horizontal_slip_mm": 0.0,
               "nan_free": true,
+              "failures": [],
               "rehearsal_status": "pass",
               "simulation_rehearsal_only": true,
               "hardware_status": "unmeasured",
@@ -28489,6 +30582,7 @@
         "m12": {
           "machine_id": "m12",
           "code": "M12",
+          "model_xml_sha256": "5171ff4142a42c71f675dd8003fee1ffcf47fb5af279877ab5b9b5c2af3977cf",
           "model_xml_unmutated": true,
           "simulation_rehearsal_only": true,
           "hardware_status": "unmeasured",
@@ -28499,9 +30593,13 @@
               "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
               "has_magnetic_breakaway": true,
               "sim_breakaway_tripped": true,
+              "breakaway_trip_weld": "m12_magnetic_breakaway_weld",
+              "breakaway_trip_time_s": 0.904,
               "sim_peak_anvil_contact_n": 4.69,
               "sim_post_trip_residual_n": 1.226,
               "sim_peak_breakaway_load_n": 8.022,
+              "nan_free": true,
+              "failures": [],
               "rehearsal_status": "pass",
               "simulation_rehearsal_only": true,
               "hardware_status": "unmeasured",
@@ -28529,6 +30627,8 @@
                   "retracted_away": true
                 }
               ],
+              "nan_free": true,
+              "failures": [],
               "rehearsal_status": "pass",
               "simulation_rehearsal_only": true,
               "hardware_status": "unmeasured",
@@ -28541,6 +30641,7 @@
               "sim_max_chassis_tilt_deg": 0.0001,
               "sim_max_horizontal_slip_mm": 0.0,
               "nan_free": true,
+              "failures": [],
               "rehearsal_status": "pass",
               "simulation_rehearsal_only": true,
               "hardware_status": "unmeasured",
@@ -28551,6 +30652,7 @@
         "m14": {
           "machine_id": "m14",
           "code": "M14",
+          "model_xml_sha256": "85b64e0ad1bf0a04868e5222f5ad87af24929bf6168c0cee6fc42c27233ee30a",
           "model_xml_unmutated": true,
           "simulation_rehearsal_only": true,
           "hardware_status": "unmeasured",
@@ -28561,9 +30663,13 @@
               "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
               "has_magnetic_breakaway": false,
               "sim_breakaway_tripped": false,
+              "breakaway_trip_weld": null,
+              "breakaway_trip_time_s": null,
               "sim_peak_anvil_contact_n": 23.576,
               "sim_post_trip_residual_n": 0.0,
               "sim_peak_breakaway_load_n": 0.0,
+              "nan_free": true,
+              "failures": [],
               "rehearsal_status": "pass",
               "simulation_rehearsal_only": true,
               "hardware_status": "unmeasured",
@@ -28585,6 +30691,8 @@
                   "retracted_away": true
                 }
               ],
+              "nan_free": true,
+              "failures": [],
               "rehearsal_status": "pass",
               "simulation_rehearsal_only": true,
               "hardware_status": "unmeasured",
@@ -28597,6 +30705,7 @@
               "sim_max_chassis_tilt_deg": 0.0003,
               "sim_max_horizontal_slip_mm": 0.0,
               "nan_free": true,
+              "failures": [],
               "rehearsal_status": "pass",
               "simulation_rehearsal_only": true,
               "hardware_status": "unmeasured",
@@ -28607,6 +30716,7 @@
         "m05": {
           "machine_id": "m05",
           "code": "M05",
+          "model_xml_sha256": "925bae32bbf32051ba51c65e03629265eaa9b91797c1216e7a14c6e2c43d706d",
           "model_xml_unmutated": true,
           "simulation_rehearsal_only": true,
           "hardware_status": "unmeasured",
@@ -28617,9 +30727,13 @@
               "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
               "has_magnetic_breakaway": false,
               "sim_breakaway_tripped": false,
+              "breakaway_trip_weld": null,
+              "breakaway_trip_time_s": null,
               "sim_peak_anvil_contact_n": 9.736,
               "sim_post_trip_residual_n": 0.0,
               "sim_peak_breakaway_load_n": 0.0,
+              "nan_free": true,
+              "failures": [],
               "rehearsal_status": "pass",
               "simulation_rehearsal_only": true,
               "hardware_status": "unmeasured",
@@ -28641,6 +30755,8 @@
                   "retracted_away": true
                 }
               ],
+              "nan_free": true,
+              "failures": [],
               "rehearsal_status": "pass",
               "simulation_rehearsal_only": true,
               "hardware_status": "unmeasured",
@@ -28653,6 +30769,7 @@
               "sim_max_chassis_tilt_deg": 0.005,
               "sim_max_horizontal_slip_mm": 0.0,
               "nan_free": true,
+              "failures": [],
               "wall_mount_proof_mode": "french_cleat_wall_stud_weld",
               "sim_wall_vertical_shear_n": 991.57,
               "analytic_wall_vertical_shear_n": 991.57,
@@ -28668,6 +30785,7 @@
         "m02": {
           "machine_id": "m02",
           "code": "M02",
+          "model_xml_sha256": "87123d968f417c7f5ee81dfa8b57829778d4b7945948fab70ad9d276c5699e23",
           "model_xml_unmutated": true,
           "simulation_rehearsal_only": true,
           "hardware_status": "unmeasured",
@@ -28678,9 +30796,13 @@
               "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
               "has_magnetic_breakaway": false,
               "sim_breakaway_tripped": false,
+              "breakaway_trip_weld": null,
+              "breakaway_trip_time_s": null,
               "sim_peak_anvil_contact_n": 24.041,
               "sim_post_trip_residual_n": 0.0,
               "sim_peak_breakaway_load_n": 0.0,
+              "nan_free": true,
+              "failures": [],
               "rehearsal_status": "pass",
               "simulation_rehearsal_only": true,
               "hardware_status": "unmeasured",
@@ -28708,6 +30830,8 @@
                   "retracted_away": true
                 }
               ],
+              "nan_free": true,
+              "failures": [],
               "rehearsal_status": "pass",
               "simulation_rehearsal_only": true,
               "hardware_status": "unmeasured",
@@ -28720,6 +30844,7 @@
               "sim_max_chassis_tilt_deg": 0.0008,
               "sim_max_horizontal_slip_mm": 0.0,
               "nan_free": true,
+              "failures": [],
               "rehearsal_status": "pass",
               "simulation_rehearsal_only": true,
               "hardware_status": "unmeasured",
@@ -28730,6 +30855,7 @@
         "m08": {
           "machine_id": "m08",
           "code": "M08",
+          "model_xml_sha256": "f4e81ea7a3b7a5258d2a49b27625f4fb713e8709c3a9d20869206a91d395abb4",
           "model_xml_unmutated": true,
           "simulation_rehearsal_only": true,
           "hardware_status": "unmeasured",
@@ -28740,9 +30866,13 @@
               "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
               "has_magnetic_breakaway": false,
               "sim_breakaway_tripped": false,
+              "breakaway_trip_weld": null,
+              "breakaway_trip_time_s": null,
               "sim_peak_anvil_contact_n": 43.76,
               "sim_post_trip_residual_n": 0.0,
               "sim_peak_breakaway_load_n": 0.0,
+              "nan_free": true,
+              "failures": [],
               "rehearsal_status": "pass",
               "simulation_rehearsal_only": true,
               "hardware_status": "unmeasured",
@@ -28764,6 +30894,8 @@
                   "retracted_away": true
                 }
               ],
+              "nan_free": true,
+              "failures": [],
               "rehearsal_status": "pass",
               "simulation_rehearsal_only": true,
               "hardware_status": "unmeasured",
@@ -28776,6 +30908,7 @@
               "sim_max_chassis_tilt_deg": 0.0001,
               "sim_max_horizontal_slip_mm": 0.0,
               "nan_free": true,
+              "failures": [],
               "rehearsal_status": "pass",
               "simulation_rehearsal_only": true,
               "hardware_status": "unmeasured",
@@ -28786,6 +30919,7 @@
         "m06": {
           "machine_id": "m06",
           "code": "M06",
+          "model_xml_sha256": "36e46e75d563848b7714beac8400edac5fa1ab13e55fd911ea4928a15186073c",
           "model_xml_unmutated": true,
           "simulation_rehearsal_only": true,
           "hardware_status": "unmeasured",
@@ -28796,9 +30930,13 @@
               "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
               "has_magnetic_breakaway": false,
               "sim_breakaway_tripped": false,
+              "breakaway_trip_weld": null,
+              "breakaway_trip_time_s": null,
               "sim_peak_anvil_contact_n": 22.963,
               "sim_post_trip_residual_n": 0.0,
               "sim_peak_breakaway_load_n": 0.0,
+              "nan_free": true,
+              "failures": [],
               "rehearsal_status": "pass",
               "simulation_rehearsal_only": true,
               "hardware_status": "unmeasured",
@@ -28826,6 +30964,8 @@
                   "retracted_away": true
                 }
               ],
+              "nan_free": true,
+              "failures": [],
               "rehearsal_status": "pass",
               "simulation_rehearsal_only": true,
               "hardware_status": "unmeasured",
@@ -28838,6 +30978,7 @@
               "sim_max_chassis_tilt_deg": 0.0061,
               "sim_max_horizontal_slip_mm": 0.0,
               "nan_free": true,
+              "failures": [],
               "rehearsal_status": "pass",
               "simulation_rehearsal_only": true,
               "hardware_status": "unmeasured",
@@ -28848,6 +30989,7 @@
         "m13": {
           "machine_id": "m13",
           "code": "M13",
+          "model_xml_sha256": "4bff04c9cd535e52cedaefcc53bd076843e95679440cb4d437bc2ebd7d1e67db",
           "model_xml_unmutated": true,
           "simulation_rehearsal_only": true,
           "hardware_status": "unmeasured",
@@ -28858,9 +31000,13 @@
               "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
               "has_magnetic_breakaway": true,
               "sim_breakaway_tripped": true,
+              "breakaway_trip_weld": "m13_magnetic_breakaway_weld",
+              "breakaway_trip_time_s": 0.962,
               "sim_peak_anvil_contact_n": 24.451,
               "sim_post_trip_residual_n": 11.921,
               "sim_peak_breakaway_load_n": 32.083,
+              "nan_free": true,
+              "failures": [],
               "rehearsal_status": "pass",
               "simulation_rehearsal_only": true,
               "hardware_status": "unmeasured",
@@ -28888,6 +31034,8 @@
                   "retracted_away": true
                 }
               ],
+              "nan_free": true,
+              "failures": [],
               "rehearsal_status": "pass",
               "simulation_rehearsal_only": true,
               "hardware_status": "unmeasured",
@@ -28900,6 +31048,141 @@
               "sim_max_chassis_tilt_deg": 0.0001,
               "sim_max_horizontal_slip_mm": 0.0,
               "nan_free": true,
+              "failures": [],
+              "rehearsal_status": "pass",
+              "simulation_rehearsal_only": true,
+              "hardware_status": "unmeasured",
+              "bench_measurements": []
+            }
+          }
+        },
+        "m01": {
+          "machine_id": "m01",
+          "code": "M01",
+          "model_xml_sha256": "3e537c15792b2f0f1debb3dc26fd405e99e977b51c7461c38860cb87c8ba9fb6",
+          "model_xml_unmutated": true,
+          "simulation_rehearsal_only": true,
+          "hardware_status": "unmeasured",
+          "overall_rehearsal_status": "pass",
+          "rehearsals": {
+            "btp_01_pinch_breakaway": {
+              "test_id": "BTP-01",
+              "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
+              "has_magnetic_breakaway": true,
+              "sim_breakaway_tripped": true,
+              "breakaway_trip_weld": "m01_magnetic_breakaway_weld",
+              "breakaway_trip_time_s": 1.046,
+              "sim_peak_anvil_contact_n": 17.791,
+              "sim_post_trip_residual_n": 5.796,
+              "sim_peak_breakaway_load_n": 59.177,
+              "nan_free": true,
+              "failures": [],
+              "rehearsal_status": "pass",
+              "simulation_rehearsal_only": true,
+              "hardware_status": "unmeasured",
+              "bench_measurements": []
+            },
+            "btp_02_power_loss_retract": {
+              "test_id": "BTP-02",
+              "rig_module": "R3 (Module B Optical Retraction Gate)",
+              "expected_direction": "passive_upward_spring_return_z_mast_retract",
+              "target_max_retract_time_s": 0.6,
+              "sim_90pct_retract_time_s": 0.036,
+              "sim_post_cut_peak_contact_n": 0.0,
+              "bladder_pressure_cap_kpa": null,
+              "joint_retract_telemetry": [
+                {
+                  "joint": "gantry_z",
+                  "signed_retract_travel": 0.01705,
+                  "sim_90pct_settle_time_s": 0.036,
+                  "retracted_away": true
+                }
+              ],
+              "nan_free": true,
+              "failures": [],
+              "rehearsal_status": "pass",
+              "simulation_rehearsal_only": true,
+              "hardware_status": "unmeasured",
+              "bench_measurements": []
+            },
+            "btp_07_08_proof_load_557n": {
+              "test_id": "BTP-07/BTP-08",
+              "rig_module": "R5 (Module D 557 N Proof-Load Saddle)",
+              "applied_total_vertical_load_n": 557.0,
+              "sim_max_chassis_tilt_deg": 0.0,
+              "sim_max_horizontal_slip_mm": 0.0,
+              "nan_free": true,
+              "failures": [],
+              "rehearsal_status": "pass",
+              "simulation_rehearsal_only": true,
+              "hardware_status": "unmeasured",
+              "bench_measurements": []
+            }
+          }
+        },
+        "m03": {
+          "machine_id": "m03",
+          "code": "M03",
+          "model_xml_sha256": "2a7e0eefbb7ba6f77cd5c09d5fd1bc43e4a20005cc6b3da8b66f09197e2265be",
+          "model_xml_unmutated": true,
+          "simulation_rehearsal_only": true,
+          "hardware_status": "unmeasured",
+          "overall_rehearsal_status": "pass",
+          "rehearsals": {
+            "btp_01_pinch_breakaway": {
+              "test_id": "BTP-01",
+              "rig_module": "R2 (Module A S-Beam 0-50 N Compliance Anvil)",
+              "has_magnetic_breakaway": true,
+              "sim_breakaway_tripped": true,
+              "breakaway_trip_weld": "m03_front_magnetic_breakaway_weld",
+              "breakaway_trip_time_s": 0.724,
+              "sim_peak_anvil_contact_n": 14.353,
+              "sim_post_trip_residual_n": 5.469,
+              "sim_peak_breakaway_load_n": 14.511,
+              "nan_free": true,
+              "failures": [],
+              "rehearsal_status": "pass",
+              "simulation_rehearsal_only": true,
+              "hardware_status": "unmeasured",
+              "bench_measurements": []
+            },
+            "btp_02_power_loss_retract": {
+              "test_id": "BTP-02",
+              "rig_module": "R3 (Module B Optical Retraction Gate)",
+              "expected_direction": "passive_upward_twin_z_column_spring_retract",
+              "target_max_retract_time_s": 0.65,
+              "sim_90pct_retract_time_s": 0.112,
+              "sim_post_cut_peak_contact_n": 0.0,
+              "bladder_pressure_cap_kpa": null,
+              "joint_retract_telemetry": [
+                {
+                  "joint": "front_arm_z",
+                  "signed_retract_travel": 0.08339,
+                  "sim_90pct_settle_time_s": 0.112,
+                  "retracted_away": true
+                },
+                {
+                  "joint": "rear_arm_z",
+                  "signed_retract_travel": 0.07879,
+                  "sim_90pct_settle_time_s": 0.106,
+                  "retracted_away": true
+                }
+              ],
+              "nan_free": true,
+              "failures": [],
+              "rehearsal_status": "pass",
+              "simulation_rehearsal_only": true,
+              "hardware_status": "unmeasured",
+              "bench_measurements": []
+            },
+            "btp_07_08_proof_load_557n": {
+              "test_id": "BTP-07/BTP-08",
+              "rig_module": "R5 (Module D 557 N Proof-Load Saddle)",
+              "applied_total_vertical_load_n": 557.0,
+              "sim_max_chassis_tilt_deg": 0.0,
+              "sim_max_horizontal_slip_mm": 0.0,
+              "nan_free": true,
+              "failures": [],
               "rehearsal_status": "pass",
               "simulation_rehearsal_only": true,
               "hardware_status": "unmeasured",
@@ -28912,7 +31195,7 @@
   },
   "closed_loop_sim": {
     "schema": "diaper-changing-machines/closed-loop-sim-summary/1",
-    "generated_at_utc": "2026-12-26T21:25:08.051221+00:00",
+    "generated_at_utc": "2026-12-26T23:00:59.274157+00:00",
     "mujoco_version": "4.1.0",
     "status_boundary": {
       "simulation_only": true,
@@ -29041,6 +31324,42 @@
           "nan_free": true,
           "status": "pass",
           "failures": []
+        },
+        {
+          "machine_id": "m01",
+          "code": "M01",
+          "primary_actuator": "z_plunge_drive",
+          "open_loop_peak_contact_n": 17.79,
+          "impedance_peak_contact_n": 8.4,
+          "peak_force_reduction_pct": 52.8,
+          "open_loop_obstacle_impulse_ns": 2.0255,
+          "impedance_obstacle_impulse_ns": 0.3549,
+          "max_yield_mm": 21.45,
+          "open_loop_breakaway_tripped": true,
+          "impedance_breakaway_tripped": true,
+          "min_head_clearance_mm": 488.37,
+          "min_torso_clearance_mm": 306.04,
+          "nan_free": true,
+          "status": "pass",
+          "failures": []
+        },
+        {
+          "machine_id": "m03",
+          "code": "M03",
+          "primary_actuator": "front_arm_z_drive",
+          "open_loop_peak_contact_n": 14.35,
+          "impedance_peak_contact_n": 13.46,
+          "peak_force_reduction_pct": 6.2,
+          "open_loop_obstacle_impulse_ns": 4.2792,
+          "impedance_obstacle_impulse_ns": 1.8276,
+          "max_yield_mm": 60.0,
+          "open_loop_breakaway_tripped": true,
+          "impedance_breakaway_tripped": true,
+          "min_head_clearance_mm": 559.41,
+          "min_torso_clearance_mm": 323.13,
+          "nan_free": true,
+          "status": "pass",
+          "failures": []
         }
       ]
     },
@@ -29158,6 +31477,38 @@
           "post_trip_peak_obstacle_normal_n": 0.0,
           "has_magnetic_breakaway": false,
           "breakaway_tripped": false,
+          "stall_detected": true,
+          "nan_free": true,
+          "status": "pass",
+          "failures": []
+        },
+        {
+          "machine_id": "m01",
+          "code": "M01",
+          "scenario": "fault_motor_stall",
+          "stalled_actuator": "z_plunge_drive",
+          "compiled_force_limit_n": 150.0,
+          "peak_primary_actuator_force_n": 80.6,
+          "peak_obstacle_normal_n": 32.75,
+          "post_trip_peak_obstacle_normal_n": 8.949,
+          "has_magnetic_breakaway": true,
+          "breakaway_tripped": true,
+          "stall_detected": true,
+          "nan_free": true,
+          "status": "pass",
+          "failures": []
+        },
+        {
+          "machine_id": "m03",
+          "code": "M03",
+          "scenario": "fault_motor_stall",
+          "stalled_actuator": "front_arm_z_drive",
+          "compiled_force_limit_n": 130.0,
+          "peak_primary_actuator_force_n": 30.57,
+          "peak_obstacle_normal_n": 15.423,
+          "post_trip_peak_obstacle_normal_n": 5.505,
+          "has_magnetic_breakaway": true,
+          "breakaway_tripped": true,
           "stall_detected": true,
           "nan_free": true,
           "status": "pass",

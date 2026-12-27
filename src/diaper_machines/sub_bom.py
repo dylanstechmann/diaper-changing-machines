@@ -42,19 +42,20 @@ SUB_BOM_CATEGORIES: tuple[str, ...] = (
 MACHINE_SUB_BOM_METADATA: dict[str, dict[str, Any]] = {
     "m01": {
         "cots_fastener_schedule": [
-            {"item": "M6x16 SHCS + 3030 T-nuts (frame & corner gussets)", "qty_est": 48, "cad_modeled": False},
+            {"item": "M6x20 ISO 4762 A2-70 SHCS + corner gussets (35x35x3 mm 6061-T6 frame)", "qty_est": 48, "cad_modeled": False},
             {"item": "LM16UU linear ball bearings (X-bridge & Y-rails)", "qty_est": 8, "cad_modeled": False},
             {"item": "GT2 10 mm steel-core timing belt (CoreXY drive)", "qty_est": 1, "cad_modeled": False},
             {"item": "N52 neodymium breakaway magnet set + dowel pins (<=12 N)", "qty_est": 1, "cad_modeled": False},
             {"item": "Stainless compression return spring (Z-mast passive lift)", "qty_est": 1, "cad_modeled": False},
+            {"item": "5/16 in x 3 in wall-stud lag screws + M8 wheel axles (anti-tip & doorway wheels)", "qty_est": 4, "cad_modeled": False},
         ],
         "assembly_sequence": [
-            "1. Assemble 3030 aluminum cabinet base, pocketed structural deck, and flanged supply/controller enclosures.",
+            "1. Assemble 35x35x3 mm 6061-T6 aluminum cabinet base, pocketed structural deck, rear ASTM-F2057 wall anti-tip brackets, and left-end doorway tilt wheels.",
             "2. Mount base-level CoreXY NEMA-23 motor brackets, corner GT2 idler pulleys, and SK16 rail shaft supports.",
             "3. Install dual 16 mm X-bridge shafts, carriage bearing blocks, and spring-returned Z-mast with 12 N magnetic breakaway collar.",
             "4. Seat washdown contoured PU pad, warm-mist/air-knife manifold, quick-release wipe-web cassette, and sealed waste chute.",
         ],
-        "serviceability_notes": "All motors sit in the lower cabinet away from washdown splash; wipe-web cassette and waste chute lift out tool-free.",
+        "serviceability_notes": "All motors sit in the lower cabinet away from washdown splash; wipe-web cassette and waste chute lift out tool-free; left-end tilt wheels roll lengthwise through 760 mm interior doorways.",
     },
     "m02": {
         "cots_fastener_schedule": [
@@ -75,17 +76,18 @@ MACHINE_SUB_BOM_METADATA: dict[str, dict[str, Any]] = {
     "m03": {
         "cots_fastener_schedule": [
             {"item": "M6x20 SHCS + corner gusset fasteners (bench cabinet)", "qty_est": 44, "cad_modeled": False},
-            {"item": "LM12UU linear bearings + TR8x8 leadscrews (twin Z-columns)", "qty_est": 4, "cad_modeled": False},
+            {"item": "Ø32 mm flanged polymer sleeve bushings + TR8x8 leadscrews (twin Z-columns)", "qty_est": 4, "cad_modeled": False},
             {"item": "608-2RS flanged shoulder/elbow pivot bearings (dual 5-DOF arms)", "qty_est": 8, "cad_modeled": False},
             {"item": "N52 breakaway magnets + kinematic V-groove balls (3-station dock)", "qty_est": 1, "cad_modeled": False},
+            {"item": "5/16 in x 3 in wall-stud lag screws + M8 wheel axles (anti-tip & doorway wheels)", "qty_est": 4, "cad_modeled": False},
         ],
         "assembly_sequence": [
-            "1. Assemble aluminum-tube nursery bench cabinet, underside-pocketed structural deck, and under-bench waste pail bay.",
-            "2. Mount twin vertical column lift housings, top NEMA-23 lift drives, LM12UU bearing blocks, and passive lift springs.",
-            "3. Assemble DXF-cut front/rear SCARA arm links with flanged shoulder/elbow bearing housings and 12 N magnetic breakaway wrist.",
-            "4. Install 3-station magnetic tool dock with kinematic locator pins, washdown pad, and rear diaper magazine.",
+            "1. Assemble aluminum-tube nursery bench cabinet, underside-pocketed structural deck, rear ASTM-F2057 anti-tip brackets, left-end doorway tilt wheels, and under-bench waste pail bay.",
+            "2. Mount twin Ø32 mm vertical column lift housings, top NEMA-17 lift drives, flanged sleeve bushings, removable under-arm-bay washdown splash tray, and passive lift springs.",
+            "3. Assemble DXF-cut front/rear SCARA arm links with flanged shoulder/elbow bearing housings, 4 snap-on elastomeric joint splash collars, and 12 N magnetic breakaway wrist.",
+            "4. Install 3-station magnetic tool dock with kinematic locator pins, washdown pad, and under-bench diaper magazine.",
         ],
-        "serviceability_notes": "Quick-change magnetic toolheads dock along the right rail; under-bench twist-bagger pail slides out from rear/front.",
+        "serviceability_notes": "Quick-change magnetic toolheads dock along the right rail; removable CNC under-arm-bay washdown splash tray and 4 snap-on elastomeric joint splash collars shield articulated seams; under-bench twist-bagger pail slides out from rear/front.",
     },
     "m04": {
         "cots_fastener_schedule": [

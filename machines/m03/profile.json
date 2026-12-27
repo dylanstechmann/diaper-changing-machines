@@ -47,23 +47,23 @@
       "manual_dof": 0,
       "joint_count": 10,
       "actuator_count": 2,
-      "bom_part_count": 90,
-      "printable_part_count": 20,
+      "bom_part_count": 101,
+      "printable_part_count": 24,
       "connectivity_components": 1,
       "floor_clip_count": 0,
       "stowed_footprint_mm": [
-        1224.0,
-        681.0,
+        1261.0,
+        682.7,
         1540.2
       ],
       "deployed_footprint_mm": [
-        1224.0,
-        681.0,
+        1261.0,
+        682.7,
         1540.2
       ],
-      "total_estimated_mass_kg": 56.493,
-      "moving_mass_kg": 1.331,
-      "moving_mass_in_occupant_zone_kg": 1.331,
+      "total_estimated_mass_kg": 57.322,
+      "moving_mass_kg": 1.338,
+      "moving_mass_in_occupant_zone_kg": 1.338,
       "min_moving_clearance_mm": 4.0,
       "min_head_keepout_clearance_mm": 20.0,
       "min_torso_keepout_clearance_mm": 20.0
@@ -74,23 +74,23 @@
       "manual_dof": 0,
       "joint_count": 10,
       "actuator_count": 2,
-      "bom_part_count": 88,
-      "printable_part_count": 20,
+      "bom_part_count": 99,
+      "printable_part_count": 24,
       "connectivity_components": 1,
       "floor_clip_count": 0,
       "stowed_footprint_mm": [
-        1224.0,
-        681.0,
+        1261.0,
+        682.7,
         1540.2
       ],
       "deployed_footprint_mm": [
-        1224.0,
-        681.0,
+        1261.0,
+        682.7,
         1540.2
       ],
-      "total_estimated_mass_kg": 56.531,
-      "moving_mass_kg": 1.363,
-      "moving_mass_in_occupant_zone_kg": 1.363,
+      "total_estimated_mass_kg": 57.36,
+      "moving_mass_kg": 1.37,
+      "moving_mass_in_occupant_zone_kg": 1.37,
       "min_moving_clearance_mm": 4.0,
       "min_head_keepout_clearance_mm": 20.0,
       "min_torso_keepout_clearance_mm": 20.0
@@ -115,14 +115,15 @@
     "passive_safety_features": [
       "dual_magnetic_breakaway_quick_change_wrists",
       "foot_corner_arm_mounting_clears_head_torso_keepout",
-      "analytic_5dof_ik_and_arm_to_arm_anticollision_envelopes"
+      "analytic_5dof_ik_and_arm_to_arm_anticollision_envelopes",
+      "rear_astm_f2057_wall_antitip_brackets_and_doorway_tilt_wheels"
     ],
     "washdown_and_cassette_modularity": {
-      "tier": "low",
+      "tier": "medium",
       "removable_wipe_web_cassette": true,
       "seamless_washdown_bed": true,
       "removable_sealed_waste_unit": true,
-      "notes": "Swappable magnetic tool heads and under-bench sealed waste pail, but dual 5-DOF articulated joints introduce multiple cleaning seams near the bed."
+      "notes": "Swappable magnetic tool heads, under-bench sealed waste pail, removable CNC under-arm-bay washdown splash tray, and 4 snap-on elastomeric joint splash collars covering shoulder and elbow pivot seams."
     }
   },
   "open_hardware_assumptions": {
@@ -141,10 +142,10 @@
   },
   "simulation_summary": {
     "mjcf_compiled": true,
-    "mjcf_bom_mass_kg": 56.4929,
-    "mjcf_compiled_mass_kg": 56.4929,
-    "mjcf_visual_geom_count": 52,
-    "mjcf_collision_geom_count": 108,
+    "mjcf_bom_mass_kg": 57.3217,
+    "mjcf_compiled_mass_kg": 57.3217,
+    "mjcf_visual_geom_count": 58,
+    "mjcf_collision_geom_count": 123,
     "mjcf_max_collision_hull_verts": 63,
     "mjcf_motors_off_settle_status": "pass",
     "mjcf_audit_status": "pass",
@@ -163,10 +164,10 @@
     "peak_simulated_phantom_shear_force_n": 0.0,
     "peak_simulated_bolster_force_n": 0.0,
     "peak_simulated_pinch_opposing_force_n": 0.0,
-    "peak_simulated_intrusion_obstacle_force_n": 14.235,
-    "peak_simulated_post_trip_obstacle_force_n": 5.426,
-    "min_simulated_head_clearance_mm": 466.91,
-    "min_simulated_torso_clearance_mm": 302.7,
+    "peak_simulated_intrusion_obstacle_force_n": 14.353,
+    "peak_simulated_post_trip_obstacle_force_n": 5.469,
+    "min_simulated_head_clearance_mm": 466.9,
+    "min_simulated_torso_clearance_mm": 302.69,
     "power_loss_retraction_sim_verified": true,
     "intrusion_fault_sim_verified": true
   }

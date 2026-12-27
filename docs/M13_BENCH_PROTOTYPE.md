@@ -19,7 +19,7 @@
 
 ## 2. Six-Subassembly Exploded Grouping (`G1`–`G6`)
 
-Generated via `python3 scripts/build_m13_bench_pack.py` (`builds/m13_bench_pack/drawings/`).
+Generated via `uv run --extra cad --extra geom python scripts/build_m13_bench_pack.py` (`builds/m13_bench_pack/drawings/`).
 
 | Group | Subassembly | Explode Offset (mm) | Engineering Scope |
 | --- | --- | --- | --- |
@@ -74,7 +74,7 @@ Generated via `python3 scripts/build_m13_bench_pack.py` (`builds/m13_bench_pack/
 | `m13_carm_curved_rail.dxf` | `aluminum_6061` | `28.0` | Waterjet / 3-axis CNC mill (R=365 mm, 140 deg curved orbital arc + 3 mounting holes) |
 | `m13_cabinet_top_subdeck.dxf` | `aluminum_6061` | `12.0` | 3-axis CNC mill (6 weight-relief pockets on INNER_CUTOUTS + 6 bolt holes) |
 | `m13_lower_left_service_shelf.dxf` | `aluminum_6061` | `6.0` | 3-axis CNC mill (4 weight-relief pockets on INNER_CUTOUTS + 4 bolt holes) |
-| `m13_bed_structural_deck.dxf` | `aluminum_6061` | `14.0` | 3-axis CNC mill (6 weight-relief pockets on INNER_CUTOUTS + 6 bolt holes) |
+| `m13_bed_structural_deck.dxf` | `aluminum_6061` | `16.0` | 3-axis CNC mill (6 weight-relief pockets on INNER_CUTOUTS + 6 bolt holes) |
 | `m13_pedestal_floor_plinth.dxf` | `steel` | `16.0` | Laser / waterjet compact steel floor plinth (4x M8 stanchion/frame holes) |
 | `m13_pedestal_gusset_left.dxf` | `steel` | `14.0` | Laser-cut steel stanchion base gusset (left, 2x M8 holes) |
 | `m13_pedestal_gusset_right.dxf` | `steel` | `14.0` | Laser-cut steel stanchion base gusset (right, 2x M8 holes) |
@@ -111,9 +111,9 @@ Every physical qualification step below remains **`unmeasured`** (`bench_measure
 
 ```bash
 # Regenerate & verify M13 bench-prototype JSON + Markdown dossier (stock python3)
-python3 -m diaper_machines.bench_pack --machine m13 --generate
-python3 -m diaper_machines.bench_pack --machine m13 --check
+PYTHONPATH=src python3 -m diaper_machines.bench_pack --machine m13 --generate
+PYTHONPATH=src python3 -m diaper_machines.bench_pack --machine m13 --check
 
 # Build fail-closed M13 drawings, 7 STEPs, 20 multi-layer DXFs, PrusaSlicer-verified STLs & CSV schedules
-.venv/bin/python scripts/build_m13_bench_pack.py
+uv run --extra cad --extra geom python scripts/build_m13_bench_pack.py
 ```

@@ -26,8 +26,8 @@ class WebBundleAndWorkflowTests(unittest.TestCase):
         res = mod.verify_web_bundle(root=ROOT, strict_assets=False, check_workflows=True)
         self.assertEqual(res["status"], "verified")
         self.assertEqual(res["machine_count"], 14)
-        self.assertEqual(res["bench_pack_count"], 8)
-        self.assertEqual(res["schematic_count"], 8)
+        self.assertEqual(res["bench_pack_count"], 10)
+        self.assertEqual(res["schematic_count"], 10)
         self.assertGreaterEqual(res["pinned_workflow_actions"], 10)
 
     def test_verifier_rejects_unpinned_workflow_action(self) -> None:
@@ -52,7 +52,15 @@ class WebBundleAndWorkflowTests(unittest.TestCase):
                 '<!doctype html><script src="https://cdn.example.com/lib.js"></script>',
                 encoding="utf-8",
             )
-            with self.assertRaises(ValueError):
+            with self.assertRaisesRegex(ValueError, "forbidden external src/href"):
+                mod.verify_web_bundle(root=ROOT, web_dir=wdir, strict_assets=False, check_workflows=False)
+
+            # Forbidden javascript: URI scheme in asset tag must fail closed
+            (wdir / "index.html").write_text(
+                '<!doctype html><script src="javascript:alert(1)"></script>',
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "forbidden URI scheme"):
                 mod.verify_web_bundle(root=ROOT, web_dir=wdir, strict_assets=False, check_workflows=False)
 
             # Valid index.html without materialized web/assets/ must fail under strict_assets=True
@@ -74,10 +82,61 @@ class WebBundleAndWorkflowTests(unittest.TestCase):
             # Missing/incomplete sim_rollouts in gallery-manifest.json must fail closed
             shutil.copy2(ROOT / "web" / "index.html", wdir / "index.html")
             import json
-            m_data = json.loads((wdir / "gallery-manifest.json").read_text(encoding="utf-8"))
+            orig_manifest = json.loads((ROOT / "web" / "gallery-manifest.json").read_text(encoding="utf-8"))
+
+            m_data = json.loads(json.dumps(orig_manifest))
             m_data["sim_rollouts"] = {"rollouts": []}
             (wdir / "gallery-manifest.json").write_text(json.dumps(m_data), encoding="utf-8")
-            with self.assertRaises(ValueError):
+            with self.assertRaisesRegex(ValueError, "12 OSMesa sim_rollouts"):
+                mod.verify_web_bundle(root=ROOT, web_dir=wdir, strict_assets=False, check_workflows=False)
+
+            # External https://, data:, javascript:, leading-slash, and path-traversal asset URLs must fail closed
+            for bad_url in (
+                "https://evil.example/x.glb",
+                "data:image/svg+xml,<svg/>",
+                "javascript:alert(1)",
+                "../escape.glb",
+                "/assets/m01/default.glb",
+            ):
+                m_bad_url = json.loads(json.dumps(orig_manifest))
+                m_bad_url["machines"][0]["assets"]["default_glb"] = bad_url
+                (wdir / "gallery-manifest.json").write_text(json.dumps(m_bad_url), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "Unsafe relative asset path"):
+                    mod.verify_web_bundle(root=ROOT, web_dir=wdir, strict_assets=False, check_workflows=False)
+
+            m_host_leak = json.loads(json.dumps(orig_manifest))
+            m_host_leak["machines"][0]["assets"]["default_glb"] = "/etc/passwd"
+            (wdir / "gallery-manifest.json").write_text(json.dumps(m_host_leak), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Host path leak"):
+                mod.verify_web_bundle(root=ROOT, web_dir=wdir, strict_assets=False, check_workflows=False)
+
+            # Nested software_safety_reliance=True inside closed_loop_sim must fail closed
+            m_bad_cl = json.loads(json.dumps(orig_manifest))
+            m_bad_cl["closed_loop_sim"]["software_safety_reliance"] = True
+            (wdir / "gallery-manifest.json").write_text(json.dumps(m_bad_cl), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "software_safety_reliance"):
+                mod.verify_web_bundle(root=ROOT, web_dir=wdir, strict_assets=False, check_workflows=False)
+
+            # Nested rehearsal count & nested hardware_status tampering must fail closed
+            m_bad_reh = json.loads(json.dumps(orig_manifest))
+            m_bad_reh["safety_wiring_and_test_rig"]["mujoco_virtual_rehearsals"]["passed_checks"] = 29
+            (wdir / "gallery-manifest.json").write_text(json.dumps(m_bad_reh), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "30/30"):
+                mod.verify_web_bundle(root=ROOT, web_dir=wdir, strict_assets=False, check_workflows=False)
+
+            m_bad_hw = json.loads(json.dumps(orig_manifest))
+            m_bad_hw["safety_wiring_and_test_rig"]["schematics"]["m01"]["single_fault_fmea"][0]["hardware_status"] = "measured"
+            (wdir / "gallery-manifest.json").write_text(json.dumps(m_bad_hw), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "hardware_status"):
+                mod.verify_web_bundle(root=ROOT, web_dir=wdir, strict_assets=False, check_workflows=False)
+
+            # External CSS url() in index.html must fail closed
+            (wdir / "gallery-manifest.json").write_text(json.dumps(orig_manifest), encoding="utf-8")
+            (wdir / "index.html").write_text(
+                '<!doctype html><style>body{background:url(https://cdn.example.com/bg.png);}</style>',
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "forbidden external CSS"):
                 mod.verify_web_bundle(root=ROOT, web_dir=wdir, strict_assets=False, check_workflows=False)
 
 
