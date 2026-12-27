@@ -1,0 +1,448 @@
+{
+  "schema": "diaper-changing-machines/safety-wiring-netlist/1",
+  "schema_version": 1,
+  "machine_id": "m03",
+  "code": "M03",
+  "display_name": "M03 RoboNanny Dual 5-DOF Bench Changer + Magnetic Tool Dock",
+  "architecture_class": "dual_channel_24v_sto_plus_dual_breakaway_and_spring_z_columns",
+  "schematic_svg_path": "web/schematics/m03_safety_schematic.svg",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "hardware_status": "unmeasured",
+  "bench_measurements": [],
+  "power_domains": [
+    {
+      "domain_id": "DOM-AC-IN",
+      "name": "120 V AC Residential GFCI -> 24 V DC Class-II PSU",
+      "nominal_rating": "120 V AC GFCI + 5 A fuse -> UL Class-II 24 V 10 A supply",
+      "safety_isolated": true,
+      "notes": "Enclosed PSU inside lower bench cabinet; zero AC mains on tabletop or dual 5-DOF arms."
+    },
+    {
+      "domain_id": "DOM-24V-SAFE",
+      "name": "Switched 24 V DC Hardware-STO Dual 5-DOF Arm Bus",
+      "nominal_rating": "24 V DC, 8 A fuse, cut <= 25 ms by dual-NC E-stop + force-guided safety relay",
+      "safety_isolated": true,
+      "notes": "De-energizes front and rear arm Z-column and SCARA drives together; triggers passive upward spring lift on both TR8x8 columns."
+    },
+    {
+      "domain_id": "DOM-MECH-ARMS",
+      "name": "Dual 12 N Magnetic Quick-Change Wrists, Splash Collars & Wall Anti-Tip",
+      "nominal_rating": "2x 12 N N52 magnetic tool wrists, >= 45 mm arm separation, 4 joint splash collars + removable drip tray",
+      "safety_isolated": true,
+      "notes": "Purely passive impact decoupling and washdown barrier requiring zero software."
+    },
+    {
+      "domain_id": "DOM-5V-LOGIC",
+      "name": "Isolated 5 V DC Non-Safety Dual-Arm Analytic IK Controller",
+      "nominal_rating": "5 V DC, 2 A isolated buck (optocoupled Step/Dir only)",
+      "safety_isolated": false,
+      "notes": "Strictly non-safety: firmware cannot keep 24 V bus powered or defeat 12 N quick-change wrist breakaways."
+    }
+  ],
+  "components": [
+    {
+      "id": "GFCI1",
+      "label": "120 V AC GFCI + 24 V PSU",
+      "domain": "DOM-AC-IN",
+      "safety_role": "power_source",
+      "spec": "120 V AC GFCI + 5 A fuse + enclosed Class-II 24 V 10 A PSU",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "ESTOP1",
+      "label": "Dual-NC Mushroom E-Stop",
+      "domain": "DOM-24V-SAFE",
+      "safety_role": "hardware_cutoff",
+      "spec": "2x positive-opening NC contacts (CH1 + CH2), latching twist-release",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "KSAFE1",
+      "label": "Force-Guided Safety Relay",
+      "domain": "DOM-24V-SAFE",
+      "safety_role": "hardware_cutoff",
+      "spec": "24 V dual-channel force-guided STO relay (<= 25 ms cut)",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "DRV_2A",
+      "label": "Dual 5-DOF Arm + Z Drives",
+      "domain": "DOM-24V-SAFE",
+      "safety_role": "actuator",
+      "spec": "Front & rear backdrivable TR8x8 Z-column NEMA-17 + SCARA joint drives",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "SPR_Z2",
+      "label": "Twin Upward Column Springs",
+      "domain": "DOM-MECH-ARMS",
+      "safety_role": "passive_mechanical",
+      "spec": "2x 26 N passive upward column return springs (+19.3 N net lift/arm)",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "MAG_2W",
+      "label": "2x 12 N Quick-Change Wrists",
+      "domain": "DOM-MECH-ARMS",
+      "safety_role": "passive_mechanical",
+      "spec": "Dual 12 N N52 magnetic breakaway tool collars + 3-station kinematic dock",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "WASH_M",
+      "label": "Drip Tray, Collars & Anti-Tip",
+      "domain": "DOM-MECH-ARMS",
+      "safety_role": "passive_mechanical",
+      "spec": "Removable CNC washdown tray + 4 elastomeric joint collars + rear wall brackets",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "MCU1",
+      "label": "5 V Dual-Arm IK MCU",
+      "domain": "DOM-5V-LOGIC",
+      "safety_role": "logic_non_safety",
+      "spec": "Isolated 5 V controller emitting optocoupled Step/Dir only",
+      "hardware_status": "unmeasured"
+    }
+  ],
+  "nets": [
+    {
+      "net_id": "NET-M03-AC-IN",
+      "from": "GFCI1",
+      "to": "ESTOP1",
+      "medium": "16 AWG + 8 A fuse",
+      "rating": "24 V DC / 8 A",
+      "channel": "DC_IN",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M03-ESTOP-CH1",
+      "from": "ESTOP1",
+      "to": "KSAFE1",
+      "medium": "20 AWG NC1 loop",
+      "rating": "24 V DC / 0.2 A",
+      "channel": "CH1",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M03-ESTOP-CH2",
+      "from": "ESTOP1",
+      "to": "KSAFE1",
+      "medium": "20 AWG NC2 loop",
+      "rating": "24 V DC / 0.2 A",
+      "channel": "CH2",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M03-24V-SW",
+      "from": "KSAFE1",
+      "to": "DRV_2A",
+      "medium": "14 AWG switched STO bus",
+      "rating": "24 V DC / 8 A (<= 25 ms)",
+      "channel": "STO_BUS",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M03-UP-RETRACT",
+      "from": "DRV_2A",
+      "to": "SPR_Z2",
+      "medium": "2x TR8x8 + 26 N upward spring",
+      "rating": "+19.3 N/arm lift (<= 0.65 s)",
+      "channel": "MECH_RET",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M03-MECH-BREAKAWAY",
+      "from": "DRV_2A",
+      "to": "MAG_2W",
+      "medium": "Dual 12 N N52 quick-change wrists",
+      "rating": "<= 12.0 N decouple/arm",
+      "channel": "MECH",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M03-WASHDOWN-MED",
+      "from": "WASH_M",
+      "to": "Arm Joint Seams & Bay",
+      "medium": "4x Shore-30A collars + CNC drip tray",
+      "rating": "Medium washdown tier",
+      "channel": "BARRIER",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M03-WALL-ANTITIP",
+      "from": "WASH_M",
+      "to": "Nursery Wall Studs",
+      "medium": "2x ASTM-F2057 steel brackets",
+      "rating": ">= 250 N pull, 683 mm width",
+      "channel": "STRUCT",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M03-LOGIC-CTRL",
+      "from": "MCU1",
+      "to": "DRV_2A",
+      "medium": "24 AWG optocoupled Step/Dir",
+      "rating": "5 V DC logic",
+      "channel": "LOGIC",
+      "safety_critical": false,
+      "bypassable_by_firmware": true
+    }
+  ],
+  "test_points": [
+    {
+      "tp_id": "TP1",
+      "signal": "ESTOP1 CH1/CH2 NC Loop",
+      "instrument": "Oscilloscope CH1",
+      "expected_range": "24 V -> 0 V (< 2 ms)",
+      "maps_to_btp": "BTP-03"
+    },
+    {
+      "tp_id": "TP2",
+      "signal": "KSAFE1 Safety Relay Coil",
+      "instrument": "Oscilloscope CH2",
+      "expected_range": "24 V -> 0 V on E-stop open",
+      "maps_to_btp": "BTP-03"
+    },
+    {
+      "tp_id": "TP3",
+      "signal": "Switched 24 V Dual-Arm Bus",
+      "instrument": "Oscilloscope CH3",
+      "expected_range": "24 V -> < 1 V in <= 25 ms",
+      "maps_to_btp": "BTP-02, BTP-03"
+    },
+    {
+      "tp_id": "TP4",
+      "signal": "Dual Z-Column Shunt & R3 Upward Gate",
+      "instrument": "Oscilloscope CH4 + R3 Gate",
+      "expected_range": "< 5% current; twin upward retract <= 0.65 s",
+      "maps_to_btp": "BTP-02, BTP-03"
+    },
+    {
+      "tp_id": "TP5",
+      "signal": "R2 S-Beam Dual 12 N Breakaway Wrist Anvil",
+      "instrument": "1 kHz Strain DAQ",
+      "expected_range": "<= 12.0 N nom decouple; residual <= 2.0 N",
+      "maps_to_btp": "BTP-01"
+    },
+    {
+      "tp_id": "TP6",
+      "signal": "3-Station Dock Repeatability & Zero-Heater Audit",
+      "instrument": "Dial Indicator + Type-K",
+      "expected_range": "<= 0.30 mm dock repeat; <= 40 C motors; 0 heaters",
+      "maps_to_btp": "BTP-04, BTP-07"
+    }
+  ],
+  "single_fault_fmea": [
+    {
+      "fault_id": "FMEA-M03-01",
+      "fault_mode": "Mid-cycle AC mains loss with both 5-DOF arms lowered over pad",
+      "affected_domain": "DOM-24V-SAFE",
+      "hardware_mitigation": "Backdrivable TR8x8 Z-columns unload immediately; twin 26 N upward springs lift both arms clear above pad.",
+      "firmware_required": false,
+      "safe_state": "Front & rear arms retracted upward <= 0.65 s.",
+      "verification_btp": "BTP-02",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M03-02",
+      "fault_mode": "MCU lockup driving front or rear SCARA arm into obstacle",
+      "affected_domain": "DOM-5V-LOGIC",
+      "hardware_mitigation": "Dual 12 N N52 magnetic quick-change wrists decouple toolhead immediately; ESTOP1 + KSAFE1 drop 24 V upstream.",
+      "firmware_required": false,
+      "safe_state": "Wrist decoupled <= 12 N; STO <= 25 ms.",
+      "verification_btp": "BTP-01, BTP-03",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M03-03",
+      "fault_mode": "Single safety relay contact welded closed",
+      "affected_domain": "DOM-24V-SAFE",
+      "hardware_mitigation": "Dual-channel force-guided KSAFE1 opens redundant series contactor and blocks restart.",
+      "firmware_required": false,
+      "safe_state": "24 V dual-arm bus interrupted.",
+      "verification_btp": "BTP-03",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M03-04",
+      "fault_mode": "Coordinated trajectory drift threatening arm-to-arm contact",
+      "affected_domain": "DOM-MECH-ARMS",
+      "hardware_mitigation": "Foot-corner mounting + physical shoulder hard stops + 12 N magnetic wrists bound contact even on software fault.",
+      "firmware_required": false,
+      "safe_state": "Head/torso keep-out untouched; wrists yield <= 12 N.",
+      "verification_btp": "BTP-01, BTP-07",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M03-05",
+      "fault_mode": "Fluid splash near articulated shoulder/elbow seams or arm bay",
+      "affected_domain": "DOM-MECH-ARMS",
+      "hardware_mitigation": "4 snap-on Shore-30A elastomeric joint splash collars + removable CNC 6061-T6 under-arm-bay drip tray contain liquid.",
+      "firmware_required": false,
+      "safe_state": "Zero tracer ingress into bearings or cabinet.",
+      "verification_btp": "BTP-06",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M03-06",
+      "fault_mode": "Caregiver bump or 250 N pull on stationary bench",
+      "affected_domain": "DOM-MECH-ARMS",
+      "hardware_mitigation": "Twin rear ASTM-F2057 wall anti-tip brackets anchored to wood studs + left-end doorway tilt wheels (683 mm width).",
+      "firmware_required": false,
+      "safe_state": "Zero tip-over; clean 760 mm doorway roll.",
+      "verification_btp": "BTP-08",
+      "hardware_status": "unmeasured"
+    }
+  ],
+  "rejected_safety_antipatterns": [
+    {
+      "pattern_id": "REJ-M03-TR8X2-COL",
+      "description": "Self-locking TR8x2 leadscrews on twin Z-columns",
+      "reason": "REJECTED \u2014 prevents passive upward arm retraction when 24 V bus drops."
+    },
+    {
+      "pattern_id": "REJ-M03-RIGID-WRIST",
+      "description": "Bolting wipe/peel tools rigidly without 12 N magnetic quick-change breakaways",
+      "reason": "REJECTED \u2014 exposes changing zone to rigid SCARA stall spikes."
+    },
+    {
+      "pattern_id": "REJ-M03-OPEN-JOINTS",
+      "description": "Leaving shoulder/elbow seams and arm bay unshielded during washdown",
+      "reason": "REJECTED \u2014 replaced with removable CNC drip tray + 4 snap-on elastomeric joint splash collars."
+    }
+  ],
+  "btp_traceability": [
+    {
+      "test_id": "BTP-01",
+      "title": "Dual 12 N Magnetic Quick-Change Breakaway Wrists & SCARA Pinch Force Characterization",
+      "maps_to_protective_function": "pinch_force_limit",
+      "rig_module": "R2 (Module A S-Beam 0-50 N Anvil \u2014 Both Arms)",
+      "test_points": [
+        "TP5"
+      ],
+      "verified_nets": [
+        "NET-M03-MECH-BREAKAWAY"
+      ],
+      "acceptance_criteria": "Peak breakaway force <= 12.0 N nominal (<= 15.0 N eccentric worst-case); post-decouple residual <= 2.0 N on both arms.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-02",
+      "title": "Power-Loss Passive Upward Twin Z-Column Spring Retraction Timing",
+      "maps_to_protective_function": "power_loss_retraction",
+      "rig_module": "R3 (Module B Optical Retract Gate \u2014 Twin Z-Columns)",
+      "test_points": [
+        "TP3",
+        "TP4"
+      ],
+      "verified_nets": [
+        "NET-M03-24V-SW",
+        "NET-M03-UP-RETRACT"
+      ],
+      "acceptance_criteria": "Both front and rear Z-columns passively retract upward >= 90% travel in <= 0.65 s with zero downward fall onto pad.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-03",
+      "title": "Hardware E-Stop Dual-Channel 24 V STO Safety Relay & Dual-Arm Drive Bus Cutoff Latency",
+      "maps_to_protective_function": "e_stop_latency",
+      "rig_module": "R3 (Module B BNC Relay Probe Box)",
+      "test_points": [
+        "TP1",
+        "TP2",
+        "TP3",
+        "TP4"
+      ],
+      "verified_nets": [
+        "NET-M03-ESTOP-CH1",
+        "NET-M03-ESTOP-CH2",
+        "NET-M03-24V-SW"
+      ],
+      "acceptance_criteria": "Electrical STO <= 25 ms completely independent of firmware; single welded relay contact prevents restart.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-04",
+      "title": "Zero-Heater / Non-Pressurized Damp Wipe Confirmation & Column Motor Thermal Audit",
+      "maps_to_protective_function": "scald_pressure_cutoff",
+      "rig_module": "Physical Zero-Heater Audit + Type-K Column Motor Check",
+      "test_points": [
+        "TP6"
+      ],
+      "verified_nets": [],
+      "acceptance_criteria": "Confirmed zero scald/pressurized-spray paths; accessible touch surfaces <= 40.0 C.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-05",
+      "title": "UV-C Emitter Non-Applicability Confirmation",
+      "maps_to_protective_function": "uv_shutter_interlock",
+      "rig_module": "Physical Zero-UV Audit",
+      "test_points": [],
+      "verified_nets": [],
+      "acceptance_criteria": "Confirmed zero UV-C emitters installed.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-06",
+      "title": "Medium-Tier Washdown Audit: Removable Drip Tray, 4 Joint Splash Collars & Sealed Waste Pail",
+      "maps_to_protective_function": "sanitization_barrier",
+      "rig_module": "R6 (Inert Datum + Tracer, Drip Tray & 4 Splash Collars Audit)",
+      "test_points": [],
+      "verified_nets": [
+        "NET-M03-WASHDOWN-MED"
+      ],
+      "acceptance_criteria": "Zero tracer ingress inside shoulder/elbow 608-2RS bearings or column base flanges; splash tray and waste pail detach cleanly tool-free.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-07",
+      "title": "3-Station Magnetic Tool-Dock Repeatability, Arm Anti-Collision & Splash-Collar Endurance",
+      "maps_to_protective_function": null,
+      "rig_module": "3-Station Magnetic Dock Repeatability & Arm Separation Rig",
+      "test_points": [
+        "TP6"
+      ],
+      "verified_nets": [
+        "NET-M03-MECH-BREAKAWAY"
+      ],
+      "acceptance_criteria": "Dock seating repeatability <= 0.30 mm; zero accidental undock during sweep; >= 45 mm arm separation maintained; zero collar tearing.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-08",
+      "title": "2.5x Static Bed Proof Load (557 N), 760 mm Doorway Roll-Through & 250 N Rear Wall Anti-Tip Pull Test",
+      "maps_to_protective_function": null,
+      "rig_module": "R5 + R6 (557 N Saddle, 760 mm Doorway & 250 N Pull)",
+      "test_points": [],
+      "verified_nets": [
+        "NET-M03-WALL-ANTITIP"
+      ],
+      "acceptance_criteria": "Clean 760 mm doorway passage (682.7 mm Y depth); deck permanent set <= 0.10 mm; bump tilt < 3.0 deg; rear wall brackets hold 250 N for 60 s.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    }
+  ]
+}

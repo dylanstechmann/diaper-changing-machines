@@ -1,0 +1,792 @@
+{
+  "schema": "diaper-changing-machines/bench-prototype-pack/1",
+  "schema_version": 1,
+  "machine_id": "m05",
+  "code": "M05",
+  "display_name": "M05 Counterbalanced WallMount FoldAway + Stowable Assist Arm",
+  "home_fit_tier": "Tier A",
+  "home_track": "automated_home",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "provenance": {
+    "project_framing": "personal_hobby_and_learning_ai_assisted_concept_study",
+    "analysis_origin": "agent_run_analytical_and_cad_study_pending_owner_review",
+    "source_config": "configs/m05.json",
+    "source_profile": "machines/m05/profile.json",
+    "source_sub_bom": "machines/m05/sub-bom.json",
+    "source_evidence": "machines/m05/subsystem-evidence.json"
+  },
+  "reconciled_bom_snapshot": {
+    "total_parts": 69,
+    "fabricated_parts": 19,
+    "printable_parts": 16,
+    "printable_stl_export_count": 14,
+    "cots_modeled_parts": 29,
+    "soft_consumable_parts": 5,
+    "total_estimated_mass_kg": 44.431,
+    "overhead_moving_mass_kg": 0.713,
+    "stowed_footprint_mm": [
+      1080.0,
+      151.0,
+      1080.0
+    ],
+    "deployed_footprint_mm": [
+      1080.0,
+      642.0,
+      1080.0
+    ],
+    "doorway_pass": true,
+    "wall_shear_n": 662.1,
+    "upper_lag_pullout_2stud_n": 232.65
+  },
+  "subassembly_groups": [
+    {
+      "group_id": "G1",
+      "title": "Wall Cabinet Backplate, Hollow Surround, French Cleats & Stow Latch",
+      "explode_offset_mm": [
+        0.0,
+        170.0,
+        0.0
+      ],
+      "subsystems": [
+        "wall_cabinet",
+        "passive_safety"
+      ],
+      "notes": "18 mm Baltic birch structural backplate, hollow 6061-T6 perimeter channels, vertical wall rails, twin 16-in OC French-cleat stud anchor bars, and top mechanical stow latch."
+    },
+    {
+      "group_id": "G2",
+      "title": "Concealed Anti-Pinch Barrel Hinge, Wall Pillows & Knuckles",
+      "explode_offset_mm": [
+        0.0,
+        -40.0,
+        -160.0
+      ],
+      "subsystems": [
+        "murphy_hinge"
+      ],
+      "notes": "Full-width 14 mm stainless hinge shaft, twin rail-anchored 6061-T6 wall hinge pillows, full-span POM anti-pinch barrel guard shroud, and bored table hinge knuckles."
+    },
+    {
+      "group_id": "G3",
+      "title": "Counterbalanced Fold-Down Changing Table & Washdown Foam Bed",
+      "explode_offset_mm": [
+        0.0,
+        -230.0,
+        0.0
+      ],
+      "subsystems": [
+        "murphy_table"
+      ],
+      "notes": "Flush 8 mm + 14 mm bonded Baltic birch outer lid & structural deck, seamless closed-cell PU foam pad, front/rear containment bolsters, and side gas-strut standoff bosses."
+    },
+    {
+      "group_id": "G4",
+      "title": "Dual SciPy-Balanced Telescoping Gas Struts & Anchor Standoffs",
+      "explode_offset_mm": [
+        0.0,
+        -80.0,
+        -210.0
+      ],
+      "per_cassette_x_fan_mm": {
+        "gas_strut_left": -150.0,
+        "gas_strut_right": 150.0
+      },
+      "subsystems": [
+        "mechanisms"
+      ],
+      "notes": "Twin 62.4 N extension-damped gas struts (142.9 mm stroke) with steel ball-studs, aluminum wall standoffs, and flanged clevis collars fanned outward for inspection."
+    },
+    {
+      "group_id": "G5",
+      "title": "Upper-Left Slim Wall Diaper Dispenser Magazine",
+      "explode_offset_mm": [
+        -210.0,
+        -60.0,
+        140.0
+      ],
+      "subsystems": [
+        "diaper_magazine_and_cradle"
+      ],
+      "notes": "Flush 112 mm deep wall-mounted pre-spread diaper magazine housing, spring-biased POM follower plate, escapement bar, and dual-mode tab/cassette retention guides."
+    },
+    {
+      "group_id": "G6",
+      "title": "Right-Rail Stowable SCARA Assist Arm & Wipe-Web Cassette",
+      "explode_offset_mm": [
+        220.0,
+        -50.0,
+        120.0
+      ],
+      "subsystems": [
+        "assist_arm",
+        "wipe_web_cassette"
+      ],
+      "notes": "14 mm hardened vertical shaft, NEMA-17 lift drive + passive upward spring retract, POM carriage, CNC 6061-T6 Link 1 & Link 2, downward quick-release 14-tooth wipe-web cassette, and tab fingers."
+    }
+  ],
+  "dxf_plate_catalog": [
+    {
+      "dxf_name": "m05_wall_cabinet_backplate",
+      "material": "birch_ply",
+      "thickness_mm": 18.0,
+      "process": "CNC router (Baltic birch, 16-in OC stud pattern)"
+    },
+    {
+      "dxf_name": "m05_wall_cabinet_side_left",
+      "material": "aluminum_6061",
+      "thickness_mm": 3.5,
+      "process": "Laser / waterjet sheet + brake (inner flange cutout)"
+    },
+    {
+      "dxf_name": "m05_wall_cabinet_side_right",
+      "material": "aluminum_6061",
+      "thickness_mm": 3.5,
+      "process": "Laser / waterjet sheet + brake (inner flange cutout)"
+    },
+    {
+      "dxf_name": "m05_wall_cabinet_bottom_cap",
+      "material": "aluminum_6061",
+      "thickness_mm": 3.5,
+      "process": "Laser / waterjet sheet + brake (inner flange cutout)"
+    },
+    {
+      "dxf_name": "m05_wall_cabinet_top_cap",
+      "material": "aluminum_6061",
+      "thickness_mm": 3.5,
+      "process": "Laser / waterjet sheet + brake (inner flange cutout)"
+    },
+    {
+      "dxf_name": "m05_wall_vertical_rail_left",
+      "material": "aluminum_6061",
+      "thickness_mm": 20.0,
+      "process": "CNC bar drill/mill"
+    },
+    {
+      "dxf_name": "m05_wall_vertical_rail_right",
+      "material": "aluminum_6061",
+      "thickness_mm": 20.0,
+      "process": "CNC bar drill/mill"
+    },
+    {
+      "dxf_name": "m05_wall_french_cleat_upper",
+      "material": "aluminum_6061",
+      "thickness_mm": 12.0,
+      "process": "Waterjet / CNC mill (2- & 3-stud 16-in OC pattern)"
+    },
+    {
+      "dxf_name": "m05_wall_french_cleat_lower",
+      "material": "aluminum_6061",
+      "thickness_mm": 12.0,
+      "process": "Waterjet / CNC mill (2- & 3-stud 16-in OC pattern)"
+    },
+    {
+      "dxf_name": "m05_murphy_wall_hinge_pillow_left",
+      "material": "aluminum_6061",
+      "thickness_mm": 16.0,
+      "process": "3-axis CNC mill (14.5 mm reamed bore)"
+    },
+    {
+      "dxf_name": "m05_murphy_wall_hinge_pillow_right",
+      "material": "aluminum_6061",
+      "thickness_mm": 16.0,
+      "process": "3-axis CNC mill (14.5 mm reamed bore)"
+    },
+    {
+      "dxf_name": "m05_murphy_hinge_knuckle_left",
+      "material": "aluminum_6061",
+      "thickness_mm": 20.0,
+      "process": "Waterjet / CNC mill (14.5 mm reamed bore)"
+    },
+    {
+      "dxf_name": "m05_murphy_hinge_knuckle_right",
+      "material": "aluminum_6061",
+      "thickness_mm": 20.0,
+      "process": "Waterjet / CNC mill (14.5 mm reamed bore)"
+    },
+    {
+      "dxf_name": "m05_murphy_lid_panel",
+      "material": "birch_ply",
+      "thickness_mm": 8.0,
+      "process": "CNC router (Baltic birch outer lid skin)"
+    },
+    {
+      "dxf_name": "m05_murphy_structural_deck",
+      "material": "birch_ply",
+      "thickness_mm": 14.0,
+      "process": "CNC router (Baltic birch structural deck)"
+    },
+    {
+      "dxf_name": "m05_assist_arm_link1",
+      "material": "aluminum_6061",
+      "thickness_mm": 14.0,
+      "process": "Waterjet / CNC mill (SCARA dogbone link 1)"
+    },
+    {
+      "dxf_name": "m05_assist_arm_link2",
+      "material": "aluminum_6061",
+      "thickness_mm": 12.0,
+      "process": "Waterjet / CNC mill (SCARA dogbone link 2)"
+    },
+    {
+      "dxf_name": "arm_wipe_ratchet_wheel",
+      "material": "pom_acetal",
+      "thickness_mm": 6.0,
+      "process": "CNC / FDM POM (14-tooth ratchet)"
+    },
+    {
+      "dxf_name": "arm_wipe_ratchet_pawl",
+      "material": "pom_acetal",
+      "thickness_mm": 6.0,
+      "process": "CNC / FDM POM (anti-reverse pawl)"
+    }
+  ],
+  "tolerance_stackups": [
+    {
+      "stack_id": "TS-01",
+      "title": "Stowed Wall-Mount Cabinet Depth Envelope (Y-Projection From Wall)",
+      "nominal_mm": 151.0,
+      "wc_plus_minus_mm": 2.05,
+      "rss_plus_minus_mm": 1.25,
+      "wc_range_mm": [
+        148.95,
+        153.05
+      ],
+      "rss_range_mm": [
+        149.75,
+        152.25
+      ],
+      "min_acceptable_mm": 140.0,
+      "max_acceptable_mm": 165.0,
+      "analytical_status": "pass",
+      "design_mitigation": "151.0 mm nominal stowed projection (153.05 mm WC max) retains >= 11.95 mm margin below the 165 mm flush corridor limit.",
+      "contributors": [
+        {
+          "feature": "18 mm Baltic birch backplate thickness",
+          "sign": 1,
+          "nominal_mm": 18.0,
+          "tol_plus_minus_mm": 0.45,
+          "process": "18 mm ply mill tol"
+        },
+        {
+          "feature": "Hollow 6061-T6 cabinet surround channel depth",
+          "sign": 1,
+          "nominal_mm": 132.0,
+          "tol_plus_minus_mm": 0.6,
+          "process": "Bent/welded Al"
+        },
+        {
+          "feature": "Stowed lid flush bumper & wall drywall flatness offset",
+          "sign": 1,
+          "nominal_mm": 1.0,
+          "tol_plus_minus_mm": 1.0,
+          "process": "Drywall / silicone"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-02",
+      "title": "Concealed 14 mm Stainless Hinge Shaft to Aluminum Knuckle & Pillow Bore Radial Clearance",
+      "nominal_mm": 0.2528,
+      "wc_plus_minus_mm": 0.0555,
+      "rss_plus_minus_mm": 0.0503,
+      "wc_range_mm": [
+        0.1973,
+        0.3083
+      ],
+      "rss_range_mm": [
+        0.2025,
+        0.3031
+      ],
+      "min_acceptable_mm": 0.05,
+      "max_acceptable_mm": 0.4,
+      "analytical_status": "pass",
+      "design_mitigation": "0.253 mm nominal radial clearance (or bore to 16.00 H7 for COTS 14x16 mm oilite bronze sleeve bushings) guarantees zero galling under heavy cantilevered fold loads.",
+      "contributors": [
+        {
+          "feature": "Reamed 14.50 mm aluminum knuckle & pillow bore radius",
+          "sign": 1,
+          "nominal_mm": 7.25,
+          "tol_plus_minus_mm": 0.05,
+          "process": "CNC + ream"
+        },
+        {
+          "feature": "Precision 14.00 mm h6 stainless hinge shaft radius (13.9945/2)",
+          "sign": -1,
+          "nominal_mm": 6.9972,
+          "tol_plus_minus_mm": 0.0055,
+          "process": "Ground h6 SS rod"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-03",
+      "title": "Anti-Pinch POM Barrel Hinge Shroud Single-Side Axial Finger Gap (With 6 mm Thrust Spacers)",
+      "nominal_mm": 2.0,
+      "wc_plus_minus_mm": 0.9,
+      "rss_plus_minus_mm": 0.5523,
+      "wc_range_mm": [
+        1.1,
+        2.9
+      ],
+      "rss_range_mm": [
+        1.4477,
+        2.5523
+      ],
+      "min_acceptable_mm": 0.8,
+      "max_acceptable_mm": 4.0,
+      "analytical_status": "pass",
+      "design_mitigation": "Without thrust spacers the raw 8.0 mm end gap could admit small fingertips; adding twin 6.0 mm POM thrust spacers closes each end gap to 2.00 mm nominal (2.90 mm WC max < 4.0 mm finger probe limit).",
+      "contributors": [
+        {
+          "feature": "Half inner span between left & right aluminum hinge knuckles (812 / 2)",
+          "sign": 1,
+          "nominal_mm": 406.0,
+          "tol_plus_minus_mm": 0.4,
+          "process": "CNC deck mount"
+        },
+        {
+          "feature": "Half POM anti-pinch barrel shroud length (796 / 2)",
+          "sign": -1,
+          "nominal_mm": 398.0,
+          "tol_plus_minus_mm": 0.35,
+          "process": "Turned POM tube"
+        },
+        {
+          "feature": "Dedicated 6.0 mm POM axial anti-pinch thrust spacer washer (per side)",
+          "sign": -1,
+          "nominal_mm": 6.0,
+          "tol_plus_minus_mm": 0.15,
+          "process": "Machined POM"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-04",
+      "title": "Right-Rail 14 mm Hardened SCARA Guide Shaft to POM Carriage Bore Radial Clearance",
+      "nominal_mm": 0.2528,
+      "wc_plus_minus_mm": 0.0955,
+      "rss_plus_minus_mm": 0.0808,
+      "wc_range_mm": [
+        0.1573,
+        0.3483
+      ],
+      "rss_range_mm": [
+        0.172,
+        0.3336
+      ],
+      "min_acceptable_mm": 0.05,
+      "max_acceptable_mm": 0.45,
+      "analytical_status": "pass",
+      "design_mitigation": "0.253 mm nominal radial clearance (0.157..0.348 mm WC), or pocket-bore for COTS LM14UU linear bearings to ensure smooth low-friction upward spring retraction on power cut.",
+      "contributors": [
+        {
+          "feature": "Reamed POM turret carriage bore radius (14.50 / 2)",
+          "sign": 1,
+          "nominal_mm": 7.25,
+          "tol_plus_minus_mm": 0.08,
+          "process": "FDM+ream/CNC POM"
+        },
+        {
+          "feature": "Hardened 14.00 mm h6 linear shaft radius",
+          "sign": -1,
+          "nominal_mm": 6.9972,
+          "tol_plus_minus_mm": 0.0055,
+          "process": "Ground h6 shaft"
+        },
+        {
+          "feature": "Thermal delta (POM vs. steel over +-10 C nursery swing)",
+          "sign": -1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 0.01,
+          "process": "Thermal"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-05",
+      "title": "Dual Gas-Strut Bottom-Out Compression Reserve at 90-deg Deployed Horizontal Pose",
+      "nominal_mm": 54.57,
+      "wc_plus_minus_mm": 4.0,
+      "rss_plus_minus_mm": 2.5495,
+      "wc_range_mm": [
+        50.57,
+        58.57
+      ],
+      "rss_range_mm": [
+        52.0205,
+        57.1195
+      ],
+      "min_acceptable_mm": 20.0,
+      "max_acceptable_mm": null,
+      "analytical_status": "pass",
+      "design_mitigation": "54.57 mm nominal (50.57 mm WC min) compression reserve prevents gas struts from bottoming out as rigid stops \u2014 positive mechanical side fold-stops MUST carry deployed live load instead of the struts.",
+      "contributors": [
+        {
+          "feature": "Deployed pin-to-pin gas-strut length at theta = 90 deg",
+          "sign": 1,
+          "nominal_mm": 297.07,
+          "tol_plus_minus_mm": 1.5,
+          "process": "Wall & table standoffs"
+        },
+        {
+          "feature": "COTS gas-strut minimum compressed dead length",
+          "sign": -1,
+          "nominal_mm": 240.0,
+          "tol_plus_minus_mm": 2.0,
+          "process": "COTS gas cylinder"
+        },
+        {
+          "feature": "Table hinge-stop over-travel allowance (+1.5 deg flex)",
+          "sign": -1,
+          "nominal_mm": 2.5,
+          "tol_plus_minus_mm": 0.5,
+          "process": "Frame compliance"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-06",
+      "title": "French-Cleat 5/16-in Lag Bolt Edge Distance Inside 38 mm (2x4) Residential Wood Stud",
+      "nominal_mm": 15.08,
+      "wc_plus_minus_mm": 3.6,
+      "rss_plus_minus_mm": 3.043,
+      "wc_range_mm": [
+        11.48,
+        18.68
+      ],
+      "rss_range_mm": [
+        12.037,
+        18.123
+      ],
+      "min_acceptable_mm": 10.0,
+      "max_acceptable_mm": null,
+      "analytical_status": "pass",
+      "design_mitigation": "15.08 mm nominal (11.48 mm WC min >= 1.45 D; hinge at 122 mm from wall); mill 9 x 24 mm horizontal alignment slots in French cleats and verify stud edges with a fine finish-nail probe before drilling 3/16 in pilots.",
+      "contributors": [
+        {
+          "feature": "Nominal half-width of North American 2x4 stud (38.1 / 2 mm)",
+          "sign": 1,
+          "nominal_mm": 19.05,
+          "tol_plus_minus_mm": 0.5,
+          "process": "Kiln-dried SPF stud"
+        },
+        {
+          "feature": "5/16-in (7.94 mm) lag-bolt shank half-diameter",
+          "sign": -1,
+          "nominal_mm": 3.97,
+          "tol_plus_minus_mm": 0.1,
+          "process": "ASME B18.2.1 lag"
+        },
+        {
+          "feature": "Stud-finder centering & pilot drill wander (slotted cleat absorbs OC drift)",
+          "sign": -1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 3.0,
+          "process": "Field stud finder"
+        }
+      ]
+    }
+  ],
+  "structural_and_drive_calculations": {
+    "wall_stud_french_cleat_anchoring": {
+      "mujoco_loaded_mass_kg": 57.299,
+      "cleat_vertical_spacing_m": 0.817,
+      "total_vertical_shear_n": 662.1,
+      "overturning_moment_nm": 359.73,
+      "upper_cleat_total_pullout_n": 465.31,
+      "nds_spf_5_16_lag_withdrawal_2in_embed_n": 1821.8,
+      "anchor_options": {
+        "drywall_anchors_only_no_studs": {
+          "bolts_total": 4,
+          "studs_engaged": 0,
+          "upper_pullout_per_bolt_n": 232.7,
+          "nds_allowable_withdrawal_n": 150.0,
+          "withdrawal_sf_working": 0.64,
+          "withdrawal_sf_at_2_5x_proof": 0.26,
+          "safe_for_wall_mount": false,
+          "verdict": "REJECTED: CATASTROPHIC PULL-OUT HAZARD \u2014 hollow drywall anchors fail below working/proof load; NEVER mount M05 without solid structural wall studs!"
+        },
+        "4x_5_16_lag_bolts_2_studs_16in_OC": {
+          "bolts_total": 4,
+          "studs_engaged": 2,
+          "upper_pullout_per_bolt_n": 232.7,
+          "shear_per_bolt_n": 165.5,
+          "nds_allowable_withdrawal_n": 1821.8,
+          "nds_allowable_shear_n": 1045.3,
+          "withdrawal_sf_working": 7.83,
+          "withdrawal_sf_at_2_5x_proof": 3.13,
+          "shear_sf_working": 6.32,
+          "safe_for_wall_mount": true,
+          "verdict": "ACCEPTED_MINIMUM: 7.8x NDS SPF allowable withdrawal SF (3.1x at 2.5x proof) across 2 studs; requires 50.8 mm stud embedment & BTP-08 proof pull test."
+        },
+        "6x_5_16_lag_bolts_3_studs_16in_OC_recommended": {
+          "bolts_total": 6,
+          "studs_engaged": 3,
+          "upper_pullout_per_bolt_n": 155.1,
+          "shear_per_bolt_n": 110.4,
+          "nds_allowable_withdrawal_n": 1821.8,
+          "nds_allowable_shear_n": 1045.3,
+          "withdrawal_sf_working": 11.75,
+          "withdrawal_sf_at_2_5x_proof": 4.7,
+          "shear_sf_working": 9.47,
+          "safe_for_wall_mount": true,
+          "verdict": "RECOMMENDED_CANDIDATE: 11.8x NDS allowable withdrawal SF (4.7x at 2.5x proof) across 3 studs (812.8 mm French cleat span) with single-stud fault redundancy."
+        }
+      },
+      "hardware_status": "unmeasured"
+    },
+    "gas_strut_balance_and_failure_modes": {
+      "brep_table_mass_kg": 7.9733,
+      "cg_radius_mm": 267.365,
+      "nominal_force_per_strut_n": 62.433,
+      "stroke_range_mm": [
+        297.07,
+        440.01
+      ],
+      "cases": {
+        "nominal_2_struts": {
+          "active_struts": 2,
+          "stow_detent_torque_nm": -1.052,
+          "peak_opening_torque_nm": 2.41,
+          "deployed_torque_nm": -2.174,
+          "peak_handle_effort_n": 4.63,
+          "within_25n_effort_limit": true,
+          "requires_mechanical_stow_latch": false,
+          "verdict": "NOMINAL_PASS: <= 4.64 N peak handle effort with -1.05 N*m over-center stow detent."
+        },
+        "single_strut_rupture_1_strut": {
+          "active_struts": 1,
+          "stow_detent_torque_nm": -0.129,
+          "peak_opening_torque_nm": 10.522,
+          "deployed_torque_nm": 9.369,
+          "peak_handle_effort_n": 20.23,
+          "within_25n_effort_limit": true,
+          "requires_mechanical_stow_latch": true,
+          "verdict": "DEGRADED_CONTROLLABLE: 88% stow-detent loss (-0.13 N*m) proves physical top_stow_latch is MANDATORY; 20.2 N one-hand lowering effort remains <= 25 N."
+        },
+        "dual_strut_loss_0_struts": {
+          "active_struts": 0,
+          "stow_detent_torque_nm": 0.793,
+          "peak_opening_torque_nm": 20.913,
+          "deployed_torque_nm": 20.913,
+          "peak_handle_effort_n": 40.22,
+          "within_25n_effort_limit": false,
+          "requires_mechanical_stow_latch": true,
+          "freefall_potential_energy_j": 20.91,
+          "verdict": "HAZARD_WITHOUT_DAMPING: 20.9 J uncontrolled slam (+0.79 N*m opens from stowed); mandate extension-damped slow-close gas struts (<= 0.35 rad/s) + positive deployed mechanical fold-stops."
+        }
+      }
+    },
+    "hinge_shaft_and_laminated_deck": {
+      "hinge_pin_diameter_mm": 14.0,
+      "hinge_proof_load_n": 634.8,
+      "hinge_pin_shear_stress_proof_mpa": 2.06,
+      "hinge_pin_shear_sf_at_2_5x_proof": 67.9,
+      "laminated_birch_deck_thickness_mm": 22.0,
+      "deck_span_mm": 832.0,
+      "midspan_deflection_working_mm": 0.7964,
+      "span_to_deflection_ratio": 1045.0,
+      "deck_bending_stress_proof_mpa": 3.42,
+      "deck_yield_sf_at_2_5x_proof": 12.3
+    },
+    "scara_vertical_lift_and_retract": {
+      "overhead_moving_arm_mass_kg": 0.713,
+      "constant_force_upward_spring_n": 14.0,
+      "net_passive_upward_retract_force_n": 7.01,
+      "leadscrew_options": {
+        "TR8x2_single_start": {
+          "tan_lambda": 0.0909,
+          "assumed_mu": 0.12,
+          "backdrivable": false,
+          "verdict": "REJECTED: self-locking (tan_lambda=0.0909 < mu=0.12) blocks passive upward spring retraction on power loss!"
+        },
+        "SFU1204_ballscrew_or_TR8x8_recommended": {
+          "tan_lambda": 0.1061,
+          "assumed_mu": 0.008,
+          "backdrive_margin_ratio": 13.26,
+          "backdrivable": true,
+          "verdict": "RECOMMENDED_CANDIDATE: backdrivable SFU1204 ballscrew (13.3x margin) lets the 14 N constant-force spring retract the 0.71 kg arm upward on STO/power cut; verify in BTP-02."
+        }
+      }
+    },
+    "fastener_joints": [
+      {
+        "joint_id": "FJ-01",
+        "location": "Upper & lower 6061-T6 French cleats into 3x residential 2x4 wood wall studs (16 in OC)",
+        "fastener": "6x 5/16-in x 4.0-in Grade 5 / A2-70 structural lag bolts + heavy fender washers (50.8 mm wood embedment)",
+        "qty": 6,
+        "governing_load_n": 662.1,
+        "per_bolt_working_shear_n": 110.4,
+        "tensile_stress_area_mm2": 33.8,
+        "nominal_a2_70_proof_load_n": 15210.0,
+        "analytical_safety_factor": 137.8,
+        "recommended_torque_nm": 14.0,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-02",
+        "location": "Hollow aluminum cabinet perimeter channels & vertical wall rails to 18 mm birch backplate",
+        "fastener": "M6x25 ISO 4762 SHCS (A2-70 SS) + steel T-nuts / flanged wood inserts",
+        "qty": 24,
+        "governing_load_n": 556.6,
+        "per_bolt_working_shear_n": 46.4,
+        "tensile_stress_area_mm2": 20.1,
+        "nominal_a2_70_proof_load_n": 9045.0,
+        "analytical_safety_factor": 195.0,
+        "recommended_torque_nm": 5.5,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-03",
+        "location": "Wall hinge pillow brackets & fold-down table aluminum hinge knuckles",
+        "fastener": "M6x20 ISO 4762 SHCS (A2-70 SS) + M6 nyloc nuts & large backup washers",
+        "qty": 12,
+        "governing_load_n": 634.8,
+        "per_bolt_working_shear_n": 105.8,
+        "tensile_stress_area_mm2": 20.1,
+        "nominal_a2_70_proof_load_n": 9045.0,
+        "analytical_safety_factor": 85.5,
+        "recommended_torque_nm": 6.5,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-04",
+        "location": "Dual gas-strut 10 mm steel ball-studs & wall/table aluminum standoff bosses",
+        "fastener": "4x M8 threaded 10 mm ball-studs (Class 8.8) + 8x M5x16 A2-70 flange bolts",
+        "qty": 12,
+        "governing_load_n": 200.0,
+        "per_bolt_working_shear_n": 50.0,
+        "tensile_stress_area_mm2": 14.2,
+        "nominal_a2_70_proof_load_n": 6390.0,
+        "analytical_safety_factor": 127.8,
+        "recommended_torque_nm": 8.0,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-05",
+        "location": "Right-rail SCARA shaft mounts, NEMA-17 lift motor & pivot retaining hardware",
+        "fastener": "8x M5x16 A2-70 SHCS + 4x M3x10 motor flange bolts + 2x 10 mm DIN 6799 E-clips",
+        "qty": 14,
+        "governing_load_n": 60.0,
+        "per_bolt_working_shear_n": 15.0,
+        "tensile_stress_area_mm2": 14.2,
+        "nominal_a2_70_proof_load_n": 6390.0,
+        "analytical_safety_factor": 426.0,
+        "recommended_torque_nm": 4.0,
+        "hardware_status": "unmeasured"
+      }
+    ]
+  },
+  "bench_test_protocol": [
+    {
+      "test_id": "BTP-01",
+      "title": "SCARA Assist-Arm Tip Stall Force Cap & Concealed Barrel Hinge Finger-Probe Audit",
+      "maps_to_protective_function": "pinch_force_limit",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Calibrated 0-100 N S-beam load cell + Shore 30A silicone compliance puck + 4 mm / 10 mm articulated finger probes around POM hinge shroud.",
+      "procedure": [
+        "Command right-rail SCARA arm into fixed load-cell block across 30 operating poses at peak slew speed; record peak contact force and motor current-limit stall cutoff.",
+        "Sweep 4 mm finger probe along the entire concealed POM barrel hinge shroud and 6 mm axial thrust spacers throughout 0-90 deg table fold."
+      ],
+      "acceptance_criteria": "Peak SCARA tip contact force <= 10.0 N nominal (<= 12.0 N worst-case); zero 4 mm probe ingress or shear pinch points along the concealed barrel hinge."
+    },
+    {
+      "test_id": "BTP-02",
+      "title": "Unpowered Passive Upward SCARA Arm Spring Retraction & Backdrivable Screw Drop-Free Audit",
+      "maps_to_protective_function": "power_loss_retraction",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "24 V mains contactor kill-switch + high-speed camera / linear encoder (1 kHz) + 0.71 kg arm load.",
+      "procedure": [
+        "Position SCARA assist arm at lowest working height (Z = 1122 mm) over inert mannequin.",
+        "Open upstream 24 V safety contactor abruptly (both with motor driver enabled and with shorted-coil winding fault).",
+        "Verify backdrivable SFU1204 lift drive + 14 N constant-force spring passively retract the arm upward to stow (Z = 1520 mm) cleanly away from the deck."
+      ],
+      "acceptance_criteria": "100% passive upward retraction >= 150 mm clear of changing deck in <= 0.60 s across all winding fault states; zero downward sag toward occupant."
+    },
+    {
+      "test_id": "BTP-03",
+      "title": "Hardware E-Stop Dual-Channel STO & 90-deg Deployed-Table Mechanical Interlock Latency",
+      "maps_to_protective_function": "e_stop_latency",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "4-channel oscilloscope probing mushroom E-stop NC contact, 90-deg table-deployed hard limit switch, safety relay coil, and 24 V motor bus.",
+      "procedure": [
+        "Trigger physical mushroom E-stop during peak SCARA motion with firmware intentionally halted/wedged.",
+        "Lift fold-down table >= 3 deg off horizontal deployed stop and verify hardware interlock immediately drops the 24 V SCARA motor bus."
+      ],
+      "acceptance_criteria": "Electrical STO <= 25 ms; full mechanical stop <= 100 ms; SCARA cannot energize whenever table fold angle < 87 deg."
+    },
+    {
+      "test_id": "BTP-04",
+      "title": "Zero-Heater & Zero-Pressurized-Fluid Subsystem Confirmation",
+      "maps_to_protective_function": "scald_pressure_cutoff",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Physical BOM & wiring harness inspection checklist.",
+      "procedure": [
+        "Verify M05 contains zero water heaters, heated air knives, or pressurized spray pumps (room-temperature dry/pre-moistened compact wipe-web cassette only)."
+      ],
+      "acceptance_criteria": "Confirmed zero thermal or pressurized-fluid wash hazards present."
+    },
+    {
+      "test_id": "BTP-05",
+      "title": "UV-C Emitter Non-Applicability Confirmation",
+      "maps_to_protective_function": "uv_shutter_interlock",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Physical BOM inspection checklist.",
+      "procedure": [
+        "Verify zero UV-C emitters, drivers, or germicidal lamps exist on M05."
+      ],
+      "acceptance_criteria": "Confirmed zero UV emitters present."
+    },
+    {
+      "test_id": "BTP-06",
+      "title": "Washdown Deck Cleanability, Concealed Hinge Ingress & Wipe-Web Anti-Backfeed Audit",
+      "maps_to_protective_function": "sanitization_barrier",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Food-safe viscous tracer simulant, UV blacklight, household disinfectant wipe-down, and removable wipe-web cassette inspection.",
+      "procedure": [
+        "Apply viscous UV tracer along changing pad perimeter and rear hinge bolster; perform 10 wipe-down & fold-stow cycles.",
+        "Inspect concealed POM hinge shroud interior, wall cabinet electronics bay, and 14-tooth wipe-web ratchet for seepage or soiled back-feed."
+      ],
+      "acceptance_criteria": "Zero tracer ingress into hinge bushings or right-rail NEMA-17 electronics bay; zero soiled-web back-feed across 14-tooth ratchet; tool-free cassette swap."
+    },
+    {
+      "test_id": "BTP-07",
+      "title": "Gas-Strut Balance Curve, Single-Strut Rupture & Slow-Close Drop-Arrest Verification",
+      "maps_to_protective_function": null,
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "0-100 N push-pull force gauge at 520 mm handle, digital inclinometer, rotary speed sensor, and controlled strut-disconnect test fixture.",
+      "procedure": [
+        "Measure nominal 2-strut handle effort every 15 deg across 0-90 deg and verify over-center stow detent plus positive top_stow_latch engagement.",
+        "Disconnect 1 gas strut (simulating seal rupture) and verify: (a) top_stow_latch holds door shut when stowed, and (b) single-hand lowering effort stays <= 25 N.",
+        "Verify extension-damped struts + deployed mechanical fold-stops limit descent angular velocity and carry full live load without strut bottom-out."
+      ],
+      "acceptance_criteria": "Nominal effort <= 10 N (<= 25 N single-strut); top_stow_latch resists >= 150 N pull when latched; damped descent <= 0.35 rad/s; struts stay >= 20 mm above bottom-out."
+    },
+    {
+      "test_id": "BTP-08",
+      "title": "Wall-Stud French-Cleat 2.5x Static Proof Load (557 N Deck / 1.65 kN Shear) & Cyclic Fatigue Rig",
+      "maps_to_protective_function": null,
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Full-scale 16 in OC SPF 2x4 framed test wall (1/2 in drywall), 6x 5/16 x 4 in lag bolts torqued to 14 N*m, calibrated 557 N deadweights, and 0.01 mm dial indicators.",
+      "procedure": [
+        "Mount M05 across 3 wood studs (6 lag bolts) with verified 50.8 mm stud thread engagement; apply 557 N (2.5x live toddler+lean load) across deployed deck for 15 minutes.",
+        "Measure upper French-cleat pull-out gap, deck mid-span deflection, and hinge-pillow permanent set after unloading; perform 500 fold/unfold cycles."
+      ],
+      "acceptance_criteria": "Zero lag-bolt withdrawal (> 0.25 mm gap); deck working deflection <= 1.0 mm and permanent set <= 0.15 mm; zero stud splitting or bracket cracking."
+    }
+  ]
+}

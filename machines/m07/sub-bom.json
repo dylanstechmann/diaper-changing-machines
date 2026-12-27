@@ -1,0 +1,1183 @@
+{
+  "schema": "diaper-changing-machines/machine-sub-bom/1",
+  "schema_version": 1,
+  "machine_id": "m07",
+  "code": "M07",
+  "display_name": "M07 Modular 2-to-4 Bay MultiBay Station (Mechanical Door Interlocks)",
+  "short_name": "MultiBay Station",
+  "archetype_label": "Multi-Bay Facility",
+  "diaper_mode_reference": "standard_tabbed",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "cad_bom_totals": {
+    "part_count": 122,
+    "printable_part_count": 27,
+    "cots_modeled_part_count": 38,
+    "fabricated_part_count": 42,
+    "soft_consumable_part_count": 15,
+    "total_estimated_mass_kg": 167.759
+  },
+  "groups": {
+    "fabricated_structural": {
+      "part_count": 42,
+      "est_mass_kg": 137.462,
+      "parts": [
+        {
+          "name": "bay_1_safety_gate_bar",
+          "subsystem": "bay_interlocks",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.7119,
+          "description": "Bay 1 mechanical front safety gate (latched=True)"
+        },
+        {
+          "name": "bay_2_safety_gate_bar",
+          "subsystem": "bay_interlocks",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.7119,
+          "description": "Bay 2 mechanical front safety gate (latched=True)"
+        },
+        {
+          "name": "bay_3_safety_gate_bar",
+          "subsystem": "bay_interlocks",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.7119,
+          "description": "Bay 3 mechanical front safety gate (latched=True)"
+        },
+        {
+          "name": "bay_4_safety_gate_bar",
+          "subsystem": "bay_interlocks",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.7119,
+          "description": "Bay 4 mechanical front safety gate (latched=True)"
+        },
+        {
+          "name": "multibay_mag_follower_plate",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.4333,
+          "description": "Spring-biased diaper stack follower plate"
+        },
+        {
+          "name": "multibay_mag_magazine_housing",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.7949,
+          "description": "Pre-spread diaper magazine housing (standard_tabbed)"
+        },
+        {
+          "name": "bay_sanitization_divider_1",
+          "subsystem": "multibay_bays",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 4.4672,
+          "description": "Washdown bay isolation partition wall #1"
+        },
+        {
+          "name": "bay_sanitization_divider_2",
+          "subsystem": "multibay_bays",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 4.4672,
+          "description": "Washdown bay isolation partition wall #2"
+        },
+        {
+          "name": "bay_sanitization_divider_3",
+          "subsystem": "multibay_bays",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 4.4672,
+          "description": "Washdown bay isolation partition wall #3"
+        },
+        {
+          "name": "bay_sanitization_divider_4",
+          "subsystem": "multibay_bays",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 4.4672,
+          "description": "Washdown bay isolation partition wall #4"
+        },
+        {
+          "name": "bay_sanitization_divider_5",
+          "subsystem": "multibay_bays",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 4.4672,
+          "description": "Washdown bay isolation partition wall #5"
+        },
+        {
+          "name": "bay_1_front_panel",
+          "subsystem": "multibay_rack",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 7.0692,
+          "description": "Bay 1 front cabinet access door"
+        },
+        {
+          "name": "bay_2_front_panel",
+          "subsystem": "multibay_rack",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 7.0692,
+          "description": "Bay 2 front cabinet access door"
+        },
+        {
+          "name": "bay_3_front_panel",
+          "subsystem": "multibay_rack",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 7.0692,
+          "description": "Bay 3 front cabinet access door"
+        },
+        {
+          "name": "bay_4_front_panel",
+          "subsystem": "multibay_rack",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 7.0692,
+          "description": "Bay 4 front cabinet access door"
+        },
+        {
+          "name": "multibay_structural_deck",
+          "subsystem": "multibay_rack",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 36.3918,
+          "description": "Ribbed lightweight MultiBay washdown deck (4 bays, 2560x920 mm)"
+        },
+        {
+          "name": "rack_beam_bottom_cross_left",
+          "subsystem": "multibay_rack",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.007,
+          "description": "MultiBay bottom cross tube (left)"
+        },
+        {
+          "name": "rack_beam_bottom_cross_right",
+          "subsystem": "multibay_rack",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.007,
+          "description": "MultiBay bottom cross tube (right)"
+        },
+        {
+          "name": "rack_beam_bottom_long_front",
+          "subsystem": "multibay_rack",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.973,
+          "description": "MultiBay bottom longitudinal frame tube (front)"
+        },
+        {
+          "name": "rack_beam_bottom_long_rear",
+          "subsystem": "multibay_rack",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.973,
+          "description": "MultiBay bottom longitudinal frame tube (rear)"
+        },
+        {
+          "name": "rack_beam_top_cross_left",
+          "subsystem": "multibay_rack",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.007,
+          "description": "MultiBay top cross tube (left)"
+        },
+        {
+          "name": "rack_beam_top_cross_right",
+          "subsystem": "multibay_rack",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.007,
+          "description": "MultiBay top cross tube (right)"
+        },
+        {
+          "name": "rack_beam_top_long_front",
+          "subsystem": "multibay_rack",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.973,
+          "description": "MultiBay top longitudinal frame tube (front)"
+        },
+        {
+          "name": "rack_beam_top_long_rear",
+          "subsystem": "multibay_rack",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.973,
+          "description": "MultiBay top longitudinal frame tube (rear)"
+        },
+        {
+          "name": "rack_post_left_front",
+          "subsystem": "multibay_rack",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.9926,
+          "description": "MultiBay rack vertical corner column (left_front)"
+        },
+        {
+          "name": "rack_post_left_rear",
+          "subsystem": "multibay_rack",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.9926,
+          "description": "MultiBay rack vertical corner column (left_rear)"
+        },
+        {
+          "name": "rack_post_right_front",
+          "subsystem": "multibay_rack",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.9926,
+          "description": "MultiBay rack vertical corner column (right_front)"
+        },
+        {
+          "name": "rack_post_right_rear",
+          "subsystem": "multibay_rack",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.9926,
+          "description": "MultiBay rack vertical corner column (right_rear)"
+        },
+        {
+          "name": "overhead_gantry_header_beam",
+          "subsystem": "overhead_rail",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 6.1641,
+          "description": "MultiBay full-span overhead structural box header beam"
+        },
+        {
+          "name": "overhead_gantry_upright_left",
+          "subsystem": "overhead_rail",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.3682,
+          "description": "MultiBay shared overhead gantry column (left)"
+        },
+        {
+          "name": "overhead_gantry_upright_right",
+          "subsystem": "overhead_rail",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.3682,
+          "description": "MultiBay shared overhead gantry column (right)"
+        },
+        {
+          "name": "multibay_waste_sealed_waste_pail",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.228,
+          "description": "Removable sealed soiled-diaper waste pail"
+        },
+        {
+          "name": "shared_z_plunge_mast",
+          "subsystem": "shared_carriage",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1503,
+          "description": "Spring-retracted shared Z-plunge mast servicing latched bays"
+        },
+        {
+          "name": "shared_toolhead_plate",
+          "subsystem": "shared_toolhead",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.5838,
+          "description": "Shared MultiBay breakaway toolhead plate (standard_tabbed)"
+        },
+        {
+          "name": "multibay_supply_plinth",
+          "subsystem": "supply_and_waste",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 3.1363,
+          "description": "Floor baseplate structurally tying left supply tower to MultiBay rack"
+        },
+        {
+          "name": "multibay_supply_tie_bar",
+          "subsystem": "supply_and_waste",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1693,
+          "description": "Tie bracket anchoring supply tower plinth to left rack bottom crossbeam"
+        },
+        {
+          "name": "multibay_supply_tower_cabinet",
+          "subsystem": "supply_and_waste",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 7.4151,
+          "description": "Hollow sheet-aluminum MultiBay left commercial diaper supply tower cabinet"
+        },
+        {
+          "name": "multibay_waste_plinth",
+          "subsystem": "supply_and_waste",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.687,
+          "description": "Floor baseplate structurally tying right waste bin to MultiBay rack"
+        },
+        {
+          "name": "multibay_waste_tie_bar",
+          "subsystem": "supply_and_waste",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1693,
+          "description": "Tie bracket anchoring waste bin plinth to right rack bottom crossbeam"
+        },
+        {
+          "name": "shared_wipe_clean_supply_spool",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0269,
+          "description": "Continuous clean non-woven wipe-web supply roll envelope"
+        },
+        {
+          "name": "shared_wipe_soiled_takeup_spool",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0233,
+          "description": "Sealed soiled wipe-web take-up spool (one-way ratcheted)"
+        },
+        {
+          "name": "shared_wipe_tension_drag_brake",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0011,
+          "description": "Friction drag-brake disc maintaining uniform web tension"
+        }
+      ]
+    },
+    "printable_petg_pom": {
+      "part_count": 27,
+      "est_mass_kg": 1.778,
+      "parts": [
+        {
+          "name": "multibay_mag_escapement_shuttle",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0666,
+          "description": "Single-unit diaper escapement feed bar"
+        },
+        {
+          "name": "multibay_mag_tab_retainer_finger_left",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0044,
+          "description": "Compliant friction retention lip for loose standard tabbed diapers (left)"
+        },
+        {
+          "name": "multibay_mag_tab_retainer_finger_right",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0044,
+          "description": "Compliant friction retention lip for loose standard tabbed diapers (right)"
+        },
+        {
+          "name": "overhead_rail_endblock_front_left",
+          "subsystem": "overhead_rail",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0363,
+          "description": "Overhead rail end support block (front_left)"
+        },
+        {
+          "name": "overhead_rail_endblock_front_right",
+          "subsystem": "overhead_rail",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0363,
+          "description": "Overhead rail end support block (front_right)"
+        },
+        {
+          "name": "overhead_rail_endblock_rear_left",
+          "subsystem": "overhead_rail",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0363,
+          "description": "Overhead rail end support block (rear_left)"
+        },
+        {
+          "name": "overhead_rail_endblock_rear_right",
+          "subsystem": "overhead_rail",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0363,
+          "description": "Overhead rail end support block (rear_right)"
+        },
+        {
+          "name": "shared_breakaway_lower_seat_collar",
+          "subsystem": "passive_safety",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0425,
+          "description": "Kinematic seat lower breakaway collar with tether retention boss"
+        },
+        {
+          "name": "multibay_waste_drop_chute_throat",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.7066,
+          "description": "Smooth baffled gravity drop chute throat"
+        },
+        {
+          "name": "multibay_waste_rocker_clevis_front_a",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (front_a)"
+        },
+        {
+          "name": "multibay_waste_rocker_clevis_front_b",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (front_b)"
+        },
+        {
+          "name": "multibay_waste_rocker_clevis_rear_a",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (rear_a)"
+        },
+        {
+          "name": "multibay_waste_rocker_clevis_rear_b",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (rear_b)"
+        },
+        {
+          "name": "multibay_waste_tab_peel_rocker_front",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.021,
+          "description": "Compliant side tab-peeler rocker (front, angle=0.0 deg)"
+        },
+        {
+          "name": "multibay_waste_tab_peel_rocker_rear",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.021,
+          "description": "Compliant side tab-peeler rocker (rear, angle=0.0 deg)"
+        },
+        {
+          "name": "multibay_waste_twist_seal_liner_ring",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.4529,
+          "description": "Continuous tubular-liner twist-seal cassette ring"
+        },
+        {
+          "name": "shared_carriage_bearing_front",
+          "subsystem": "shared_carriage",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0766,
+          "description": "Shared overhead carriage linear bearing block (front)"
+        },
+        {
+          "name": "shared_carriage_bearing_rear",
+          "subsystem": "shared_carriage",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0766,
+          "description": "Shared overhead carriage linear bearing block (rear)"
+        },
+        {
+          "name": "shared_std_tab_clamp_a",
+          "subsystem": "shared_toolhead",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0145,
+          "description": "Shared standard-tabbed compliant tab clamp (a)"
+        },
+        {
+          "name": "shared_std_tab_clamp_b",
+          "subsystem": "shared_toolhead",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0145,
+          "description": "Shared standard-tabbed compliant tab clamp (b)"
+        },
+        {
+          "name": "shared_wipe_cassette_housing",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.1161,
+          "description": "Quick-release dishwasher-safe wipe-web cassette shell (101x94 mm)"
+        },
+        {
+          "name": "shared_wipe_flexure_arm_front",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0007,
+          "description": "Bored spring-flexure compliance yoke (front)"
+        },
+        {
+          "name": "shared_wipe_flexure_arm_rear",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0007,
+          "description": "Bored spring-flexure compliance yoke (rear)"
+        },
+        {
+          "name": "shared_wipe_latch_front",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0013,
+          "description": "Quick-release cassette grip latch (front)"
+        },
+        {
+          "name": "shared_wipe_latch_rear",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0013,
+          "description": "Quick-release cassette grip latch (rear)"
+        },
+        {
+          "name": "shared_wipe_oneway_ratchet_wheel",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0016,
+          "description": "14-tooth one-way ratchet wheel preventing soiled web back-feed"
+        },
+        {
+          "name": "shared_wipe_ratchet_pawl",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0004,
+          "description": "Spring-biased anti-reverse ratchet pawl engaging take-up wheel"
+        }
+      ]
+    },
+    "cots_hardware_and_drive": {
+      "part_count": 38,
+      "est_mass_kg": 22.218,
+      "parts": [
+        {
+          "name": "bay_1_gate_hinge_left",
+          "subsystem": "bay_interlocks",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0791,
+          "description": "Bay 1 front safety gate hinge post (left)"
+        },
+        {
+          "name": "bay_1_gate_hinge_right",
+          "subsystem": "bay_interlocks",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0791,
+          "description": "Bay 1 front safety gate hinge post (right)"
+        },
+        {
+          "name": "bay_1_interlock_header_bracket",
+          "subsystem": "bay_interlocks",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.26,
+          "description": "Bay 1 mechanical interlock pivot bracket bolted to overhead header"
+        },
+        {
+          "name": "bay_1_interlock_link_rod",
+          "subsystem": "bay_interlocks",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.399,
+          "description": "Bay 1 mechanical gate-to-rail interlock linkage rod"
+        },
+        {
+          "name": "bay_1_rail_interlock_blocker",
+          "subsystem": "bay_interlocks",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.449,
+          "description": "Bay 1 physical mechanical overhead rail stop-cam blocker (retracted=True)"
+        },
+        {
+          "name": "bay_2_gate_hinge_left",
+          "subsystem": "bay_interlocks",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0791,
+          "description": "Bay 2 front safety gate hinge post (left)"
+        },
+        {
+          "name": "bay_2_gate_hinge_right",
+          "subsystem": "bay_interlocks",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0791,
+          "description": "Bay 2 front safety gate hinge post (right)"
+        },
+        {
+          "name": "bay_2_interlock_header_bracket",
+          "subsystem": "bay_interlocks",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.26,
+          "description": "Bay 2 mechanical interlock pivot bracket bolted to overhead header"
+        },
+        {
+          "name": "bay_2_interlock_link_rod",
+          "subsystem": "bay_interlocks",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.399,
+          "description": "Bay 2 mechanical gate-to-rail interlock linkage rod"
+        },
+        {
+          "name": "bay_2_rail_interlock_blocker",
+          "subsystem": "bay_interlocks",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.449,
+          "description": "Bay 2 physical mechanical overhead rail stop-cam blocker (retracted=True)"
+        },
+        {
+          "name": "bay_3_gate_hinge_left",
+          "subsystem": "bay_interlocks",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0791,
+          "description": "Bay 3 front safety gate hinge post (left)"
+        },
+        {
+          "name": "bay_3_gate_hinge_right",
+          "subsystem": "bay_interlocks",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0791,
+          "description": "Bay 3 front safety gate hinge post (right)"
+        },
+        {
+          "name": "bay_3_interlock_header_bracket",
+          "subsystem": "bay_interlocks",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.26,
+          "description": "Bay 3 mechanical interlock pivot bracket bolted to overhead header"
+        },
+        {
+          "name": "bay_3_interlock_link_rod",
+          "subsystem": "bay_interlocks",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.399,
+          "description": "Bay 3 mechanical gate-to-rail interlock linkage rod"
+        },
+        {
+          "name": "bay_3_rail_interlock_blocker",
+          "subsystem": "bay_interlocks",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.449,
+          "description": "Bay 3 physical mechanical overhead rail stop-cam blocker (retracted=True)"
+        },
+        {
+          "name": "bay_4_gate_hinge_left",
+          "subsystem": "bay_interlocks",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0791,
+          "description": "Bay 4 front safety gate hinge post (left)"
+        },
+        {
+          "name": "bay_4_gate_hinge_right",
+          "subsystem": "bay_interlocks",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0791,
+          "description": "Bay 4 front safety gate hinge post (right)"
+        },
+        {
+          "name": "bay_4_interlock_header_bracket",
+          "subsystem": "bay_interlocks",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.26,
+          "description": "Bay 4 mechanical interlock pivot bracket bolted to overhead header"
+        },
+        {
+          "name": "bay_4_interlock_link_rod",
+          "subsystem": "bay_interlocks",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.399,
+          "description": "Bay 4 mechanical gate-to-rail interlock linkage rod"
+        },
+        {
+          "name": "bay_4_rail_interlock_blocker",
+          "subsystem": "bay_interlocks",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.449,
+          "description": "Bay 4 physical mechanical overhead rail stop-cam blocker (retracted=True)"
+        },
+        {
+          "name": "multibay_mag_follower_spring",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.075,
+          "description": "Magazine follower compression spring envelope"
+        },
+        {
+          "name": "overhead_rail_drive_motor",
+          "subsystem": "overhead_rail",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.2549,
+          "description": "Shared overhead linear rail NEMA-23 belt transfer drive motor"
+        },
+        {
+          "name": "overhead_rail_drive_pulley",
+          "subsystem": "overhead_rail",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.022,
+          "description": "Flanged GT2 overhead rail belt drive timing pulley"
+        },
+        {
+          "name": "overhead_rail_idler_pin",
+          "subsystem": "overhead_rail",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0087,
+          "description": "Overhead rail return idler pulley steel axle stud"
+        },
+        {
+          "name": "overhead_rail_idler_pulley",
+          "subsystem": "overhead_rail",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.022,
+          "description": "Flanged GT2 overhead rail belt return idler pulley"
+        },
+        {
+          "name": "shared_overhead_rail_front",
+          "subsystem": "overhead_rail",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 7.3157,
+          "description": "Hardened 22 mm shared multi-bay overhead shaft (front)"
+        },
+        {
+          "name": "shared_overhead_rail_rear",
+          "subsystem": "overhead_rail",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 7.3157,
+          "description": "Hardened 22 mm shared multi-bay overhead shaft (rear)"
+        },
+        {
+          "name": "shared_breakaway_magnetic_detent_ring",
+          "subsystem": "passive_safety",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.174,
+          "description": "Calibrated magnetic breakaway coupling ring (nominal 10-12 N simulation assumption; unmeasured hardware)"
+        },
+        {
+          "name": "shared_breakaway_upper_flange",
+          "subsystem": "passive_safety",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0814,
+          "description": "Magnetic breakaway upper drive flange"
+        },
+        {
+          "name": "shared_z_retract_hard_stop_collar",
+          "subsystem": "passive_safety",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0289,
+          "description": "Mechanical travel hard-stop collar"
+        },
+        {
+          "name": "shared_z_retract_return_spring_env",
+          "subsystem": "passive_safety",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0331,
+          "description": "Passive power-loss return spring envelope"
+        },
+        {
+          "name": "multibay_waste_odor_flap_hinge_pin",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.015,
+          "description": "Stainless hinge axle pinning odor-seal flap cleanly across chute walls"
+        },
+        {
+          "name": "multibay_waste_odor_interlock_flap",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0722,
+          "description": "Mechanical odor-seal interlock flap (open=0.0 deg)"
+        },
+        {
+          "name": "multibay_waste_rocker_pin_front",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0093,
+          "description": "6 mm tab-peeler rocker pivot pin (front)"
+        },
+        {
+          "name": "multibay_waste_rocker_pin_rear",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0093,
+          "description": "6 mm tab-peeler rocker pivot pin (rear)"
+        },
+        {
+          "name": "shared_overhead_carriage",
+          "subsystem": "shared_carriage",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.6497,
+          "description": "Shared multi-bay overhead carriage chassis plate"
+        },
+        {
+          "name": "shared_wipe_supply_spindle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0301,
+          "description": "Supply roll spindle shaft running in bored housing journals"
+        },
+        {
+          "name": "shared_wipe_takeup_spindle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.036,
+          "description": "Take-up drive shaft extending to external one-way ratchet"
+        }
+      ]
+    },
+    "soft_contact_and_consumables": {
+      "part_count": 15,
+      "est_mass_kg": 6.302,
+      "parts": [
+        {
+          "name": "bay_1_changing_pad",
+          "subsystem": "multibay_bays",
+          "material": "pu_foam",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.5065,
+          "description": "Bay 1 washdown contoured changing pad (front-to-back orientation)"
+        },
+        {
+          "name": "bay_2_changing_pad",
+          "subsystem": "multibay_bays",
+          "material": "pu_foam",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.5065,
+          "description": "Bay 2 washdown contoured changing pad (front-to-back orientation)"
+        },
+        {
+          "name": "bay_3_changing_pad",
+          "subsystem": "multibay_bays",
+          "material": "pu_foam",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.5065,
+          "description": "Bay 3 washdown contoured changing pad (front-to-back orientation)"
+        },
+        {
+          "name": "bay_4_changing_pad",
+          "subsystem": "multibay_bays",
+          "material": "pu_foam",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.5065,
+          "description": "Bay 4 washdown contoured changing pad (front-to-back orientation)"
+        },
+        {
+          "name": "foot_left_front",
+          "subsystem": "multibay_rack",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0507,
+          "description": "MultiBay rack corner leveling foot (left_front)"
+        },
+        {
+          "name": "foot_left_rear",
+          "subsystem": "multibay_rack",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0507,
+          "description": "MultiBay rack corner leveling foot (left_rear)"
+        },
+        {
+          "name": "foot_right_front",
+          "subsystem": "multibay_rack",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0507,
+          "description": "MultiBay rack corner leveling foot (right_front)"
+        },
+        {
+          "name": "foot_right_rear",
+          "subsystem": "multibay_rack",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0507,
+          "description": "MultiBay rack corner leveling foot (right_rear)"
+        },
+        {
+          "name": "overhead_rail_end_bumper_front_left",
+          "subsystem": "overhead_rail",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0058,
+          "description": "Elastomer carriage travel end-stop bumper collar (front_left)"
+        },
+        {
+          "name": "overhead_rail_end_bumper_front_right",
+          "subsystem": "overhead_rail",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0058,
+          "description": "Elastomer carriage travel end-stop bumper collar (front_right)"
+        },
+        {
+          "name": "overhead_rail_end_bumper_rear_left",
+          "subsystem": "overhead_rail",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0058,
+          "description": "Elastomer carriage travel end-stop bumper collar (rear_left)"
+        },
+        {
+          "name": "overhead_rail_end_bumper_rear_right",
+          "subsystem": "overhead_rail",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0058,
+          "description": "Elastomer carriage travel end-stop bumper collar (rear_right)"
+        },
+        {
+          "name": "shared_z_retract_elastomer_bumper",
+          "subsystem": "passive_safety",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0058,
+          "description": "End-of-stroke compliant elastomer bumper"
+        },
+        {
+          "name": "shared_wipe_compliant_silicone_roller",
+          "subsystem": "wipe_web_cassette",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0107,
+          "description": "Soft Shore-30A compliant wiping roller carrying fresh continuous web"
+        },
+        {
+          "name": "shared_wipe_roller_axle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0331,
+          "description": "Compliant wiping roller core axle"
+        }
+      ]
+    }
+  },
+  "cots_fastener_schedule": [
+    {
+      "item": "M6x20 SHCS + extrusion corner brackets (2-4 bay modular rack)",
+      "qty_est": 72,
+      "cad_modeled": false
+    },
+    {
+      "item": "LM20UU linear carriage bearings + SK20 overhead rail supports",
+      "qty_est": 6,
+      "cad_modeled": false
+    },
+    {
+      "item": "GT2 15 mm drive belt + NEMA-23 gantry transfer drive",
+      "qty_est": 1,
+      "cad_modeled": false
+    },
+    {
+      "item": "Stainless compression springs (bay-gate rail interlock pushrods)",
+      "qty_est": 4,
+      "cad_modeled": false
+    },
+    {
+      "item": "N52 magnetic breakaway collar kit (shared plunge head, <=12 N)",
+      "qty_est": 1,
+      "cad_modeled": false
+    }
+  ],
+  "assembly_sequence": [
+    "1. Bolt modular 4-bay aluminum rack, ribbed structural deck, full-height bay splash dividers, and hollow supply tower.",
+    "2. Install individual bay safety gates on barrel hinge knuckles coupled to fail-closed mechanical rail interlock pushrods.",
+    "3. Mount shared overhead transfer rail on SK20 supports, NEMA-23 belt drive, carriage bearing blocks, and rubber end-stops.",
+    "4. Attach spring-retracted plunge toolhead with 12 N magnetic breakaway, wipe-web cassette, and right-end sealed waste pail."
+  ],
+  "serviceability_notes": "Each bay safety gate physically blocks the overhead carriage when unlatched; supply tower and waste pail sit at rack ends."
+}

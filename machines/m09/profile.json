@@ -1,0 +1,174 @@
+{
+  "schema": "diaper-changing-machines/machine-profile/1",
+  "schema_version": 1,
+  "machine_id": "m09",
+  "code": "M09",
+  "display_name": "M09 NeoPod Segmented Continuum Arms + Mechanical UV Interlock",
+  "short_name": "NeoPod Continuum",
+  "origin_class": "normalized_blender_concept",
+  "archetype": "continuum_pod",
+  "archetype_label": "Continuum Pod",
+  "summary": "Circular nursery pod with twin 3-tendon constant-curvature compliant continuum arms, gas-strut counterbalanced canopy, and dual fail-closed 3D B-Rep mechanical UV sanitization shutter interlocks (canopy + occupancy weight).",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "provenance": {
+    "project_framing": "personal_hobby_and_learning_ai_assisted_concept_study",
+    "analysis_origin": "agent_run_cad_and_mujoco_simulation_pending_owner_review",
+    "source_config": "configs/m09.json",
+    "source_builder": "src/diaper_machines/machines/m09_neopod_continuum.py",
+    "source_readme": "machines/m09/README.md",
+    "evidence_ledger": "machines/m09/subsystem-evidence.json",
+    "open_source_toolchain": [
+      "CadQuery",
+      "Open CASCADE (OCP)",
+      "Shapely",
+      "SciPy",
+      "Trimesh",
+      "Manifold3D",
+      "ezdxf",
+      "CairoSVG",
+      "PrusaSlicer",
+      "MuJoCo 4.1.0"
+    ]
+  },
+  "supported_diaper_modes": [
+    "standard_tabbed",
+    "indexed_cassette"
+  ],
+  "diaper_mode_metrics": {
+    "standard_tabbed": {
+      "cad_validation_status": "pass",
+      "active_dof": 6,
+      "manual_dof": 1,
+      "joint_count": 4,
+      "actuator_count": 2,
+      "bom_part_count": 113,
+      "printable_part_count": 20,
+      "connectivity_components": 1,
+      "floor_clip_count": 0,
+      "stowed_footprint_mm": [
+        1068.0,
+        1174.7,
+        1657.7
+      ],
+      "deployed_footprint_mm": [
+        1068.0,
+        1174.7,
+        1657.7
+      ],
+      "total_estimated_mass_kg": 78.022,
+      "moving_mass_kg": 18.986,
+      "moving_mass_in_occupant_zone_kg": 11.975,
+      "min_moving_clearance_mm": 3.52,
+      "min_head_keepout_clearance_mm": 20.0,
+      "min_torso_keepout_clearance_mm": 20.0
+    },
+    "indexed_cassette": {
+      "cad_validation_status": "pass",
+      "active_dof": 4,
+      "manual_dof": 1,
+      "joint_count": 4,
+      "actuator_count": 2,
+      "bom_part_count": 113,
+      "printable_part_count": 22,
+      "connectivity_components": 1,
+      "floor_clip_count": 0,
+      "stowed_footprint_mm": [
+        1068.0,
+        1174.7,
+        1657.7
+      ],
+      "deployed_footprint_mm": [
+        1068.0,
+        1174.7,
+        1657.7
+      ],
+      "total_estimated_mass_kg": 78.024,
+      "moving_mass_kg": 18.986,
+      "moving_mass_in_occupant_zone_kg": 11.974,
+      "min_moving_clearance_mm": 3.52,
+      "min_head_keepout_clearance_mm": 20.0,
+      "min_torso_keepout_clearance_mm": 20.0
+    }
+  },
+  "safety_architecture": {
+    "power_loss_retraction_direction": "upward_canopy_gas_strut_and_outward_continuum_relax",
+    "power_loss_retract_joints": [
+      [
+        "continuum_front_bend",
+        -1
+      ],
+      [
+        "continuum_rear_bend",
+        -1
+      ]
+    ],
+    "has_magnetic_breakaway": false,
+    "magnetic_breakaway_threshold_n": null,
+    "bladder_pressure_cap_kpa": null,
+    "has_spatial_tendons": true,
+    "passive_safety_features": [
+      "dual_mechanical_uv_shutter_interlock_canopy_and_zero_weight",
+      "constant_curvature_soft_compliant_continuum_arms",
+      "gas_strut_counterbalanced_clamshell_canopy",
+      "spring_closed_uv_sanitization_shutter_fail_closed"
+    ],
+    "washdown_and_cassette_modularity": {
+      "tier": "medium",
+      "removable_wipe_web_cassette": true,
+      "seamless_washdown_bed": true,
+      "removable_sealed_waste_unit": true,
+      "notes": "Enclosed circular pedestal with removable waste bin and empty-cycle UV crown bay behind physical dual-cam shutter; continuum spacer discs need flexible boot sleeves for real washdown."
+    }
+  },
+  "open_hardware_assumptions": {
+    "electronics_required": true,
+    "fabrication_complexity": "very_high",
+    "key_open_hardware_components": [
+      "Circular pedestal base & gas-strut balanced clamshell canopy",
+      "Twin 3-tendon Shore-30A backbone + POM disc continuum arms",
+      "Dual B-Rep mechanical UV shutter interlock cams (canopy + weight scale)"
+    ],
+    "unmeasured_hardware_dependencies": [
+      "Tendon creep, friction hysteresis, and silicone backbone fatigue",
+      "Independent UV-C irradiance leakage & bioburden log-reduction bench testing",
+      "Mechanical occupancy weight-scale cam calibration across newborn weights"
+    ]
+  },
+  "simulation_summary": {
+    "mjcf_compiled": true,
+    "mjcf_bom_mass_kg": 78.0216,
+    "mjcf_compiled_mass_kg": 78.0216,
+    "mjcf_visual_geom_count": 47,
+    "mjcf_collision_geom_count": 149,
+    "mjcf_max_collision_hull_verts": 64,
+    "mjcf_motors_off_settle_status": "pass",
+    "mjcf_audit_status": "pass",
+    "osmesa_keyframe_rendered": true,
+    "gauntlet_scope": "full_gauntlet_3_phantom_sizes",
+    "gauntlet_phantom_sizes_tested": [
+      "newborn_p05",
+      "nominal_12m",
+      "toddler_p95"
+    ],
+    "gauntlet_passed_runs": 3,
+    "gauntlet_total_runs": 3,
+    "gauntlet_passed_scenarios": 18,
+    "gauntlet_total_scenarios": 18,
+    "peak_simulated_phantom_contact_force_n": 0.0,
+    "peak_simulated_phantom_shear_force_n": 0.0,
+    "peak_simulated_bolster_force_n": 0.0,
+    "peak_simulated_pinch_opposing_force_n": 0.0,
+    "peak_simulated_intrusion_obstacle_force_n": 22.196,
+    "peak_simulated_post_trip_obstacle_force_n": 0.0,
+    "min_simulated_head_clearance_mm": 243.48,
+    "min_simulated_torso_clearance_mm": 166.83,
+    "power_loss_retraction_sim_verified": true,
+    "intrusion_fault_sim_verified": true
+  }
+}

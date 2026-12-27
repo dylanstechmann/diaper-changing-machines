@@ -1,5 +1,17 @@
-
 # local env files hold keys (names in .env.example)
 .env
 .env.*
 !.env.example
+
+# Python and local tooling
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Generated CAD builds, binary gallery outputs, and temporary exports
+builds/
+web/assets/
+*.log

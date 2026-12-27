@@ -1,0 +1,1444 @@
+{
+  "schema": "diaper-changing-machines/machine-sub-bom/1",
+  "schema_version": 1,
+  "machine_id": "m11",
+  "code": "M11",
+  "display_name": "M11 Seamless Contoured Cradle + Under-Bed Lift-Shuttle",
+  "short_name": "Under-Bed 3-Cassette Shuttle",
+  "archetype_label": "Clean-Sheet Flagship",
+  "diaper_mode_reference": "standard_tabbed",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "cad_bom_totals": {
+    "part_count": 151,
+    "printable_part_count": 43,
+    "cots_modeled_part_count": 38,
+    "fabricated_part_count": 55,
+    "soft_consumable_part_count": 15,
+    "total_estimated_mass_kg": 65.933
+  },
+  "groups": {
+    "fabricated_structural": {
+      "part_count": 55,
+      "est_mass_kg": 47.944,
+      "parts": [
+        {
+          "name": "bed_drain_rim_foot",
+          "subsystem": "bed_and_bolsters",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0907,
+          "description": "Sealed wipe-clean end curb (foot)"
+        },
+        {
+          "name": "bed_drain_rim_front",
+          "subsystem": "bed_and_bolsters",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1737,
+          "description": "Sealed wipe-clean perimeter curb (front)"
+        },
+        {
+          "name": "bed_drain_rim_head",
+          "subsystem": "bed_and_bolsters",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0907,
+          "description": "Sealed wipe-clean end curb (head)"
+        },
+        {
+          "name": "bed_drain_rim_rear",
+          "subsystem": "bed_and_bolsters",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1737,
+          "description": "Sealed wipe-clean perimeter curb (rear)"
+        },
+        {
+          "name": "bed_structural_deck",
+          "subsystem": "bed_and_bolsters",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 9.7856,
+          "description": "Ribbed lightweight changing deck pan (860x460 mm nominal pad envelope, aluminum_6061)"
+        },
+        {
+          "name": "beam_bottom_cross_left",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5702,
+          "description": "Cross bottom frame tube (left)"
+        },
+        {
+          "name": "beam_bottom_cross_right",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5702,
+          "description": "Cross bottom frame tube (right)"
+        },
+        {
+          "name": "beam_bottom_long_front",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.2545,
+          "description": "Longitudinal bottom frame tube (front)"
+        },
+        {
+          "name": "beam_bottom_long_rear",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.2545,
+          "description": "Longitudinal bottom frame tube (rear)"
+        },
+        {
+          "name": "beam_mid_cross_left",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5702,
+          "description": "Cross mid frame tube (left)"
+        },
+        {
+          "name": "beam_mid_cross_right",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5702,
+          "description": "Cross mid frame tube (right)"
+        },
+        {
+          "name": "beam_mid_long_front",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.2545,
+          "description": "Longitudinal mid frame tube (front)"
+        },
+        {
+          "name": "beam_mid_long_rear",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.2545,
+          "description": "Longitudinal mid frame tube (rear)"
+        },
+        {
+          "name": "beam_rail_cross_left",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5702,
+          "description": "Shuttle rail-height structural crossbeam (left)"
+        },
+        {
+          "name": "beam_rail_cross_right",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5702,
+          "description": "Shuttle rail-height structural crossbeam (right)"
+        },
+        {
+          "name": "beam_top_cross_left",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5702,
+          "description": "Cross top frame tube (left)"
+        },
+        {
+          "name": "beam_top_cross_right",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5702,
+          "description": "Cross top frame tube (right)"
+        },
+        {
+          "name": "beam_top_long_front",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.2545,
+          "description": "Longitudinal top frame tube (front)"
+        },
+        {
+          "name": "beam_top_long_rear",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.2545,
+          "description": "Longitudinal top frame tube (rear)"
+        },
+        {
+          "name": "bed_support_rail_front",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.2545,
+          "description": "Longitudinal bed-deck structural support rail (front)"
+        },
+        {
+          "name": "bed_support_rail_rear",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.2545,
+          "description": "Longitudinal bed-deck structural support rail (rear)"
+        },
+        {
+          "name": "lower_bay_drip_tray",
+          "subsystem": "chassis",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.7609,
+          "description": "Removable 2 mm washdown PETG lower service drip pan seated on bottom beams"
+        },
+        {
+          "name": "panel_rear_cladding",
+          "subsystem": "chassis",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.3464,
+          "description": "2 mm washdown PETG nursery rear enclosure panel"
+        },
+        {
+          "name": "panel_side_left",
+          "subsystem": "chassis",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.0623,
+          "description": "2 mm washdown PETG nursery side enclosure panel (left)"
+        },
+        {
+          "name": "panel_side_right",
+          "subsystem": "chassis",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.0623,
+          "description": "2 mm washdown PETG nursery side enclosure panel (right)"
+        },
+        {
+          "name": "post_left_front",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8751,
+          "description": "Pedestal corner post 35x35 mm (left_front)"
+        },
+        {
+          "name": "post_left_rear",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8751,
+          "description": "Pedestal corner post 35x35 mm (left_rear)"
+        },
+        {
+          "name": "post_right_front",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8751,
+          "description": "Pedestal corner post 35x35 mm (right_front)"
+        },
+        {
+          "name": "post_right_rear",
+          "subsystem": "chassis",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8751,
+          "description": "Pedestal corner post 35x35 mm (right_rear)"
+        },
+        {
+          "name": "cass_c_carrier_tray",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 1.4387,
+          "description": "Pre-spread diaper apply cassette carrier tray seated on shuttle stringers"
+        },
+        {
+          "name": "under_mag_follower_plate",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.4432,
+          "description": "Spring-biased diaper stack follower plate"
+        },
+        {
+          "name": "under_mag_magazine_housing",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.4903,
+          "description": "Pre-spread diaper magazine housing (standard_tabbed)"
+        },
+        {
+          "name": "elev_force_limiter_front_upper_flange",
+          "subsystem": "passive_safety",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0485,
+          "description": "Magnetic breakaway upper drive flange"
+        },
+        {
+          "name": "elev_force_limiter_rear_upper_flange",
+          "subsystem": "passive_safety",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0485,
+          "description": "Magnetic breakaway upper drive flange"
+        },
+        {
+          "name": "cass_a_carrier_frame",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 1.0876,
+          "description": "Open-center Peel & Twist-Seal cassette carrier frame seated on shuttle stringers"
+        },
+        {
+          "name": "lower_bay_sealed_waste_pail",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.676,
+          "description": "Removable sealed soiled-diaper collection pail below unobstructed perineal drop corridor"
+        },
+        {
+          "name": "elevator_base_pedestal_front",
+          "subsystem": "underbed_elevator",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.4826,
+          "description": "Bored under-aperture vertical lift actuator housing (front)"
+        },
+        {
+          "name": "elevator_base_pedestal_rear",
+          "subsystem": "underbed_elevator",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.4826,
+          "description": "Bored under-aperture vertical lift actuator housing (rear)"
+        },
+        {
+          "name": "elevator_guide_cylinder_front",
+          "subsystem": "underbed_elevator",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.2124,
+          "description": "Stationary telescoping elevator guide barrel keeping plunger continuously engaged (front)"
+        },
+        {
+          "name": "elevator_guide_cylinder_rear",
+          "subsystem": "underbed_elevator",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.2124,
+          "description": "Stationary telescoping elevator guide barrel keeping plunger continuously engaged (rear)"
+        },
+        {
+          "name": "elevator_lift_platen",
+          "subsystem": "underbed_elevator",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 1.1067,
+          "description": "Open-center force-limited cassette lift fork (nominal <= 10 N ceiling)"
+        },
+        {
+          "name": "elevator_mount_beam_left",
+          "subsystem": "underbed_elevator",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.4455,
+          "description": "Under-aperture elevator cross support (left)"
+        },
+        {
+          "name": "elevator_mount_beam_right",
+          "subsystem": "underbed_elevator",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.4455,
+          "description": "Under-aperture elevator cross support (right)"
+        },
+        {
+          "name": "shuttle_end_tie_1",
+          "subsystem": "underbed_shuttle",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1329,
+          "description": "Shuttle outer structural end tie bar #1"
+        },
+        {
+          "name": "shuttle_end_tie_2",
+          "subsystem": "underbed_shuttle",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1329,
+          "description": "Shuttle outer structural end tie bar #2"
+        },
+        {
+          "name": "shuttle_stringer_front",
+          "subsystem": "underbed_shuttle",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.8532,
+          "description": "Under-deck shuttle carrier stringer (front)"
+        },
+        {
+          "name": "shuttle_stringer_rear",
+          "subsystem": "underbed_shuttle",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.8532,
+          "description": "Under-deck shuttle carrier stringer (rear)"
+        },
+        {
+          "name": "cass_b_carrier_tray",
+          "subsystem": "wash_dry_manifold",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 1.4723,
+          "description": "Wash-Wipe-Dry cassette carrier tray seated on shuttle stringers"
+        },
+        {
+          "name": "cass_b_washdry_manifold_bridge",
+          "subsystem": "wash_dry_manifold",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1327,
+          "description": "Wash-dry manifold carrier mounting plate"
+        },
+        {
+          "name": "cass_b_washdry_spray_saddle_front",
+          "subsystem": "wash_dry_manifold",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0025,
+          "description": "Warm-mist spray bar mounting saddle (front)"
+        },
+        {
+          "name": "cass_b_washdry_spray_saddle_rear",
+          "subsystem": "wash_dry_manifold",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0025,
+          "description": "Warm-mist spray bar mounting saddle (rear)"
+        },
+        {
+          "name": "cass_b_washdry_warm_mist_spray_bar",
+          "subsystem": "wash_dry_manifold",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0309,
+          "description": "Gravity-head pressure-capped warm-mist manifold bar (nominal geometry; thermal control unmeasured)"
+        },
+        {
+          "name": "cass_b_wipe_clean_supply_spool",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0347,
+          "description": "Continuous clean non-woven wipe-web supply roll envelope"
+        },
+        {
+          "name": "cass_b_wipe_soiled_takeup_spool",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0301,
+          "description": "Sealed soiled wipe-web take-up spool (one-way ratcheted)"
+        },
+        {
+          "name": "cass_b_wipe_tension_drag_brake",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0011,
+          "description": "Friction drag-brake disc maintaining uniform web tension"
+        }
+      ]
+    },
+    "printable_petg_pom": {
+      "part_count": 43,
+      "est_mass_kg": 2.397,
+      "parts": [
+        {
+          "name": "bed_thigh_pivot_bracket_front",
+          "subsystem": "bed_and_bolsters",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.006,
+          "description": "Bored under-thigh bolster pivot clevis bracket (front)"
+        },
+        {
+          "name": "bed_thigh_pivot_bracket_rear",
+          "subsystem": "bed_and_bolsters",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.006,
+          "description": "Bored under-thigh bolster pivot clevis bracket (rear)"
+        },
+        {
+          "name": "cass_c_apply_contoured_saddle",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.3325,
+          "description": "Contoured pre-spread diaper cradle tray (standard_tabbed)"
+        },
+        {
+          "name": "cass_c_apply_tab_micro_clamp_front_a",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0052,
+          "description": "Articulated spring micro-clamp tab gripper (front_a) for standard_tabbed mode"
+        },
+        {
+          "name": "cass_c_apply_tab_micro_clamp_front_b",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0052,
+          "description": "Articulated spring micro-clamp tab gripper (front_b) for standard_tabbed mode"
+        },
+        {
+          "name": "cass_c_apply_tab_micro_clamp_rear_a",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0052,
+          "description": "Articulated spring micro-clamp tab gripper (rear_a) for standard_tabbed mode"
+        },
+        {
+          "name": "cass_c_apply_tab_micro_clamp_rear_b",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0052,
+          "description": "Articulated spring micro-clamp tab gripper (rear_b) for standard_tabbed mode"
+        },
+        {
+          "name": "under_mag_escapement_shuttle",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0666,
+          "description": "Single-unit diaper escapement feed bar"
+        },
+        {
+          "name": "under_mag_tab_retainer_finger_left",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0044,
+          "description": "Compliant friction retention lip for loose standard tabbed diapers (left)"
+        },
+        {
+          "name": "under_mag_tab_retainer_finger_right",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0044,
+          "description": "Compliant friction retention lip for loose standard tabbed diapers (right)"
+        },
+        {
+          "name": "elev_force_limiter_front_lower_seat_collar",
+          "subsystem": "passive_safety",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0253,
+          "description": "Kinematic seat lower breakaway collar with tether retention boss"
+        },
+        {
+          "name": "elev_force_limiter_rear_lower_seat_collar",
+          "subsystem": "passive_safety",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0253,
+          "description": "Kinematic seat lower breakaway collar with tether retention boss"
+        },
+        {
+          "name": "cass_a_peel_drop_chute_throat",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.7066,
+          "description": "Smooth baffled gravity drop chute throat"
+        },
+        {
+          "name": "cass_a_peel_rocker_clevis_front_a",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (front_a)"
+        },
+        {
+          "name": "cass_a_peel_rocker_clevis_front_b",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (front_b)"
+        },
+        {
+          "name": "cass_a_peel_rocker_clevis_rear_a",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (rear_a)"
+        },
+        {
+          "name": "cass_a_peel_rocker_clevis_rear_b",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (rear_b)"
+        },
+        {
+          "name": "cass_a_peel_tab_peel_rocker_front",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.021,
+          "description": "Compliant side tab-peeler rocker (front, angle=0.0 deg)"
+        },
+        {
+          "name": "cass_a_peel_tab_peel_rocker_rear",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.021,
+          "description": "Compliant side tab-peeler rocker (rear, angle=0.0 deg)"
+        },
+        {
+          "name": "cass_a_peel_twist_seal_liner_ring",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.4529,
+          "description": "Continuous tubular-liner twist-seal cassette ring"
+        },
+        {
+          "name": "shuttle_bay_cleat_1_front",
+          "subsystem": "underbed_shuttle",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0048,
+          "description": "Cassette pocket indexing cleat #1 (front)"
+        },
+        {
+          "name": "shuttle_bay_cleat_1_rear",
+          "subsystem": "underbed_shuttle",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0048,
+          "description": "Cassette pocket indexing cleat #1 (rear)"
+        },
+        {
+          "name": "shuttle_bay_cleat_2_front",
+          "subsystem": "underbed_shuttle",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0048,
+          "description": "Cassette pocket indexing cleat #2 (front)"
+        },
+        {
+          "name": "shuttle_bay_cleat_2_rear",
+          "subsystem": "underbed_shuttle",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0048,
+          "description": "Cassette pocket indexing cleat #2 (rear)"
+        },
+        {
+          "name": "shuttle_bearing_front_left",
+          "subsystem": "underbed_shuttle",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0575,
+          "description": "Low-friction POM linear bearing block (front_left)"
+        },
+        {
+          "name": "shuttle_bearing_front_right",
+          "subsystem": "underbed_shuttle",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0575,
+          "description": "Low-friction POM linear bearing block (front_right)"
+        },
+        {
+          "name": "shuttle_bearing_rear_left",
+          "subsystem": "underbed_shuttle",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0575,
+          "description": "Low-friction POM linear bearing block (rear_left)"
+        },
+        {
+          "name": "shuttle_bearing_rear_right",
+          "subsystem": "underbed_shuttle",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0575,
+          "description": "Low-friction POM linear bearing block (rear_right)"
+        },
+        {
+          "name": "shuttle_rail_support_front_left",
+          "subsystem": "underbed_shuttle",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0508,
+          "description": "Bored shuttle rail end block bolted to rail crossbeam (front_left)"
+        },
+        {
+          "name": "shuttle_rail_support_front_right",
+          "subsystem": "underbed_shuttle",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0508,
+          "description": "Bored shuttle rail end block bolted to rail crossbeam (front_right)"
+        },
+        {
+          "name": "shuttle_rail_support_rear_left",
+          "subsystem": "underbed_shuttle",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0508,
+          "description": "Bored shuttle rail end block bolted to rail crossbeam (rear_left)"
+        },
+        {
+          "name": "shuttle_rail_support_rear_right",
+          "subsystem": "underbed_shuttle",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0508,
+          "description": "Bored shuttle rail end block bolted to rail crossbeam (rear_right)"
+        },
+        {
+          "name": "cass_b_washdry_laminar_air_knife_duct",
+          "subsystem": "wash_dry_manifold",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.1026,
+          "description": "Baffled laminar warm air-knife drying duct with recessed exit slot"
+        },
+        {
+          "name": "cass_b_washdry_mist_nozzle_1",
+          "subsystem": "wash_dry_manifold",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0006,
+          "description": "Recessed low-pressure mist nozzle envelope #1"
+        },
+        {
+          "name": "cass_b_washdry_mist_nozzle_2",
+          "subsystem": "wash_dry_manifold",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0006,
+          "description": "Recessed low-pressure mist nozzle envelope #2"
+        },
+        {
+          "name": "cass_b_washdry_mist_nozzle_3",
+          "subsystem": "wash_dry_manifold",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0006,
+          "description": "Recessed low-pressure mist nozzle envelope #3"
+        },
+        {
+          "name": "cass_b_wipe_cassette_housing",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.1319,
+          "description": "Quick-release dishwasher-safe wipe-web cassette shell (101x112 mm)"
+        },
+        {
+          "name": "cass_b_wipe_flexure_arm_front",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0007,
+          "description": "Bored spring-flexure compliance yoke (front)"
+        },
+        {
+          "name": "cass_b_wipe_flexure_arm_rear",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0007,
+          "description": "Bored spring-flexure compliance yoke (rear)"
+        },
+        {
+          "name": "cass_b_wipe_latch_front",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0013,
+          "description": "Quick-release cassette grip latch (front)"
+        },
+        {
+          "name": "cass_b_wipe_latch_rear",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0013,
+          "description": "Quick-release cassette grip latch (rear)"
+        },
+        {
+          "name": "cass_b_wipe_oneway_ratchet_wheel",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0016,
+          "description": "14-tooth one-way ratchet wheel preventing soiled web back-feed"
+        },
+        {
+          "name": "cass_b_wipe_ratchet_pawl",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0004,
+          "description": "Spring-biased anti-reverse ratchet pawl engaging take-up wheel"
+        }
+      ]
+    },
+    "cots_hardware_and_drive": {
+      "part_count": 38,
+      "est_mass_kg": 13.697,
+      "parts": [
+        {
+          "name": "bed_thigh_tilt_pivot_shaft",
+          "subsystem": "bed_and_bolsters",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.2133,
+          "description": "10 mm stainless pivot shaft for under-thigh tilt bolster"
+        },
+        {
+          "name": "transport_wheel_bracket_left",
+          "subsystem": "chassis",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0814,
+          "description": "Lower rear tilt-and-roll nursery transport wheel mounting plate (left)"
+        },
+        {
+          "name": "transport_wheel_bracket_right",
+          "subsystem": "chassis",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0814,
+          "description": "Lower rear tilt-and-roll nursery transport wheel mounting plate (right)"
+        },
+        {
+          "name": "transport_wheel_left",
+          "subsystem": "chassis",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.023,
+          "description": "Recessed rear tilt-and-roll nursery transport wheel (left, 2.5 mm floor clearance at rest)"
+        },
+        {
+          "name": "transport_wheel_right",
+          "subsystem": "chassis",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.023,
+          "description": "Recessed rear tilt-and-roll nursery transport wheel (right, 2.5 mm floor clearance at rest)"
+        },
+        {
+          "name": "wall_antitip_bracket_left",
+          "subsystem": "chassis",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1356,
+          "description": "Rear ASTM-F2057-style home nursery wall anti-tip tether bracket (left)"
+        },
+        {
+          "name": "wall_antitip_bracket_right",
+          "subsystem": "chassis",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1356,
+          "description": "Rear ASTM-F2057-style home nursery wall anti-tip tether bracket (right)"
+        },
+        {
+          "name": "under_mag_follower_spring",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.075,
+          "description": "Magazine follower compression spring envelope"
+        },
+        {
+          "name": "elev_force_limiter_front_magnetic_detent_ring",
+          "subsystem": "passive_safety",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0852,
+          "description": "Calibrated magnetic breakaway coupling ring (nominal 10-12 N simulation assumption; unmeasured hardware)"
+        },
+        {
+          "name": "elev_force_limiter_rear_magnetic_detent_ring",
+          "subsystem": "passive_safety",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0852,
+          "description": "Calibrated magnetic breakaway coupling ring (nominal 10-12 N simulation assumption; unmeasured hardware)"
+        },
+        {
+          "name": "elev_retract_front_hard_stop_collar",
+          "subsystem": "passive_safety",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0259,
+          "description": "Mechanical travel hard-stop collar"
+        },
+        {
+          "name": "elev_retract_front_return_spring_env",
+          "subsystem": "passive_safety",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1172,
+          "description": "Passive power-loss return spring envelope"
+        },
+        {
+          "name": "elev_retract_rear_hard_stop_collar",
+          "subsystem": "passive_safety",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0259,
+          "description": "Mechanical travel hard-stop collar"
+        },
+        {
+          "name": "elev_retract_rear_return_spring_env",
+          "subsystem": "passive_safety",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1172,
+          "description": "Passive power-loss return spring envelope"
+        },
+        {
+          "name": "cass_a_peel_odor_flap_hinge_pin",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.015,
+          "description": "Stainless hinge axle pinning odor-seal flap cleanly across chute walls"
+        },
+        {
+          "name": "cass_a_peel_odor_interlock_flap",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0722,
+          "description": "Mechanical odor-seal interlock flap (open=0.0 deg)"
+        },
+        {
+          "name": "cass_a_peel_rocker_pin_front",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0093,
+          "description": "6 mm tab-peeler rocker pivot pin (front)"
+        },
+        {
+          "name": "cass_a_peel_rocker_pin_rear",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0093,
+          "description": "6 mm tab-peeler rocker pivot pin (rear)"
+        },
+        {
+          "name": "elevator_guide_flange_bushing_front",
+          "subsystem": "underbed_elevator",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0165,
+          "description": "Top flanged linear guide bushing collar on elevator barrel (front)"
+        },
+        {
+          "name": "elevator_guide_flange_bushing_rear",
+          "subsystem": "underbed_elevator",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0165,
+          "description": "Top flanged linear guide bushing collar on elevator barrel (rear)"
+        },
+        {
+          "name": "elevator_lift_column_front",
+          "subsystem": "underbed_elevator",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 1.1311,
+          "description": "Under-aperture synchronized lift plunger column (front, retracts downward on power loss)"
+        },
+        {
+          "name": "elevator_lift_column_rear",
+          "subsystem": "underbed_elevator",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 1.1311,
+          "description": "Under-aperture synchronized lift plunger column (rear, retracts downward on power loss)"
+        },
+        {
+          "name": "elevator_nema17_drive_front",
+          "subsystem": "underbed_elevator",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.7425,
+          "description": "Under-pedestal NEMA-17 lift drive motor coupled into bored actuator housing (front)"
+        },
+        {
+          "name": "elevator_nema17_drive_rear",
+          "subsystem": "underbed_elevator",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.7425,
+          "description": "Under-pedestal NEMA-17 lift drive motor coupled into bored actuator housing (rear)"
+        },
+        {
+          "name": "shuttle_drive_motor_bracket",
+          "subsystem": "underbed_shuttle",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0613,
+          "description": "Shuttle NEMA-23 drive motor mounting bracket bolted to left rail crossbeam"
+        },
+        {
+          "name": "shuttle_drive_nema23_motor",
+          "subsystem": "underbed_shuttle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.9565,
+          "description": "Base-corridor NEMA-23 shuttle linear drive motor"
+        },
+        {
+          "name": "shuttle_drive_timing_pulley",
+          "subsystem": "underbed_shuttle",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.019,
+          "description": "Flanged GT2 shuttle drive timing pulley on NEMA-23 shaft"
+        },
+        {
+          "name": "shuttle_idler_axle_pin",
+          "subsystem": "underbed_shuttle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.011,
+          "description": "8 mm steel axle pin for shuttle belt return idler pulley"
+        },
+        {
+          "name": "shuttle_idler_bracket",
+          "subsystem": "underbed_shuttle",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.066,
+          "description": "Shuttle return belt idler tension bracket bolted to right rail crossbeam"
+        },
+        {
+          "name": "shuttle_idler_timing_pulley",
+          "subsystem": "underbed_shuttle",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.019,
+          "description": "Flanged GT2 shuttle belt return idler pulley"
+        },
+        {
+          "name": "shuttle_rail_front",
+          "subsystem": "underbed_shuttle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 3.5988,
+          "description": "Hardened 22 mm under-deck shuttle guide shaft (front)"
+        },
+        {
+          "name": "shuttle_rail_rear",
+          "subsystem": "underbed_shuttle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 3.5988,
+          "description": "Hardened 22 mm under-deck shuttle guide shaft (rear)"
+        },
+        {
+          "name": "shuttle_rail_stop_collar_front_left",
+          "subsystem": "underbed_shuttle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0446,
+          "description": "Clamped shaft end-stop retaining collar (front_left)"
+        },
+        {
+          "name": "shuttle_rail_stop_collar_front_right",
+          "subsystem": "underbed_shuttle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0446,
+          "description": "Clamped shaft end-stop retaining collar (front_right)"
+        },
+        {
+          "name": "shuttle_rail_stop_collar_rear_left",
+          "subsystem": "underbed_shuttle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0446,
+          "description": "Clamped shaft end-stop retaining collar (rear_left)"
+        },
+        {
+          "name": "shuttle_rail_stop_collar_rear_right",
+          "subsystem": "underbed_shuttle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0446,
+          "description": "Clamped shaft end-stop retaining collar (rear_right)"
+        },
+        {
+          "name": "cass_b_wipe_supply_spindle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0358,
+          "description": "Supply roll spindle shaft running in bored housing journals"
+        },
+        {
+          "name": "cass_b_wipe_takeup_spindle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0418,
+          "description": "Take-up drive shaft extending to external one-way ratchet"
+        }
+      ]
+    },
+    "soft_contact_and_consumables": {
+      "part_count": 15,
+      "est_mass_kg": 1.896,
+      "parts": [
+        {
+          "name": "bed_aperture_soft_collar",
+          "subsystem": "bed_and_bolsters",
+          "material": "pu_foam",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0087,
+          "description": "One-piece soft elastomer perineal window collar (zero rigid sliding edges near skin)"
+        },
+        {
+          "name": "bed_containment_bolster_front",
+          "subsystem": "bed_and_bolsters",
+          "material": "pu_foam",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.3415,
+          "description": "Tapered soft side containment bolster (92 mm height, front)"
+        },
+        {
+          "name": "bed_containment_bolster_rear",
+          "subsystem": "bed_and_bolsters",
+          "material": "pu_foam",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.3415,
+          "description": "Tapered soft side containment bolster (92 mm height, rear)"
+        },
+        {
+          "name": "bed_elastomer_mattress",
+          "subsystem": "bed_and_bolsters",
+          "material": "pu_foam",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.7287,
+          "description": "Unclippable seamless washdown closed-cell PU foam changing mattress"
+        },
+        {
+          "name": "bed_thigh_tilt_bolster",
+          "subsystem": "bed_and_bolsters",
+          "material": "pu_foam",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1337,
+          "description": "Soft contoured under-thigh pelvic tilt bolster (active angle 0.0 deg)"
+        },
+        {
+          "name": "foot_left_front",
+          "subsystem": "chassis",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0441,
+          "description": "Anti-slip leveling foot (left_front)"
+        },
+        {
+          "name": "foot_left_rear",
+          "subsystem": "chassis",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0441,
+          "description": "Anti-slip leveling foot (left_rear)"
+        },
+        {
+          "name": "foot_right_front",
+          "subsystem": "chassis",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0441,
+          "description": "Anti-slip leveling foot (right_front)"
+        },
+        {
+          "name": "foot_right_rear",
+          "subsystem": "chassis",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0441,
+          "description": "Anti-slip leveling foot (right_rear)"
+        },
+        {
+          "name": "cass_c_apply_wrap_wing_front",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0504,
+          "description": "Compliant diaper wrap-wing (front, fold=0.0 deg, standard_tabbed)"
+        },
+        {
+          "name": "cass_c_apply_wrap_wing_rear",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0504,
+          "description": "Compliant diaper wrap-wing (rear, fold=0.0 deg, standard_tabbed)"
+        },
+        {
+          "name": "elev_retract_front_elastomer_bumper",
+          "subsystem": "passive_safety",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0051,
+          "description": "End-of-stroke compliant elastomer bumper"
+        },
+        {
+          "name": "elev_retract_rear_elastomer_bumper",
+          "subsystem": "passive_safety",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0051,
+          "description": "End-of-stroke compliant elastomer bumper"
+        },
+        {
+          "name": "cass_b_wipe_compliant_silicone_roller",
+          "subsystem": "wipe_web_cassette",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0138,
+          "description": "Soft Shore-30A compliant wiping roller carrying fresh continuous web"
+        },
+        {
+          "name": "cass_b_wipe_roller_axle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0402,
+          "description": "Compliant wiping roller core axle"
+        }
+      ]
+    }
+  },
+  "cots_fastener_schedule": [
+    {
+      "item": "M6x20 SHCS + 35 mm extrusion corner brackets (chassis)",
+      "qty_est": 56,
+      "cad_modeled": false
+    },
+    {
+      "item": "SK22 shaft supports + LM22UU pillow blocks (twin 22 mm shuttle rails)",
+      "qty_est": 8,
+      "cad_modeled": false
+    },
+    {
+      "item": "SFU1605 ballscrew / TR12 leadscrew + NEMA-23 shuttle drive",
+      "qty_est": 1,
+      "cad_modeled": false
+    },
+    {
+      "item": "N52 magnetic breakaway elevator coupling kit (<=10 N cap)",
+      "qty_est": 1,
+      "cad_modeled": false
+    },
+    {
+      "item": "Stainless compression springs (downward power-loss elevator retract)",
+      "qty_est": 2,
+      "cad_modeled": false
+    }
+  ],
+  "assembly_sequence": [
+    "1. Build 35 mm pedestal chassis, 2 mm aluminum cladding, drip pan, and aperture-preserving underside-pocketed structural deck.",
+    "2. Bolt twin 22 mm hardened shuttle shafts into SK22 end supports, install LM22UU shuttle carriage blocks and NEMA-23 leadscrew drive.",
+    "3. Assemble vertical elevator column with downward gravity + spring power-loss retraction and calibrated <=10 N magnetic coupling.",
+    "4. Drop in 3 dishwasher-safe modular cassettes (Peel/Seal, Wash-Wipe-Dry, Pre-Spread Apply), seamless open-aperture PU cradle, and sealed waste pail."
+  ],
+  "serviceability_notes": "0.00 kg overhead moving mass; all 3 cassettes slide out from the front bay for washdown without disturbing the drive train."
+}

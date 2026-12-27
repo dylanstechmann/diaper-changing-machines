@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "notes": "Separates nominal stock catalog dimensions from unmeasured physical quantities (explicitly null) and nominal simulation assumptions. Nominal envelopes do not imply vendor compatibility or safety certification.",
+  "sourced_catalog_facts": {
+    "extrusion_2020_nominal_mm": {
+      "width_mm": 20.0,
+      "height_mm": 20.0,
+      "wall_mm": 2.0,
+      "source_note": "Nominal ISO/metric 2020 square aluminum profile envelope (simplified; vendor T-slot tolerances not modeled)."
+    },
+    "extrusion_3030_nominal_mm": {
+      "width_mm": 30.0,
+      "height_mm": 30.0,
+      "wall_mm": 2.5,
+      "source_note": "Nominal 3030 square structural frame profile envelope (simplified)."
+    },
+    "extrusion_4040_nominal_mm": {
+      "width_mm": 40.0,
+      "height_mm": 40.0,
+      "wall_mm": 3.0,
+      "source_note": "Nominal 4040 square structural frame profile envelope (simplified)."
+    },
+    "linear_shaft_12mm": {
+      "diameter_mm": 12.0,
+      "nominal_bushing_radial_clearance_mm": 0.25,
+      "source_note": "Nominal 12 mm hardened round linear shaft envelope."
+    },
+    "linear_shaft_16mm": {
+      "diameter_mm": 16.0,
+      "nominal_bushing_radial_clearance_mm": 0.25,
+      "source_note": "Nominal 16 mm hardened round linear shaft envelope."
+    },
+    "fastener_clearance_holes_mm": {
+      "M4": 4.5,
+      "M5": 5.5,
+      "M6": 6.6,
+      "M8": 9.0,
+      "source_note": "ISO 273 medium series nominal clearance hole diameters."
+    },
+    "aluminum_6061_t6_nominal": {
+      "density_kg_m3": 2700.0,
+      "youngs_modulus_gpa": 68.9,
+      "source_note": "Standard textbook nominal elastic modulus and density for 6061-T6 aluminum."
+    },
+    "steel_nominal": {
+      "density_kg_m3": 7850.0,
+      "youngs_modulus_gpa": 200.0,
+      "source_note": "Standard textbook nominal elastic modulus and density for carbon/stainless steel."
+    },
+    "pom_acetal_nominal": {
+      "density_kg_m3": 1410.0,
+      "youngs_modulus_gpa": 2.8,
+      "source_note": "Nominal polyoxymethylene (acetal) bushing/cam plastic properties."
+    },
+    "petg_printable_nominal": {
+      "density_kg_m3": 1270.0,
+      "youngs_modulus_gpa": 2.1,
+      "source_note": "Nominal PETG printable study material properties."
+    },
+    "silicone_shore30a_nominal": {
+      "density_kg_m3": 1120.0,
+      "youngs_modulus_gpa": 0.0012,
+      "source_note": "Nominal Shore 30A elastomer pad/bolster/roller/foot properties."
+    },
+    "pu_changing_foam_nominal": {
+      "density_kg_m3": 110.0,
+      "youngs_modulus_gpa": 0.0004,
+      "source_note": "Nominal closed-cell wipe-clean polyurethane foam core density for contoured changing pads and bolsters."
+    },
+    "birch_ply_wood_nominal": {
+      "density_kg_m3": 680.0,
+      "youngs_modulus_gpa": 10.5,
+      "source_note": "Nominal birch plywood / hardwood budget frame density."
+    },
+    "gas_strut_nominal_envelope": {
+      "cylinder_od_mm": 18.0,
+      "rod_od_mm": 8.0,
+      "polytropic_k_ratio": 1.22,
+      "source_note": "Nominal furniture/hatch gas spring envelope; exact vendor end-fittings and temperature derating not modeled."
+    }
+  },
+  "unmeasured_fields": {
+    "measured_skin_friction_coeff": null,
+    "measured_tab_peel_force_n": null,
+    "measured_magnetic_breakaway_repeatability_n": null,
+    "actual_estop_stopping_latency_ms": null,
+    "actual_thermal_mixing_valve_drift_c": null,
+    "vision_localization_accuracy_mm": null,
+    "hygiene_bioburden_log_reduction": null,
+    "clinical_or_consumer_safety_certification": null
+  },
+  "nominal_simulation_assumptions": {
+    "assumption_only": true,
+    "minimum_structural_clearance_mm": 2.0,
+    "head_keepout_clearance_mm": 15.0,
+    "torso_keepout_clearance_mm": 12.0,
+    "magnetic_breakaway_ceiling_n": 12.0,
+    "underbed_apply_stage_force_ceiling_n": 10.0,
+    "max_manual_fold_handle_effort_n": 25.0,
+    "min_linkage_transmission_angle_deg": 40.0,
+    "max_linkage_transmission_angle_deg": 140.0,
+    "max_gantry_bridge_deflection_mm": 0.5,
+    "soft_bladder_relief_pressure_kpa": 5.0
+  }
+}

@@ -1,0 +1,91 @@
+name: Build & Deploy Static 3D Web Explorer (GitHub Pages)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - 'configs/**'
+      - 'machines/**'
+      - 'src/**'
+      - 'scripts/build_gallery.py'
+      - 'scripts/render_sim_rollouts.py'
+      - 'scripts/verify_web_bundle.py'
+      - 'web/index.html'
+      - 'web/gallery-manifest.json'
+      - 'web/schematics/**'
+      - 'web/vendor/**'
+      - '.github/workflows/pages-web-explorer.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build Static 3D CAD, Test-Rig & OSMesa Rollout Explorer Bundle
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      MUJOCO_GL: osmesa
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Install headless OSMesa, OpenGL, and Cairo runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libosmesa6 libgl1 libglu1-mesa libxrender1 libxi6 libcairo2
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Sync Python 3.12 CAD, geometry, and MuJoCo environment
+        run: uv sync --frozen --python 3.12 --extra cad --extra geom --extra sim
+
+      - name: Build 3D CAD GLBs, exploded subassemblies, and BTP-01..08 test-rig assets
+        run: uv run --no-sync python scripts/build_gallery.py
+
+      - name: Render headless OSMesa WebP physics rollouts, reduced-motion posters, and 6-frame strips
+        run: uv run --no-sync python scripts/render_sim_rollouts.py
+
+      - name: Sync final gallery manifest metadata and add .nojekyll
+        run: |
+          python3 scripts/build_gallery.py --sync-metadata-only
+          touch web/.nojekyll
+
+      - name: Verify offline static bundle integrity (strict asset check)
+        run: python3 scripts/verify_web_bundle.py --web-dir web --strict-assets
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: web
+
+  deploy:
+    name: Deploy Static 3D Web Explorer to GitHub Pages
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

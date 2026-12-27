@@ -1,0 +1,18 @@
+{
+  "diaper_mode": "standard_tabbed",
+  "phantom_size": "nominal_12m",
+  "minimum_clearance_mm": 2.0,
+  "max_trajectory_samples": 24,
+  "pedestal_diameter_mm": 1060.0,
+  "deck_height_mm": 780.0,
+  "pad_length_mm": 800.0,
+  "pad_width_mm": 430.0,
+  "canopy_open_angle_deg": 64.0,
+  "continuum_length_mm": 195.0,
+  "continuum_pitch_radius_mm": 14.0,
+  "continuum_max_bend_deg": 62.0,
+  "continuum_disc_count": 5,
+  "force_uv_open_while_canopy_open": false,
+  "force_uv_open_while_occupied": false,
+  "canopy_wall_thickness_mm": 6.0
+}

@@ -1,0 +1,129 @@
+name: Non-Humanoid Machines CAD, Ledger & MuJoCo Sim CI
+
+on:
+  pull_request:
+    paths:
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - 'configs/**'
+      - 'machines/**'
+      - 'docs/NON_HUMANOID_BENCHMARK.md'
+      - 'docs/HOME_FIT.md'
+      - 'docs/M*_BENCH_PROTOTYPE.md'
+      - 'docs/SAFETY_WIRING_AND_TEST_RIG.md'
+      - 'src/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'web/index.html'
+      - 'web/gallery-manifest.json'
+      - 'web/schematics/**'
+      - 'web/vendor/**'
+      - '.github/workflows/machines-cad-sim.yml'
+      - '.github/workflows/pages-web-explorer.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - 'configs/**'
+      - 'machines/**'
+      - 'docs/NON_HUMANOID_BENCHMARK.md'
+      - 'docs/HOME_FIT.md'
+      - 'docs/M*_BENCH_PROTOTYPE.md'
+      - 'docs/SAFETY_WIRING_AND_TEST_RIG.md'
+      - 'src/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'web/index.html'
+      - 'web/gallery-manifest.json'
+      - 'web/schematics/**'
+      - 'web/vendor/**'
+      - '.github/workflows/machines-cad-sim.yml'
+      - '.github/workflows/pages-web-explorer.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stdlib-unit-and-ledgers:
+    name: Stdlib Unit Tests, Evidence Ledgers & Benchmark Check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run zero-dependency stdlib unit tests
+        run: python3 -m unittest discover -s tests/unit -v
+      - name: Validate all 14 machine ledgers, sub-BOMs, Home-Fit, all 10 residential bench packs (7 Tier A + 3 Tier B), 10/10 safety schematics, and benchmark parity (stdlib-only)
+        run: |
+          PYTHONPATH=src python3 -m diaper_machines.ledger --check
+          PYTHONPATH=src python3 -m diaper_machines.sub_bom --check
+          PYTHONPATH=src python3 -m diaper_machines.home_fit --check
+          PYTHONPATH=src python3 -m diaper_machines.bench_pack --check
+          PYTHONPATH=src python3 -m diaper_machines.safety_wiring --check
+          PYTHONPATH=src python3 -m diaper_machines.closed_loop_ledger --check
+          PYTHONPATH=src python3 -m diaper_machines.benchmark.compare --check
+          python3 scripts/verify_web_bundle.py
+      - name: Run secrets-guard scan across tracked files
+        run: python3 .claude/skills/secrets-guard/scripts/scan_secrets.py --worktree
+
+  cad-geometry-and-mechanisms:
+    name: Parametric CAD, Mechanisms & Export-Gating (${{ matrix.shard }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shard: core-and-machines
+            pytest_args: tests/cad '--ignore-glob=tests/cad/test_m*_bench_pack.py' -v
+            run_benchmark_cli: true
+          - shard: bench-packs
+            pytest_args: tests/cad/test_m*_bench_pack.py -v
+            run_benchmark_cli: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install native OpenGL, Cairo, and PrusaSlicer runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libgl1 libglu1-mesa libxrender1 libxi6 libcairo2 prusa-slicer
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - name: Sync Python 3.12 CAD + geometry environment
+        run: uv sync --frozen --python 3.12 --extra cad --extra geom --extra dev
+      - name: Run CAD test shard (${{ matrix.shard }})
+        run: uv run --no-sync pytest ${{ matrix.pytest_args }}
+      - name: Verify diaper-cad benchmark --check CLI subcommand
+        if: matrix.run_benchmark_cli
+        run: uv run --no-sync diaper-cad benchmark --check
+
+  mujoco-sim-audit-and-gauntlets:
+    name: MuJoCo 4.1.0 Compilation, Audit, Studio & Fail-Safe Gauntlets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      MUJOCO_GL: osmesa
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install headless OSMesa, OpenGL, and Cairo runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libosmesa6 libgl1 libglu1-mesa libxrender1 libxi6 libcairo2
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - name: Sync Python 3.12 CAD + geometry + MuJoCo environment
+        run: uv sync --frozen --python 3.12 --extra cad --extra geom --extra sim --extra dev
+      - name: Run MuJoCo compilation, atomic concurrency, audit, Studio, and 14-machine gauntlets
+        run: uv run --no-sync pytest tests/sim -v

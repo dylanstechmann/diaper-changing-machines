@@ -1,0 +1,178 @@
+{
+  "schema": "diaper-changing-machines/machine-profile/1",
+  "schema_version": 1,
+  "machine_id": "m04",
+  "code": "M04",
+  "display_name": "M04 Commercial 4-Station Diaper Carousel (Geneva Indexer)",
+  "short_name": "Diaper Carousel",
+  "origin_class": "normalized_blender_concept",
+  "archetype": "geneva_rotary_indexer",
+  "archetype_label": "Geneva Rotary Indexer",
+  "summary": "Commercial 4-station rotary table driven by a parametric 4-slot Geneva wheel + crescent locking cam (75% mechanical dwell) with full-height radial sanitization baffles.",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "provenance": {
+    "project_framing": "personal_hobby_and_learning_ai_assisted_concept_study",
+    "analysis_origin": "agent_run_cad_and_mujoco_simulation_pending_owner_review",
+    "source_config": "configs/m04.json",
+    "source_builder": "src/diaper_machines/machines/m04_carousel_geneva.py",
+    "source_readme": "machines/m04/README.md",
+    "evidence_ledger": "machines/m04/subsystem-evidence.json",
+    "open_source_toolchain": [
+      "CadQuery",
+      "Open CASCADE (OCP)",
+      "Shapely",
+      "SciPy",
+      "Trimesh",
+      "Manifold3D",
+      "ezdxf",
+      "CairoSVG",
+      "PrusaSlicer",
+      "MuJoCo 4.1.0"
+    ]
+  },
+  "supported_diaper_modes": [
+    "standard_tabbed",
+    "indexed_cassette"
+  ],
+  "diaper_mode_metrics": {
+    "standard_tabbed": {
+      "cad_validation_status": "pass",
+      "active_dof": 5,
+      "manual_dof": 0,
+      "joint_count": 5,
+      "actuator_count": 2,
+      "bom_part_count": 131,
+      "printable_part_count": 33,
+      "connectivity_components": 1,
+      "floor_clip_count": 0,
+      "stowed_footprint_mm": [
+        2479.4,
+        2240.0,
+        1584.0
+      ],
+      "deployed_footprint_mm": [
+        2479.4,
+        2240.0,
+        1584.0
+      ],
+      "total_estimated_mass_kg": 399.945,
+      "moving_mass_kg": 110.626,
+      "moving_mass_in_occupant_zone_kg": 50.804,
+      "min_moving_clearance_mm": 2.59,
+      "min_head_keepout_clearance_mm": 20.0,
+      "min_torso_keepout_clearance_mm": 20.0
+    },
+    "indexed_cassette": {
+      "cad_validation_status": "pass",
+      "active_dof": 4,
+      "manual_dof": 0,
+      "joint_count": 5,
+      "actuator_count": 2,
+      "bom_part_count": 128,
+      "printable_part_count": 32,
+      "connectivity_components": 1,
+      "floor_clip_count": 0,
+      "stowed_footprint_mm": [
+        2479.4,
+        2240.0,
+        1584.0
+      ],
+      "deployed_footprint_mm": [
+        2479.4,
+        2240.0,
+        1584.0
+      ],
+      "total_estimated_mass_kg": 400.366,
+      "moving_mass_kg": 111.036,
+      "moving_mass_in_occupant_zone_kg": 51.213,
+      "min_moving_clearance_mm": 2.59,
+      "min_head_keepout_clearance_mm": 20.0,
+      "min_torso_keepout_clearance_mm": 20.0
+    }
+  },
+  "safety_architecture": {
+    "power_loss_retraction_direction": "upward_spring_retract_away_from_occupant",
+    "power_loss_retract_joints": [
+      [
+        "st3_clean_plunge",
+        -1
+      ],
+      [
+        "st2_peel_plunge",
+        -1
+      ],
+      [
+        "st4_apply_plunge",
+        -1
+      ]
+    ],
+    "has_magnetic_breakaway": true,
+    "magnetic_breakaway_threshold_n": 12.0,
+    "bladder_pressure_cap_kpa": null,
+    "has_spatial_tendons": false,
+    "passive_safety_features": [
+      "geneva_crescent_cam_75pct_mechanical_dwell_lock",
+      "sealed_radial_quadrant_sanitization_baffles",
+      "magnetic_breakaway_station_collars",
+      "baffle_clearance_retract_interlock_before_index"
+    ],
+    "washdown_and_cassette_modularity": {
+      "tier": "high",
+      "removable_wipe_web_cassette": true,
+      "seamless_washdown_bed": true,
+      "removable_sealed_waste_unit": true,
+      "notes": "Full-height radial sanitization baffles isolate Load/Unload, Peel/Seal, Wash-Wipe-Dry, and Apply quadrants with removable wipe-web cassette and sealed waste bin."
+    }
+  },
+  "open_hardware_assumptions": {
+    "electronics_required": true,
+    "fabrication_complexity": "very_high",
+    "key_open_hardware_components": [
+      "Circular plinth & hollow central drum with 4 radial baffles",
+      "DXF-cut 4-slot Geneva wheel + crescent locking cam",
+      "Station 2/3/4 spring-retracted overhead plunge heads with magnetic breakaway"
+    ],
+    "unmeasured_hardware_dependencies": [
+      "Rotary table inertia braking and quadrant pinch-point guarding",
+      "Hardware E-stop latency and Geneva indexing jam torque limit",
+      "Warm mist thermostatic mixing valve & cross-station bio-isolation testing"
+    ]
+  },
+  "simulation_summary": {
+    "mjcf_compiled": true,
+    "mjcf_bom_mass_kg": 399.9447,
+    "mjcf_compiled_mass_kg": 399.9449,
+    "mjcf_visual_geom_count": 73,
+    "mjcf_collision_geom_count": 195,
+    "mjcf_max_collision_hull_verts": 64,
+    "mjcf_motors_off_settle_status": "pass",
+    "mjcf_audit_status": "pass",
+    "osmesa_keyframe_rendered": true,
+    "gauntlet_scope": "full_gauntlet_3_phantom_sizes",
+    "gauntlet_phantom_sizes_tested": [
+      "newborn_p05",
+      "nominal_12m",
+      "toddler_p95"
+    ],
+    "gauntlet_passed_runs": 3,
+    "gauntlet_total_runs": 3,
+    "gauntlet_passed_scenarios": 18,
+    "gauntlet_total_scenarios": 18,
+    "peak_simulated_phantom_contact_force_n": 0.0,
+    "peak_simulated_phantom_shear_force_n": 0.0,
+    "peak_simulated_bolster_force_n": 0.0,
+    "peak_simulated_pinch_opposing_force_n": 0.0,
+    "peak_simulated_intrusion_obstacle_force_n": 48.684,
+    "peak_simulated_post_trip_obstacle_force_n": 21.84,
+    "min_simulated_head_clearance_mm": 442.57,
+    "min_simulated_torso_clearance_mm": 589.37,
+    "power_loss_retraction_sim_verified": true,
+    "intrusion_fault_sim_verified": true
+  }
+}

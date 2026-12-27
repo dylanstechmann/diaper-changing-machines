@@ -1,0 +1,446 @@
+{
+  "schema": "diaper-changing-machines/safety-wiring-netlist/1",
+  "schema_version": 1,
+  "machine_id": "m06",
+  "code": "M06",
+  "display_name": "M06 Portable Carry-On TravelSuitcase Changer",
+  "architecture_class": "portable_suitcase_12v_lifepo4_sto_plus_outrigger_lock",
+  "schematic_svg_path": "web/schematics/m06_safety_schematic.svg",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "hardware_status": "unmeasured",
+  "bench_measurements": [],
+  "power_domains": [
+    {
+      "domain_id": "DOM-12V-FAA",
+      "name": "FAA Carry-On (<100 Wh) 12 V 4S LiFePO4 + Hardware BMS",
+      "nominal_rating": "12.8 V, <100 Wh steel-can LiFePO4, 10 A fuse, 45 C NTC hardware BMS cutoff",
+      "safety_isolated": true,
+      "notes": "Carry-on compliant chemistry with zero unshielded LiPo pouches."
+    },
+    {
+      "domain_id": "DOM-12V-SAFE",
+      "name": "Switched 12 V STO Bus + Lid-Stay & Outrigger Detent Interlock",
+      "nominal_rating": "12 V DC cut <= 50 ms by dual-NC E-stop + series lid-stay/leg-lock switch + safety relay",
+      "safety_isolated": true,
+      "notes": "Corner fold-out 2-link arm cannot energize unless lid stay and splayed legs/outriggers are pinned."
+    },
+    {
+      "domain_id": "DOM-MECH-LEGS",
+      "name": "Splayed Telescoping Legs, Fold-Out Outriggers & Dual Wing Detents",
+      "nominal_rating": "14 deg leg splay + 255 mm outriggers (210 N pin proof, >=100 N lateral bump stability, 12.4 kg IATA)",
+      "safety_isolated": true,
+      "notes": "Spring-loaded steel clevis detent pins lock legs & outriggers mechanically without power."
+    },
+    {
+      "domain_id": "DOM-5V-LOGIC",
+      "name": "Isolated 5 V DC Non-Safety Turret Controller",
+      "nominal_rating": "5 V DC, 1 A buck (corner 2-link arm Step/Dir only)",
+      "safety_isolated": false,
+      "notes": "Strictly non-safety: firmware cannot bypass BMS, E-stop, or stay/outrigger interlocks."
+    }
+  ],
+  "components": [
+    {
+      "id": "BATT_F",
+      "label": "<100 Wh 4S LiFePO4 + BMS",
+      "domain": "DOM-12V-FAA",
+      "safety_role": "power_source",
+      "spec": "FAA carry-on <100 Wh steel-can pack + 10 A fuse + 45 C NTC BMS",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "ESTOP1",
+      "label": "Dual-NC Suitcase E-Stop",
+      "domain": "DOM-12V-SAFE",
+      "safety_role": "hardware_cutoff",
+      "spec": "2x positive-opening NC contacts recessed in suitcase rim",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "STAY_SW",
+      "label": "Lid-Stay & Outrigger Interlock",
+      "domain": "DOM-12V-SAFE",
+      "safety_role": "hardware_cutoff",
+      "spec": "Series mechanical limit switches confirming lid stay & outrigger lock",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "KSAFE1",
+      "label": "12 V Force-Guided Relay",
+      "domain": "DOM-12V-SAFE",
+      "safety_role": "hardware_cutoff",
+      "spec": "Dual-channel 12 V safety relay (STO <= 50 ms)",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "DRV_T",
+      "label": "Corner Turret 2-Link Drives",
+      "domain": "DOM-12V-SAFE",
+      "safety_role": "actuator",
+      "spec": "Current-limited 12 V drives (<= 10 N sustained / <= 15 N peak)",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "SPR_UP",
+      "label": "Upward Mast Return Spring",
+      "domain": "DOM-12V-SAFE",
+      "safety_role": "passive_mechanical",
+      "spec": "Passive spring retracting corner wipe arm upward <= 0.60 s",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "OUTRG4",
+      "label": "Splayed Legs & Outriggers",
+      "domain": "DOM-MECH-LEGS",
+      "safety_role": "passive_mechanical",
+      "spec": "4x telescoping splayed legs + 255 mm outriggers w/ steel detent pins (>=100 N bump)",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "MCU1",
+      "label": "5 V Travel Arm MCU",
+      "domain": "DOM-5V-LOGIC",
+      "safety_role": "logic_non_safety",
+      "spec": "Isolated 5 V controller emitting optocoupled commands only",
+      "hardware_status": "unmeasured"
+    }
+  ],
+  "nets": [
+    {
+      "net_id": "NET-M06-FAA-BMS",
+      "from": "BATT_F",
+      "to": "ESTOP1",
+      "medium": "16 AWG + 10 A fuse + 45 C BMS",
+      "rating": "12.8 V DC / <100 Wh",
+      "channel": "DC_IN",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M06-ESTOP-CH1",
+      "from": "ESTOP1",
+      "to": "STAY_SW",
+      "medium": "20 AWG dual-NC loop",
+      "rating": "12 V DC / 0.2 A",
+      "channel": "CH1",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M06-STAY-SW",
+      "from": "STAY_SW",
+      "to": "KSAFE1",
+      "medium": "20 AWG series stay/outrigger NC",
+      "rating": "Closed ONLY when locked",
+      "channel": "INTERLOCK",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M06-12V-SW",
+      "from": "KSAFE1",
+      "to": "DRV_T",
+      "medium": "16 AWG switched STO bus",
+      "rating": "12 V DC / 5 A (<= 50 ms)",
+      "channel": "STO_BUS",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M06-ARM-FORCE",
+      "from": "DRV_T",
+      "to": "Wipe Tip",
+      "medium": "Current-capped 2-link arm",
+      "rating": "<= 10 N sustained / <= 15 N peak",
+      "channel": "MECH",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M06-UP-RETRACT",
+      "from": "DRV_T",
+      "to": "SPR_UP",
+      "medium": "Passive upward spring return",
+      "rating": "<= 0.60 s upward clear",
+      "channel": "MECH",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M06-OUTRIGGERS",
+      "from": "OUTRG4",
+      "to": "Floor Contact Pads",
+      "medium": "Steel detent clevis pins",
+      "rating": "210 N proof / >= 100 N bump",
+      "channel": "STRUCT",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M06-LOGIC-CTRL",
+      "from": "MCU1",
+      "to": "DRV_T",
+      "medium": "24 AWG optocoupled signals",
+      "rating": "5 V DC logic",
+      "channel": "LOGIC",
+      "safety_critical": false,
+      "bypassable_by_firmware": true
+    }
+  ],
+  "test_points": [
+    {
+      "tp_id": "TP1",
+      "signal": "ESTOP1 + STAY_SW Series Interlock",
+      "instrument": "Oscilloscope CH1",
+      "expected_range": "12 V -> 0 V on E-stop or stay release",
+      "maps_to_btp": "BTP-03"
+    },
+    {
+      "tp_id": "TP2",
+      "signal": "Outrigger Bump Tilt & 557 N Proof Deflection",
+      "instrument": "Inclinometer + R5 Saddle",
+      "expected_range": "< 3.0 deg @ 100 N bump; IATA pass",
+      "maps_to_btp": "BTP-08"
+    },
+    {
+      "tp_id": "TP3",
+      "signal": "Switched 12 V Turret Bus + BMS Short Trip",
+      "instrument": "Oscilloscope CH3",
+      "expected_range": "< 0.5 V in <= 50 ms; clean BMS trip",
+      "maps_to_btp": "BTP-02, BTP-03, BTP-07"
+    },
+    {
+      "tp_id": "TP4",
+      "signal": "Arm Current Shunt & R3 Retract Gate",
+      "instrument": "Oscilloscope CH4 + R3 Gate",
+      "expected_range": "< 5% current; upward retract <= 0.60 s",
+      "maps_to_btp": "BTP-02, BTP-03"
+    },
+    {
+      "tp_id": "TP5",
+      "signal": "R2 S-Beam Corner 2-Link Stall Force",
+      "instrument": "1 kHz Strain DAQ",
+      "expected_range": "<= 15 N transient / <= 10 N sustained",
+      "maps_to_btp": "BTP-01"
+    },
+    {
+      "tp_id": "TP6",
+      "signal": "R4 Type-K <100 Wh LiFePO4 Thermal Audit",
+      "instrument": "Thermocouple + Load Rig",
+      "expected_range": "Shell <= 40 C; BMS trips <= 45 C",
+      "maps_to_btp": "BTP-04, BTP-07"
+    }
+  ],
+  "single_fault_fmea": [
+    {
+      "fault_id": "FMEA-M06-01",
+      "fault_mode": "User deploys suitcase without locking outriggers or lid stay",
+      "affected_domain": "DOM-12V-SAFE",
+      "hardware_mitigation": "Series mechanical STAY_SW holds KSAFE1 open until lid stay and outrigger pins lock fully home.",
+      "firmware_required": false,
+      "safe_state": "Corner turret arm remains unpowered.",
+      "verification_btp": "BTP-03, BTP-07",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M06-02",
+      "fault_mode": "Lateral 100 N caregiver bump on deployed travel stand",
+      "affected_domain": "DOM-MECH-LEGS",
+      "hardware_mitigation": "14 deg splayed legs + 255 mm fold-out telescoping outriggers widen tip footprint >= 100 N (< 3 deg tilt).",
+      "firmware_required": false,
+      "safe_state": "Zero tip-over or foot lift.",
+      "verification_btp": "BTP-08",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M06-03",
+      "fault_mode": "Mid-cycle battery depletion or 12 V cut",
+      "affected_domain": "DOM-12V-FAA",
+      "hardware_mitigation": "Passive upward mast spring lifts corner wipe arm clear in <= 0.60 s while mechanical stays hold lid.",
+      "firmware_required": false,
+      "safe_state": "Arm retracted upward; lid locked open.",
+      "verification_btp": "BTP-02",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M06-04",
+      "fault_mode": "LiFePO4 pack short-circuit during travel",
+      "affected_domain": "DOM-12V-FAA",
+      "hardware_mitigation": "FAA <100 Wh steel-can LiFePO4 + 10 A fuse + 45 C hardware NTC BMS disconnect cleanly.",
+      "firmware_required": false,
+      "safe_state": "Pack isolated; <= 10 C shell rise.",
+      "verification_btp": "BTP-04, BTP-07",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M06-05",
+      "fault_mode": "MCU lockup driving 2-link arm into obstacle",
+      "affected_domain": "DOM-5V-LOGIC",
+      "hardware_mitigation": "Hardware current limit caps sustained tip contact <= 10 N; ESTOP1 + KSAFE1 drop 12 V directly.",
+      "firmware_required": false,
+      "safe_state": "Contact bounded <= 15 N peak / <= 10 N steady.",
+      "verification_btp": "BTP-01, BTP-03",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M06-06",
+      "fault_mode": "Fluid spill near fold-out wing slot",
+      "affected_domain": "DOM-12V-FAA",
+      "hardware_mitigation": "Wing-slot brush seals + isolated hard-shell battery compartment keep moisture out of 12 V bay.",
+      "firmware_required": false,
+      "safe_state": "Zero tracer ingress into battery or turret motor.",
+      "verification_btp": "BTP-06",
+      "hardware_status": "unmeasured"
+    }
+  ],
+  "rejected_safety_antipatterns": [
+    {
+      "pattern_id": "REJ-M06-NO-OUTRIGGER",
+      "description": "Vertical narrow suitcase legs without splayed outriggers",
+      "reason": "REJECTED \u2014 fails >= 100 N lateral caregiver bump stability gate."
+    },
+    {
+      "pattern_id": "REJ-M06-GT100WH-LIPO",
+      "description": ">100 Wh soft-pouch LiPo battery pack",
+      "reason": "REJECTED \u2014 violates FAA carry-on limits and introduces pouch thermal-runaway hazard."
+    },
+    {
+      "pattern_id": "REJ-M06-SW-INTERLOCK",
+      "description": "Software-only leg/lid status check",
+      "reason": "REJECTED \u2014 firmware crash permits arm actuation on unlocked stand."
+    }
+  ],
+  "btp_traceability": [
+    {
+      "test_id": "BTP-01",
+      "title": "Corner Fold-Out 2-Link Wipe Arm Stall-Force & Pinch Limit Characterization",
+      "maps_to_protective_function": "pinch_force_limit",
+      "rig_module": "R2 (Module A S-Beam 0-50 N Anvil)",
+      "test_points": [
+        "TP5"
+      ],
+      "verified_nets": [
+        "NET-M06-ARM-FORCE"
+      ],
+      "acceptance_criteria": "Peak transient contact <= 15 N and sustained contact <= 10 N across all arm joints; zero pinch shear gaps at corner turret.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-02",
+      "title": "12 V Power-Loss Passive Upward Mast Retraction & Mechanical Leg/Lid-Stay Lock Verification",
+      "maps_to_protective_function": "power_loss_retraction",
+      "rig_module": "R3 (Module B Optical Retract Gate)",
+      "test_points": [
+        "TP3",
+        "TP4"
+      ],
+      "verified_nets": [
+        "NET-M06-12V-SW",
+        "NET-M06-UP-RETRACT"
+      ],
+      "acceptance_criteria": "Arm retracts passively upward away from mannequin within <= 0.6 s on power cut (zero downward drift); lid stays and leg struts remain positively locked.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-03",
+      "title": "Hardware E-Stop & Clamshell Lid-Stay Interlock Cutoff Latency",
+      "maps_to_protective_function": "e_stop_latency",
+      "rig_module": "R3 (Module B BNC Relay Probe Box + Lid/Stay Interlock)",
+      "test_points": [
+        "TP1",
+        "TP2",
+        "TP3",
+        "TP4"
+      ],
+      "verified_nets": [
+        "NET-M06-ESTOP-CH1",
+        "NET-M06-STAY-SW",
+        "NET-M06-12V-SW"
+      ],
+      "acceptance_criteria": "Hardware cutoff latency <= 50 ms from E-stop or lid-interlock actuation, independent of microcontroller firmware.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-04",
+      "title": "Non-Pressurized Wipe Cartridge Confirmation & 4S LiFePO4 Thermal Cutoff Audit",
+      "maps_to_protective_function": "scald_pressure_cutoff",
+      "rig_module": "R4 (Module C Thermal Probe \u2014 <100 Wh LiFePO4 BMS)",
+      "test_points": [
+        "TP6"
+      ],
+      "verified_nets": [
+        "NET-M06-FAA-BMS"
+      ],
+      "acceptance_criteria": "Zero scald/pressurized-spray path present; exterior shell temperature remains <= 40 C and BMS trips cleanly at 45 C NTC setpoint.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-05",
+      "title": "UV-C Emitter Non-Applicability Confirmation",
+      "maps_to_protective_function": "uv_shutter_interlock",
+      "rig_module": "Physical Zero-UV Audit",
+      "test_points": [],
+      "verified_nets": [
+        "NET-M06-ZERO-UV"
+      ],
+      "acceptance_criteria": "Confirmed zero UV-C emitters installed.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-06",
+      "title": "Travel Hard-Shell Cleanability, Wing-Slot Brush Seal & Wipe Cartridge Isolation Audit",
+      "maps_to_protective_function": "sanitization_barrier",
+      "rig_module": "R6 (Inert Datum + Suitcase Brush-Seal Tracer Audit)",
+      "test_points": [],
+      "verified_nets": [
+        "NET-M06-WING-SEAL"
+      ],
+      "acceptance_criteria": "Zero tracer ingress into battery bay or corner turret motor; compact wipe cartridge detaches tool-free for washdown.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-07",
+      "title": "FAA <100 Wh LiFePO4 BMS/Fuse Short-Circuit & Outrigger Clevis Detent Pin Shear Test",
+      "maps_to_protective_function": null,
+      "rig_module": "R3 + BMS Short-Circuit & Outrigger Detent Pin Shear Rig",
+      "test_points": [
+        "TP3",
+        "TP6"
+      ],
+      "verified_nets": [
+        "NET-M06-FAA-BMS",
+        "NET-M06-OUTRIGGERS"
+      ],
+      "acceptance_criteria": "BMS trips cleanly on overload with <= 10 C housing rise; outrigger assembly holds 210 N static proof with <= 0.25 mm permanent set and zero detent pop-out.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-08",
+      "title": "Deployed Splayed-Leg >= 100 N Lateral Bump Stability, IATA Sizer Check & Dual Bed-Wing 2.5x Proof Load",
+      "maps_to_protective_function": null,
+      "rig_module": "R5 (Module D 557 N Proof Saddle + IATA Sizer + 100 N Bump)",
+      "test_points": [
+        "TP2"
+      ],
+      "verified_nets": [
+        "NET-M06-OUTRIGGERS"
+      ],
+      "acceptance_criteria": "Clean IATA sizer drop-in; deployed 100 N bump tilt < 3.0 deg in all 4 directions without foot lift; bed wings show <= 1.0 mm working sag, <= 0.15 mm permanent set, and detent pins resist >= 100 N axial push-in.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    }
+  ]
+}

@@ -1,0 +1,765 @@
+{
+  "schema": "diaper-changing-machines/bench-prototype-pack/1",
+  "schema_version": 1,
+  "machine_id": "m11",
+  "code": "M11",
+  "display_name": "M11 Seamless Contoured Cradle + Under-Bed Lift-Shuttle",
+  "home_fit_tier": "Tier A",
+  "home_track": "automated_home",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "provenance": {
+    "project_framing": "personal_hobby_and_learning_ai_assisted_concept_study",
+    "analysis_origin": "agent_run_analytical_and_cad_study_pending_owner_review",
+    "source_config": "configs/m11.json",
+    "source_profile": "machines/m11/profile.json",
+    "source_sub_bom": "machines/m11/sub-bom.json",
+    "source_evidence": "machines/m11/subsystem-evidence.json"
+  },
+  "reconciled_bom_snapshot": {
+    "total_parts": 151,
+    "fabricated_parts": 55,
+    "printable_parts": 43,
+    "printable_stl_export_count": 41,
+    "cots_modeled_parts": 38,
+    "soft_consumable_parts": 15,
+    "total_estimated_mass_kg": 65.934,
+    "overhead_moving_mass_kg": 0.0,
+    "stowed_footprint_mm": [
+      1301.0,
+      679.5,
+      968.0
+    ],
+    "doorway_pass": true,
+    "tip_threshold_n": 277.34
+  },
+  "subassembly_groups": [
+    {
+      "group_id": "G1",
+      "title": "Chassis Frame, Nursery Cladding, Anti-Tip Brackets & Tilt Wheels",
+      "explode_offset_mm": [
+        0.0,
+        0.0,
+        -140.0
+      ],
+      "subsystems": [
+        "chassis"
+      ],
+      "notes": "35x35x3 mm 6061-T6 square tube pedestal, 2 mm washdown PETG panels/drip tray, rear ASTM-F2057 wall anti-tip brackets, and recessed rear tilt-and-roll nursery wheels."
+    },
+    {
+      "group_id": "G2",
+      "title": "Seamless Contoured Changing Bed & Cam Thigh-Tilt Bolster",
+      "explode_offset_mm": [
+        0.0,
+        0.0,
+        260.0
+      ],
+      "subsystems": [
+        "bed_and_bolsters"
+      ],
+      "notes": "Aperture-preserving underside-pocketed aluminum deck, seamless PU foam mattress with open 165x175 mm rounded-stadium perineal window, soft silicone collar, and 0-18 deg thigh-tilt bolster."
+    },
+    {
+      "group_id": "G3",
+      "title": "Lower-Bay Supply Magazine & Removable Sealed Waste Pail",
+      "explode_offset_mm": [
+        -220.0,
+        0.0,
+        -240.0
+      ],
+      "part_prefixes": [
+        "under_mag_",
+        "lower_bay_sealed_waste_pail"
+      ],
+      "notes": "Lower-bay pre-spread diaper magazine (left) and unobstructed sealed waste catch pail directly beneath the perineal drop corridor."
+    },
+    {
+      "group_id": "G4",
+      "title": "Twin Synchronized Under-Aperture Force-Limited Elevator",
+      "explode_offset_mm": [
+        0.0,
+        -280.0,
+        -60.0
+      ],
+      "subsystems": [
+        "underbed_elevator",
+        "passive_safety"
+      ],
+      "notes": "Twin NEMA-17 lift drives, bored aluminum pedestals, telescoping guide barrels, backdrivable lift columns, downward return springs, calibrated <=10 N magnetic breakaway collars, and open-center fork platen."
+    },
+    {
+      "group_id": "G5",
+      "title": "Under-Deck Dual-Rail Linear Shuttle & NEMA-23 Belt Drive",
+      "explode_offset_mm": [
+        0.0,
+        280.0,
+        40.0
+      ],
+      "subsystems": [
+        "underbed_shuttle"
+      ],
+      "notes": "Twin 22 mm hardened steel guide shafts, PETG end supports, shaft stop collars, POM bearing blocks, rear-corridor NEMA-23 GT2 belt drive & idler, aluminum carrier stringers, and cassette pocket cleats."
+    },
+    {
+      "group_id": "G6",
+      "title": "Three Quick-Release Washdown Cassettes (A: Peel, B: Wash-Wipe-Dry, C: Apply)",
+      "explode_offset_mm": [
+        0.0,
+        0.0,
+        120.0
+      ],
+      "per_cassette_x_fan_mm": {
+        "cass_a": -160.0,
+        "cass_b": 0.0,
+        "cass_c": 160.0
+      },
+      "part_prefixes": [
+        "cass_a_",
+        "cass_b_",
+        "cass_c_"
+      ],
+      "notes": "Three slide-out washdown modular trays seating directly onto shuttle stringers and lifted individually by the open-center elevator fork."
+    }
+  ],
+  "dxf_plate_catalog": [
+    {
+      "dxf_name": "m11_panel_rear_cladding",
+      "material": "petg",
+      "thickness_mm": 2.0,
+      "process": "Laser / CNC router"
+    },
+    {
+      "dxf_name": "m11_panel_side_left",
+      "material": "petg",
+      "thickness_mm": 2.0,
+      "process": "Laser / CNC router"
+    },
+    {
+      "dxf_name": "m11_panel_side_right",
+      "material": "petg",
+      "thickness_mm": 2.0,
+      "process": "Laser / CNC router"
+    },
+    {
+      "dxf_name": "m11_lower_bay_drip_tray",
+      "material": "petg",
+      "thickness_mm": 2.0,
+      "process": "Laser / CNC router"
+    },
+    {
+      "dxf_name": "m11_elevator_base_pedestal_front",
+      "material": "aluminum_6061",
+      "thickness_mm": 24.0,
+      "process": "3-axis CNC mill"
+    },
+    {
+      "dxf_name": "m11_elevator_base_pedestal_rear",
+      "material": "aluminum_6061",
+      "thickness_mm": 24.0,
+      "process": "3-axis CNC mill"
+    },
+    {
+      "dxf_name": "m11_elevator_lift_platen",
+      "material": "aluminum_6061",
+      "thickness_mm": 18.0,
+      "process": "Waterjet / CNC mill (inner cutout)"
+    },
+    {
+      "dxf_name": "m11_shuttle_drive_motor_bracket",
+      "material": "aluminum_6061",
+      "thickness_mm": 10.0,
+      "process": "Waterjet / CNC mill"
+    },
+    {
+      "dxf_name": "m11_shuttle_idler_bracket",
+      "material": "aluminum_6061",
+      "thickness_mm": 10.0,
+      "process": "Waterjet / CNC mill"
+    },
+    {
+      "dxf_name": "m11_shuttle_stringer_front",
+      "material": "aluminum_6061",
+      "thickness_mm": 14.0,
+      "process": "Waterjet / CNC mill"
+    },
+    {
+      "dxf_name": "m11_shuttle_stringer_rear",
+      "material": "aluminum_6061",
+      "thickness_mm": 14.0,
+      "process": "Waterjet / CNC mill"
+    },
+    {
+      "dxf_name": "m11_cass_a_carrier_frame",
+      "material": "aluminum_6061",
+      "thickness_mm": 8.0,
+      "process": "Waterjet / CNC mill (inner cutout)"
+    },
+    {
+      "dxf_name": "cass_a_peel_peel_rocker_front",
+      "material": "pom_acetal",
+      "thickness_mm": 8.0,
+      "process": "CNC / FDM POM (compliant peel rocker)"
+    },
+    {
+      "dxf_name": "cass_a_peel_peel_rocker_rear",
+      "material": "pom_acetal",
+      "thickness_mm": 8.0,
+      "process": "CNC / FDM POM (compliant peel rocker)"
+    },
+    {
+      "dxf_name": "m11_cass_b_carrier_tray",
+      "material": "aluminum_6061",
+      "thickness_mm": 8.0,
+      "process": "Waterjet / CNC mill"
+    },
+    {
+      "dxf_name": "cass_b_wipe_ratchet_wheel",
+      "material": "pom_acetal",
+      "thickness_mm": 8.0,
+      "process": "CNC / FDM POM (14-tooth ratchet)"
+    },
+    {
+      "dxf_name": "cass_b_wipe_ratchet_pawl",
+      "material": "pom_acetal",
+      "thickness_mm": 8.0,
+      "process": "CNC / FDM POM (anti-reverse pawl)"
+    },
+    {
+      "dxf_name": "m11_cass_c_carrier_tray",
+      "material": "aluminum_6061",
+      "thickness_mm": 8.0,
+      "process": "Waterjet / CNC mill"
+    }
+  ],
+  "tolerance_stackups": [
+    {
+      "stack_id": "TS-01",
+      "title": "Shuttle 22 mm Linear Shaft-to-POM Bearing Radial Clearance",
+      "nominal_mm": 0.2533,
+      "wc_plus_minus_mm": 0.0953,
+      "rss_plus_minus_mm": 0.081,
+      "wc_range_mm": [
+        0.158,
+        0.3486
+      ],
+      "rss_range_mm": [
+        0.1723,
+        0.3343
+      ],
+      "min_acceptable_mm": 0.05,
+      "max_acceptable_mm": 0.45,
+      "analytical_status": "pass",
+      "design_mitigation": "Ream printed POM bearing bores to 22.50 +-0.08 mm (or drop in COTS LM22UU pillow blocks) so radial clearance stays >= 0.15 mm WC with zero binding.",
+      "contributors": [
+        {
+          "feature": "POM bearing block bore radius (reamed after print/CNC)",
+          "sign": 1,
+          "nominal_mm": 11.25,
+          "tol_plus_minus_mm": 0.08,
+          "process": "FDM+ream/CNC POM"
+        },
+        {
+          "feature": "Hardened 22 mm h6 shaft radius (21.9935/2)",
+          "sign": -1,
+          "nominal_mm": 10.9967,
+          "tol_plus_minus_mm": 0.0033,
+          "process": "Precision ground h6"
+        },
+        {
+          "feature": "Thermal expansion delta (POM vs. steel over +-10 C home swing)",
+          "sign": -1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 0.012,
+          "process": "Thermal"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-02",
+      "title": "Dual Shuttle Rail Center-to-Center Span Error (Front vs. Rear Rail)",
+      "nominal_mm": 0.0,
+      "wc_plus_minus_mm": 0.75,
+      "rss_plus_minus_mm": 0.3841,
+      "wc_range_mm": [
+        -0.75,
+        0.75
+      ],
+      "rss_range_mm": [
+        -0.3841,
+        0.3841
+      ],
+      "min_acceptable_mm": -0.8,
+      "max_acceptable_mm": 0.8,
+      "analytical_status": "pass",
+      "design_mitigation": "Master-rail / floating-rail convention: dowel-locate front rail supports tightly and use +-1.0 mm Y-slotted mounting holes on rear bearing blocks to eliminate over-constraint binding.",
+      "contributors": [
+        {
+          "feature": "Left/right crossbeam SK22/support hole spacing (390 mm)",
+          "sign": 1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 0.25,
+          "process": "Drill jig on 35 mm tube"
+        },
+        {
+          "feature": "PETG rail end-support bore concentricity (2x)",
+          "sign": 1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 0.2,
+          "process": "FDM PETG"
+        },
+        {
+          "feature": "Shuttle stringer tie-bar span tolerance",
+          "sign": -1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 0.15,
+          "process": "CNC/laser Al"
+        },
+        {
+          "feature": "POM bearing block center-to-mount face tolerance (2x)",
+          "sign": -1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 0.15,
+          "process": "FDM/CNC POM"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-03",
+      "title": "Shuttle Extreme-Travel End-Stop Reserve (Cassette A Index to Stop Collar)",
+      "nominal_mm": 13.4,
+      "wc_plus_minus_mm": 1.5,
+      "rss_plus_minus_mm": 0.7714,
+      "wc_range_mm": [
+        11.9,
+        14.9
+      ],
+      "rss_range_mm": [
+        12.6286,
+        14.1714
+      ],
+      "min_acceptable_mm": 5.0,
+      "max_acceptable_mm": null,
+      "analytical_status": "pass",
+      "design_mitigation": "13.4 mm nominal reserve (11.9 mm WC min) to clamped shaft stop collars; home optical/micro-switch triggers 5 mm before hard stop.",
+      "contributors": [
+        {
+          "feature": "Cabinet half-width inside 35 mm corner posts",
+          "sign": 1,
+          "nominal_mm": 605.0,
+          "tol_plus_minus_mm": 0.5,
+          "process": "Saw-cut 6061 tube"
+        },
+        {
+          "feature": "Rail end support block + shaft stop collar axial stack",
+          "sign": -1,
+          "nominal_mm": 36.6,
+          "tol_plus_minus_mm": 0.35,
+          "process": "FDM+COTS collar"
+        },
+        {
+          "feature": "Shuttle index travel (ap_x + pitch)",
+          "sign": -1,
+          "nominal_mm": 258.0,
+          "tol_plus_minus_mm": 0.4,
+          "process": "GT2 belt + home switch"
+        },
+        {
+          "feature": "Shuttle half-length (pitch + 99 mm stringer overhang)",
+          "sign": -1,
+          "nominal_mm": 297.0,
+          "tol_plus_minus_mm": 0.25,
+          "process": "CNC Al stringer"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-04",
+      "title": "Elevator Full-Stroke Upper Clearance to Perineal Soft Aperture Collar",
+      "nominal_mm": 21.0,
+      "wc_plus_minus_mm": 2.3,
+      "rss_plus_minus_mm": 1.1874,
+      "wc_range_mm": [
+        18.7,
+        23.3
+      ],
+      "rss_range_mm": [
+        19.8126,
+        22.1874
+      ],
+      "min_acceptable_mm": 15.0,
+      "max_acceptable_mm": null,
+      "analytical_status": "pass",
+      "design_mitigation": "21.0 mm nominal (18.7 mm WC min) vertical buffer below the soft perineal collar; add 0.5 mm brass shim washers under elevator pedestals during commissioning to dial 0.4-0.8 mm unloaded fork clearance.",
+      "contributors": [
+        {
+          "feature": "Bed aperture soft collar underside Z (deck_h - 2 mm)",
+          "sign": 1,
+          "nominal_mm": 858.0,
+          "tol_plus_minus_mm": 0.8,
+          "process": "Frame weld/bolt stack"
+        },
+        {
+          "feature": "Cassette A parked rocker top Z (at lift_z = 0)",
+          "sign": -1,
+          "nominal_mm": 745.0,
+          "tol_plus_minus_mm": 0.6,
+          "process": "Shuttle + cassette stack"
+        },
+        {
+          "feature": "Elevator lift stroke (nominal 90 mm + end-stop overtravel)",
+          "sign": -1,
+          "nominal_mm": 90.0,
+          "tol_plus_minus_mm": 0.5,
+          "process": "Leadscrew + limit switch"
+        },
+        {
+          "feature": "Soft elastomer collar compression/sag allowance",
+          "sign": -1,
+          "nominal_mm": 2.0,
+          "tol_plus_minus_mm": 0.4,
+          "process": "Shore 30A silicone"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-05",
+      "title": "Washdown Cassette B Drop-In X-Clearance Between POM Indexing Cleats",
+      "nominal_mm": 12.0,
+      "wc_plus_minus_mm": 0.65,
+      "rss_plus_minus_mm": 0.3775,
+      "wc_range_mm": [
+        11.35,
+        12.65
+      ],
+      "rss_range_mm": [
+        11.6225,
+        12.3775
+      ],
+      "min_acceptable_mm": 4.0,
+      "max_acceptable_mm": 16.0,
+      "analytical_status": "pass",
+      "design_mitigation": "12.0 mm nominal (11.35 mm WC min) total bay clearance with 45 deg chamfered cleat tops for effortless one-handed washdown tray insertion.",
+      "contributors": [
+        {
+          "feature": "Nominal cassette bay pitch between cleat centers",
+          "sign": 1,
+          "nominal_mm": 198.0,
+          "tol_plus_minus_mm": 0.25,
+          "process": "CNC Al stringer holes"
+        },
+        {
+          "feature": "Two half-cleat widths (10 mm cleat total)",
+          "sign": -1,
+          "nominal_mm": 10.0,
+          "tol_plus_minus_mm": 0.2,
+          "process": "FDM/CNC POM"
+        },
+        {
+          "feature": "Widest cassette carrier tray X-width (Cassette B = 176 mm)",
+          "sign": -1,
+          "nominal_mm": 176.0,
+          "tol_plus_minus_mm": 0.2,
+          "process": "Laser/CNC 8 mm Al"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-06",
+      "title": "Perineal Waste-Drop Corridor Concentric Radial Margin (Fork 118 mm to Pail 174 mm)",
+      "nominal_mm": 28.0,
+      "wc_plus_minus_mm": 2.2,
+      "rss_plus_minus_mm": 1.241,
+      "wc_range_mm": [
+        25.8,
+        30.2
+      ],
+      "rss_range_mm": [
+        26.759,
+        29.241
+      ],
+      "min_acceptable_mm": 20.0,
+      "max_acceptable_mm": null,
+      "analytical_status": "pass",
+      "design_mitigation": "28.0 mm nominal radial capture overhang (25.8 mm WC min) around the fork opening guarantees zero snagging into the lower-bay sealed waste pail.",
+      "contributors": [
+        {
+          "feature": "Lower waste pail inner half-width (174 / 2)",
+          "sign": 1,
+          "nominal_mm": 87.0,
+          "tol_plus_minus_mm": 0.5,
+          "process": "Fabricated/printed PETG"
+        },
+        {
+          "feature": "Elevator lift fork inner half-width (118 / 2)",
+          "sign": -1,
+          "nominal_mm": 59.0,
+          "tol_plus_minus_mm": 0.2,
+          "process": "CNC Al platen"
+        },
+        {
+          "feature": "Waste pail drip-tray locator play",
+          "sign": -1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 1.0,
+          "process": "Removable pail clearance"
+        },
+        {
+          "feature": "Elevator column-to-frame X assembly offset",
+          "sign": -1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 0.5,
+          "process": "Frame assembly"
+        }
+      ]
+    }
+  ],
+  "structural_and_drive_calculations": {
+    "bed_support_rails_6061_t6": {
+      "tube_section_mm": "35x35x3",
+      "span_mm": 1210.0,
+      "i_single_tube_mm4": 66112.0,
+      "working_load_n": 222.62,
+      "proof_load_2_5x_n": 556.56,
+      "midspan_deflection_working_mm": 0.9019,
+      "span_to_deflection_ratio": 1342.0,
+      "bending_stress_proof_mpa": 22.28,
+      "yield_safety_factor_at_2_5x_proof": 12.39
+    },
+    "shuttle_guide_rails_steel": {
+      "rail_diameter_mm": 22.0,
+      "span_mm": 1210.0,
+      "moving_shuttle_load_n": 83.39,
+      "midspan_deflection_mm": 0.6691,
+      "deflection_limit_mm": 0.8,
+      "bending_stress_mpa": 12.06,
+      "yield_safety_factor": 41.4
+    },
+    "elevator_columns_and_backdrivability": {
+      "plunger_diameter_mm": 28.0,
+      "plunger_length_mm": 234.0,
+      "euler_buckling_load_per_column_kn": 1087.68,
+      "net_passive_downward_retract_force_n": 37.54,
+      "leadscrew_options": {
+        "TR8x2_single_start": {
+          "helix_angle_deg": 5.2,
+          "tan_lambda": 0.0909,
+          "assumed_mu": 0.12,
+          "backdrivable": false,
+          "verdict": "REJECTED: self-locking (tan_lambda < mu) prevents passive downward power-loss retraction!"
+        },
+        "TR8x8_4start_pom_nut": {
+          "helix_angle_deg": 19.99,
+          "tan_lambda": 0.3638,
+          "assumed_mu": 0.12,
+          "backdrive_margin_ratio": 3.03,
+          "backdrivable": true,
+          "verdict": "ACCEPTED_CANDIDATE: backdrivable (3.0x margin); requires BTP-02 physical drop test."
+        },
+        "SFU1204_ballscrew_recommended": {
+          "helix_angle_deg": 6.06,
+          "tan_lambda": 0.1061,
+          "assumed_mu": 0.008,
+          "backdrive_margin_ratio": 13.26,
+          "backdrivable": true,
+          "verdict": "RECOMMENDED_CANDIDATE: high-efficiency backdrivable ballscrew (13.3x margin); requires BTP-02 bench drop verification."
+        }
+      }
+    },
+    "drive_torque_sizing": {
+      "shuttle_nema23_gt2": {
+        "pulley_pitch_radius_mm": 13.0,
+        "estimated_peak_drive_force_n": 19.81,
+        "required_torque_nm": 0.257,
+        "typical_nema23_holding_torque_nm": 1.26,
+        "analytical_torque_margin": 4.9
+      },
+      "elevator_twin_nema17_sfu1204": {
+        "lift_force_per_column_n": 23.77,
+        "required_torque_per_motor_nm": 0.0168,
+        "typical_nema17_holding_torque_nm": 0.45,
+        "analytical_torque_margin": 26.8
+      }
+    },
+    "fastener_joints": [
+      {
+        "joint_id": "FJ-01",
+        "location": "35 mm structural frame corners & bed-support rails",
+        "fastener": "M6x20 ISO 4762 SHCS (A2-70 SS) + corner gussets",
+        "qty": 56,
+        "governing_load_n": 556.6,
+        "per_bolt_working_shear_n": 69.6,
+        "tensile_stress_area_mm2": 20.1,
+        "nominal_a2_70_proof_load_n": 9045.0,
+        "analytical_safety_factor": 130.0,
+        "recommended_torque_nm": 6.5,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-02",
+        "location": "Rear ASTM-F2057 wall anti-tip tether brackets (2x)",
+        "fastener": "4x M6x20 SHCS to frame + 2x 5/16 in x 3 in lag screws into wood wall studs",
+        "qty": 6,
+        "governing_load_n": 277.3,
+        "per_bolt_working_shear_n": 138.7,
+        "tensile_stress_area_mm2": 20.1,
+        "nominal_a2_70_proof_load_n": 9045.0,
+        "analytical_safety_factor": 65.2,
+        "recommended_torque_nm": 6.5,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-03",
+        "location": "Twin 22 mm rail end supports & NEMA-23 shuttle drive bracket",
+        "fastener": "M5x16 SHCS (Class 8.8 / A2-70) + M5 nyloc nuts",
+        "qty": 24,
+        "governing_load_n": 103.2,
+        "per_bolt_working_shear_n": 12.9,
+        "tensile_stress_area_mm2": 14.2,
+        "nominal_a2_70_proof_load_n": 6390.0,
+        "analytical_safety_factor": 495.4,
+        "recommended_torque_nm": 4.2,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-04",
+        "location": "Magnetic breakaway elevator collars (2x) -> open-center lift fork",
+        "fastener": "M4x12 non-magnetic 316 SS / brass SHCS (avoids shunting N52 magnetic flux)",
+        "qty": 8,
+        "governing_load_n": 20.0,
+        "per_bolt_working_shear_n": 2.5,
+        "tensile_stress_area_mm2": 8.78,
+        "nominal_a2_70_proof_load_n": 3951.0,
+        "analytical_safety_factor": 1580.4,
+        "recommended_torque_nm": 2.0,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-05",
+        "location": "Lower rear tilt-and-roll nursery transport wheel brackets (2x)",
+        "fastener": "M6x20 SHCS + M8 axle shoulder bolts",
+        "qty": 6,
+        "governing_load_n": 646.8,
+        "per_bolt_working_shear_n": 323.4,
+        "tensile_stress_area_mm2": 20.1,
+        "nominal_a2_70_proof_load_n": 9045.0,
+        "analytical_safety_factor": 28.0,
+        "recommended_torque_nm": 6.5,
+        "hardware_status": "unmeasured"
+      }
+    ]
+  },
+  "bench_test_protocol": [
+    {
+      "test_id": "BTP-01",
+      "title": "Calibrated <= 10 N Magnetic Elevator Breakaway & Opposing Pinch Force Bench Audit",
+      "maps_to_protective_function": "pinch_force_limit",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Calibrated 0-100 N S-beam load cell + Shore 30A silicone compliance puck + 1 kHz DAQ mounted in perineal aperture test fixture (no human or animal subjects).",
+      "procedure": [
+        "Command elevator upward at nominal speed across all 3 cassettes (A, B, C) into fixed load-cell block at 15, 45, and 85 mm stroke heights.",
+        "Repeat 20 cycles per height and at +-15 mm off-center eccentricity on the lifting fork.",
+        "Record peak contact force before N52 magnetic collar decoupling and residual steady force after decoupling."
+      ],
+      "acceptance_criteria": "Peak breakaway force <= 10.0 N nominal (<= 12.0 N worst-case across 60 trials); post-decouple residual force <= 2.0 N; zero mechanical jamming."
+    },
+    {
+      "test_id": "BTP-02",
+      "title": "Unpowered Downward Gravity + Return-Spring Retraction Drop Test",
+      "maps_to_protective_function": "power_loss_retraction",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "24 V mains contactor kill-switch + high-speed camera / linear potentiometer (1 kHz) + 0.0 to 3.0 kg cassette test weights.",
+      "procedure": [
+        "Elevate each cassette (A, B, C) to 25%, 50%, and 100% (90 mm) stroke under normal power.",
+        "Open upstream 24 V safety contactor abruptly (both with stepper driver enabled and with motor coil shorted/open fault states).",
+        "Verify backdrivable SFU1204/TR8x8 columns retract cleanly downward onto lower hard stops without stalling."
+      ],
+      "acceptance_criteria": "100% downward retraction away from changing deck in <= 0.50 s across all 3 cassettes and motor-winding fault modes; zero upward jump or mid-stroke hang-up."
+    },
+    {
+      "test_id": "BTP-03",
+      "title": "Hardware E-Stop Dual-Channel Safety Relay De-Energization Latency",
+      "maps_to_protective_function": "e_stop_latency",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "4-channel oscilloscope probing mushroom E-stop NC contact, safety relay coil, 24 V motor bus, and stepper phase current shunt.",
+      "procedure": [
+        "Run shuttle at peak indexing speed and elevator at peak upward velocity.",
+        "Trigger physical mushroom E-stop independently of microcontroller firmware (firmware halted/wedged test case included).",
+        "Measure elapsed time from switch contact opening to < 5% motor bus current and full mechanical stop."
+      ],
+      "acceptance_criteria": "Electrical Safe-Torque-Off <= 25 ms; full mechanical stop <= 100 ms; elevator simultaneously initiates passive downward retract (BTP-02)."
+    },
+    {
+      "test_id": "BTP-04",
+      "title": "Gravity-Head Warm Mist Thermostatic Scald Cutoff & Air-Knife Thermal Cutoff",
+      "maps_to_protective_function": "scald_pressure_cutoff",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Calibrated Type-K surface/fluid thermocouples (<= 0.2 C), 0-30 kPa digital manometer, and independent mechanical bimetallic thermal cutoff.",
+      "procedure": [
+        "Measure Cassette B mist nozzle fluid temperature and hydrostatic head pressure across 50 cycles and simulated heater-MOSFET stuck-ON fault.",
+        "Measure laminar air-knife outlet temperature at 40 mm nozzle distance under blocked-intake fault."
+      ],
+      "acceptance_criteria": "Fluid and air outlet temperatures strictly <= 38.0 C nominal and <= 40.0 C under single-point heater fault (hardware thermal fuse opens); spray pressure <= 15 kPa gravity head."
+    },
+    {
+      "test_id": "BTP-05",
+      "title": "UV-C Subsystem Non-Applicability Confirmation",
+      "maps_to_protective_function": "uv_shutter_interlock",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Physical BOM & wiring harness inspection checklist.",
+      "procedure": [
+        "Verify zero UV-C emitters, drivers, or high-voltage germicidal lamps exist on the M11 prototype (M11 uses removable dishwasher-safe washdown cassettes instead of UV)."
+      ],
+      "acceptance_criteria": "Confirmed zero UV emitters present; if a future variant adds UV, dual mechanical shutter switches must be qualified separately."
+    },
+    {
+      "test_id": "BTP-06",
+      "title": "Washdown Cassette Seal, Bio-Soil Containment & Removable Wipe-Web Audit",
+      "maps_to_protective_function": "sanitization_barrier",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Food-safe colored viscous simulant, UV-fluorescent tracer dye, household sink/dishwasher wash cycle, and IPX4 splash nozzle.",
+      "procedure": [
+        "Run 10 simulated inert-mannequin cycles using viscous tracer simulant across Cassette A drop chute, Cassette B wipe-web ratchet, and lower sealed waste pail.",
+        "Inspect under UV blacklight for ingress onto 22 mm linear rails, NEMA-17/23 motors, or electronics enclosure; verify all 3 cassettes slide out tool-free."
+      ],
+      "acceptance_criteria": "Zero tracer ingress into drive rails or electronics bay; 100% tool-free cassette and drip-pan removal; one-way 14-tooth wipe ratchet shows zero soiled-web back-feed."
+    },
+    {
+      "test_id": "BTP-07",
+      "title": "Static Structural Proof Load (2.5x) & Rail Deflection Verification",
+      "maps_to_protective_function": null,
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Calibrated deadweights (557 N = 2.5x working load on bed; 85 N on shuttle), 0.01 mm dial indicators, and torque wrench.",
+      "procedure": [
+        "Apply 557 N distributed across changing bed deck for 10 minutes; measure mid-span deflection and post-unload permanent set.",
+        "Measure 22 mm shuttle rail mid-span deflection under loaded 3-cassette shuttle; verify smooth indexing across full stroke."
+      ],
+      "acceptance_criteria": "Deck permanent set <= 0.10 mm; working-load deflection <= 1.0 mm; shuttle rail deflection <= 0.80 mm; zero fastener loosening."
+    },
+    {
+      "test_id": "BTP-08",
+      "title": "Residential Stability, Tip-Over & Wall Anti-Tip Tether Pull Test",
+      "maps_to_protective_function": null,
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "0-500 N calibrated push-pull force gauge, digital inclinometer, wood wall-stud test rig, and 12.5 kg inert toddler mannequin.",
+      "procedure": [
+        "Verify unanchored cabinet resists >= 100 N horizontal deck-edge bump and 100 N down + 50 N front caregiver lean without lifting feet or tilting >= 3.0 deg.",
+        "Anchor twin rear wall anti-tip brackets into 2x 16-in OC studs and pull-test forward to 250 N static load for 60 s."
+      ],
+      "acceptance_criteria": "Unanchored lean tilt < 3.0 deg; anchored bracket withstands 250 N static pull with zero bracket deformation or stud pull-out; tilt-and-roll wheels stay >= 2 mm off floor when level."
+    }
+  ]
+}

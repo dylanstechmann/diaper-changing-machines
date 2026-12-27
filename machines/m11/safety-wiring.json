@@ -1,0 +1,477 @@
+{
+  "schema": "diaper-changing-machines/safety-wiring-netlist/1",
+  "schema_version": 1,
+  "machine_id": "m11",
+  "code": "M11",
+  "display_name": "M11 Seamless Contoured Cradle + Under-Bed Lift-Shuttle",
+  "architecture_class": "dual_channel_24v_sto_plus_passive_thermal",
+  "schematic_svg_path": "web/schematics/m11_safety_schematic.svg",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "hardware_status": "unmeasured",
+  "bench_measurements": [],
+  "power_domains": [
+    {
+      "domain_id": "DOM-AC-IN",
+      "name": "120 V AC Residential GFCI Input",
+      "nominal_rating": "120 V AC, 15 A GFCI outlet -> 5 A slow-blow inlet fuse",
+      "safety_isolated": true,
+      "notes": "Double-insulated Class-II enclosed PSU; zero mains wiring inside changing bay."
+    },
+    {
+      "domain_id": "DOM-24V-SAFE",
+      "name": "Switched 24 V DC Hardware-STO Actuator Bus",
+      "nominal_rating": "24 V DC, 8 A fuse, cut upstream by force-guided dual-channel safety relay",
+      "safety_isolated": true,
+      "notes": "De-energizes all 3 stepper drivers in <= 25 ms independently of MCU firmware; triggers downward gravity+spring retract on SFU1204 elevators."
+    },
+    {
+      "domain_id": "DOM-THERM-PASSIVE",
+      "name": "Gravity-Head Warm Mist & Mechanical Thermal Cutoff",
+      "nominal_rating": "<= 15 kPa gravity head, <= 38 C wax TMV + 40 C series bimetallic thermal fuse",
+      "safety_isolated": true,
+      "notes": "Heater power passes through series mechanical 40 C snap-action thermal fuse independent of firmware."
+    },
+    {
+      "domain_id": "DOM-5V-LOGIC",
+      "name": "Isolated 5 V DC Non-Safety MCU Logic Rail",
+      "nominal_rating": "5 V DC, 2 A isolated buck converter (step/dir & limit switches only)",
+      "safety_isolated": false,
+      "notes": "Strictly non-safety: MCU firmware cannot override E-stop, safety relay, thermal fuse, or 10 N magnetic breakaway."
+    }
+  ],
+  "components": [
+    {
+      "id": "GFCI1",
+      "label": "120 V AC GFCI + 5 A Fuse",
+      "domain": "DOM-AC-IN",
+      "safety_role": "power_source",
+      "spec": "120 V AC residential GFCI receptacle + IEC C14 5 A fuse",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "PSU1",
+      "label": "24 V DC 10 A Class-II PSU",
+      "domain": "DOM-AC-IN",
+      "safety_role": "power_source",
+      "spec": "UL-listed enclosed 24 V DC 240 W isolated supply",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "ESTOP1",
+      "label": "Dual-NC Mushroom E-Stop",
+      "domain": "DOM-24V-SAFE",
+      "safety_role": "hardware_cutoff",
+      "spec": "2x positive-opening NC contacts (CH1 + CH2), latching twist-release",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "KSAFE1",
+      "label": "Force-Guided Safety Relay",
+      "domain": "DOM-24V-SAFE",
+      "safety_role": "hardware_cutoff",
+      "spec": "Dual-channel redundant NO force-guided contactors (PNOZ-class, STO <= 25 ms)",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "DRV_X",
+      "label": "NEMA-23 Shuttle Driver",
+      "domain": "DOM-24V-SAFE",
+      "safety_role": "actuator",
+      "spec": "24 V stepper driver for 3-cassette under-bed linear shuttle",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "DRV_Z",
+      "label": "2x NEMA-17 Elevator Drivers",
+      "domain": "DOM-24V-SAFE",
+      "safety_role": "actuator",
+      "spec": "24 V drivers on backdrivable SFU1204 ballscrews + 14 N downward return springs",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "MAG1",
+      "label": "10 N Magnetic Breakaway",
+      "domain": "DOM-24V-SAFE",
+      "safety_role": "passive_mechanical",
+      "spec": "Calibrated N52 non-shunted magnetic elevator fork decouple <= 10 N",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "THRM1",
+      "label": "40 C Bimetallic Thermal Fuse",
+      "domain": "DOM-THERM-PASSIVE",
+      "safety_role": "hardware_cutoff",
+      "spec": "Series mechanical snap-action thermal cutoff on 24 V heater rail (<= 40 C)",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "TMV1",
+      "label": "38 C Wax Thermostatic Valve",
+      "domain": "DOM-THERM-PASSIVE",
+      "safety_role": "passive_mechanical",
+      "spec": "Gravity-fed (<= 15 kPa) mechanical wax mixing valve capping mist <= 38 C",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "MCU1",
+      "label": "5 V MCU Motion Controller",
+      "domain": "DOM-5V-LOGIC",
+      "safety_role": "logic_non_safety",
+      "spec": "Isolated 5 V controller emitting optocoupled Step/Dir signals only",
+      "hardware_status": "unmeasured"
+    }
+  ],
+  "nets": [
+    {
+      "net_id": "NET-M11-AC-IN",
+      "from": "GFCI1",
+      "to": "PSU1",
+      "medium": "16 AWG L/N/PE",
+      "rating": "120 V AC / 5 A",
+      "channel": "MAINS",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M11-ESTOP-CH1",
+      "from": "PSU1",
+      "to": "KSAFE1",
+      "medium": "20 AWG via ESTOP1 NC1",
+      "rating": "24 V DC / 0.2 A",
+      "channel": "CH1",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M11-ESTOP-CH2",
+      "from": "PSU1",
+      "to": "KSAFE1",
+      "medium": "20 AWG via ESTOP1 NC2",
+      "rating": "24 V DC / 0.2 A",
+      "channel": "CH2",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M11-24V-SW",
+      "from": "KSAFE1",
+      "to": "DRV_X,DRV_Z",
+      "medium": "14 AWG switched bus (8 A fuse)",
+      "rating": "24 V DC / 8 A",
+      "channel": "STO_BUS",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M11-THERM-CUTOFF",
+      "from": "KSAFE1",
+      "to": "THRM1",
+      "medium": "18 AWG via 40 C thermal fuse",
+      "rating": "24 V DC / 3 A",
+      "channel": "THERM",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M11-GRAV-MIST",
+      "from": "TMV1",
+      "to": "Cassette B Mist Bar",
+      "medium": "6 mm food-grade silicone tube",
+      "rating": "<= 15 kPa, <= 38 C",
+      "channel": "FLUID",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M11-MECH-BREAKAWAY",
+      "from": "DRV_Z",
+      "to": "MAG1",
+      "medium": "Calibrated N52 magnetic fork",
+      "rating": "<= 10.0 N decouple",
+      "channel": "MECH",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M11-MECH-RETRACT",
+      "from": "MAG1",
+      "to": "Lower Park Stop",
+      "medium": "SFU1204 + 14 N return springs",
+      "rating": "Downward <= 0.50 s",
+      "channel": "MECH",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M11-STEP-DIR",
+      "from": "MCU1",
+      "to": "DRV_X,DRV_Z",
+      "medium": "24 AWG optocoupled signals",
+      "rating": "5 V DC logic",
+      "channel": "LOGIC",
+      "safety_critical": false,
+      "bypassable_by_firmware": true
+    }
+  ],
+  "test_points": [
+    {
+      "tp_id": "TP1",
+      "signal": "ESTOP1 CH1 NC Contact Sense",
+      "instrument": "Oscilloscope CH1 (10x probe)",
+      "expected_range": "24 V -> 0 V on press (< 2 ms)",
+      "maps_to_btp": "BTP-03"
+    },
+    {
+      "tp_id": "TP2",
+      "signal": "KSAFE1 Safety Relay Coil Drive",
+      "instrument": "Oscilloscope CH2",
+      "expected_range": "24 V -> 0 V (redundant CH1/CH2 drop)",
+      "maps_to_btp": "BTP-03"
+    },
+    {
+      "tp_id": "TP3",
+      "signal": "Switched 24 V Motor Bus (Post-STO)",
+      "instrument": "Oscilloscope CH3",
+      "expected_range": "24 V -> < 1 V in <= 25 ms",
+      "maps_to_btp": "BTP-02, BTP-03"
+    },
+    {
+      "tp_id": "TP4",
+      "signal": "Elevator Stepper Phase Shunt (0.1 Ohm)",
+      "instrument": "Oscilloscope CH4",
+      "expected_range": "< 5% current in <= 25 ms; SFU1204 freewheels",
+      "maps_to_btp": "BTP-02, BTP-03"
+    },
+    {
+      "tp_id": "TP5",
+      "signal": "R2 S-Beam Load Cell (0-50 N Bridge)",
+      "instrument": "1 kHz Strain DAQ",
+      "expected_range": "<= 10.0 N nominal breakaway (<= 12.0 N WC)",
+      "maps_to_btp": "BTP-01"
+    },
+    {
+      "tp_id": "TP6",
+      "signal": "R4 Type-K Mist Temp + 0-15 kPa Manometer",
+      "instrument": "Thermocouple + Digital Manometer",
+      "expected_range": "<= 38.0 C nom / <= 40.0 C fault; <= 15 kPa",
+      "maps_to_btp": "BTP-04"
+    }
+  ],
+  "single_fault_fmea": [
+    {
+      "fault_id": "FMEA-M11-01",
+      "fault_mode": "MCU firmware hang or stuck-HIGH stepper enable GPIO",
+      "affected_domain": "DOM-5V-LOGIC",
+      "hardware_mitigation": "ESTOP1 + KSAFE1 cut 24 V motor bus upstream; MAG1 caps upward contact <= 10 N regardless of step pulses.",
+      "firmware_required": false,
+      "safe_state": "Bus de-energized or magnetic fork decoupled; passive downward retract.",
+      "verification_btp": "BTP-01, BTP-03",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M11-02",
+      "fault_mode": "Single safety relay contact welded closed",
+      "affected_domain": "DOM-24V-SAFE",
+      "hardware_mitigation": "Dual-channel force-guided KSAFE1 opens redundant series contactor and blocks re-arm via NC monitor feedback.",
+      "firmware_required": false,
+      "safe_state": "Switched 24 V bus interrupted; restart latched off.",
+      "verification_btp": "BTP-03",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M11-03",
+      "fault_mode": "Mid-cycle AC mains loss or PSU trip",
+      "affected_domain": "DOM-AC-IN",
+      "hardware_mitigation": "Backdrivable SFU1204 ballscrews + 14 N return springs + gravity passively retract elevator downward away from bed.",
+      "firmware_required": false,
+      "safe_state": "100% downward retract into lower bay in <= 0.50 s.",
+      "verification_btp": "BTP-02",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M11-04",
+      "fault_mode": "Heater MOSFET shorted ON (stuck continuous heating)",
+      "affected_domain": "DOM-THERM-PASSIVE",
+      "hardware_mitigation": "Series 40 C mechanical bimetallic thermal fuse opens heater circuit + mechanical 38 C wax TMV blocks hot outlet.",
+      "firmware_required": false,
+      "safe_state": "Outlet temperature capped <= 40.0 C; heater power isolated.",
+      "verification_btp": "BTP-04",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M11-05",
+      "fault_mode": "Elevator stalls against workspace obstruction",
+      "affected_domain": "DOM-24V-SAFE",
+      "hardware_mitigation": "Calibrated N52 magnetic breakaway fork decouples cleanly at <= 10 N nominal before pinch injury threshold.",
+      "firmware_required": false,
+      "safe_state": "Cassette fork decoupled; residual force <= 2.0 N.",
+      "verification_btp": "BTP-01",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M11-06",
+      "fault_mode": "Fluid splash or bio-soil spill onto deck/aperture",
+      "affected_domain": "DOM-24V-SAFE",
+      "hardware_mitigation": "Sealed perimeter drain curbs, tool-free removable drip pan, and enclosed lower-bay electrical shroud isolate 24 V bay.",
+      "firmware_required": false,
+      "safe_state": "Zero ingress into rails or electronics bay (IPX4 target).",
+      "verification_btp": "BTP-06",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M11-07",
+      "fault_mode": "Caregiver bump or 250 N horizontal pull on pedestal",
+      "affected_domain": "Structural",
+      "hardware_mitigation": "Twin rear ASTM-F2057 steel wall anti-tip brackets anchored into wall studs + 277 N unanchored MuJoCo tip base.",
+      "firmware_required": false,
+      "safe_state": "Zero tip-over or stud pull-out.",
+      "verification_btp": "BTP-08",
+      "hardware_status": "unmeasured"
+    }
+  ],
+  "rejected_safety_antipatterns": [
+    {
+      "pattern_id": "REJ-M11-SW-ESTOP",
+      "description": "Routing E-stop through MCU interrupt pin only",
+      "reason": "REJECTED \u2014 frozen firmware or shorted driver FET leaves 24 V motor bus energized."
+    },
+    {
+      "pattern_id": "REJ-M11-TR8X2",
+      "description": "Self-locking TR8x2 single-start elevator leadscrew",
+      "reason": "REJECTED \u2014 cannot backdrive downward on power loss; replaced by SFU1204 ballscrew."
+    },
+    {
+      "pattern_id": "REJ-M11-PID-ONLY-HEATER",
+      "description": "Software PID thermostat without series mechanical thermal fuse",
+      "reason": "REJECTED \u2014 single shorted heater MOSFET causes scald hazard."
+    }
+  ],
+  "btp_traceability": [
+    {
+      "test_id": "BTP-01",
+      "title": "Calibrated <= 10 N Magnetic Elevator Breakaway & Opposing Pinch Force Bench Audit",
+      "maps_to_protective_function": "pinch_force_limit",
+      "rig_module": "R2 (Module A S-Beam 0-50 N Anvil)",
+      "test_points": [
+        "TP5"
+      ],
+      "verified_nets": [
+        "NET-M11-MECH-BREAKAWAY"
+      ],
+      "acceptance_criteria": "Peak breakaway force <= 10.0 N nominal (<= 12.0 N worst-case across 60 trials); post-decouple residual force <= 2.0 N; zero mechanical jamming.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-02",
+      "title": "Unpowered Downward Gravity + Return-Spring Retraction Drop Test",
+      "maps_to_protective_function": "power_loss_retraction",
+      "rig_module": "R3 (Module B Optical Retract Gate)",
+      "test_points": [
+        "TP3",
+        "TP4"
+      ],
+      "verified_nets": [
+        "NET-M11-24V-SW",
+        "NET-M11-MECH-RETRACT"
+      ],
+      "acceptance_criteria": "100% downward retraction away from changing deck in <= 0.50 s across all 3 cassettes and motor-winding fault modes; zero upward jump or mid-stroke hang-up.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-03",
+      "title": "Hardware E-Stop Dual-Channel Safety Relay De-Energization Latency",
+      "maps_to_protective_function": "e_stop_latency",
+      "rig_module": "R3 (Module B BNC Relay Probe Box)",
+      "test_points": [
+        "TP1",
+        "TP2",
+        "TP3",
+        "TP4"
+      ],
+      "verified_nets": [
+        "NET-M11-ESTOP-CH1",
+        "NET-M11-ESTOP-CH2",
+        "NET-M11-24V-SW"
+      ],
+      "acceptance_criteria": "Electrical Safe-Torque-Off <= 25 ms; full mechanical stop <= 100 ms; elevator simultaneously initiates passive downward retract (BTP-02).",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-04",
+      "title": "Gravity-Head Warm Mist Thermostatic Scald Cutoff & Air-Knife Thermal Cutoff",
+      "maps_to_protective_function": "scald_pressure_cutoff",
+      "rig_module": "R4 (Module C Thermal/Pressure Block)",
+      "test_points": [
+        "TP6"
+      ],
+      "verified_nets": [
+        "NET-M11-THERM-CUTOFF",
+        "NET-M11-GRAV-MIST"
+      ],
+      "acceptance_criteria": "Fluid and air outlet temperatures strictly <= 38.0 C nominal and <= 40.0 C under single-point heater fault (hardware thermal fuse opens); spray pressure <= 15 kPa gravity head.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-05",
+      "title": "UV-C Subsystem Non-Applicability Confirmation",
+      "maps_to_protective_function": "uv_shutter_interlock",
+      "rig_module": "Physical BOM / Wiring Audit",
+      "test_points": [],
+      "verified_nets": [
+        "NET-M11-NO-UVC"
+      ],
+      "acceptance_criteria": "Confirmed zero UV emitters present; if a future variant adds UV, dual mechanical shutter switches must be qualified separately.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-06",
+      "title": "Washdown Cassette Seal, Bio-Soil Containment & Removable Wipe-Web Audit",
+      "maps_to_protective_function": "sanitization_barrier",
+      "rig_module": "R6 (Inert Datum + Tracer Audit)",
+      "test_points": [],
+      "verified_nets": [
+        "NET-M11-IPX4-BARRIER"
+      ],
+      "acceptance_criteria": "Zero tracer ingress into drive rails or electronics bay; 100% tool-free cassette and drip-pan removal; one-way 14-tooth wipe ratchet shows zero soiled-web back-feed.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-07",
+      "title": "Static Structural Proof Load (2.5x) & Rail Deflection Verification",
+      "maps_to_protective_function": null,
+      "rig_module": "R5 (Module D 557 N Proof Saddle)",
+      "test_points": [],
+      "verified_nets": [
+        "NET-M11-FRAME-LOAD"
+      ],
+      "acceptance_criteria": "Deck permanent set <= 0.10 mm; working-load deflection <= 1.0 mm; shuttle rail deflection <= 0.80 mm; zero fastener loosening.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-08",
+      "title": "Residential Stability, Tip-Over & Wall Anti-Tip Tether Pull Test",
+      "maps_to_protective_function": null,
+      "rig_module": "R5 + R6 (250 N Pull Clevis & Datum)",
+      "test_points": [],
+      "verified_nets": [
+        "NET-M11-WALL-ANTITIP"
+      ],
+      "acceptance_criteria": "Unanchored lean tilt < 3.0 deg; anchored bracket withstands 250 N static pull with zero bracket deformation or stud pull-out; tilt-and-roll wheels stay >= 2 mm off floor when level.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    }
+  ]
+}

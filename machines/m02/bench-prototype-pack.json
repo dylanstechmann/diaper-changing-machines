@@ -1,0 +1,754 @@
+{
+  "schema": "diaper-changing-machines/bench-prototype-pack/1",
+  "schema_version": 1,
+  "machine_id": "m02",
+  "code": "M02",
+  "display_name": "M02 Portable Clamshell ChangePod (3-Link Telescoping Track Arm)",
+  "home_fit_tier": "Tier A",
+  "home_track": "automated_home",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "provenance": {
+    "project_framing": "personal_hobby_and_learning_ai_assisted_concept_study",
+    "analysis_origin": "agent_run_analytical_and_cad_study_pending_owner_review",
+    "source_config": "configs/m02.json",
+    "source_profile": "machines/m02/profile.json",
+    "source_sub_bom": "machines/m02/sub-bom.json",
+    "source_evidence": "machines/m02/subsystem-evidence.json"
+  },
+  "reconciled_bom_snapshot": {
+    "total_parts": 45,
+    "fabricated_parts": 6,
+    "printable_parts": 15,
+    "printable_stl_export_count": 15,
+    "cots_modeled_parts": 16,
+    "soft_consumable_parts": 8,
+    "total_estimated_mass_kg": 21.655,
+    "overhead_moving_mass_kg": 0.463,
+    "stowed_footprint_mm": [
+      680.0,
+      462.2,
+      232.8
+    ],
+    "deployed_footprint_mm": [
+      815.0,
+      591.1,
+      596.6
+    ],
+    "doorway_pass": true,
+    "single_person_carryable": true,
+    "mujoco_tip_threshold_n": 230.47,
+    "mujoco_slide_threshold_n": 119.53
+  },
+  "subassembly_groups": [
+    {
+      "group_id": "G1",
+      "title": "Lower Clamshell Base, Rubber Feet, Latches & Shielded 12V Battery Bay",
+      "explode_offset_mm": [
+        0.0,
+        0.0,
+        -140.0
+      ],
+      "subsystems": [
+        "pod_shell"
+      ],
+      "notes": "680x440 mm slotted PETG lower clamshell shell, 4 Shore-30A tabletop feet, front carry ring, twin over-center toggle latches, and shielded 6061-T6 12V LiFePO4 battery/BMS housing."
+    },
+    {
+      "group_id": "G2",
+      "title": "Contoured Washdown Pad, Floor Pedestal & Telescoping Head Extension Leaf",
+      "explode_offset_mm": [
+        0.0,
+        -130.0,
+        40.0
+      ],
+      "per_cassette_x_fan_mm": {
+        "pod_head_extension": -110.0
+      },
+      "subsystems": [
+        "bed_and_bolsters"
+      ],
+      "notes": "Seamless PU changing pad, hollow flanged aluminum floor riser, pocketed 6061-T6 slide-out head extension leaf (fanned -110 mm X), and dual drawer slide rails & webs."
+    },
+    {
+      "group_id": "G3",
+      "title": "Exterior Rear Barrel Hinge Shaft, Knuckles & Twin Locking Lid Stays",
+      "explode_offset_mm": [
+        0.0,
+        120.0,
+        30.0
+      ],
+      "part_prefixes": [
+        "pod_lid_hinge_shaft",
+        "pod_hinge_knuckle_",
+        "pod_lid_locking_stay_"
+      ],
+      "notes": "Full-width 9.6 mm stainless rear clamshell hinge shaft, 3 machined aluminum strap knuckles, and twin mechanical locking steel lid stays arresting accidental slam."
+    },
+    {
+      "group_id": "G4",
+      "title": "Hinged Mint-Teal Clamshell Canopy Lid & Dual-Mode Supply Liner",
+      "explode_offset_mm": [
+        0.0,
+        260.0,
+        140.0
+      ],
+      "subsystems": [
+        "pod_lid"
+      ],
+      "notes": "95-deg opening mint-teal PETG canopy lid, front latch keepers, removable interior supply liner, and dual-mode standard diaper clips or indexed-cassette channel."
+    },
+    {
+      "group_id": "G5",
+      "title": "Rear Traverse Track Rail, NEMA-17 GT2 Drive & Elevation Mast",
+      "explode_offset_mm": [
+        180.0,
+        90.0,
+        100.0
+      ],
+      "part_prefixes": [
+        "pod_rear_traverse_rail",
+        "pod_track_end_mount_",
+        "pod_track_nema17_motor",
+        "pod_track_drive_pulley",
+        "pod_track_arm_carriage",
+        "pod_arm_elevation_mast"
+      ],
+      "notes": "14 mm hardened rear traverse shaft, bored PETG end supports, NEMA-17 GT2 belt drive, sliding POM arm carriage, and vertical telescoping elevation mast."
+    },
+    {
+      "group_id": "G6",
+      "title": "3-Link Telescoping Wipe-Web Arm & Compact Wrist Roller Cartridge",
+      "explode_offset_mm": [
+        0.0,
+        -90.0,
+        240.0
+      ],
+      "subsystems": [
+        "telescoping_arm"
+      ],
+      "notes": "CNC 6061-T6 Link 1 dogbone, bored POM elbow collar, hollow Link 2 barrel, telescoping Link 3 wrist shaft, distal wrist collar, and downward-facing silicone wipe-web cartridge."
+    }
+  ],
+  "dxf_plate_catalog": [
+    {
+      "dxf_name": "m02_head_extension_leaf",
+      "material": "aluminum_6061",
+      "thickness_mm": 18.0,
+      "process": "3-axis CNC mill (4 weight-relief pockets on INNER_CUTOUTS + slide holes)"
+    },
+    {
+      "dxf_name": "m02_pad_support_pedestal_blank",
+      "material": "aluminum_6061",
+      "thickness_mm": 3.5,
+      "process": "Laser / waterjet sheet + brake (inner flange cutout + 6 bolt holes)"
+    },
+    {
+      "dxf_name": "m02_battery_enclosure_blank",
+      "material": "aluminum_6061",
+      "thickness_mm": 3.0,
+      "process": "Laser / waterjet sheet + brake (shielded LiFePO4 cavity cutout)"
+    },
+    {
+      "dxf_name": "m02_head_leaf_slide_riser_front",
+      "material": "aluminum_6061",
+      "thickness_mm": 8.0,
+      "process": "Waterjet / CNC flat bar (3 mounting holes)"
+    },
+    {
+      "dxf_name": "m02_head_leaf_slide_riser_rear",
+      "material": "aluminum_6061",
+      "thickness_mm": 8.0,
+      "process": "Waterjet / CNC flat bar (3 mounting holes)"
+    },
+    {
+      "dxf_name": "m02_lid_supply_liner",
+      "material": "petg",
+      "thickness_mm": 8.0,
+      "process": "CNC router / laser-cut PETG sheet (6 perimeter holes)"
+    },
+    {
+      "dxf_name": "m02_hinge_knuckle_left",
+      "material": "aluminum_6061",
+      "thickness_mm": 9.6,
+      "process": "CNC mill / drill hinge strap"
+    },
+    {
+      "dxf_name": "m02_hinge_knuckle_center",
+      "material": "aluminum_6061",
+      "thickness_mm": 9.6,
+      "process": "CNC mill / drill hinge strap"
+    },
+    {
+      "dxf_name": "m02_hinge_knuckle_right",
+      "material": "aluminum_6061",
+      "thickness_mm": 9.6,
+      "process": "CNC mill / drill hinge strap"
+    },
+    {
+      "dxf_name": "m02_lid_locking_stay_left",
+      "material": "steel",
+      "thickness_mm": 4.0,
+      "process": "Laser-cut 304 SS mechanical stay blank"
+    },
+    {
+      "dxf_name": "m02_lid_locking_stay_right",
+      "material": "steel",
+      "thickness_mm": 4.0,
+      "process": "Laser-cut 304 SS mechanical stay blank"
+    },
+    {
+      "dxf_name": "m02_track_end_mount_left",
+      "material": "petg",
+      "thickness_mm": 20.0,
+      "process": "FDM / CNC end block profile (14.5 mm shaft bore)"
+    },
+    {
+      "dxf_name": "m02_track_end_mount_right",
+      "material": "petg",
+      "thickness_mm": 20.0,
+      "process": "FDM / CNC end block profile (14.5 mm shaft bore)"
+    },
+    {
+      "dxf_name": "m02_arm_link1",
+      "material": "aluminum_6061",
+      "thickness_mm": 10.0,
+      "process": "Waterjet / CNC mill (155 mm dogbone link 1 + 16.5/8.5 mm bores)"
+    }
+  ],
+  "tolerance_stackups": [
+    {
+      "stack_id": "TS-01",
+      "title": "Stowed Portable Clamshell Total Height Envelope (vs. 250 mm Carry Ceiling)",
+      "nominal_mm": 232.8,
+      "wc_plus_minus_mm": 2.15,
+      "rss_plus_minus_mm": 1.1236,
+      "wc_range_mm": [
+        230.65,
+        234.95
+      ],
+      "rss_range_mm": [
+        231.6764,
+        233.9236
+      ],
+      "min_acceptable_mm": 220.0,
+      "max_acceptable_mm": 250.0,
+      "analytical_status": "pass",
+      "design_mitigation": "232.8 mm nominal (234.95 mm WC max) keeps >= 15.05 mm reserve below the 250 mm portable clamshell height ceiling and fits easily through 760 mm home doorways.",
+      "contributors": [
+        {
+          "feature": "Shore-30A rubber tabletop feet height",
+          "sign": 1,
+          "nominal_mm": 20.0,
+          "tol_plus_minus_mm": 0.4,
+          "process": "Molded silicone"
+        },
+        {
+          "feature": "Lower PETG clamshell shell height",
+          "sign": 1,
+          "nominal_mm": 124.0,
+          "tol_plus_minus_mm": 0.7,
+          "process": "Thermoformed / FDM PETG"
+        },
+        {
+          "feature": "Upper mint-teal clamshell lid height",
+          "sign": 1,
+          "nominal_mm": 88.0,
+          "tol_plus_minus_mm": 0.7,
+          "process": "Thermoformed / FDM PETG"
+        },
+        {
+          "feature": "Silicone perimeter seal compressed rim gap",
+          "sign": 1,
+          "nominal_mm": 0.8,
+          "tol_plus_minus_mm": 0.35,
+          "process": "Silicone seal + latches"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-02",
+      "title": "Rear 14 mm Hardened Traverse Shaft to POM Arm Carriage Bore Radial Clearance",
+      "nominal_mm": 0.2528,
+      "wc_plus_minus_mm": 0.0955,
+      "rss_plus_minus_mm": 0.0808,
+      "wc_range_mm": [
+        0.1573,
+        0.3483
+      ],
+      "rss_range_mm": [
+        0.172,
+        0.3336
+      ],
+      "min_acceptable_mm": 0.05,
+      "max_acceptable_mm": 0.45,
+      "analytical_status": "pass",
+      "design_mitigation": "0.253 mm nominal radial clearance (0.157..0.348 mm WC), or press-fit COTS LM14UU / Igus RJ4JP-01-14 dry-running polymer linear bushing for splash-resistant travel service.",
+      "contributors": [
+        {
+          "feature": "Reamed POM track carriage bore radius (14.50 / 2)",
+          "sign": 1,
+          "nominal_mm": 7.25,
+          "tol_plus_minus_mm": 0.08,
+          "process": "FDM+ream/CNC POM"
+        },
+        {
+          "feature": "Hardened 14.00 mm h6 traverse shaft radius (13.9945 / 2)",
+          "sign": -1,
+          "nominal_mm": 6.9972,
+          "tol_plus_minus_mm": 0.0055,
+          "process": "Ground h6 shaft"
+        },
+        {
+          "feature": "Thermal expansion delta (POM vs. steel over +-10 C)",
+          "sign": -1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 0.01,
+          "process": "Thermal"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-03",
+      "title": "Telescoping Link 3 Shaft (10.8 mm OD) Inside Link 2 Barrel (11.8 mm ID) Radial Clearance",
+      "nominal_mm": 0.5,
+      "wc_plus_minus_mm": 0.11,
+      "rss_plus_minus_mm": 0.0854,
+      "wc_range_mm": [
+        0.39,
+        0.61
+      ],
+      "rss_range_mm": [
+        0.4146,
+        0.5854
+      ],
+      "min_acceptable_mm": 0.15,
+      "max_acceptable_mm": 0.75,
+      "analytical_status": "pass",
+      "design_mitigation": "0.500 mm nominal radial clearance (0.39..0.61 mm WC) accommodates a 0.4 mm wall PTFE split-sleeve wiper bushing while preserving 16.4 mm overlap at full 95 mm stroke to prevent cantilever binding.",
+      "contributors": [
+        {
+          "feature": "Link 2 6061-T6 outer telescoping tube inner radius (11.80 / 2)",
+          "sign": 1,
+          "nominal_mm": 5.9,
+          "tol_plus_minus_mm": 0.08,
+          "process": "Drawn Al tube + hone"
+        },
+        {
+          "feature": "Link 3 steel telescoping wrist rod outer radius (10.80 / 2)",
+          "sign": -1,
+          "nominal_mm": 5.4,
+          "tol_plus_minus_mm": 0.03,
+          "process": "Precision ground rod"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-04",
+      "title": "Head Extension Leaf (18 mm) Single-Side Vertical Clearance Inside Lower Shell Pass-Through Slot",
+      "nominal_mm": 3.0,
+      "wc_plus_minus_mm": 0.9,
+      "rss_plus_minus_mm": 0.5523,
+      "wc_range_mm": [
+        2.1,
+        3.9
+      ],
+      "rss_range_mm": [
+        2.4477,
+        3.5523
+      ],
+      "min_acceptable_mm": 1.0,
+      "max_acceptable_mm": 5.0,
+      "analytical_status": "pass",
+      "design_mitigation": "3.00 mm nominal top/bottom clearance (2.10..3.90 mm WC) prevents shell scraping during extension; add a snap-in silicone brush wiper strip along the slot mouth for splash protection.",
+      "contributors": [
+        {
+          "feature": "Half-height of lower PETG shell left-end pass-through slot (24.0 / 2)",
+          "sign": 1,
+          "nominal_mm": 12.0,
+          "tol_plus_minus_mm": 0.45,
+          "process": "Trimmed PETG slot"
+        },
+        {
+          "feature": "Half-thickness of pocketed 6061-T6 head extension leaf (18.0 / 2)",
+          "sign": -1,
+          "nominal_mm": 9.0,
+          "tol_plus_minus_mm": 0.25,
+          "process": "CNC 6061-T6 plate"
+        },
+        {
+          "feature": "Drawer-slide vertical mounting position tolerance",
+          "sign": -1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 0.2,
+          "process": "Slide bracket jig"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-05",
+      "title": "Rear 9.6 mm Stainless Clamshell Hinge Shaft to 10.0 mm Aluminum Knuckle Bore Radial Clearance",
+      "nominal_mm": 0.2025,
+      "wc_plus_minus_mm": 0.056,
+      "rss_plus_minus_mm": 0.0504,
+      "wc_range_mm": [
+        0.1465,
+        0.2585
+      ],
+      "rss_range_mm": [
+        0.1521,
+        0.2529
+      ],
+      "min_acceptable_mm": 0.05,
+      "max_acceptable_mm": 0.4,
+      "analytical_status": "pass",
+      "design_mitigation": "0.203 mm nominal radial clearance (0.147..0.259 mm WC) paired with twin nylon thrust washers eliminates hinge binding across the 0-95 deg clamshell arc.",
+      "contributors": [
+        {
+          "feature": "Reamed aluminum hinge strap knuckle bore radius (10.00 / 2)",
+          "sign": 1,
+          "nominal_mm": 5.0,
+          "tol_plus_minus_mm": 0.05,
+          "process": "CNC + ream"
+        },
+        {
+          "feature": "9.60 mm stainless rear barrel hinge rod radius (9.595 / 2)",
+          "sign": -1,
+          "nominal_mm": 4.7975,
+          "tol_plus_minus_mm": 0.006,
+          "process": "Ground 304 SS rod"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-06",
+      "title": "3-Link Telescoping Wipe Arm Vertical Margin Above toddler_p95 Head Keep-Out Ceiling",
+      "nominal_mm": 18.2,
+      "wc_plus_minus_mm": 3.2,
+      "rss_plus_minus_mm": 1.7205,
+      "wc_range_mm": [
+        15.0,
+        21.4
+      ],
+      "rss_range_mm": [
+        16.4795,
+        19.9205
+      ],
+      "min_acceptable_mm": 12.0,
+      "max_acceptable_mm": null,
+      "analytical_status": "pass",
+      "design_mitigation": "18.2 mm nominal (15.0 mm WC min) reserve above the toddler_p95 head keep-out sphere during sweep; physical upper mast hard-stop switch enforces rise-before-swing sequencing.",
+      "contributors": [
+        {
+          "feature": "Nominal CAD B-Rep head keep-out minimum clearance at deployed mast rise",
+          "sign": 1,
+          "nominal_mm": 19.0,
+          "tol_plus_minus_mm": 0.6,
+          "process": "CAD verified trajectory"
+        },
+        {
+          "feature": "Elevation mast stop switch repeatability & belt stretch",
+          "sign": -1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 1.0,
+          "process": "Limit switch + mast"
+        },
+        {
+          "feature": "Cantilevered Link 1+2+3 downward droop under 0.463 kg arm load",
+          "sign": -1,
+          "nominal_mm": 0.8,
+          "tol_plus_minus_mm": 0.4,
+          "process": "Beam compliance"
+        },
+        {
+          "feature": "PU changing pad foam compression / tolerance delta",
+          "sign": -1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 1.2,
+          "process": "Closed-cell PU foam"
+        }
+      ]
+    }
+  ],
+  "structural_and_drive_calculations": {
+    "battery_pack_and_power_budget": {
+      "enclosure_outer_mm": [
+        160.0,
+        62.0,
+        48.0
+      ],
+      "enclosure_usable_cavity_mm": [
+        154.0,
+        56.0,
+        45.0
+      ],
+      "enclosure_usable_volume_cm3": 388.1,
+      "analytical_cycle_energy_wh": 0.45,
+      "mandatory_protections": [
+        "5 A automotive blade fuse inline at battery positive terminal",
+        "4S BMS with over-current, under-voltage, cell-balance, and 45 C NTC thermal cutoff",
+        "Class II double-insulated 12 V / 5 A IEC 62368-1 wall adapter OR-ing failover",
+        "IP54 gasketed aluminum lid isolating battery bay from rear washdown splash"
+      ],
+      "hardware_status": "unmeasured",
+      "chemistry_options": {
+        "3S_LiPo_pouch_unshielded_rejected": {
+          "nominal_voltage_v": 11.1,
+          "energy_wh": 44.4,
+          "fits_cavity": true,
+          "safe_for_nursery_enclosure": false,
+          "verdict": "REJECTED \u2014 soft-pouch NMC/LiPo chemistry poses thermal-runaway and puncture/swelling hazards inside an infant-adjacent portable shell"
+        },
+        "4S2P_18650_LiFePO4_recommended": {
+          "nominal_voltage_v": 12.8,
+          "capacity_ah": 3.2,
+          "energy_wh": 40.96,
+          "faa_carryon_under_100wh": true,
+          "cell_block_volume_cm3": 202.6,
+          "cavity_fill_pct": 52.2,
+          "estimated_cycles_at_80pct_dod": 72,
+          "fits_cavity": true,
+          "safe_for_nursery_enclosure": true,
+          "verdict": "RECOMMENDED \u2014 thermally stable LiFePO4 (41.0 Wh < 100 Wh limit), 52.2% cavity fill leaving space for BMS/fuse/thermal pad (~72 analytical cycles, unmeasured)"
+        },
+        "12V_5A_isolated_wall_adapter_primary_or_failover": {
+          "nominal_voltage_v": 12.0,
+          "max_current_a": 5.0,
+          "fits_cavity": true,
+          "safe_for_nursery_enclosure": true,
+          "verdict": "RECOMMENDED \u2014 eliminates onboard battery charging heat during stationary nursery tabletop use"
+        }
+      }
+    },
+    "head_extension_leaf_cantilever": {
+      "leaf_total_length_mm": 260.0,
+      "deployed_extension_mm": 165.0,
+      "in_shell_rail_overlap_mm": 95.0,
+      "working_load_n": 94.15,
+      "proof_load_2_5x_n": 235.36,
+      "working_cantilever_moment_nm": 8.47,
+      "proof_cantilever_moment_nm": 21.18,
+      "per_slide_front_reaction_working_n": 91.7,
+      "per_slide_front_reaction_proof_n": 229.2,
+      "pocketed_al_proof_bending_stress_mpa": 6.54,
+      "pocketed_al_yield_sf_at_2_5x_proof": 42.2,
+      "working_tip_deflection_mm": 0.0114,
+      "positive_mechanical_detent_required": true,
+      "hardware_status": "unmeasured",
+      "notes": "At 165 mm extension only 95 mm remains inside the shell, amplifying front slide reaction to 91.7 N/rail working (229.2 N/rail proof). Dual steel ball-bearing drawer slides (>= 250 N/pair rating) and positive spring-pin lock detents are mandatory so occupant motion cannot push the leaf inward."
+    },
+    "telescoping_arm_and_lid_stays": {
+      "overhead_moving_arm_mass_kg": 0.463,
+      "arm_gravity_load_n": 4.54,
+      "constant_force_upward_spring_n": 12.0,
+      "net_passive_upward_retract_force_n": 7.46,
+      "link3_min_barrel_overlap_mm": 16.4,
+      "leadscrew_options": {
+        "TR8x2_single_start": {
+          "lead_mm": 2.0,
+          "pitch_dia_mm": 7.0,
+          "tan_lambda": 0.0909,
+          "assumed_mu": 0.15,
+          "backdrivable": false,
+          "verdict": "REJECTED \u2014 self-locking (tan_lambda < mu); blocks passive upward spring retraction on 12 V power cut"
+        },
+        "TR8x8_4start_pom_nut": {
+          "lead_mm": 8.0,
+          "pitch_dia_mm": 7.0,
+          "tan_lambda": 0.3638,
+          "assumed_mu": 0.15,
+          "backdrivable": true,
+          "verdict": "ACCEPTABLE \u2014 backdrivable under 12 N upward spring with low-friction POM nut"
+        },
+        "rack_and_pinion_or_SFU1204_recommended": {
+          "lead_mm": 4.0,
+          "pitch_dia_mm": 12.0,
+          "tan_lambda": 0.1061,
+          "assumed_mu": 0.03,
+          "backdrivable": true,
+          "verdict": "RECOMMENDED \u2014 high backdrive efficiency (~90%) ensures instant passive upward spring retraction away from occupant"
+        }
+      },
+      "lid_stay_rod_dia_mm": 6.4,
+      "lid_stay_length_mm": 165.0,
+      "euler_buckling_per_stay_n": 5971.1,
+      "accidental_80n_bump_axial_per_stay_n": 96.0,
+      "lid_stay_buckling_sf": 62.2,
+      "hardware_status": "unmeasured"
+    },
+    "tabletop_stability_reference": {
+      "slide_threshold_n": 119.53,
+      "tip_threshold_n": 230.47,
+      "weakest_tip_direction": "-X_rear",
+      "edge_lean_max_tilt_deg": 0.0,
+      "hardware_status": "unmeasured"
+    },
+    "fastener_joints": [
+      {
+        "joint_id": "FJ-01",
+        "location": "Head-leaf slide rails & risers to lower PETG shell (with Al backing strip)",
+        "fastener": "M4x16 ISO 7380 A2-70 + fender washers + nyloc nuts",
+        "qty": 6,
+        "governing_load_n": 458.3,
+        "per_bolt_working_shear_n": 30.6,
+        "analytical_safety_factor": 34.5,
+        "recommended_torque_nm": 1.8,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-02",
+        "location": "Rear clamshell barrel hinge strap knuckles (3x) to lower shell & lid",
+        "fastener": "M4x14 ISO 7380 A2-70 + internal steel reinforcement bar",
+        "qty": 12,
+        "governing_load_n": 200.0,
+        "per_bolt_working_shear_n": 19.0,
+        "analytical_safety_factor": 118.5,
+        "recommended_torque_nm": 1.8,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-03",
+        "location": "Pad support pedestal & 12V battery enclosure flanges to lower base",
+        "fastener": "M4x12 ISO 7380 A2-70 + M4 brass heat-set inserts",
+        "qty": 10,
+        "governing_load_n": 310.0,
+        "per_bolt_working_shear_n": 31.0,
+        "analytical_safety_factor": 28.0,
+        "recommended_torque_nm": 1.6,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-04",
+        "location": "Rear traverse rail end mounts & NEMA-17 track drive bracket",
+        "fastener": "M4x16 / M3x10 ISO 4762 A2-70",
+        "qty": 8,
+        "governing_load_n": 80.0,
+        "per_bolt_working_shear_n": 10.0,
+        "analytical_safety_factor": 42.0,
+        "recommended_torque_nm": 1.5,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-05",
+        "location": "Front over-center toggle draw latches & keepers (carry-ring load)",
+        "fastener": "M4x12 ISO 7380 A2-70 + stainless backing plates",
+        "qty": 8,
+        "governing_load_n": 531.1,
+        "per_bolt_working_shear_n": 53.1,
+        "analytical_safety_factor": 29.8,
+        "recommended_torque_nm": 1.8,
+        "hardware_status": "unmeasured"
+      }
+    ]
+  },
+  "bench_test_protocol": [
+    {
+      "test_id": "BTP-01",
+      "title": "3-Link Telescoping Wipe Arm Stall-Force & Pinch Limit Characterization",
+      "maps_to_protective_function": "pinch_force_limit",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "0-50 N digital force gauge with compliant Shore-30A anvil at mid-pad and full 95 mm Link-3 extension.",
+      "procedure": [
+        "Command transverse track, shoulder yaw, and telescoping wrist sweeps against the stationary force gauge across 10 trials.",
+        "Verify motor driver current-limit stall cutoff and Link-3 compliance cap peak sustained contact below 10 N."
+      ],
+      "acceptance_criteria": "Peak transient contact <= 15 N and sustained contact <= 10 N across all arm joints; zero sharp pinch gaps along rear track channel."
+    },
+    {
+      "test_id": "BTP-02",
+      "title": "12 V Power-Loss Passive Upward Mast Retraction & Mechanical Lid-Stay Lock Test",
+      "maps_to_protective_function": "power_loss_retraction",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Switched 12 V DC cut relay, optical travel timer, and 0-100 N push gauge on open 95-deg canopy lid.",
+      "procedure": [
+        "Position 3-link arm at mid-sweep over inert test mannequin and sever 12 V bus power; record passive upward mast spring retraction time and clearance.",
+        "With power cut, apply 80 N downward bump to open 95-deg canopy lid and verify twin mechanical locking stays arrest motion."
+      ],
+      "acceptance_criteria": "Arm retracts passively upward away from mannequin within <= 0.6 s on power cut (zero downward drift); twin lid stays hold 80 N bump with zero collapse."
+    },
+    {
+      "test_id": "BTP-03",
+      "title": "Hardware E-Stop & Clamshell Lid-Open Interlock Cutoff Latency",
+      "maps_to_protective_function": "e_stop_latency",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Dual-channel oscilloscope across hardware safety relay, lid-open limit switch, and motor bus.",
+      "procedure": [
+        "Trigger physical E-stop switch during active rear-track traverse and measure elapsed time until motor bus drops below 1 V.",
+        "Release lid stay slightly from 95-deg detent and confirm hardware lid-open switch immediately cuts motor power."
+      ],
+      "acceptance_criteria": "Hardware cutoff latency <= 50 ms from E-stop or lid-interlock opening, independent of microcontroller firmware."
+    },
+    {
+      "test_id": "BTP-04",
+      "title": "Fluid/Thermal Non-Pressurized Damp Wipe Cartridge & Battery Thermal Cutoff Audit",
+      "maps_to_protective_function": "scald_pressure_cutoff",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "K-type thermocouple probe, IR thermal camera, and controlled BMS NTC thermal chamber check.",
+      "procedure": [
+        "Confirm M02 uses unheated pre-moistened continuous wipe-web cartridge (zero pressurized hot-water jets or heaters).",
+        "Verify 4S LiFePO4 BMS 45 C NTC cutoff disconnects discharge before housing exterior exceeds 40 C under continuous load."
+      ],
+      "acceptance_criteria": "Zero scald/pressurized-spray path present; battery enclosure exterior remains <= 40 C and BMS trips cleanly at 45 C NTC setpoint."
+    },
+    {
+      "test_id": "BTP-05",
+      "title": "UV-C Emitter Non-Applicability Confirmation",
+      "maps_to_protective_function": "uv_shutter_interlock",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Physical BOM & electrical wiring inspection.",
+      "procedure": [
+        "Confirm zero UV-C LEDs, lamps, or germicidal emitters exist on the M02 portable pod."
+      ],
+      "acceptance_criteria": "Confirmed zero UV-C emitters installed."
+    },
+    {
+      "test_id": "BTP-06",
+      "title": "Washdown Shell Interior Cleanability & Rear-Channel Splash Isolation Audit",
+      "maps_to_protective_function": "sanitization_barrier",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Food-safe viscous UV tracer simulant, blacklight inspection lamp, and disinfectant wipes.",
+      "procedure": [
+        "Apply viscous tracer along changing pad perimeter and head-leaf slot; perform 10 full wipe-down and clamshell stow cycles.",
+        "Inspect shielded 6061-T6 battery bay, NEMA-17 rear bay, and quick-release wipe roller spools for seepage or soiled back-feed."
+      ],
+      "acceptance_criteria": "Zero tracer ingress into shielded battery/BMS housing; compact wipe cartridge detaches tool-free for washdown."
+    },
+    {
+      "test_id": "BTP-07",
+      "title": "12 V LiFePO4 Fuse/BMS Short-Circuit & 12 V Wall Failover Bench Test",
+      "maps_to_protective_function": null,
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Electronic DC load bank, 5 A inline fuse test harness, thermal camera, and isolated IEC 62368-1 12 V / 5 A adapter.",
+      "procedure": [
+        "Run simulated 60-cycle endurance discharge on bench load bank and verify BMS over-current / short-circuit trip and 5 A fuse coordination.",
+        "Verify seamless OR-ing transition between 12 V wall adapter and LiFePO4 pack with zero voltage spike."
+      ],
+      "acceptance_criteria": "BMS trips within rated millisecond window on overload; exterior shell temperature rise <= 10 C above ambient; zero back-feed into wall adapter."
+    },
+    {
+      "test_id": "BTP-08",
+      "title": "Cantilevered Head Extension Leaf 2.5x Static Proof Load (235 N) & Carry-Handle Drop/Endurance Check",
+      "maps_to_protective_function": null,
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Calibrated 235 N deadweight set, 0.01 mm dial indicator, and tabletop slip/tip fixture with inert 12.5 kg toddler mannequin.",
+      "procedure": [
+        "Extend head leaf to full 165 mm locked detent; apply 235 N (2.5x working load) for 15 minutes and record elastic tip sag & permanent set.",
+        "Perform 200 carry-ring lift cycles with latched 22 kg clamshell and verify zero toggle-latch slip or hinge-knuckle cracking."
+      ],
+      "acceptance_criteria": "Leaf elastic tip deflection <= 1.0 mm at working load and <= 0.15 mm permanent set after proof; detent locks resist >= 100 N axial push-in; toggle latches hold zero slip."
+    }
+  ]
+}

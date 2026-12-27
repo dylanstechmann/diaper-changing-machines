@@ -1,0 +1,1259 @@
+{
+  "schema": "diaper-changing-machines/machine-sub-bom/1",
+  "schema_version": 1,
+  "machine_id": "m04",
+  "code": "M04",
+  "display_name": "M04 Commercial 4-Station Diaper Carousel (Geneva Indexer)",
+  "short_name": "Diaper Carousel",
+  "archetype_label": "Geneva Rotary Indexer",
+  "diaper_mode_reference": "standard_tabbed",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "cad_bom_totals": {
+    "part_count": 131,
+    "printable_part_count": 35,
+    "cots_modeled_part_count": 32,
+    "fabricated_part_count": 49,
+    "soft_consumable_part_count": 15,
+    "total_estimated_mass_kg": 399.944
+  },
+  "groups": {
+    "fabricated_structural": {
+      "part_count": 49,
+      "est_mass_kg": 322.49,
+      "parts": [
+        {
+          "name": "carousel_base_plinth",
+          "subsystem": "carousel_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 91.8341,
+          "description": "Ribbed underside-pocketed carousel top mounting deck plate (D=2240 mm)"
+        },
+        {
+          "name": "carousel_base_plinth_skirt",
+          "subsystem": "carousel_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 17.6501,
+          "description": "Rolled 8 mm aluminum carousel plinth outer skirt (D=2240 mm)"
+        },
+        {
+          "name": "rotary_thrust_pedestal_1",
+          "subsystem": "carousel_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.6583,
+          "description": "Peripheral rotary deck thrust-roller support stanchion #1"
+        },
+        {
+          "name": "rotary_thrust_pedestal_2",
+          "subsystem": "carousel_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.6583,
+          "description": "Peripheral rotary deck thrust-roller support stanchion #2"
+        },
+        {
+          "name": "rotary_thrust_pedestal_3",
+          "subsystem": "carousel_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.6583,
+          "description": "Peripheral rotary deck thrust-roller support stanchion #3"
+        },
+        {
+          "name": "rotary_thrust_pedestal_4",
+          "subsystem": "carousel_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.6583,
+          "description": "Peripheral rotary deck thrust-roller support stanchion #4"
+        },
+        {
+          "name": "rotary_thrust_pedestal_5",
+          "subsystem": "carousel_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.6583,
+          "description": "Peripheral rotary deck thrust-roller support stanchion #5"
+        },
+        {
+          "name": "rotary_thrust_pedestal_6",
+          "subsystem": "carousel_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.6583,
+          "description": "Peripheral rotary deck thrust-roller support stanchion #6"
+        },
+        {
+          "name": "rotary_thrust_pedestal_7",
+          "subsystem": "carousel_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.6583,
+          "description": "Peripheral rotary deck thrust-roller support stanchion #7"
+        },
+        {
+          "name": "rotary_thrust_pedestal_8",
+          "subsystem": "carousel_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.6583,
+          "description": "Peripheral rotary deck thrust-roller support stanchion #8"
+        },
+        {
+          "name": "slewing_support_arm_1",
+          "subsystem": "carousel_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.7191,
+          "description": "Radial slewing-hub tie arm #1"
+        },
+        {
+          "name": "slewing_support_arm_2",
+          "subsystem": "carousel_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.7191,
+          "description": "Radial slewing-hub tie arm #2"
+        },
+        {
+          "name": "slewing_support_arm_3",
+          "subsystem": "carousel_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.7191,
+          "description": "Radial slewing-hub tie arm #3"
+        },
+        {
+          "name": "slewing_support_leg_1",
+          "subsystem": "carousel_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.4196,
+          "description": "Stationary slewing-hub support column #1"
+        },
+        {
+          "name": "slewing_support_leg_2",
+          "subsystem": "carousel_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.4196,
+          "description": "Stationary slewing-hub support column #2"
+        },
+        {
+          "name": "slewing_support_leg_3",
+          "subsystem": "carousel_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.4196,
+          "description": "Stationary slewing-hub support column #3"
+        },
+        {
+          "name": "carousel_central_hub_drum",
+          "subsystem": "carousel_rotor",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 20.7484,
+          "description": "Hollow central washdown rotary hub column sealing radial sanitization baffles"
+        },
+        {
+          "name": "carousel_rotary_deck",
+          "subsystem": "carousel_rotor",
+          "material": "birch_ply",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 50.2505,
+          "description": "4-station laminated composite/birch rotating carousel deck (D=1980 mm)"
+        },
+        {
+          "name": "radial_sanitization_baffle_1",
+          "subsystem": "carousel_rotor",
+          "material": "petg",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 6.0139,
+          "description": "Sealed radial quadrant sanitization divider baffle #1"
+        },
+        {
+          "name": "radial_sanitization_baffle_2",
+          "subsystem": "carousel_rotor",
+          "material": "petg",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 6.0139,
+          "description": "Sealed radial quadrant sanitization divider baffle #2"
+        },
+        {
+          "name": "radial_sanitization_baffle_3",
+          "subsystem": "carousel_rotor",
+          "material": "petg",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 6.0139,
+          "description": "Sealed radial quadrant sanitization divider baffle #3"
+        },
+        {
+          "name": "radial_sanitization_baffle_4",
+          "subsystem": "carousel_rotor",
+          "material": "petg",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 6.0139,
+          "description": "Sealed radial quadrant sanitization divider baffle #4"
+        },
+        {
+          "name": "carousel_mag_follower_plate",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.4333,
+          "description": "Spring-biased diaper stack follower plate"
+        },
+        {
+          "name": "carousel_mag_magazine_housing",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.8542,
+          "description": "Pre-spread diaper magazine housing (standard_tabbed)"
+        },
+        {
+          "name": "geneva_drive_crank_arm",
+          "subsystem": "geneva_drive",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.2402,
+          "description": "Geneva drive crank carrier arm holding hardened drive pin"
+        },
+        {
+          "name": "operator_console_panel",
+          "subsystem": "overhead_ring",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.1558,
+          "description": "Station 1 operator status panel envelope (no electronics claimed)"
+        },
+        {
+          "name": "operator_console_post",
+          "subsystem": "overhead_ring",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 3.4608,
+          "description": "Station 1 Load/Unload caregiver operator console mast"
+        },
+        {
+          "name": "outer_ring_column_1",
+          "subsystem": "overhead_ring",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 6.7913,
+          "description": "Stationary outer overhead ring support column #1"
+        },
+        {
+          "name": "outer_ring_column_2",
+          "subsystem": "overhead_ring",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 6.7913,
+          "description": "Stationary outer overhead ring support column #2"
+        },
+        {
+          "name": "outer_ring_column_3",
+          "subsystem": "overhead_ring",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 6.7913,
+          "description": "Stationary outer overhead ring support column #3"
+        },
+        {
+          "name": "outer_ring_column_4",
+          "subsystem": "overhead_ring",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 6.7913,
+          "description": "Stationary outer overhead ring support column #4"
+        },
+        {
+          "name": "stationary_overhead_ring",
+          "subsystem": "overhead_ring",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 57.076,
+          "description": "Stationary overhead structural process ring carrying isolated station heads"
+        },
+        {
+          "name": "carousel_waste_sealed_waste_pail",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.228,
+          "description": "Removable sealed soiled-diaper waste pail"
+        },
+        {
+          "name": "st2_peel_cantilever_arm",
+          "subsystem": "station_heads",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5332,
+          "description": "Station cantilever support beam (st2_peel)"
+        },
+        {
+          "name": "st2_peel_head_plate",
+          "subsystem": "station_heads",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.6426,
+          "description": "Station breakaway process head carrier (st2_peel)"
+        },
+        {
+          "name": "st3_clean_cantilever_arm",
+          "subsystem": "station_heads",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5332,
+          "description": "Station cantilever support beam (st3_clean)"
+        },
+        {
+          "name": "st3_clean_head_plate",
+          "subsystem": "station_heads",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.6426,
+          "description": "Station breakaway process head carrier (st3_clean)"
+        },
+        {
+          "name": "st4_apply_cantilever_arm",
+          "subsystem": "station_heads",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5332,
+          "description": "Station cantilever support beam (st4_apply)"
+        },
+        {
+          "name": "st4_apply_head_plate",
+          "subsystem": "station_heads",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.6426,
+          "description": "Station breakaway process head carrier (st4_apply)"
+        },
+        {
+          "name": "supply_tower_pedestal",
+          "subsystem": "supply_and_waste",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 6.3264,
+          "description": "Hollow sheet-aluminum commercial carousel diaper supply tower cabinet"
+        },
+        {
+          "name": "supply_tower_plinth_tie",
+          "subsystem": "supply_and_waste",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.7994,
+          "description": "Radial floor baseplate structurally tying external supply tower to carousel plinth"
+        },
+        {
+          "name": "waste_bin_plinth_tie",
+          "subsystem": "supply_and_waste",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.7994,
+          "description": "Radial floor baseplate structurally tying sealed waste bin to carousel plinth"
+        },
+        {
+          "name": "st3_washdry_manifold_bridge",
+          "subsystem": "wash_dry_manifold",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1161,
+          "description": "Wash-dry manifold carrier mounting plate"
+        },
+        {
+          "name": "st3_washdry_spray_saddle_front",
+          "subsystem": "wash_dry_manifold",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0025,
+          "description": "Warm-mist spray bar mounting saddle (front)"
+        },
+        {
+          "name": "st3_washdry_spray_saddle_rear",
+          "subsystem": "wash_dry_manifold",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0025,
+          "description": "Warm-mist spray bar mounting saddle (rear)"
+        },
+        {
+          "name": "st3_washdry_warm_mist_spray_bar",
+          "subsystem": "wash_dry_manifold",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0266,
+          "description": "Gravity-head pressure-capped warm-mist manifold bar (nominal geometry; thermal control unmeasured)"
+        },
+        {
+          "name": "st3_wipe_clean_supply_spool",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0287,
+          "description": "Continuous clean non-woven wipe-web supply roll envelope"
+        },
+        {
+          "name": "st3_wipe_soiled_takeup_spool",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0248,
+          "description": "Sealed soiled wipe-web take-up spool (one-way ratcheted)"
+        },
+        {
+          "name": "st3_wipe_tension_drag_brake",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0011,
+          "description": "Friction drag-brake disc maintaining uniform web tension"
+        }
+      ]
+    },
+    "printable_petg_pom": {
+      "part_count": 35,
+      "est_mass_kg": 2.821,
+      "parts": [
+        {
+          "name": "carousel_mag_escapement_shuttle",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0666,
+          "description": "Single-unit diaper escapement feed bar"
+        },
+        {
+          "name": "carousel_mag_tab_retainer_finger_left",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0044,
+          "description": "Compliant friction retention lip for loose standard tabbed diapers (left)"
+        },
+        {
+          "name": "carousel_mag_tab_retainer_finger_right",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0044,
+          "description": "Compliant friction retention lip for loose standard tabbed diapers (right)"
+        },
+        {
+          "name": "geneva_locking_crescent",
+          "subsystem": "geneva_drive",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.2475,
+          "description": "Crescent dwell-locking cam engaging Geneva wheel concave cutouts across 75% dwell"
+        },
+        {
+          "name": "st2_peel_breakaway_lower_seat_collar",
+          "subsystem": "passive_safety",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0425,
+          "description": "Kinematic seat lower breakaway collar with tether retention boss"
+        },
+        {
+          "name": "st3_clean_breakaway_lower_seat_collar",
+          "subsystem": "passive_safety",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0425,
+          "description": "Kinematic seat lower breakaway collar with tether retention boss"
+        },
+        {
+          "name": "st4_apply_breakaway_lower_seat_collar",
+          "subsystem": "passive_safety",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0425,
+          "description": "Kinematic seat lower breakaway collar with tether retention boss"
+        },
+        {
+          "name": "carousel_waste_drop_chute_throat",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.7066,
+          "description": "Smooth baffled gravity drop chute throat"
+        },
+        {
+          "name": "carousel_waste_rocker_clevis_front_a",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (front_a)"
+        },
+        {
+          "name": "carousel_waste_rocker_clevis_front_b",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (front_b)"
+        },
+        {
+          "name": "carousel_waste_rocker_clevis_rear_a",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (rear_a)"
+        },
+        {
+          "name": "carousel_waste_rocker_clevis_rear_b",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (rear_b)"
+        },
+        {
+          "name": "carousel_waste_tab_peel_rocker_front",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.021,
+          "description": "Compliant side tab-peeler rocker (front, angle=0.0 deg)"
+        },
+        {
+          "name": "carousel_waste_tab_peel_rocker_rear",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.021,
+          "description": "Compliant side tab-peeler rocker (rear, angle=0.0 deg)"
+        },
+        {
+          "name": "carousel_waste_twist_seal_liner_ring",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.4529,
+          "description": "Continuous tubular-liner twist-seal cassette ring"
+        },
+        {
+          "name": "st2_peel_finger_a",
+          "subsystem": "station_heads",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0358,
+          "description": "Station 2 compliant tab-peeler gripper finger (a)"
+        },
+        {
+          "name": "st2_peel_finger_b",
+          "subsystem": "station_heads",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0358,
+          "description": "Station 2 compliant tab-peeler gripper finger (b)"
+        },
+        {
+          "name": "st2_peel_plunge_guide",
+          "subsystem": "station_heads",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.2626,
+          "description": "Vertical plunge linear guide housing (st2_peel)"
+        },
+        {
+          "name": "st3_clean_plunge_guide",
+          "subsystem": "station_heads",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.2626,
+          "description": "Vertical plunge linear guide housing (st3_clean)"
+        },
+        {
+          "name": "st4_apply_plunge_guide",
+          "subsystem": "station_heads",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.2626,
+          "description": "Vertical plunge linear guide housing (st4_apply)"
+        },
+        {
+          "name": "st4_std_tab_clamp_in_a",
+          "subsystem": "station_heads",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0213,
+          "description": "Station 4 articulated standard-tabbed clamp (in_a)"
+        },
+        {
+          "name": "st4_std_tab_clamp_in_b",
+          "subsystem": "station_heads",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0213,
+          "description": "Station 4 articulated standard-tabbed clamp (in_b)"
+        },
+        {
+          "name": "st4_std_tab_clamp_out_a",
+          "subsystem": "station_heads",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0213,
+          "description": "Station 4 articulated standard-tabbed clamp (out_a)"
+        },
+        {
+          "name": "st4_std_tab_clamp_out_b",
+          "subsystem": "station_heads",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0213,
+          "description": "Station 4 articulated standard-tabbed clamp (out_b)"
+        },
+        {
+          "name": "st3_washdry_laminar_air_knife_duct",
+          "subsystem": "wash_dry_manifold",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0884,
+          "description": "Baffled laminar warm air-knife drying duct with recessed exit slot"
+        },
+        {
+          "name": "st3_washdry_mist_nozzle_1",
+          "subsystem": "wash_dry_manifold",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0006,
+          "description": "Recessed low-pressure mist nozzle envelope #1"
+        },
+        {
+          "name": "st3_washdry_mist_nozzle_2",
+          "subsystem": "wash_dry_manifold",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0006,
+          "description": "Recessed low-pressure mist nozzle envelope #2"
+        },
+        {
+          "name": "st3_washdry_mist_nozzle_3",
+          "subsystem": "wash_dry_manifold",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0006,
+          "description": "Recessed low-pressure mist nozzle envelope #3"
+        },
+        {
+          "name": "st3_wipe_cassette_housing",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.1196,
+          "description": "Quick-release dishwasher-safe wipe-web cassette shell (101x98 mm)"
+        },
+        {
+          "name": "st3_wipe_flexure_arm_front",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0007,
+          "description": "Bored spring-flexure compliance yoke (front)"
+        },
+        {
+          "name": "st3_wipe_flexure_arm_rear",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0007,
+          "description": "Bored spring-flexure compliance yoke (rear)"
+        },
+        {
+          "name": "st3_wipe_latch_front",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0013,
+          "description": "Quick-release cassette grip latch (front)"
+        },
+        {
+          "name": "st3_wipe_latch_rear",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0013,
+          "description": "Quick-release cassette grip latch (rear)"
+        },
+        {
+          "name": "st3_wipe_oneway_ratchet_wheel",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0016,
+          "description": "14-tooth one-way ratchet wheel preventing soiled web back-feed"
+        },
+        {
+          "name": "st3_wipe_ratchet_pawl",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0004,
+          "description": "Spring-biased anti-reverse ratchet pawl engaging take-up wheel"
+        }
+      ]
+    },
+    "cots_hardware_and_drive": {
+      "part_count": 32,
+      "est_mass_kg": 55.84,
+      "parts": [
+        {
+          "name": "central_shaft_pedestal",
+          "subsystem": "carousel_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 11.1175,
+          "description": "Central turntable main thrust bearing housing"
+        },
+        {
+          "name": "rotary_thrust_roller_1",
+          "subsystem": "carousel_base",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0358,
+          "description": "Peripheral POM thrust support caster roller under rotary table #1"
+        },
+        {
+          "name": "rotary_thrust_roller_2",
+          "subsystem": "carousel_base",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0358,
+          "description": "Peripheral POM thrust support caster roller under rotary table #2"
+        },
+        {
+          "name": "rotary_thrust_roller_3",
+          "subsystem": "carousel_base",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0358,
+          "description": "Peripheral POM thrust support caster roller under rotary table #3"
+        },
+        {
+          "name": "rotary_thrust_roller_4",
+          "subsystem": "carousel_base",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0358,
+          "description": "Peripheral POM thrust support caster roller under rotary table #4"
+        },
+        {
+          "name": "rotary_thrust_roller_5",
+          "subsystem": "carousel_base",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0358,
+          "description": "Peripheral POM thrust support caster roller under rotary table #5"
+        },
+        {
+          "name": "rotary_thrust_roller_6",
+          "subsystem": "carousel_base",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0358,
+          "description": "Peripheral POM thrust support caster roller under rotary table #6"
+        },
+        {
+          "name": "rotary_thrust_roller_7",
+          "subsystem": "carousel_base",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0358,
+          "description": "Peripheral POM thrust support caster roller under rotary table #7"
+        },
+        {
+          "name": "rotary_thrust_roller_8",
+          "subsystem": "carousel_base",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0358,
+          "description": "Peripheral POM thrust support caster roller under rotary table #8"
+        },
+        {
+          "name": "upper_turntable_bearing_hub",
+          "subsystem": "carousel_base",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 23.0796,
+          "description": "Upper slewing bearing support hub beneath rotary deck"
+        },
+        {
+          "name": "carousel_mag_follower_spring",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.075,
+          "description": "Magazine follower compression spring envelope"
+        },
+        {
+          "name": "carousel_center_shaft",
+          "subsystem": "geneva_drive",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 4.3537,
+          "description": "32 mm hardened central carousel drive shaft keyed to Geneva wheel"
+        },
+        {
+          "name": "geneva_4slot_wheel",
+          "subsystem": "geneva_drive",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 1.0935,
+          "description": "4-slot Geneva indexing wheel (C=190 mm, 75% dwell)"
+        },
+        {
+          "name": "geneva_drive_base_flange",
+          "subsystem": "geneva_drive",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.5217,
+          "description": "Bolted Geneva gearbox mounting flange ring anchored to base plinth"
+        },
+        {
+          "name": "geneva_drive_crank_shaft",
+          "subsystem": "geneva_drive",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.6609,
+          "description": "20 mm Geneva input crank shaft"
+        },
+        {
+          "name": "geneva_drive_motor_housing",
+          "subsystem": "geneva_drive",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 12.6717,
+          "description": "Offset Geneva drive motor & gearbox housing anchored on plinth"
+        },
+        {
+          "name": "geneva_drive_pin",
+          "subsystem": "geneva_drive",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0363,
+          "description": "Hardened 16 mm Geneva indexing drive pin"
+        },
+        {
+          "name": "st2_peel_breakaway_magnetic_detent_ring",
+          "subsystem": "passive_safety",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.174,
+          "description": "Calibrated magnetic breakaway coupling ring (nominal 10-12 N simulation assumption; unmeasured hardware)"
+        },
+        {
+          "name": "st2_peel_breakaway_upper_flange",
+          "subsystem": "passive_safety",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0814,
+          "description": "Magnetic breakaway upper drive flange"
+        },
+        {
+          "name": "st3_clean_breakaway_magnetic_detent_ring",
+          "subsystem": "passive_safety",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.174,
+          "description": "Calibrated magnetic breakaway coupling ring (nominal 10-12 N simulation assumption; unmeasured hardware)"
+        },
+        {
+          "name": "st3_clean_breakaway_upper_flange",
+          "subsystem": "passive_safety",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0814,
+          "description": "Magnetic breakaway upper drive flange"
+        },
+        {
+          "name": "st4_apply_breakaway_magnetic_detent_ring",
+          "subsystem": "passive_safety",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.174,
+          "description": "Calibrated magnetic breakaway coupling ring (nominal 10-12 N simulation assumption; unmeasured hardware)"
+        },
+        {
+          "name": "st4_apply_breakaway_upper_flange",
+          "subsystem": "passive_safety",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0814,
+          "description": "Magnetic breakaway upper drive flange"
+        },
+        {
+          "name": "carousel_waste_odor_flap_hinge_pin",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.015,
+          "description": "Stainless hinge axle pinning odor-seal flap cleanly across chute walls"
+        },
+        {
+          "name": "carousel_waste_odor_interlock_flap",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0722,
+          "description": "Mechanical odor-seal interlock flap (open=0.0 deg)"
+        },
+        {
+          "name": "carousel_waste_rocker_pin_front",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0093,
+          "description": "6 mm tab-peeler rocker pivot pin (front)"
+        },
+        {
+          "name": "carousel_waste_rocker_pin_rear",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0093,
+          "description": "6 mm tab-peeler rocker pivot pin (rear)"
+        },
+        {
+          "name": "st2_peel_plunge_rod",
+          "subsystem": "station_heads",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.3342,
+          "description": "22 mm vertical station plunge shaft (st2_peel, L=112.0 mm)"
+        },
+        {
+          "name": "st3_clean_plunge_rod",
+          "subsystem": "station_heads",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.3342,
+          "description": "22 mm vertical station plunge shaft (st3_clean, L=112.0 mm)"
+        },
+        {
+          "name": "st4_apply_plunge_rod",
+          "subsystem": "station_heads",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.3342,
+          "description": "22 mm vertical station plunge shaft (st4_apply, L=112.0 mm)"
+        },
+        {
+          "name": "st3_wipe_supply_spindle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0313,
+          "description": "Supply roll spindle shaft running in bored housing journals"
+        },
+        {
+          "name": "st3_wipe_takeup_spindle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0373,
+          "description": "Take-up drive shaft extending to external one-way ratchet"
+        }
+      ]
+    },
+    "soft_contact_and_consumables": {
+      "part_count": 15,
+      "est_mass_kg": 18.793,
+      "parts": [
+        {
+          "name": "plinth_floor_ring",
+          "subsystem": "carousel_base",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 14.322,
+          "description": "Anti-slip circular commercial carousel perimeter floor base ring"
+        },
+        {
+          "name": "station_1_bolster_in",
+          "subsystem": "carousel_rotor",
+          "material": "pu_foam",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1857,
+          "description": "Station 1 side containment bolster (in)"
+        },
+        {
+          "name": "station_1_bolster_out",
+          "subsystem": "carousel_rotor",
+          "material": "pu_foam",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1857,
+          "description": "Station 1 side containment bolster (out)"
+        },
+        {
+          "name": "station_1_changing_pad",
+          "subsystem": "carousel_rotor",
+          "material": "pu_foam",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.7349,
+          "description": "Station 1 contoured washdown changing pad"
+        },
+        {
+          "name": "station_2_bolster_in",
+          "subsystem": "carousel_rotor",
+          "material": "pu_foam",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1857,
+          "description": "Station 2 side containment bolster (in)"
+        },
+        {
+          "name": "station_2_bolster_out",
+          "subsystem": "carousel_rotor",
+          "material": "pu_foam",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1857,
+          "description": "Station 2 side containment bolster (out)"
+        },
+        {
+          "name": "station_2_changing_pad",
+          "subsystem": "carousel_rotor",
+          "material": "pu_foam",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.7349,
+          "description": "Station 2 contoured washdown changing pad"
+        },
+        {
+          "name": "station_3_bolster_in",
+          "subsystem": "carousel_rotor",
+          "material": "pu_foam",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1857,
+          "description": "Station 3 side containment bolster (in)"
+        },
+        {
+          "name": "station_3_bolster_out",
+          "subsystem": "carousel_rotor",
+          "material": "pu_foam",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1857,
+          "description": "Station 3 side containment bolster (out)"
+        },
+        {
+          "name": "station_3_changing_pad",
+          "subsystem": "carousel_rotor",
+          "material": "pu_foam",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.7349,
+          "description": "Station 3 contoured washdown changing pad"
+        },
+        {
+          "name": "station_4_bolster_in",
+          "subsystem": "carousel_rotor",
+          "material": "pu_foam",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1857,
+          "description": "Station 4 side containment bolster (in)"
+        },
+        {
+          "name": "station_4_bolster_out",
+          "subsystem": "carousel_rotor",
+          "material": "pu_foam",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1857,
+          "description": "Station 4 side containment bolster (out)"
+        },
+        {
+          "name": "station_4_changing_pad",
+          "subsystem": "carousel_rotor",
+          "material": "pu_foam",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.7349,
+          "description": "Station 4 contoured washdown changing pad"
+        },
+        {
+          "name": "st3_wipe_compliant_silicone_roller",
+          "subsystem": "wipe_web_cassette",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0114,
+          "description": "Soft Shore-30A compliant wiping roller carrying fresh continuous web"
+        },
+        {
+          "name": "st3_wipe_roller_axle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0347,
+          "description": "Compliant wiping roller core axle"
+        }
+      ]
+    }
+  },
+  "cots_fastener_schedule": [
+    {
+      "item": "M8x25 SHCS + flanged locknuts (circular plinth & overhead ring)",
+      "qty_est": 64,
+      "cad_modeled": false
+    },
+    {
+      "item": "Heavy-duty thrust caster rollers (2.2 m rotary table support)",
+      "qty_est": 8,
+      "cad_modeled": false
+    },
+    {
+      "item": "6205-2RS deep-groove ball bearings (central hub + Geneva shaft)",
+      "qty_est": 4,
+      "cad_modeled": false
+    },
+    {
+      "item": "NEMA-23 planetary gearbox (Geneva drive pinion) + 12 N breakaways",
+      "qty_est": 1,
+      "cad_modeled": false
+    }
+  ],
+  "assembly_sequence": [
+    "1. Level 8-sector pocketed circular base plinth and install peripheral rotary thrust rollers + central hub bearing housing.",
+    "2. Mount NEMA-23 Geneva drive gearbox, pillow-block drive shaft bearings, crescent locking cam, and DXF 4-slot Geneva wheel.",
+    "3. Seat pocketed 4-station rotary table, central drum, and 4 full-height radial sanitization baffles.",
+    "4. Erect overhead ring, station 2/3/4 plunge guides with 12 N magnetic breakaway collars, wipe-web cassette, and hollow supply tower."
+  ],
+  "serviceability_notes": "75% mechanical Geneva dwell locks stations solidly during service; radial baffles isolate clean/soiled quadrants for washdown."
+}

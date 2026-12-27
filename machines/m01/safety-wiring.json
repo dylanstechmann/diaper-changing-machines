@@ -1,0 +1,459 @@
+{
+  "schema": "diaper-changing-machines/safety-wiring-netlist/1",
+  "schema_version": 1,
+  "machine_id": "m01",
+  "code": "M01",
+  "display_name": "M01 Full Normalized 3-DOF Gantry Changer",
+  "architecture_class": "dual_channel_24v_sto_plus_upward_spring_and_passive_thermal",
+  "schematic_svg_path": "web/schematics/m01_safety_schematic.svg",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "hardware_status": "unmeasured",
+  "bench_measurements": [],
+  "power_domains": [
+    {
+      "domain_id": "DOM-AC-IN",
+      "name": "120 V AC Residential GFCI -> 24 V DC Class-II PSU",
+      "nominal_rating": "120 V AC GFCI + 5 A fuse -> UL Class-II 24 V 10 A supply",
+      "safety_isolated": true,
+      "notes": "Double-insulated enclosed PSU in dry lower cabinet; zero AC mains on overhead gantry."
+    },
+    {
+      "domain_id": "DOM-24V-SAFE",
+      "name": "Switched 24 V DC Hardware-STO CoreXY & Z-Mast Bus",
+      "nominal_rating": "24 V DC, 8 A fuse, cut <= 25 ms by dual-NC E-stop + force-guided safety relay",
+      "safety_isolated": true,
+      "notes": "De-energizes lower-cabinet CoreXY NEMA-23 drives and Z-plunge actuator simultaneously; triggers passive upward Z-mast spring retraction."
+    },
+    {
+      "domain_id": "DOM-THERM-PASSIVE",
+      "name": "Gravity-Head Warm Mist, 40 C Thermal Fuse & 38 C Mixing Valve",
+      "nominal_rating": "<= 15 kPa static gravity head, 40 C bimetallic heater cutoff, 38 C mechanical wax TMV",
+      "safety_isolated": true,
+      "notes": "Prevents scald or high-pressure spray even on shorted heater MOSFET; zero firmware in thermal safety loop."
+    },
+    {
+      "domain_id": "DOM-5V-LOGIC",
+      "name": "Isolated 5 V DC Non-Safety 3-DOF Gantry Controller",
+      "nominal_rating": "5 V DC, 2 A isolated buck (optocoupled Step/Dir + console)",
+      "safety_isolated": false,
+      "notes": "Strictly non-safety: firmware cannot hold 24 V bus energized or defeat 12 N magnetic breakaway / thermal cutoff."
+    }
+  ],
+  "components": [
+    {
+      "id": "GFCI1",
+      "label": "120 V AC GFCI + 24 V PSU",
+      "domain": "DOM-AC-IN",
+      "safety_role": "power_source",
+      "spec": "120 V AC GFCI + 5 A fuse + enclosed Class-II 24 V 10 A PSU",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "ESTOP1",
+      "label": "Dual-NC Mushroom E-Stop",
+      "domain": "DOM-24V-SAFE",
+      "safety_role": "hardware_cutoff",
+      "spec": "2x positive-opening NC contacts (CH1 + CH2), latching twist-release",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "KSAFE1",
+      "label": "Force-Guided Safety Relay",
+      "domain": "DOM-24V-SAFE",
+      "safety_role": "hardware_cutoff",
+      "spec": "24 V dual-channel force-guided STO relay (<= 25 ms cut)",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "DRV_XY",
+      "label": "Base CoreXY + Z-Mast Drives",
+      "domain": "DOM-24V-SAFE",
+      "safety_role": "actuator",
+      "spec": "2x lower-cabinet NEMA-23 CoreXY drives + backdrivable Z-plunge actuator",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "MAG12",
+      "label": "12 N Breakaway + Upward Spring",
+      "domain": "DOM-24V-SAFE",
+      "safety_role": "passive_mechanical",
+      "spec": "12 N N52 magnetic tool collar + 72 N upward return spring + bellows shroud",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "THRM1",
+      "label": "40 C Thermal Fuse + 38 C TMV",
+      "domain": "DOM-THERM-PASSIVE",
+      "safety_role": "hardware_cutoff",
+      "spec": "Series bimetallic thermal cutoff + mechanical wax mixing valve + <= 15 kPa gravity tank",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "ANTIP2",
+      "label": "Wall Anti-Tip + Tilt Wheels",
+      "domain": "DOM-24V-SAFE",
+      "safety_role": "passive_mechanical",
+      "spec": "2x rear ASTM-F2057 wall brackets + left-end tilt wheels (643 mm doorway)",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "MCU1",
+      "label": "5 V 3-DOF Gantry MCU",
+      "domain": "DOM-5V-LOGIC",
+      "safety_role": "logic_non_safety",
+      "spec": "Isolated 5 V controller emitting optocoupled Step/Dir only",
+      "hardware_status": "unmeasured"
+    }
+  ],
+  "nets": [
+    {
+      "net_id": "NET-M01-AC-IN",
+      "from": "GFCI1",
+      "to": "ESTOP1",
+      "medium": "16 AWG + 8 A fuse",
+      "rating": "24 V DC / 8 A",
+      "channel": "DC_IN",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M01-ESTOP-CH1",
+      "from": "ESTOP1",
+      "to": "KSAFE1",
+      "medium": "20 AWG NC1 loop",
+      "rating": "24 V DC / 0.2 A",
+      "channel": "CH1",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M01-ESTOP-CH2",
+      "from": "ESTOP1",
+      "to": "KSAFE1",
+      "medium": "20 AWG NC2 loop",
+      "rating": "24 V DC / 0.2 A",
+      "channel": "CH2",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M01-24V-SW",
+      "from": "KSAFE1",
+      "to": "DRV_XY",
+      "medium": "14 AWG switched STO bus",
+      "rating": "24 V DC / 8 A (<= 25 ms)",
+      "channel": "STO_BUS",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M01-UP-RETRACT",
+      "from": "DRV_XY",
+      "to": "MAG12",
+      "medium": "72 N upward spring return",
+      "rating": "+40.6 N net lift (<= 0.60 s)",
+      "channel": "MECH_RET",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M01-MECH-BREAKAWAY",
+      "from": "MAG12",
+      "to": "Toolhead Carrier",
+      "medium": "N52 collar + 4-pleat bellows",
+      "rating": "<= 12.0 N decouple",
+      "channel": "MECH",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M01-THERM-CUTOFF",
+      "from": "KSAFE1",
+      "to": "THRM1",
+      "medium": "16 AWG + 40 C bimetallic fuse",
+      "rating": "24 V / 3 A heater cut <= 40 C",
+      "channel": "THERM",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M01-GRAV-MIST",
+      "from": "THRM1",
+      "to": "Toolhead Mist Bar",
+      "medium": "Gravity silicone tube + 38 C TMV",
+      "rating": "<= 38 C / <= 15 kPa",
+      "channel": "FLUID",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M01-WALL-ANTITIP",
+      "from": "ANTIP2",
+      "to": "Nursery Wall Studs",
+      "medium": "2x ASTM-F2057 steel brackets",
+      "rating": ">= 250 N pull, 643 mm width",
+      "channel": "STRUCT",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M01-LOGIC-CTRL",
+      "from": "MCU1",
+      "to": "DRV_XY",
+      "medium": "24 AWG optocoupled Step/Dir",
+      "rating": "5 V DC logic",
+      "channel": "LOGIC",
+      "safety_critical": false,
+      "bypassable_by_firmware": true
+    }
+  ],
+  "test_points": [
+    {
+      "tp_id": "TP1",
+      "signal": "ESTOP1 CH1/CH2 NC Loop",
+      "instrument": "Oscilloscope CH1",
+      "expected_range": "24 V -> 0 V (< 2 ms)",
+      "maps_to_btp": "BTP-03"
+    },
+    {
+      "tp_id": "TP2",
+      "signal": "KSAFE1 Safety Relay Coil",
+      "instrument": "Oscilloscope CH2",
+      "expected_range": "24 V -> 0 V on E-stop open",
+      "maps_to_btp": "BTP-03"
+    },
+    {
+      "tp_id": "TP3",
+      "signal": "Switched 24 V CoreXY & Z Bus",
+      "instrument": "Oscilloscope CH3",
+      "expected_range": "24 V -> < 1 V in <= 25 ms",
+      "maps_to_btp": "BTP-02, BTP-03"
+    },
+    {
+      "tp_id": "TP4",
+      "signal": "CoreXY/Z Shunt & R3 Upward Retract Gate",
+      "instrument": "Oscilloscope CH4 + R3 Gate",
+      "expected_range": "< 5% current; upward Z retract <= 0.60 s",
+      "maps_to_btp": "BTP-02, BTP-03, BTP-07"
+    },
+    {
+      "tp_id": "TP5",
+      "signal": "R2 S-Beam 12 N Toolhead Breakaway Anvil",
+      "instrument": "1 kHz Strain DAQ",
+      "expected_range": "<= 12.0 N nom decouple; residual <= 2.0 N",
+      "maps_to_btp": "BTP-01"
+    },
+    {
+      "tp_id": "TP6",
+      "signal": "R4 Inline Type-K & 0-15 kPa Mist Block",
+      "instrument": "Thermocouple + Manometer",
+      "expected_range": "<= 38 C outlet / <= 15 kPa gravity head",
+      "maps_to_btp": "BTP-04"
+    }
+  ],
+  "single_fault_fmea": [
+    {
+      "fault_id": "FMEA-M01-01",
+      "fault_mode": "Mid-cycle AC mains loss at full 110 mm Z-mast plunge",
+      "affected_domain": "DOM-24V-SAFE",
+      "hardware_mitigation": "Backdrivable Z-mast drops motor torque instantly; 72 N upward return spring lifts 3.2 kg toolhead clear above bed.",
+      "firmware_required": false,
+      "safe_state": "Z-mast retracted upward to home stop <= 0.60 s.",
+      "verification_btp": "BTP-02",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M01-02",
+      "fault_mode": "MCU lockup driving Z-mast or X-Y bridge into obstruction",
+      "affected_domain": "DOM-5V-LOGIC",
+      "hardware_mitigation": "12 N N52 magnetic breakaway tool collar decouples immediately; ESTOP1 + KSAFE1 cut 24 V bus upstream.",
+      "firmware_required": false,
+      "safe_state": "Toolhead decoupled <= 12 N; STO <= 25 ms.",
+      "verification_btp": "BTP-01, BTP-03",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M01-03",
+      "fault_mode": "Single safety relay contact welded closed",
+      "affected_domain": "DOM-24V-SAFE",
+      "hardware_mitigation": "Dual-channel force-guided KSAFE1 opens redundant series contactor and blocks restart.",
+      "firmware_required": false,
+      "safe_state": "24 V CoreXY/Z and heater bus interrupted.",
+      "verification_btp": "BTP-03",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M01-04",
+      "fault_mode": "Warm-mist heater MOSFET shorted ON",
+      "affected_domain": "DOM-THERM-PASSIVE",
+      "hardware_mitigation": "Series 40 C bimetallic thermal cutoff opens heater supply directly; 38 C wax TMV and <= 15 kPa gravity tank bound spray.",
+      "firmware_required": false,
+      "safe_state": "Mist capped <= 38 C and <= 15 kPa.",
+      "verification_btp": "BTP-04",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M01-05",
+      "fault_mode": "Finger intrusion near moving Z-plunge mast",
+      "affected_domain": "DOM-24V-SAFE",
+      "hardware_mitigation": "4-pleat accordion bellows shroud shields Z-mast tube; 110 mm mechanical stop restricts Z travel.",
+      "firmware_required": false,
+      "safe_state": "Zero 10 mm probe pinch entry.",
+      "verification_btp": "BTP-01",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M01-06",
+      "fault_mode": "Caregiver bump or 250 N pull on 68.8 kg gantry cabinet",
+      "affected_domain": "DOM-24V-SAFE",
+      "hardware_mitigation": "Twin rear ASTM-F2057 wall anti-tip brackets anchored to wood studs + left-end tilt wheels (643 mm doorway).",
+      "firmware_required": false,
+      "safe_state": "Zero tip-over; clean 760 mm doorway roll.",
+      "verification_btp": "BTP-08",
+      "hardware_status": "unmeasured"
+    }
+  ],
+  "rejected_safety_antipatterns": [
+    {
+      "pattern_id": "REJ-M01-TR8X2-Z",
+      "description": "Self-locking TR8x2 leadscrew on overhead Z-plunge mast",
+      "reason": "REJECTED \u2014 blocks passive upward spring retraction on power loss."
+    },
+    {
+      "pattern_id": "REJ-M01-PID-HEATER",
+      "description": "MCU PID-only water heater without series 40 C bimetallic thermal fuse",
+      "reason": "REJECTED \u2014 shorted FET creates scald hazard independent of software."
+    },
+    {
+      "pattern_id": "REJ-M01-SW-ESTOP",
+      "description": "Firmware-polled E-stop without force-guided dual-channel STO relay",
+      "reason": "REJECTED \u2014 frozen MCU leaves 24 V CoreXY and Z motors energized."
+    }
+  ],
+  "btp_traceability": [
+    {
+      "test_id": "BTP-01",
+      "title": "12 N Magnetic Breakaway Toolhead Collar & Pinch-Guard Accordion Bellows Characterization",
+      "maps_to_protective_function": "pinch_force_limit",
+      "rig_module": "R2 (Module A S-Beam 0-50 N Anvil + 10 mm Finger Probe)",
+      "test_points": [
+        "TP5"
+      ],
+      "verified_nets": [
+        "NET-M01-MECH-BREAKAWAY"
+      ],
+      "acceptance_criteria": "Peak breakaway force <= 12.0 N nominal (<= 15.0 N worst-case eccentric); post-decouple residual <= 2.0 N; zero 10 mm finger pinch gap.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-02",
+      "title": "Power-Loss Upward Spring-Return Z-Mast Retraction Timing Verification",
+      "maps_to_protective_function": "power_loss_retraction",
+      "rig_module": "R3 (Module B Optical Retract Gate)",
+      "test_points": [
+        "TP3",
+        "TP4"
+      ],
+      "verified_nets": [
+        "NET-M01-24V-SW",
+        "NET-M01-UP-RETRACT"
+      ],
+      "acceptance_criteria": "Z-mast retracts passively upward away from occupant in <= 0.60 s with zero downward creep or post-cut contact.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-03",
+      "title": "Hardware E-Stop Dual-Channel 24 V STO Safety Relay & CoreXY/Z Bus Cutoff Latency",
+      "maps_to_protective_function": "e_stop_latency",
+      "rig_module": "R3 (Module B BNC Relay Probe Box)",
+      "test_points": [
+        "TP1",
+        "TP2",
+        "TP3",
+        "TP4"
+      ],
+      "verified_nets": [
+        "NET-M01-ESTOP-CH1",
+        "NET-M01-ESTOP-CH2",
+        "NET-M01-24V-SW"
+      ],
+      "acceptance_criteria": "Electrical STO <= 25 ms completely independent of MCU firmware; single welded relay contact locks out restart.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-04",
+      "title": "Warm-Mist Gravity Tank, 40 C Bimetallic Thermal Fuse & 38 C Mechanical Mixing Valve Audit",
+      "maps_to_protective_function": "scald_pressure_cutoff",
+      "rig_module": "R4 (Module C Thermal/Pressure Block \u2014 Warm Mist & Air Knife)",
+      "test_points": [
+        "TP6"
+      ],
+      "verified_nets": [
+        "NET-M01-THERM-CUTOFF",
+        "NET-M01-GRAV-MIST"
+      ],
+      "acceptance_criteria": "Outlet mist <= 38.0 C and <= 15.0 kPa under normal and shorted-FET fault; warm air-knife <= 40.0 C.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-05",
+      "title": "UV-C Emitter Non-Applicability Confirmation",
+      "maps_to_protective_function": "uv_shutter_interlock",
+      "rig_module": "Physical Zero-UV Audit",
+      "test_points": [],
+      "verified_nets": [],
+      "acceptance_criteria": "Confirmed zero UV-C emitters installed.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-06",
+      "title": "Washdown Bed, Quick-Release Wipe Cassette, Sealed Waste Chute & Lower-Cabinet Splash Isolation",
+      "maps_to_protective_function": "sanitization_barrier",
+      "rig_module": "R6 (Inert Datum + Tracer & Lower-Cabinet Splash Audit)",
+      "test_points": [],
+      "verified_nets": [],
+      "acceptance_criteria": "Zero tracer ingress into lower-cabinet CoreXY motor bay; zero soiled wipe back-feed across ratchet pawl.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-07",
+      "title": "Twin 16 mm X-Bridge Static Deflection & CoreXY Belt Tension / Idler Endurance Test",
+      "maps_to_protective_function": null,
+      "rig_module": "Dial Indicator X-Bridge Deflection & CoreXY Belt Endurance Rig",
+      "test_points": [
+        "TP4"
+      ],
+      "verified_nets": [
+        "NET-M01-24V-SW"
+      ],
+      "acceptance_criteria": "Measured mid-span deflection <= 0.50 mm; zero belt derailment, bearing binding, or shaft scoring.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-08",
+      "title": "2.5x Static Bed Proof Load (557 N), 760 mm Doorway Roll-Through & 250 N Rear Wall Anti-Tip Pull Test",
+      "maps_to_protective_function": null,
+      "rig_module": "R5 + R6 (557 N Saddle, 760 mm Doorway & 250 N Pull)",
+      "test_points": [],
+      "verified_nets": [
+        "NET-M01-WALL-ANTITIP"
+      ],
+      "acceptance_criteria": "Clean 760 mm doorway passage (642.7 mm Y depth); deck permanent set <= 0.10 mm; bump tilt < 3.0 deg; rear wall brackets hold 250 N for 60 s.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    }
+  ]
+}

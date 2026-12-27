@@ -1,0 +1,439 @@
+{
+  "schema": "diaper-changing-machines/safety-wiring-netlist/1",
+  "schema_version": 1,
+  "machine_id": "m14",
+  "code": "M14",
+  "display_name": "M14 Co-Designed Mechanical Assist Cassette Cradle (Zero-Electronics)",
+  "architecture_class": "zero_electronics_passive_mechanical_interlocks",
+  "schematic_svg_path": "web/schematics/m14_safety_schematic.svg",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "hardware_status": "unmeasured",
+  "bench_measurements": [],
+  "power_domains": [
+    {
+      "domain_id": "DOM-ZERO-ELEC",
+      "name": "Zero-Voltage / Zero-Electronics Guarantee (0 V, 0 W)",
+      "nominal_rating": "0 V, 0 W, 0 motors, 0 heaters, 0 batteries, 0 UV emitters",
+      "safety_isolated": true,
+      "notes": "Eliminates electrocution, firmware runaway, battery thermal runaway, scald, and UV exposure failure classes by physical absence."
+    },
+    {
+      "domain_id": "DOM-MECH-WRAP",
+      "name": "Spring-Capped Manual Wrap-Wing Mechanism",
+      "nominal_rating": "SS302 torsion springs (d=1.8 mm, 5.5 coils) <= 8.5 N nom / <= 12.0 N hard cap",
+      "safety_isolated": true,
+      "notes": "Human/parallel-jaw release immediately returns wrap-wings to neutral rest in <= 0.40 s."
+    },
+    {
+      "domain_id": "DOM-MECH-WIPE",
+      "name": "Foot-Treadle PTFE Bowden & One-Way 14-Tooth Ratchet",
+      "nominal_rating": "~17.3 N foot tap (91% PTFE Bowden efficiency), 38 mm/press one-way wipe advance",
+      "safety_isolated": true,
+      "notes": "14-tooth CNC POM-C ratchet physically blocks reverse soiled-web back-feed."
+    },
+    {
+      "domain_id": "DOM-MECH-WASTE",
+      "name": "Physical Cam-Interlocked Sealed Waste Drawer & Dresser Clamps",
+      "nominal_rating": "Steel cam lock blocks drawer pull while lid unlatched; 2x rear C-clamps (18-38 mm lip)",
+      "safety_isolated": true,
+      "notes": "No wall drilling required; Shore-30A clamp pads keep veneer stress <= 1.07 MPa (< 3.0 MPa mar limit)."
+    }
+  ],
+  "components": [
+    {
+      "id": "HAND1",
+      "label": "22 mm Parallel-Jaw Handles",
+      "domain": "DOM-MECH-WRAP",
+      "safety_role": "power_source",
+      "spec": "High-contrast 22 mm caregiver/robot grasp handles",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "SPR1",
+      "label": "SS302 1.8 mm Torsion Springs",
+      "domain": "DOM-MECH-WRAP",
+      "safety_role": "hardware_cutoff",
+      "spec": "Calibrated 5.5-coil springs capping wrap force <= 8.5 N nom / <= 12.0 N WC",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "WING1",
+      "label": "Compliant Silicone Wrap-Wings",
+      "domain": "DOM-MECH-WRAP",
+      "safety_role": "passive_mechanical",
+      "spec": "Shore-30A flexible wings with passive return to neutral home stop",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "PED1",
+      "label": "16 deg Hinged Foot Treadle",
+      "domain": "DOM-MECH-WIPE",
+      "safety_role": "power_source",
+      "spec": "Spring-returned foot treadle (~17.3 N gentle press)",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "BOW1",
+      "label": "PTFE-Lined Bowden Conduit",
+      "domain": "DOM-MECH-WIPE",
+      "safety_role": "passive_mechanical",
+      "spec": "90 deg PTFE-lined cable (mu=0.06, 91.0% efficiency)",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "RAT1",
+      "label": "14-Tooth One-Way POM Ratchet",
+      "domain": "DOM-MECH-WIPE",
+      "safety_role": "hardware_cutoff",
+      "spec": "CNC POM-C ratchet + spring pawl preventing soiled wipe back-feed",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "CAM1",
+      "label": "Steel Odor-Flap Cam Interlock",
+      "domain": "DOM-MECH-WASTE",
+      "safety_role": "hardware_cutoff",
+      "spec": "Mechanical cam bolt locking waste drawer unless odor flap is sealed",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "CLMP1",
+      "label": "2x Rear Dresser C-Clamps",
+      "domain": "DOM-MECH-WASTE",
+      "safety_role": "passive_mechanical",
+      "spec": "18-38 mm lip steel clamps + Shore-30A pads (250 N retention target)",
+      "hardware_status": "unmeasured"
+    }
+  ],
+  "nets": [
+    {
+      "net_id": "NET-M14-ZERO-POWER",
+      "from": "DOM-ZERO-ELEC",
+      "to": "Entire M14 Cradle",
+      "medium": "Physical absence of electrical wiring",
+      "rating": "0 V / 0 W",
+      "channel": "ZERO_ELEC",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M14-TORSION-CAP",
+      "from": "HAND1",
+      "to": "WING1",
+      "medium": "Series SS302 1.8 mm torsion springs",
+      "rating": "<= 8.5 N nom / <= 12.0 N cap",
+      "channel": "MECH_FORCE",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M14-PASSIVE-RETURN",
+      "from": "WING1",
+      "to": "Neutral Home Stops",
+      "medium": "Unpowered spring return",
+      "rating": "<= 0.40 s passive return",
+      "channel": "MECH_RET",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M14-BOWDEN-DRIVE",
+      "from": "PED1",
+      "to": "RAT1",
+      "medium": "1.6 mm SS cable in PTFE liner",
+      "rating": "~17.3 N input (91% eff.)",
+      "channel": "MECH_WIPE",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M14-RATCHET-ONEWAY",
+      "from": "RAT1",
+      "to": "Wipe Take-Up Spool",
+      "medium": "14-tooth CNC POM-C ratchet",
+      "rating": "0 mm soiled back-feed",
+      "channel": "HYGIENE",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M14-CAM-INTERLOCK",
+      "from": "CAM1",
+      "to": "Sealed Waste Drawer",
+      "medium": "Hardened steel cam bolt",
+      "rating": "Blocks pull while unsealed",
+      "channel": "HYGIENE",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M14-DRESSER-CLAMPS",
+      "from": "CLMP1",
+      "to": "Nursery Dresser Lip",
+      "medium": "2x M8 thumbscrews + Shore-30A pads",
+      "rating": ">= 250 N retention, <= 1.07 MPa",
+      "channel": "STABILITY",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    }
+  ],
+  "test_points": [
+    {
+      "tp_id": "TP1",
+      "signal": "Zero-Electronics Continuity / BOM Audit",
+      "instrument": "Visual BOM + Multimeter Check",
+      "expected_range": "0 W / 0 electrical conductors",
+      "maps_to_btp": "BTP-03"
+    },
+    {
+      "tp_id": "TP2",
+      "signal": "Dresser C-Clamp 250 N Horizontal Pull + 22 mm Gauge",
+      "instrument": "R5 Pull Clevis + R6 22 mm Gauge",
+      "expected_range": "< 2 mm slip at 250 N; 100% grip clearance",
+      "maps_to_btp": "BTP-08"
+    },
+    {
+      "tp_id": "TP3",
+      "signal": "Wrap-Wing Passive Spring-Return Timing",
+      "instrument": "R3 Optical Retract Gate",
+      "expected_range": "<= 0.40 s to rest; <= 12 N rebound",
+      "maps_to_btp": "BTP-02"
+    },
+    {
+      "tp_id": "TP4",
+      "signal": "Bowden Foot-Treadle Effort & 557 N Deck Deflection",
+      "instrument": "R5 Proof Saddle + Dial Indicator",
+      "expected_range": "<= 25 N pedal; <= 0.15 mm perm. set",
+      "maps_to_btp": "BTP-07"
+    },
+    {
+      "tp_id": "TP5",
+      "signal": "Wrap-Wing S-Beam Force Cap & 10 mm Finger Probe",
+      "instrument": "R2 S-Beam 0-50 N Anvil + Finger Probe",
+      "expected_range": "<= 8.5 N nom (<= 12.0 N hard cap)",
+      "maps_to_btp": "BTP-01"
+    },
+    {
+      "tp_id": "TP6",
+      "signal": "UV Fluorescent Tracer & Birch Moisture Delta",
+      "instrument": "Blacklight + Pin Moisture Meter",
+      "expected_range": "0 tracer seepage; moisture delta <= 2%",
+      "maps_to_btp": "BTP-06"
+    }
+  ],
+  "single_fault_fmea": [
+    {
+      "fault_id": "FMEA-M14-01",
+      "fault_mode": "Caregiver over-pulls wrap-wing handles aggressively",
+      "affected_domain": "DOM-MECH-WRAP",
+      "hardware_mitigation": "Series SS302 1.8 mm torsion springs + mechanical travel stop cap wing closing force <= 12.0 N.",
+      "firmware_required": false,
+      "safe_state": "Force capped physically <= 12 N; immediate spring return on release.",
+      "verification_btp": "BTP-01, BTP-02",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M14-02",
+      "fault_mode": "Torsion spring fatigue fracture",
+      "affected_domain": "DOM-MECH-WRAP",
+      "hardware_mitigation": "Broken torsion spring drops wing closing force to 0 N (fail-passive open) with zero stored pinch hazard.",
+      "firmware_required": false,
+      "safe_state": "Wing goes limp open; zero closing force.",
+      "verification_btp": "BTP-01",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M14-03",
+      "fault_mode": "Bowden cable snap during foot-treadle press",
+      "affected_domain": "DOM-MECH-WIPE",
+      "hardware_mitigation": "14-tooth one-way ratchet pawl holds soiled wipe spool locked; treadle returns passively to floor stop.",
+      "firmware_required": false,
+      "safe_state": "Zero soiled-web back-feed; zero occupant-zone motion.",
+      "verification_btp": "BTP-06, BTP-07",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M14-04",
+      "fault_mode": "Attempt to pull waste drawer while odor flap is open",
+      "affected_domain": "DOM-MECH-WASTE",
+      "hardware_mitigation": "Physical steel cam interlock bolt obstructs drawer rail until top chute flap is sealed closed.",
+      "firmware_required": false,
+      "safe_state": "Drawer physically blocked; odor/soil barrier intact.",
+      "verification_btp": "BTP-06",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M14-05",
+      "fault_mode": "Caregiver leans or bumps cradle on slick nursery dresser",
+      "affected_domain": "DOM-MECH-WASTE",
+      "hardware_mitigation": "4x Shore-30A silicone feet (130.1 N unclamped slide) + 2x rear steel dresser C-clamps (+256 N retention).",
+      "firmware_required": false,
+      "safe_state": "Zero dresser slip or tip-over (< 3 deg tilt).",
+      "verification_btp": "BTP-08",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M14-06",
+      "fault_mode": "Liquid spill on Baltic birch structural deck",
+      "affected_domain": "DOM-MECH-WASTE",
+      "hardware_mitigation": "Seamless molded elastomer pad + raised perimeter curbs + food-safe polyurethane wood seal protect birch substrate.",
+      "firmware_required": false,
+      "safe_state": "Moisture delta <= 2% after washdown wipe.",
+      "verification_btp": "BTP-06",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M14-07",
+      "fault_mode": "Power outage during diaper change",
+      "affected_domain": "DOM-ZERO-ELEC",
+      "hardware_mitigation": "0 W purely mechanical design is 100% immune to grid blackouts, battery depletion, or firmware crashes.",
+      "firmware_required": false,
+      "safe_state": "Uninterrupted passive operation.",
+      "verification_btp": "BTP-03",
+      "hardware_status": "unmeasured"
+    }
+  ],
+  "rejected_safety_antipatterns": [
+    {
+      "pattern_id": "REJ-M14-SPRING-22MM",
+      "description": "Uncalibrated 2.2 mm wire torsion springs on wrap-wings",
+      "reason": "REJECTED \u2014 exceeds 12.0 N tactile closing cap; replaced by 1.8 mm / 5.5-coil SS302 springs."
+    },
+    {
+      "pattern_id": "REJ-M14-UNLINED-BOWDEN",
+      "description": "Unlined steel spiral Bowden conduit around 90 deg bend",
+      "reason": "REJECTED \u2014 Capstan friction doubles foot effort; replaced by PTFE-lined conduit (91% eff.)."
+    },
+    {
+      "pattern_id": "REJ-M14-ADD-MOTOR",
+      "description": "Adding an auxiliary DC motor without dual-channel STO",
+      "reason": "REJECTED \u2014 destroys zero-electronics safety simplicity and adds pinch/electrical fault trees."
+    }
+  ],
+  "btp_traceability": [
+    {
+      "test_id": "BTP-01",
+      "title": "Calibrated <= 8.5 N Wrap-Wing Torsion Spring Force Ceiling & Finger-Clearance Pinch Audit",
+      "maps_to_protective_function": "pinch_force_limit",
+      "rig_module": "R2 (Module A S-Beam 0-50 N Anvil + 10 mm Finger Probe)",
+      "test_points": [
+        "TP5"
+      ],
+      "verified_nets": [
+        "NET-M14-TORSION-CAP"
+      ],
+      "acceptance_criteria": "Peak wrap-wing closing force <= 8.5 N nominal (<= 12.0 N hard ceiling across 500 cycles); zero rigid hinge pinch points > 10 N.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-02",
+      "title": "Passive Mechanical Spring-Return Release & Zero-Snap-Back Audit",
+      "maps_to_protective_function": "power_loss_retraction",
+      "rig_module": "R3 (Module B Optical Retract Gate)",
+      "test_points": [
+        "TP3"
+      ],
+      "verified_nets": [
+        "NET-M14-PASSIVE-RETURN"
+      ],
+      "acceptance_criteria": "100% passive return to neutral rest in <= 0.40 s; zero mid-stroke hang-up; zero upward rebound impulse > 12 N.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-03",
+      "title": "Zero-Electronics / Zero-Motor Architecture & Caregiver Instant-Release Confirmation",
+      "maps_to_protective_function": "e_stop_latency",
+      "rig_module": "Physical Zero-Voltage Inspection + Release Audit",
+      "test_points": [
+        "TP1"
+      ],
+      "verified_nets": [
+        "NET-M14-ZERO-POWER"
+      ],
+      "acceptance_criteria": "Confirmed 0 W / zero electrical actuators present; passive motion ceases immediately upon release.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-04",
+      "title": "Zero-Heater & Zero-Pressurized-Fluid Subsystem Confirmation",
+      "maps_to_protective_function": "scald_pressure_cutoff",
+      "rig_module": "Physical Zero-Heater / Zero-Pressure Audit",
+      "test_points": [],
+      "verified_nets": [
+        "NET-M14-ZERO-THERM"
+      ],
+      "acceptance_criteria": "Confirmed zero thermal or pressurized-fluid hazards present; any future warm-mist add-on requires separate scald/pressure qualification.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-05",
+      "title": "UV-C Emitter Non-Applicability Confirmation",
+      "maps_to_protective_function": "uv_shutter_interlock",
+      "rig_module": "Physical Zero-UV Audit",
+      "test_points": [],
+      "verified_nets": [
+        "NET-M14-ZERO-UV"
+      ],
+      "acceptance_criteria": "Confirmed zero UV emitters present.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-06",
+      "title": "Washdown Bio-Soil Containment, Odor-Flap Interlock, Ratchet Anti-Backfeed & Sealed-Birch Moisture Audit",
+      "maps_to_protective_function": "sanitization_barrier",
+      "rig_module": "R6 (Inert Datum + Tracer & Moisture Audit)",
+      "test_points": [
+        "TP6"
+      ],
+      "verified_nets": [
+        "NET-M14-CAM-INTERLOCK",
+        "NET-M14-RATCHET-ONEWAY"
+      ],
+      "acceptance_criteria": "Zero tracer seepage onto birch substrate or clean wipe supply; zero soiled-web back-feed across 14-tooth ratchet; 100% tool-free cassette and waste drawer removal; birch moisture delta <= 2%.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-07",
+      "title": "Static Birch Deck Proof Load (2.5x) & 1,000-Cycle PTFE Bowden Foot-Treadle Endurance",
+      "maps_to_protective_function": null,
+      "rig_module": "R5 (Module D 557 N Proof Saddle + Treadle Force)",
+      "test_points": [
+        "TP4"
+      ],
+      "verified_nets": [
+        "NET-M14-BOWDEN-DRIVE",
+        "NET-M14-BIRCH-DECK"
+      ],
+      "acceptance_criteria": "Deck permanent set <= 0.15 mm; working-load deflection <= 1.0 mm; pedal effort <= 25 N; fresh wipe advance >= 35 mm/press with zero cable fraying.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-08",
+      "title": "Dresser-Top Stability, C-Clamp Retention Pull & Parallel-Jaw Fixture Ergonomics Audit",
+      "maps_to_protective_function": null,
+      "rig_module": "R5 + R6 (250 N Pull Clevis + 22 mm Grip Gauge)",
+      "test_points": [
+        "TP2"
+      ],
+      "verified_nets": [
+        "NET-M14-DRESSER-CLAMPS"
+      ],
+      "acceptance_criteria": "Unclamped lean tilt < 3.0 deg; clamped dresser retention resists 250 N with < 2 mm slip and zero veneer denting; 100% unobstructed 22 mm grip clearance.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    }
+  ]
+}

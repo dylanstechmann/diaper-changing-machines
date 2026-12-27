@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc">
+  <title id="title">M05 WallMount FoldAway + SCARA Assist — 24 V STO, 90-deg Interlock &amp; Gas-Strut Schematic</title>
+  <desc id="desc">120 V GFCI -&gt; 24 V STO (&lt;=25 ms) + 90-deg Table Interlock | Dual Gas Struts (&lt;=25 N) | 16-in OC French Cleats (1.65 kN) — Simulation-only hobby engineering schematic; physical hardware unmeasured.</desc>
+  <defs>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1280" height="720" fill="#fbfaf6"/>
+  <rect x="0" y="0" width="1280" height="72" fill="#0f172a"/>
+  <text x="24" y="30" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#f8fafc">M05 WallMount FoldAway + SCARA Assist — 24 V STO, 90-deg Interlock &amp; Gas-Strut Schematic</text>
+  <text x="24" y="54" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="#94a3b8">120 V GFCI -&gt; 24 V STO (&lt;=25 ms) + 90-deg Table Interlock | Dual Gas Struts (&lt;=25 N) | 16-in OC French Cleats (1.65 kN)</text>
+  <rect x="985" y="18" width="271" height="36" rx="6" fill="#78350f" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="1120.5" y="34" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" fill="#fef3c7">SIMULATION ONLY · UNMEASURED</text>
+  <text x="1120.5" y="48" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#fde68a">manufacturing_release: false</text>
+  <rect x="24" y="88" width="1232" height="365" rx="10" fill="#fff7f7" stroke="#dc2626" stroke-width="2" stroke-dasharray="8,5"/>
+  <text x="40" y="110" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#991b1b">HARDWARE SAFETY CUTOFF &amp; WALL-MOUNT MECHANICAL INTERLOCK DOMAIN (ZERO FIRMWARE IN SAFETY LOOP)</text>
+  <rect x="24" y="470" width="585" height="160" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="40" y="492" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="700" fill="#334155">NON-SAFETY LOGIC DOMAIN (ISOLATED 5 V — CANNOT OVERRIDE E-STOP OR 90-DEG SWITCH)</text>
+  <rect x="628" y="470" width="628" height="160" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="644" y="492" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="700" fill="#5b21b6">BTP-01..08 TEST-POINT MAP (R2-R5 WALL-STUD RIG PROBES · UNMEASURED)</text>
+  <rect x="42" y="130" width="170" height="88" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+  <rect x="50" y="137" width="49" height="17" rx="4" fill="#b91c1c"/>
+  <text x="74.5" y="149" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#ffffff">GFCI1</text>
+  <text x="52" y="170" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#0f172a">120 V GFCI + PSU</text>
+  <text x="52" y="187" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#334155">24 V DC 5 A Class-II</text>
+  <text x="52" y="202" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10.5" fill="#475569">5 A Inlet Fuse</text>
+  <rect x="248" y="130" width="175" height="88" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <rect x="256" y="137" width="56" height="17" rx="4" fill="#b45309"/>
+  <text x="284.0" y="149" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#ffffff">ESTOP1</text>
+  <text x="258" y="170" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Dual-NC E-Stop</text>
+  <text x="258" y="187" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#334155">2x Pos-Opening NC</text>
+  <text x="258" y="202" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10.5" fill="#475569">Cabinet Side Mount</text>
+  <rect x="460" y="130" width="185" height="88" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <rect x="468" y="137" width="49" height="17" rx="4" fill="#b45309"/>
+  <text x="492.5" y="149" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#ffffff">LIM90</text>
+  <text x="470" y="170" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#0f172a">90-deg Fold Switch</text>
+  <text x="470" y="187" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#334155">Pos-Opening Series</text>
+  <text x="470" y="202" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10.5" fill="#475569">Open if Tilt &gt; 3 deg</text>
+  <rect x="682" y="130" width="175" height="88" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <rect x="690" y="137" width="56" height="17" rx="4" fill="#b91c1c"/>
+  <text x="718.0" y="149" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#ffffff">KSAFE1</text>
+  <text x="692" y="170" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Safety Relay</text>
+  <text x="692" y="187" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#334155">Force-Guided NO</text>
+  <text x="692" y="202" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10.5" fill="#475569">24 V Cut &lt;= 25 ms</text>
+  <rect x="894" y="130" width="160" height="88" rx="8" fill="#ffffff" stroke="#0f4fa8" stroke-width="2"/>
+  <rect x="902" y="137" width="56" height="17" rx="4" fill="#0f4fa8"/>
+  <text x="930.0" y="149" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#ffffff">DRV_SC</text>
+  <text x="904" y="170" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#0f172a">SCARA Drives</text>
+  <text x="904" y="187" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#334155">&lt;=10 N Tip Cap</text>
+  <text x="904" y="202" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10.5" fill="#475569">Right-Rail Mount</text>
+  <rect x="1084" y="130" width="152" height="88" rx="8" fill="#ecfdf5" stroke="#0d7049" stroke-width="2"/>
+  <rect x="1092" y="137" width="56" height="17" rx="4" fill="#0d7049"/>
+  <text x="1120.0" y="149" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#ffffff">SPR_UP</text>
+  <text x="1094" y="170" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Upward Spring</text>
+  <text x="1094" y="187" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#334155">&gt;=150 mm Clear</text>
+  <text x="1094" y="202" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10.5" fill="#475569">&lt;= 0.60 s Retract</text>
+  <rect x="180" y="305" width="290" height="92" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+  <rect x="188" y="312" width="105" height="17" rx="4" fill="#0f766e"/>
+  <text x="240.5" y="324" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#ffffff">STRUT2 (MECH)</text>
+  <text x="190" y="345" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Dual Counterbalance Gas Struts</text>
+  <text x="190" y="362" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#334155">&lt;= 10 N Nom / &lt;= 25 N 1-Strut</text>
+  <text x="190" y="377" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10.5" fill="#475569">Rotary Slow-Close + 150 N Latch</text>
+  <rect x="530" y="305" width="315" height="92" rx="8" fill="#ecfdf5" stroke="#0d7049" stroke-width="2"/>
+  <rect x="538" y="312" width="105" height="17" rx="4" fill="#0d7049"/>
+  <text x="590.5" y="324" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#ffffff">CLEAT2 (WALL)</text>
+  <text x="540" y="345" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#0f172a">16-in OC Steel French Cleats</text>
+  <text x="540" y="362" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#334155">4x 5/16-in Lag Bolts in Wood Studs</text>
+  <text x="540" y="377" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10.5" fill="#475569">557 N Deck / 1.65 kN Proof Shear</text>
+  <rect x="905" y="305" width="330" height="92" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+  <rect x="913" y="312" width="98" height="17" rx="4" fill="#0f766e"/>
+  <text x="962.0" y="324" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#ffffff">IPX4 BARRIER</text>
+  <text x="915" y="345" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Concealed Hinges &amp; Zero-Spray</text>
+  <text x="915" y="362" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#334155">0 Heaters / 0 Pressurized Fluid / 0 UV</text>
+  <text x="915" y="377" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10.5" fill="#475569">Washdown Curb + Right-Rail Shroud</text>
+  <rect x="42" y="512" width="215" height="94" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <rect x="50" y="519" width="56" height="17" rx="4" fill="#475569"/>
+  <text x="78.0" y="531" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#ffffff">BUCK5V</text>
+  <text x="52" y="552" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#0f172a">5 V Isolated Buck</text>
+  <text x="52" y="569" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#334155">24 V -&gt; 5 V DC (1.5 A)</text>
+  <text x="52" y="584" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10.5" fill="#475569">Galvanic Isolation</text>
+  <rect x="315" y="512" width="268" height="94" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <rect x="323" y="519" width="133" height="17" rx="4" fill="#475569"/>
+  <text x="389.5" y="531" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#ffffff">MCU1 (NON-SAFETY)</text>
+  <text x="325" y="552" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#0f172a">SCARA Motion MCU</text>
+  <text x="325" y="569" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#334155">Optocoupled Step/Dir</text>
+  <text x="325" y="584" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10.5" fill="#475569">Cannot Defeat LIM90/STO</text>
+  <polyline points="212.0,174.0 248.0,174.0" fill="none" stroke="#b91c1c" stroke-width="2.6" marker-end="url(#arr-red)"/>
+  <text x="218.0" y="166.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#b91c1c">24V</text>
+  <polyline points="423.0,174.0 460.0,174.0" fill="none" stroke="#b45309" stroke-width="2.6" marker-end="url(#arr-amber)"/>
+  <text x="425.0" y="166.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#b45309">NC1/2</text>
+  <polyline points="645.0,174.0 682.0,174.0" fill="none" stroke="#b45309" stroke-width="2.6" marker-end="url(#arr-amber)"/>
+  <text x="647.0" y="166.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#b45309">90deg</text>
+  <polyline points="857.0,174.0 894.0,174.0" fill="none" stroke="#b91c1c" stroke-width="3.0" marker-end="url(#arr-red)"/>
+  <text x="866.0" y="164.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#b91c1c">SW</text>
+  <polyline points="1054.0,174.0 1084.0,174.0" fill="none" stroke="#0f766e" stroke-width="2.6" marker-end="url(#arr-teal)"/>
+  <polyline points="125.0,218.0 125.0,512.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr-slate)"/>
+  <text x="131.0" y="428.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#475569">LOGIC TAP</text>
+  <polyline points="257.0,559.0 315.0,559.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr-slate)"/>
+  <polyline points="583.0,559.0 602.0,559.0 602.0,430.0 875.0,430.0 875.0,262.0 968.0,262.0 968.0,218.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr-slate)"/>
+  <text x="620.0" y="424.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#475569">STEP/DIR ONLY (NO BUS POWER)</text>
+  <circle cx="442.0" cy="134.0" r="12" fill="#6d28d9" stroke="#ffffff" stroke-width="2"/><text x="442.0" y="137.5" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" fill="#ffffff">TP1</text>
+  <circle cx="768.0" cy="128.0" r="12" fill="#6d28d9" stroke="#ffffff" stroke-width="2"/><text x="768.0" y="131.5" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" fill="#ffffff">TP2</text>
+  <circle cx="876.0" cy="200.0" r="12" fill="#6d28d9" stroke="#ffffff" stroke-width="2"/><text x="876.0" y="203.5" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" fill="#ffffff">TP3</text>
+  <circle cx="974.0" cy="128.0" r="12" fill="#6d28d9" stroke="#ffffff" stroke-width="2"/><text x="974.0" y="131.5" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" fill="#ffffff">TP4</text>
+  <circle cx="1160.0" cy="128.0" r="12" fill="#6d28d9" stroke="#ffffff" stroke-width="2"/><text x="1160.0" y="131.5" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" fill="#ffffff">TP5</text>
+  <circle cx="1070.0" cy="302.0" r="12" fill="#6d28d9" stroke="#ffffff" stroke-width="2"/><text x="1070.0" y="305.5" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" fill="#ffffff">TP6</text>
+  <text x="644" y="518" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#1e1b4b">TP1: ESTOP1 + LIM90 chain (BTP-03)       |   TP4: Z-rail shunt + R3 gate (BTP-02/03)</text>
+  <text x="644" y="542" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#1e1b4b">TP2: KSAFE1 coil drop (BTP-03)           |   TP5: R2 S-beam &lt;=10 N + 4 mm probe (BTP-01)</text>
+  <text x="644" y="566" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#1e1b4b">TP3: Switched 24 V bus &lt;=25 ms (BTP-03)  |   TP6: Tracer + 1.65 kN cleat proof (BTP-06/08)</text>
+  <text x="644" y="600" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="700" fill="#991b1b">Rejected: Drywall toggle anchors, software-only fold Hall sensor, single strut without damper.</text>
+  <rect x="24" y="648" width="1232" height="54" rx="8" fill="#0f172a"/>
+  <text x="40" y="670" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="700" fill="#e2e8f0">SCHEMATIC REF: machines/m05/safety-wiring.json  |  SCHEMA: diaper-changing-machines/safety-wiring-netlist/1  |  BTP RIG: configs/btp_test_rig.json</text>
+  <text x="40" y="690" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10.5" fill="#94a3b8">Personal hobby &amp; learning AI-assisted engineering study — physical_operation_authorized: false | human_review_required: true | hardware_status: unmeasured</text>
+</svg>

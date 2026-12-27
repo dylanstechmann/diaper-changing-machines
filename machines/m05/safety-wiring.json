@@ -1,0 +1,458 @@
+{
+  "schema": "diaper-changing-machines/safety-wiring-netlist/1",
+  "schema_version": 1,
+  "machine_id": "m05",
+  "code": "M05",
+  "display_name": "M05 Counterbalanced WallMount FoldAway + Stowable Assist Arm",
+  "architecture_class": "wall_mounted_24v_sto_plus_gas_strut_interlock",
+  "schematic_svg_path": "web/schematics/m05_safety_schematic.svg",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "hardware_status": "unmeasured",
+  "bench_measurements": [],
+  "power_domains": [
+    {
+      "domain_id": "DOM-AC-IN",
+      "name": "120 V AC Residential GFCI -> 24 V DC Class-II PSU",
+      "nominal_rating": "120 V AC GFCI -> 24 V DC 5 A enclosed PSU + 5 A fuse",
+      "safety_isolated": true,
+      "notes": "Zero AC mains wiring on folding table or SCARA arm."
+    },
+    {
+      "domain_id": "DOM-24V-SAFE",
+      "name": "Switched 24 V DC STO Bus + 90-deg Deployed-Table Interlock",
+      "nominal_rating": "24 V DC, dual-channel NC E-stop in series with positive-opening fold-table limit switch",
+      "safety_isolated": true,
+      "notes": "SCARA arm cannot energize unless table is locked horizontal at 90 deg; STO <= 25 ms triggers passive upward spring retract."
+    },
+    {
+      "domain_id": "DOM-MECH-WALL",
+      "name": "Dual Counterbalance Gas Struts & 16-in OC French-Cleat Wall Anchor",
+      "nominal_rating": "<= 10 N nominal handle effort (<= 25 N single-strut), >= 150 N top stow latch, 4x 5/16-in lag bolts",
+      "safety_isolated": true,
+      "notes": "Mechanical gas struts & friction dampers arrest table descent independently of electricity."
+    },
+    {
+      "domain_id": "DOM-5V-LOGIC",
+      "name": "Isolated 5 V DC Non-Safety MCU Logic Rail",
+      "nominal_rating": "5 V DC, 1.5 A isolated buck (SCARA Step/Dir only)",
+      "safety_isolated": false,
+      "notes": "Strictly non-safety: firmware cannot bypass E-stop, 90-deg table interlock, or upward return spring."
+    }
+  ],
+  "components": [
+    {
+      "id": "GFCI1",
+      "label": "120 V AC GFCI + 24 V PSU",
+      "domain": "DOM-AC-IN",
+      "safety_role": "power_source",
+      "spec": "120 V AC GFCI receptacle + UL Class-II 24 V 5 A supply",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "ESTOP1",
+      "label": "Dual-NC Mushroom E-Stop",
+      "domain": "DOM-24V-SAFE",
+      "safety_role": "hardware_cutoff",
+      "spec": "2x positive-opening NC contacts mounted on cabinet side",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "LIM90",
+      "label": "90-deg Table Deployed Switch",
+      "domain": "DOM-24V-SAFE",
+      "safety_role": "hardware_cutoff",
+      "spec": "Positive-opening mechanical limit switch wired in series with E-stop safety chain",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "KSAFE1",
+      "label": "Force-Guided Safety Relay",
+      "domain": "DOM-24V-SAFE",
+      "safety_role": "hardware_cutoff",
+      "spec": "24 V dual-channel force-guided STO relay (<= 25 ms cut)",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "DRV_SC",
+      "label": "SCARA Assist-Arm Drives",
+      "domain": "DOM-24V-SAFE",
+      "safety_role": "actuator",
+      "spec": "Current-limited 24 V NEMA-17 drives on right vertical rail (<= 10 N tip stall cap)",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "SPR_UP",
+      "label": "Upward Retract Spring + Ballscrew",
+      "domain": "DOM-24V-SAFE",
+      "safety_role": "passive_mechanical",
+      "spec": "Backdrivable Z-carriage + upward return spring retracting >= 150 mm in <= 0.60 s",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "STRUT2",
+      "label": "Dual Counterbalance Gas Struts",
+      "domain": "DOM-MECH-WALL",
+      "safety_role": "passive_mechanical",
+      "spec": "Twin matched gas springs + rotary slow-close damper + 150 N stow latch",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "CLEAT2",
+      "label": "Upper/Lower Steel French Cleats",
+      "domain": "DOM-MECH-WALL",
+      "safety_role": "passive_mechanical",
+      "spec": "4x 5/16-in lag bolts into 2x 16-in OC studs (557 N deck / 1.65 kN proof shear)",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "MCU1",
+      "label": "5 V SCARA Motion MCU",
+      "domain": "DOM-5V-LOGIC",
+      "safety_role": "logic_non_safety",
+      "spec": "Isolated 5 V controller emitting optocoupled Step/Dir only",
+      "hardware_status": "unmeasured"
+    }
+  ],
+  "nets": [
+    {
+      "net_id": "NET-M05-AC-IN",
+      "from": "GFCI1",
+      "to": "ESTOP1",
+      "medium": "16 AWG + 5 A fuse",
+      "rating": "24 V DC / 5 A",
+      "channel": "DC_IN",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M05-ESTOP-CH1",
+      "from": "ESTOP1",
+      "to": "LIM90",
+      "medium": "20 AWG dual-channel NC1/NC2",
+      "rating": "24 V DC / 0.2 A",
+      "channel": "CH1",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M05-LID-INTERLOCK",
+      "from": "LIM90",
+      "to": "KSAFE1",
+      "medium": "20 AWG series positive-opening",
+      "rating": "Closed ONLY at 90 deg",
+      "channel": "INTERLOCK",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M05-24V-SW",
+      "from": "KSAFE1",
+      "to": "DRV_SC",
+      "medium": "16 AWG switched STO bus",
+      "rating": "24 V DC / 4 A (<= 25 ms)",
+      "channel": "STO_BUS",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M05-SCARA-FORCE",
+      "from": "DRV_SC",
+      "to": "Wipe Tip",
+      "medium": "Current-capped SCARA + concealed hinges",
+      "rating": "<= 10 N nom / <= 12 N WC",
+      "channel": "MECH",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M05-UP-SPRING",
+      "from": "DRV_SC",
+      "to": "SPR_UP",
+      "medium": "Passive upward spring return",
+      "rating": ">= 150 mm in <= 0.60 s",
+      "channel": "MECH",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M05-GAS-STRUTS",
+      "from": "STRUT2",
+      "to": "Fold-Down Deck",
+      "medium": "Twin gas struts + slow-close damper",
+      "rating": "<= 10 N nom / <= 25 N 1-strut",
+      "channel": "MECH",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M05-FRENCH-CLEAT",
+      "from": "CLEAT2",
+      "to": "16-in OC Wood Wall Studs",
+      "medium": "4x 5/16-in lag bolts",
+      "rating": "557 N deck / 1.65 kN proof",
+      "channel": "STRUCT",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M05-LOGIC-CTRL",
+      "from": "MCU1",
+      "to": "DRV_SC",
+      "medium": "24 AWG optocoupled Step/Dir",
+      "rating": "5 V DC logic",
+      "channel": "LOGIC",
+      "safety_critical": false,
+      "bypassable_by_firmware": true
+    }
+  ],
+  "test_points": [
+    {
+      "tp_id": "TP1",
+      "signal": "ESTOP1 + LIM90 Series NC Chain",
+      "instrument": "Oscilloscope CH1",
+      "expected_range": "24 V -> 0 V when table lifts > 3 deg",
+      "maps_to_btp": "BTP-03"
+    },
+    {
+      "tp_id": "TP2",
+      "signal": "KSAFE1 Safety Relay Coil",
+      "instrument": "Oscilloscope CH2",
+      "expected_range": "24 V -> 0 V on E-stop or fold lift",
+      "maps_to_btp": "BTP-03"
+    },
+    {
+      "tp_id": "TP3",
+      "signal": "Switched 24 V SCARA Bus",
+      "instrument": "Oscilloscope CH3",
+      "expected_range": "24 V -> < 1 V in <= 25 ms",
+      "maps_to_btp": "BTP-02, BTP-03"
+    },
+    {
+      "tp_id": "TP4",
+      "signal": "SCARA Z-Rail Current Shunt & Optical Gate",
+      "instrument": "Oscilloscope CH4 + R3 Gate",
+      "expected_range": "< 5% current <= 25 ms; retract <= 0.60 s",
+      "maps_to_btp": "BTP-02, BTP-03"
+    },
+    {
+      "tp_id": "TP5",
+      "signal": "R2 S-Beam SCARA Tip Force + 4 mm Probe",
+      "instrument": "1 kHz Strain DAQ",
+      "expected_range": "<= 10.0 N nom (<= 12.0 N WC); 0 pinch",
+      "maps_to_btp": "BTP-01"
+    },
+    {
+      "tp_id": "TP6",
+      "signal": "Hinge & Right-Rail UV Tracer Inspection",
+      "instrument": "Blacklight + Dial Gauge",
+      "expected_range": "0 ingress; <= 0.15 mm deck perm. set",
+      "maps_to_btp": "BTP-06, BTP-08"
+    }
+  ],
+  "single_fault_fmea": [
+    {
+      "fault_id": "FMEA-M05-01",
+      "fault_mode": "Caregiver folds table upward while SCARA is active",
+      "affected_domain": "DOM-24V-SAFE",
+      "hardware_mitigation": "Positive-opening LIM90 switch opens KSAFE1 safety chain immediately before 3 deg lift, cutting 24 V bus.",
+      "firmware_required": false,
+      "safe_state": "SCARA de-energized in <= 25 ms and passively retracted upward.",
+      "verification_btp": "BTP-02, BTP-03",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M05-02",
+      "fault_mode": "Single gas strut seal rupture during opening",
+      "affected_domain": "DOM-MECH-WALL",
+      "hardware_mitigation": "Second parallel gas strut + rotary damper cap handle load <= 25 N and prevent uncontrolled drop.",
+      "firmware_required": false,
+      "safe_state": "Controlled damped opening <= 25 N.",
+      "verification_btp": "BTP-07",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M05-03",
+      "fault_mode": "Mid-cycle 120 V AC mains outage",
+      "affected_domain": "DOM-AC-IN",
+      "hardware_mitigation": "Backdrivable Z-carriage + upward return spring passively lift SCARA >= 150 mm clear of changing deck.",
+      "firmware_required": false,
+      "safe_state": "Arm parked clear in <= 0.60 s; zero drop onto bed.",
+      "verification_btp": "BTP-02",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M05-04",
+      "fault_mode": "MCU firmware hang driving SCARA into occupant/anvil",
+      "affected_domain": "DOM-5V-LOGIC",
+      "hardware_mitigation": "Hardware current ceiling caps tip force <= 10 N; ESTOP1 + KSAFE1 remove 24 V independently of MCU.",
+      "firmware_required": false,
+      "safe_state": "Tip force <= 12 N WC or STO <= 25 ms.",
+      "verification_btp": "BTP-01, BTP-03",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M05-05",
+      "fault_mode": "Heavy caregiver lean + toddler (557 N proof deck load)",
+      "affected_domain": "DOM-MECH-WALL",
+      "hardware_mitigation": "Dual steel French cleats anchored via 4x 5/16-in lag bolts into 2x 16-in OC studs carry 1.65 kN proof shear.",
+      "firmware_required": false,
+      "safe_state": "Zero stud pull-out (> 0.25 mm) and deck set <= 0.15 mm.",
+      "verification_btp": "BTP-08",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M05-06",
+      "fault_mode": "Liquid spill near fold hinge or right SCARA rail",
+      "affected_domain": "DOM-24V-SAFE",
+      "hardware_mitigation": "Concealed barrel hinges + raised washdown deck curb + baffled right-rail NEMA-17 drip shroud.",
+      "firmware_required": false,
+      "safe_state": "Zero ingress into hinge bushings or 24 V rail.",
+      "verification_btp": "BTP-06",
+      "hardware_status": "unmeasured"
+    }
+  ],
+  "rejected_safety_antipatterns": [
+    {
+      "pattern_id": "REJ-M05-DRYWALL-ANCHOR",
+      "description": "Hollow-wall drywall toggles instead of 16-in OC stud lag bolts",
+      "reason": "REJECTED \u2014 insufficient pull-out resistance under 557 N deck overturning moment."
+    },
+    {
+      "pattern_id": "REJ-M05-SW-LID-SENSE",
+      "description": "Reading fold-table Hall sensor in firmware only",
+      "reason": "REJECTED \u2014 frozen MCU leaves SCARA powered while folding; replaced by series positive-opening LIM90."
+    },
+    {
+      "pattern_id": "REJ-M05-SINGLE-STRUT",
+      "description": "Single gas strut with no rotary slow-close damper",
+      "reason": "REJECTED \u2014 single seal failure causes full-weight fold-down slam hazard."
+    }
+  ],
+  "btp_traceability": [
+    {
+      "test_id": "BTP-01",
+      "title": "SCARA Assist-Arm Tip Stall Force Cap & Concealed Barrel Hinge Finger-Probe Audit",
+      "maps_to_protective_function": "pinch_force_limit",
+      "rig_module": "R2 (Module A S-Beam 0-50 N Anvil + 4 mm Finger Probe)",
+      "test_points": [
+        "TP5"
+      ],
+      "verified_nets": [
+        "NET-M05-SCARA-FORCE"
+      ],
+      "acceptance_criteria": "Peak SCARA tip contact force <= 10.0 N nominal (<= 12.0 N worst-case); zero 4 mm probe ingress or shear pinch points along the concealed barrel hinge.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-02",
+      "title": "Unpowered Passive Upward SCARA Arm Spring Retraction & Backdrivable Screw Drop-Free Audit",
+      "maps_to_protective_function": "power_loss_retraction",
+      "rig_module": "R3 (Module B Optical Retract Gate)",
+      "test_points": [
+        "TP3",
+        "TP4"
+      ],
+      "verified_nets": [
+        "NET-M05-24V-SW",
+        "NET-M05-UP-SPRING"
+      ],
+      "acceptance_criteria": "100% passive upward retraction >= 150 mm clear of changing deck in <= 0.60 s across all winding fault states; zero downward sag toward occupant.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-03",
+      "title": "Hardware E-Stop Dual-Channel STO & 90-deg Deployed-Table Mechanical Interlock Latency",
+      "maps_to_protective_function": "e_stop_latency",
+      "rig_module": "R3 (Module B BNC Relay Probe Box + 90-deg Interlock)",
+      "test_points": [
+        "TP1",
+        "TP2",
+        "TP3",
+        "TP4"
+      ],
+      "verified_nets": [
+        "NET-M05-ESTOP-CH1",
+        "NET-M05-LID-INTERLOCK",
+        "NET-M05-24V-SW"
+      ],
+      "acceptance_criteria": "Electrical STO <= 25 ms; full mechanical stop <= 100 ms; SCARA cannot energize whenever table fold angle < 87 deg.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-04",
+      "title": "Zero-Heater & Zero-Pressurized-Fluid Subsystem Confirmation",
+      "maps_to_protective_function": "scald_pressure_cutoff",
+      "rig_module": "Physical Zero-Heater / Zero-Spray Audit",
+      "test_points": [],
+      "verified_nets": [
+        "NET-M05-ZERO-THERM"
+      ],
+      "acceptance_criteria": "Confirmed zero thermal or pressurized-fluid wash hazards present.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-05",
+      "title": "UV-C Emitter Non-Applicability Confirmation",
+      "maps_to_protective_function": "uv_shutter_interlock",
+      "rig_module": "Physical Zero-UV Audit",
+      "test_points": [],
+      "verified_nets": [
+        "NET-M05-ZERO-UV"
+      ],
+      "acceptance_criteria": "Confirmed zero UV emitters present.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-06",
+      "title": "Washdown Deck Cleanability, Concealed Hinge Ingress & Wipe-Web Anti-Backfeed Audit",
+      "maps_to_protective_function": "sanitization_barrier",
+      "rig_module": "R6 (Inert Datum + Tracer & Hinge Ingress Audit)",
+      "test_points": [
+        "TP6"
+      ],
+      "verified_nets": [
+        "NET-M05-SPLASH-SEAL"
+      ],
+      "acceptance_criteria": "Zero tracer ingress into hinge bushings or right-rail NEMA-17 electronics bay; zero soiled-web back-feed across 14-tooth ratchet; tool-free cassette swap.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-07",
+      "title": "Gas-Strut Balance Curve, Single-Strut Rupture & Slow-Close Drop-Arrest Verification",
+      "maps_to_protective_function": null,
+      "rig_module": "R2 Force Gauge + Gas-Strut Drop-Arrest Rig",
+      "test_points": [],
+      "verified_nets": [
+        "NET-M05-GAS-STRUTS"
+      ],
+      "acceptance_criteria": "Nominal effort <= 10 N (<= 25 N single-strut); top_stow_latch resists >= 150 N pull when latched; damped descent <= 0.35 rad/s; struts stay >= 20 mm above bottom-out.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-08",
+      "title": "Wall-Stud French-Cleat 2.5x Static Proof Load (557 N Deck / 1.65 kN Shear) & Cyclic Fatigue Rig",
+      "maps_to_protective_function": null,
+      "rig_module": "R5 (Module D 557 N Wall-Stud French-Cleat Shear Rig)",
+      "test_points": [],
+      "verified_nets": [
+        "NET-M05-FRENCH-CLEAT"
+      ],
+      "acceptance_criteria": "Zero lag-bolt withdrawal (> 0.25 mm gap); deck working deflection <= 1.0 mm and permanent set <= 0.15 mm; zero stud splitting or bracket cracking.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    }
+  ]
+}

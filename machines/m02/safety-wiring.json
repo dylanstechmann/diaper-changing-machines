@@ -1,0 +1,444 @@
+{
+  "schema": "diaper-changing-machines/safety-wiring-netlist/1",
+  "schema_version": 1,
+  "machine_id": "m02",
+  "code": "M02",
+  "display_name": "M02 Portable Clamshell ChangePod (3-Link Telescoping Track Arm)",
+  "architecture_class": "portable_12v_lifepo4_bms_sto_plus_lid_interlock",
+  "schematic_svg_path": "web/schematics/m02_safety_schematic.svg",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "hardware_status": "unmeasured",
+  "bench_measurements": [],
+  "power_domains": [
+    {
+      "domain_id": "DOM-12V-BATT",
+      "name": "12 V 4S2P LiFePO4 Pack + Hardware BMS & 12 V Wall Ideal-Diode OR",
+      "nominal_rating": "12.8 V LiFePO4 (steel cans), 15 A fuse, 45 C NTC hardware BMS cutoff (zero LiPo pouches)",
+      "safety_isolated": true,
+      "notes": "Extra-low-voltage SELV portable supply with automatic wall/battery failover."
+    },
+    {
+      "domain_id": "DOM-12V-SAFE",
+      "name": "Switched 12 V DC STO Bus + Clamshell Lid-Open Interlock",
+      "nominal_rating": "12 V DC cut in <= 50 ms via dual-NC E-stop + mechanical lid-stay switch + safety relay",
+      "safety_isolated": true,
+      "notes": "De-energizes 3-link telescoping track arm immediately on E-stop or lid close; passive upward spring retract."
+    },
+    {
+      "domain_id": "DOM-MECH-POD",
+      "name": "Mechanical Lid-Stay Lock, Upward Mast Spring & Non-Pressurized Wipe Cartridge",
+      "nominal_rating": "<= 10 N sustained arm force, <= 0.6 s upward retract, zero heaters/sprayers",
+      "safety_isolated": true,
+      "notes": "Mechanical lid-stay detents physically prevent lid slam during power loss."
+    },
+    {
+      "domain_id": "DOM-5V-LOGIC",
+      "name": "Isolated 5 V DC Non-Safety MCU Controller",
+      "nominal_rating": "5 V DC, 1 A buck (track arm commands only)",
+      "safety_isolated": false,
+      "notes": "Strictly non-safety: firmware cannot override BMS cutoff, E-stop, or lid-stay interlock."
+    }
+  ],
+  "components": [
+    {
+      "id": "BATT1",
+      "label": "12 V 4S2P LiFePO4 + BMS",
+      "domain": "DOM-12V-BATT",
+      "safety_role": "power_source",
+      "spec": "Steel-can 4S2P LiFePO4 + 15 A fuse + 45 C hardware NTC BMS",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "WALL1",
+      "label": "12 V Wall PSU OR-Diode",
+      "domain": "DOM-12V-BATT",
+      "safety_role": "power_source",
+      "spec": "Class-II 12 V wall adapter with hardware ideal-diode failover",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "ESTOP1",
+      "label": "Dual-NC E-Stop Switch",
+      "domain": "DOM-12V-SAFE",
+      "safety_role": "hardware_cutoff",
+      "spec": "2x positive-opening NC recessed shell E-stop",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "LID_SW",
+      "label": "Clamshell Lid-Open Interlock",
+      "domain": "DOM-12V-SAFE",
+      "safety_role": "hardware_cutoff",
+      "spec": "Positive-opening switch closed only when lid stay is locked at 95 deg",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "KSAFE1",
+      "label": "12 V Force-Guided Relay",
+      "domain": "DOM-12V-SAFE",
+      "safety_role": "hardware_cutoff",
+      "spec": "Dual-channel 12 V safety relay cutting arm bus <= 50 ms",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "DRV_ARM",
+      "label": "3-Link Track Arm Drives",
+      "domain": "DOM-12V-SAFE",
+      "safety_role": "actuator",
+      "spec": "Current-limited 12 V micro-actuators (<= 10 N sustained tip force)",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "SPR_UP",
+      "label": "Upward Mast Return Spring",
+      "domain": "DOM-MECH-POD",
+      "safety_role": "passive_mechanical",
+      "spec": "Passive spring lifting telescoping mast clear within <= 0.60 s",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "MCU1",
+      "label": "5 V Pod Motion MCU",
+      "domain": "DOM-5V-LOGIC",
+      "safety_role": "logic_non_safety",
+      "spec": "Isolated 5 V controller outputting optocoupled drive commands only",
+      "hardware_status": "unmeasured"
+    }
+  ],
+  "nets": [
+    {
+      "net_id": "NET-M02-LIFEPO4-BMS",
+      "from": "BATT1",
+      "to": "ESTOP1",
+      "medium": "16 AWG + 15 A fuse + 45 C BMS",
+      "rating": "12.8 V DC / 15 A",
+      "channel": "DC_IN",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M02-WALL-OR",
+      "from": "WALL1",
+      "to": "ESTOP1",
+      "medium": "16 AWG hardware OR-diode",
+      "rating": "12 V DC / 6 A",
+      "channel": "DC_IN",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M02-ESTOP-CH1",
+      "from": "ESTOP1",
+      "to": "LID_SW",
+      "medium": "20 AWG dual-NC loop",
+      "rating": "12 V DC / 0.2 A",
+      "channel": "CH1",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M02-LID-SW",
+      "from": "LID_SW",
+      "to": "KSAFE1",
+      "medium": "20 AWG series positive-opening",
+      "rating": "Closed ONLY @ 95 deg stay",
+      "channel": "INTERLOCK",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M02-12V-SW",
+      "from": "KSAFE1",
+      "to": "DRV_ARM",
+      "medium": "16 AWG switched STO bus",
+      "rating": "12 V DC / 6 A (<= 50 ms)",
+      "channel": "STO_BUS",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M02-ARM-FORCE",
+      "from": "DRV_ARM",
+      "to": "Wipe Head",
+      "medium": "Current-limited 3-link arm",
+      "rating": "<= 10 N sustained / <= 15 N peak",
+      "channel": "MECH",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M02-UP-RETRACT",
+      "from": "DRV_ARM",
+      "to": "SPR_UP",
+      "medium": "Passive upward mast spring",
+      "rating": "<= 0.60 s upward clear",
+      "channel": "MECH",
+      "safety_critical": true,
+      "bypassable_by_firmware": false
+    },
+    {
+      "net_id": "NET-M02-LOGIC-CTRL",
+      "from": "MCU1",
+      "to": "DRV_ARM",
+      "medium": "24 AWG optocoupled signals",
+      "rating": "5 V DC logic",
+      "channel": "LOGIC",
+      "safety_critical": false,
+      "bypassable_by_firmware": true
+    }
+  ],
+  "test_points": [
+    {
+      "tp_id": "TP1",
+      "signal": "ESTOP1 + LID_SW NC Chain",
+      "instrument": "Oscilloscope CH1",
+      "expected_range": "12 V -> 0 V on E-stop or lid close",
+      "maps_to_btp": "BTP-03"
+    },
+    {
+      "tp_id": "TP2",
+      "signal": "KSAFE1 12 V Relay Coil",
+      "instrument": "Oscilloscope CH2",
+      "expected_range": "12 V -> 0 V (< 5 ms)",
+      "maps_to_btp": "BTP-03"
+    },
+    {
+      "tp_id": "TP3",
+      "signal": "Switched 12 V Arm Bus + Wall Failover",
+      "instrument": "Oscilloscope CH3",
+      "expected_range": "< 0.5 V in <= 50 ms; clean OR-diode handover",
+      "maps_to_btp": "BTP-02, BTP-03, BTP-07"
+    },
+    {
+      "tp_id": "TP4",
+      "signal": "Arm Current Shunt & R3 Retract Gate",
+      "instrument": "Oscilloscope CH4 + R3 Gate",
+      "expected_range": "< 5% current; upward retract <= 0.60 s",
+      "maps_to_btp": "BTP-02, BTP-03"
+    },
+    {
+      "tp_id": "TP5",
+      "signal": "R2 S-Beam 3-Link Arm Stall Force",
+      "instrument": "1 kHz Strain DAQ",
+      "expected_range": "<= 15 N transient / <= 10 N sustained",
+      "maps_to_btp": "BTP-01"
+    },
+    {
+      "tp_id": "TP6",
+      "signal": "R4 Type-K LiFePO4 Enclosure & BMS Trip",
+      "instrument": "Thermocouple + Short Rig",
+      "expected_range": "Exterior <= 40 C; BMS trips <= 45 C",
+      "maps_to_btp": "BTP-04, BTP-07"
+    }
+  ],
+  "single_fault_fmea": [
+    {
+      "fault_id": "FMEA-M02-01",
+      "fault_mode": "Clamshell lid bumped or lowered mid-cycle",
+      "affected_domain": "DOM-12V-SAFE",
+      "hardware_mitigation": "Mechanical lid-stay lock resists unintended closure while LID_SW opens KSAFE1 immediately upon unlatch.",
+      "firmware_required": false,
+      "safe_state": "12 V arm bus cut <= 50 ms; passive upward retract.",
+      "verification_btp": "BTP-02, BTP-03",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M02-02",
+      "fault_mode": "12 V wall adapter unplugged mid-cycle",
+      "affected_domain": "DOM-12V-BATT",
+      "hardware_mitigation": "Hardware ideal-diode OR transitions cleanly to LiFePO4 pack or triggers safe passive upward spring retract if pack absent.",
+      "firmware_required": false,
+      "safe_state": "Zero uncontrolled drop; smooth retract <= 0.60 s.",
+      "verification_btp": "BTP-02, BTP-07",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M02-03",
+      "fault_mode": "Battery pack output short-circuit or thermal rise",
+      "affected_domain": "DOM-12V-BATT",
+      "hardware_mitigation": "Steel-can LiFePO4 chemistry + 15 A fuse + independent 45 C hardware NTC BMS open pack before shell > 40 C.",
+      "firmware_required": false,
+      "safe_state": "Pack disconnected; <= 10 C shell rise.",
+      "verification_btp": "BTP-04, BTP-07",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M02-04",
+      "fault_mode": "MCU freeze driving 3-link arm into obstacle",
+      "affected_domain": "DOM-5V-LOGIC",
+      "hardware_mitigation": "Hardware current limit caps sustained contact <= 10 N; ESTOP1 + KSAFE1 remove 12 V directly.",
+      "firmware_required": false,
+      "safe_state": "Contact bounded <= 15 N peak / <= 10 N steady.",
+      "verification_btp": "BTP-01, BTP-03",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M02-05",
+      "fault_mode": "Splash or wipe-liquid spill inside clamshell deck",
+      "affected_domain": "DOM-12V-BATT",
+      "hardware_mitigation": "Rear-channel shielded battery/BMS housing + raised washdown rim keep liquid away from 12 V bay.",
+      "firmware_required": false,
+      "safe_state": "Zero tracer ingress into shielded battery bay.",
+      "verification_btp": "BTP-06",
+      "hardware_status": "unmeasured"
+    },
+    {
+      "fault_id": "FMEA-M02-06",
+      "fault_mode": "Heavy load on cantilevered head extension leaf",
+      "affected_domain": "DOM-MECH-POD",
+      "hardware_mitigation": "Dual steel hinge pins + detent stops rated for 235 N leaf proof load (<= 0.15 mm permanent set).",
+      "firmware_required": false,
+      "safe_state": "Zero leaf collapse or detent slip.",
+      "verification_btp": "BTP-08",
+      "hardware_status": "unmeasured"
+    }
+  ],
+  "rejected_safety_antipatterns": [
+    {
+      "pattern_id": "REJ-M02-LIPO-POUCH",
+      "description": "Unshielded high-C LiPo pouch cells inside nursery shell",
+      "reason": "REJECTED \u2014 thermal runaway/puncture risk; replaced by steel-can 4S2P LiFePO4 + 45 C BMS."
+    },
+    {
+      "pattern_id": "REJ-M02-HEATED-SPRAY",
+      "description": "Pressurized heated water pump inside portable clamshell",
+      "reason": "REJECTED \u2014 scald/leak hazard; replaced by zero-pressure room-temp damp wipe cartridge."
+    },
+    {
+      "pattern_id": "REJ-M02-MCU-ESTOP",
+      "description": "Software-polled E-stop without hardware safety relay",
+      "reason": "REJECTED \u2014 frozen firmware leaves 12 V arm actuators energized."
+    }
+  ],
+  "btp_traceability": [
+    {
+      "test_id": "BTP-01",
+      "title": "3-Link Telescoping Wipe Arm Stall-Force & Pinch Limit Characterization",
+      "maps_to_protective_function": "pinch_force_limit",
+      "rig_module": "R2 (Module A S-Beam 0-50 N Anvil)",
+      "test_points": [
+        "TP5"
+      ],
+      "verified_nets": [
+        "NET-M02-ARM-FORCE"
+      ],
+      "acceptance_criteria": "Peak transient contact <= 15 N and sustained contact <= 10 N across all arm joints; zero sharp pinch gaps along rear track channel.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-02",
+      "title": "12 V Power-Loss Passive Upward Mast Retraction & Mechanical Lid-Stay Lock Test",
+      "maps_to_protective_function": "power_loss_retraction",
+      "rig_module": "R3 (Module B Optical Retract Gate)",
+      "test_points": [
+        "TP3",
+        "TP4"
+      ],
+      "verified_nets": [
+        "NET-M02-12V-SW",
+        "NET-M02-UP-RETRACT"
+      ],
+      "acceptance_criteria": "Arm retracts passively upward away from mannequin within <= 0.6 s on power cut (zero downward drift); twin lid stays hold 80 N bump with zero collapse.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-03",
+      "title": "Hardware E-Stop & Clamshell Lid-Open Interlock Cutoff Latency",
+      "maps_to_protective_function": "e_stop_latency",
+      "rig_module": "R3 (Module B BNC Relay Probe Box + Lid Interlock)",
+      "test_points": [
+        "TP1",
+        "TP2",
+        "TP3",
+        "TP4"
+      ],
+      "verified_nets": [
+        "NET-M02-ESTOP-CH1",
+        "NET-M02-LID-SW",
+        "NET-M02-12V-SW"
+      ],
+      "acceptance_criteria": "Hardware cutoff latency <= 50 ms from E-stop or lid-interlock opening, independent of microcontroller firmware.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-04",
+      "title": "Fluid/Thermal Non-Pressurized Damp Wipe Cartridge & Battery Thermal Cutoff Audit",
+      "maps_to_protective_function": "scald_pressure_cutoff",
+      "rig_module": "R4 (Module C Thermal Probe \u2014 Battery BMS <=45 C)",
+      "test_points": [
+        "TP6"
+      ],
+      "verified_nets": [
+        "NET-M02-LIFEPO4-BMS"
+      ],
+      "acceptance_criteria": "Zero scald/pressurized-spray path present; battery enclosure exterior remains <= 40 C and BMS trips cleanly at 45 C NTC setpoint.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-05",
+      "title": "UV-C Emitter Non-Applicability Confirmation",
+      "maps_to_protective_function": "uv_shutter_interlock",
+      "rig_module": "Physical Zero-UV Audit",
+      "test_points": [],
+      "verified_nets": [
+        "NET-M02-ZERO-UV"
+      ],
+      "acceptance_criteria": "Confirmed zero UV-C emitters installed.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-06",
+      "title": "Washdown Shell Interior Cleanability & Rear-Channel Splash Isolation Audit",
+      "maps_to_protective_function": "sanitization_barrier",
+      "rig_module": "R6 (Inert Datum + Shell Splash Tracer Audit)",
+      "test_points": [],
+      "verified_nets": [
+        "NET-M02-IPX4-BAY"
+      ],
+      "acceptance_criteria": "Zero tracer ingress into shielded battery/BMS housing; compact wipe cartridge detaches tool-free for washdown.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-07",
+      "title": "12 V LiFePO4 Fuse/BMS Short-Circuit & 12 V Wall Failover Bench Test",
+      "maps_to_protective_function": null,
+      "rig_module": "R3 + BMS Short-Circuit & 12 V Wall Failover Rig",
+      "test_points": [
+        "TP3",
+        "TP6"
+      ],
+      "verified_nets": [
+        "NET-M02-LIFEPO4-BMS",
+        "NET-M02-WALL-OR"
+      ],
+      "acceptance_criteria": "BMS trips within rated millisecond window on overload; exterior shell temperature rise <= 10 C above ambient; zero back-feed into wall adapter.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    },
+    {
+      "test_id": "BTP-08",
+      "title": "Cantilevered Head Extension Leaf 2.5x Static Proof Load (235 N) & Carry-Handle Drop/Endurance Check",
+      "maps_to_protective_function": null,
+      "rig_module": "R5 (Module D 235 N Leaf / 557 N Deck Proof Saddle)",
+      "test_points": [],
+      "verified_nets": [
+        "NET-M02-LEAF-PROOF"
+      ],
+      "acceptance_criteria": "Leaf elastic tip deflection <= 1.0 mm at working load and <= 0.15 mm permanent set after proof; detent locks resist >= 100 N axial push-in; toggle latches hold zero slip.",
+      "hardware_status": "unmeasured",
+      "bench_measurements": []
+    }
+  ]
+}

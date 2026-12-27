@@ -1,0 +1,1327 @@
+{
+  "schema": "diaper-changing-machines/machine-sub-bom/1",
+  "schema_version": 1,
+  "machine_id": "m10",
+  "code": "M10",
+  "display_name": "M10 Modular 4-Arch Linear Pallet-Transfer Conveyor Tunnel",
+  "short_name": "Conveyor Tunnel",
+  "archetype_label": "Linear Conveyor Tunnel",
+  "diaper_mode_reference": "standard_tabbed",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "cad_bom_totals": {
+    "part_count": 138,
+    "printable_part_count": 33,
+    "cots_modeled_part_count": 50,
+    "fabricated_part_count": 44,
+    "soft_consumable_part_count": 11,
+    "total_estimated_mass_kg": 159.308
+  },
+  "groups": {
+    "fabricated_structural": {
+      "part_count": 44,
+      "est_mass_kg": 94.363,
+      "parts": [
+        {
+          "name": "arch1_load_column_front",
+          "subsystem": "arch1_load",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8389,
+          "description": "Modular tunnel arch1_load upright column (front)"
+        },
+        {
+          "name": "arch1_load_column_rear",
+          "subsystem": "arch1_load",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8389,
+          "description": "Modular tunnel arch1_load upright column (rear)"
+        },
+        {
+          "name": "arch1_load_overhead_header",
+          "subsystem": "arch1_load",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 7.2604,
+          "description": "Color-coded modular station arch overhead header (arch1_load)"
+        },
+        {
+          "name": "arch2_peel_column_front",
+          "subsystem": "arch2_peel",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8389,
+          "description": "Modular tunnel arch2_peel upright column (front)"
+        },
+        {
+          "name": "arch2_peel_column_rear",
+          "subsystem": "arch2_peel",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8389,
+          "description": "Modular tunnel arch2_peel upright column (rear)"
+        },
+        {
+          "name": "arch2_peel_head_plate",
+          "subsystem": "arch2_peel",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.5808,
+          "description": "Station breakaway process head carrier (arch2_peel)"
+        },
+        {
+          "name": "arch2_peel_overhead_header",
+          "subsystem": "arch2_peel",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 7.2604,
+          "description": "Color-coded modular station arch overhead header (arch2_peel)"
+        },
+        {
+          "name": "arch3_clean_column_front",
+          "subsystem": "arch3_clean",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8389,
+          "description": "Modular tunnel arch3_clean upright column (front)"
+        },
+        {
+          "name": "arch3_clean_column_rear",
+          "subsystem": "arch3_clean",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8389,
+          "description": "Modular tunnel arch3_clean upright column (rear)"
+        },
+        {
+          "name": "arch3_clean_head_plate",
+          "subsystem": "arch3_clean",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.5808,
+          "description": "Station breakaway process head carrier (arch3_clean)"
+        },
+        {
+          "name": "arch3_clean_overhead_header",
+          "subsystem": "arch3_clean",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 7.2604,
+          "description": "Color-coded modular station arch overhead header (arch3_clean)"
+        },
+        {
+          "name": "arch4_apply_column_front",
+          "subsystem": "arch4_apply",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8389,
+          "description": "Modular tunnel arch4_apply upright column (front)"
+        },
+        {
+          "name": "arch4_apply_column_rear",
+          "subsystem": "arch4_apply",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8389,
+          "description": "Modular tunnel arch4_apply upright column (rear)"
+        },
+        {
+          "name": "arch4_apply_head_plate",
+          "subsystem": "arch4_apply",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.5808,
+          "description": "Station breakaway process head carrier (arch4_apply)"
+        },
+        {
+          "name": "arch4_apply_overhead_header",
+          "subsystem": "arch4_apply",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 7.2604,
+          "description": "Color-coded modular station arch overhead header (arch4_apply)"
+        },
+        {
+          "name": "conveyor_side_rail_front",
+          "subsystem": "conveyor_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 4.7764,
+          "description": "Full-length 3120 mm conveyor side bed rail (front)"
+        },
+        {
+          "name": "conveyor_side_rail_rear",
+          "subsystem": "conveyor_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 4.7764,
+          "description": "Full-length 3120 mm conveyor side bed rail (rear)"
+        },
+        {
+          "name": "tunnel_leg_1_front",
+          "subsystem": "conveyor_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.1941,
+          "description": "Conveyor tunnel support leg #1 (front)"
+        },
+        {
+          "name": "tunnel_leg_1_rear",
+          "subsystem": "conveyor_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.1941,
+          "description": "Conveyor tunnel support leg #1 (rear)"
+        },
+        {
+          "name": "tunnel_leg_2_front",
+          "subsystem": "conveyor_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.1941,
+          "description": "Conveyor tunnel support leg #2 (front)"
+        },
+        {
+          "name": "tunnel_leg_2_rear",
+          "subsystem": "conveyor_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.1941,
+          "description": "Conveyor tunnel support leg #2 (rear)"
+        },
+        {
+          "name": "tunnel_leg_3_front",
+          "subsystem": "conveyor_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.1941,
+          "description": "Conveyor tunnel support leg #3 (front)"
+        },
+        {
+          "name": "tunnel_leg_3_rear",
+          "subsystem": "conveyor_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.1941,
+          "description": "Conveyor tunnel support leg #3 (rear)"
+        },
+        {
+          "name": "tunnel_leg_4_front",
+          "subsystem": "conveyor_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.1941,
+          "description": "Conveyor tunnel support leg #4 (front)"
+        },
+        {
+          "name": "tunnel_leg_4_rear",
+          "subsystem": "conveyor_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.1941,
+          "description": "Conveyor tunnel support leg #4 (rear)"
+        },
+        {
+          "name": "tunnel_lower_cross_1",
+          "subsystem": "conveyor_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8099,
+          "description": "Lower conveyor leg cross stretcher #1"
+        },
+        {
+          "name": "tunnel_lower_cross_3",
+          "subsystem": "conveyor_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8099,
+          "description": "Lower conveyor leg cross stretcher #3"
+        },
+        {
+          "name": "tunnel_lower_cross_4",
+          "subsystem": "conveyor_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.8099,
+          "description": "Lower conveyor leg cross stretcher #4"
+        },
+        {
+          "name": "indexed_cradle_pallet",
+          "subsystem": "cradle_pallet",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 8.1877,
+          "description": "Pocketed lightweight linear-transfer cradle pallet riding along conveyor roller bed"
+        },
+        {
+          "name": "tunnel_mag_follower_plate",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.4333,
+          "description": "Spring-biased diaper stack follower plate"
+        },
+        {
+          "name": "tunnel_mag_magazine_housing",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.7355,
+          "description": "Pre-spread diaper magazine housing (standard_tabbed)"
+        },
+        {
+          "name": "operator_pedestal_tie_plinth",
+          "subsystem": "operator_console",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 8.8408,
+          "description": "Floor baseplate structurally tying exit E-Stop control pedestal to tunnel frame"
+        },
+        {
+          "name": "tunnel_status_beacon_mast",
+          "subsystem": "operator_console",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1877,
+          "description": "Visual status indicator beacon stack envelope (no electronics claimed)"
+        },
+        {
+          "name": "tunnel_waste_sealed_waste_pail",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.2995,
+          "description": "Removable sealed soiled-diaper waste pail"
+        },
+        {
+          "name": "tunnel_entry_safety_gate",
+          "subsystem": "safety_interlock",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 1.9475,
+          "description": "Physical entry hinged safety gate (latched=True)"
+        },
+        {
+          "name": "arch2_waste_floor_plinth",
+          "subsystem": "supply_and_waste",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 9.5341,
+          "description": "Under-tunnel floor baseplate tying Arch 2 sealed waste bin to legs"
+        },
+        {
+          "name": "arch4_magazine_shelf",
+          "subsystem": "supply_and_waste",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.9797,
+          "description": "Arch 4 rear diaper supply magazine support shelf"
+        },
+        {
+          "name": "arch3_washdry_manifold_bridge",
+          "subsystem": "wash_dry_manifold",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1078,
+          "description": "Wash-dry manifold carrier mounting plate"
+        },
+        {
+          "name": "arch3_washdry_spray_saddle_front",
+          "subsystem": "wash_dry_manifold",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0025,
+          "description": "Warm-mist spray bar mounting saddle (front)"
+        },
+        {
+          "name": "arch3_washdry_spray_saddle_rear",
+          "subsystem": "wash_dry_manifold",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0025,
+          "description": "Warm-mist spray bar mounting saddle (rear)"
+        },
+        {
+          "name": "arch3_washdry_warm_mist_spray_bar",
+          "subsystem": "wash_dry_manifold",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0244,
+          "description": "Gravity-head pressure-capped warm-mist manifold bar (nominal geometry; thermal control unmeasured)"
+        },
+        {
+          "name": "arch3_wipe_clean_supply_spool",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0261,
+          "description": "Continuous clean non-woven wipe-web supply roll envelope"
+        },
+        {
+          "name": "arch3_wipe_soiled_takeup_spool",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0226,
+          "description": "Sealed soiled wipe-web take-up spool (one-way ratcheted)"
+        },
+        {
+          "name": "arch3_wipe_tension_drag_brake",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0011,
+          "description": "Friction drag-brake disc maintaining uniform web tension"
+        }
+      ]
+    },
+    "printable_petg_pom": {
+      "part_count": 33,
+      "est_mass_kg": 2.368,
+      "parts": [
+        {
+          "name": "arch2_peel_finger_a",
+          "subsystem": "arch2_peel",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.031,
+          "description": "Arch 2 compliant tab-peeler finger (a)"
+        },
+        {
+          "name": "arch2_peel_finger_b",
+          "subsystem": "arch2_peel",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.031,
+          "description": "Arch 2 compliant tab-peeler finger (b)"
+        },
+        {
+          "name": "arch2_peel_plunge_guide",
+          "subsystem": "arch2_peel",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.2075,
+          "description": "Vertical plunge linear guide housing (arch2_peel)"
+        },
+        {
+          "name": "arch3_clean_plunge_guide",
+          "subsystem": "arch3_clean",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.2075,
+          "description": "Vertical plunge linear guide housing (arch3_clean)"
+        },
+        {
+          "name": "arch4_apply_plunge_guide",
+          "subsystem": "arch4_apply",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.2075,
+          "description": "Vertical plunge linear guide housing (arch4_apply)"
+        },
+        {
+          "name": "arch4_std_tab_clamp_a",
+          "subsystem": "arch4_apply",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0225,
+          "description": "Arch 4 standard-tabbed compliant clamp (a)"
+        },
+        {
+          "name": "arch4_std_tab_clamp_b",
+          "subsystem": "arch4_apply",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0225,
+          "description": "Arch 4 standard-tabbed compliant clamp (b)"
+        },
+        {
+          "name": "tunnel_mag_escapement_shuttle",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0666,
+          "description": "Single-unit diaper escapement feed bar"
+        },
+        {
+          "name": "tunnel_mag_tab_retainer_finger_left",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0044,
+          "description": "Compliant friction retention lip for loose standard tabbed diapers (left)"
+        },
+        {
+          "name": "tunnel_mag_tab_retainer_finger_right",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0044,
+          "description": "Compliant friction retention lip for loose standard tabbed diapers (right)"
+        },
+        {
+          "name": "physical_estop_bezel_collar",
+          "subsystem": "operator_console",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0399,
+          "description": "High-visibility yellow E-Stop collar housing mounted flush on pedestal"
+        },
+        {
+          "name": "arch2_peel_breakaway_lower_seat_collar",
+          "subsystem": "passive_safety",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0364,
+          "description": "Kinematic seat lower breakaway collar with tether retention boss"
+        },
+        {
+          "name": "arch3_clean_breakaway_lower_seat_collar",
+          "subsystem": "passive_safety",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0364,
+          "description": "Kinematic seat lower breakaway collar with tether retention boss"
+        },
+        {
+          "name": "arch4_apply_breakaway_lower_seat_collar",
+          "subsystem": "passive_safety",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0364,
+          "description": "Kinematic seat lower breakaway collar with tether retention boss"
+        },
+        {
+          "name": "tunnel_waste_drop_chute_throat",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.7066,
+          "description": "Smooth baffled gravity drop chute throat"
+        },
+        {
+          "name": "tunnel_waste_rocker_clevis_front_a",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (front_a)"
+        },
+        {
+          "name": "tunnel_waste_rocker_clevis_front_b",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (front_b)"
+        },
+        {
+          "name": "tunnel_waste_rocker_clevis_rear_a",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (rear_a)"
+        },
+        {
+          "name": "tunnel_waste_rocker_clevis_rear_b",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0023,
+          "description": "Bored rocker pivot clevis ear mounted atop chute rim (rear_b)"
+        },
+        {
+          "name": "tunnel_waste_tab_peel_rocker_front",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.021,
+          "description": "Compliant side tab-peeler rocker (front, angle=0.0 deg)"
+        },
+        {
+          "name": "tunnel_waste_tab_peel_rocker_rear",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.021,
+          "description": "Compliant side tab-peeler rocker (rear, angle=0.0 deg)"
+        },
+        {
+          "name": "tunnel_waste_twist_seal_liner_ring",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.4529,
+          "description": "Continuous tubular-liner twist-seal cassette ring"
+        },
+        {
+          "name": "arch3_washdry_laminar_air_knife_duct",
+          "subsystem": "wash_dry_manifold",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0812,
+          "description": "Baffled laminar warm air-knife drying duct with recessed exit slot"
+        },
+        {
+          "name": "arch3_washdry_mist_nozzle_1",
+          "subsystem": "wash_dry_manifold",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0006,
+          "description": "Recessed low-pressure mist nozzle envelope #1"
+        },
+        {
+          "name": "arch3_washdry_mist_nozzle_2",
+          "subsystem": "wash_dry_manifold",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0006,
+          "description": "Recessed low-pressure mist nozzle envelope #2"
+        },
+        {
+          "name": "arch3_washdry_mist_nozzle_3",
+          "subsystem": "wash_dry_manifold",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0006,
+          "description": "Recessed low-pressure mist nozzle envelope #3"
+        },
+        {
+          "name": "arch3_wipe_cassette_housing",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.1143,
+          "description": "Quick-release dishwasher-safe wipe-web cassette shell (101x92 mm)"
+        },
+        {
+          "name": "arch3_wipe_flexure_arm_front",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0007,
+          "description": "Bored spring-flexure compliance yoke (front)"
+        },
+        {
+          "name": "arch3_wipe_flexure_arm_rear",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0007,
+          "description": "Bored spring-flexure compliance yoke (rear)"
+        },
+        {
+          "name": "arch3_wipe_latch_front",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0013,
+          "description": "Quick-release cassette grip latch (front)"
+        },
+        {
+          "name": "arch3_wipe_latch_rear",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0013,
+          "description": "Quick-release cassette grip latch (rear)"
+        },
+        {
+          "name": "arch3_wipe_oneway_ratchet_wheel",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0016,
+          "description": "14-tooth one-way ratchet wheel preventing soiled web back-feed"
+        },
+        {
+          "name": "arch3_wipe_ratchet_pawl",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0004,
+          "description": "Spring-biased anti-reverse ratchet pawl engaging take-up wheel"
+        }
+      ]
+    },
+    "cots_hardware_and_drive": {
+      "part_count": 50,
+      "est_mass_kg": 61.049,
+      "parts": [
+        {
+          "name": "arch2_peel_plunge_rod",
+          "subsystem": "arch2_peel",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.3157,
+          "description": "20 mm station vertical plunge shaft (arch2_peel, L=128.0 mm)"
+        },
+        {
+          "name": "arch3_clean_plunge_rod",
+          "subsystem": "arch3_clean",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.3157,
+          "description": "20 mm station vertical plunge shaft (arch3_clean, L=128.0 mm)"
+        },
+        {
+          "name": "arch4_apply_plunge_rod",
+          "subsystem": "arch4_apply",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.3157,
+          "description": "20 mm station vertical plunge shaft (arch4_apply, L=128.0 mm)"
+        },
+        {
+          "name": "conveyor_drive_motor_bracket",
+          "subsystem": "conveyor_frame",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.2487,
+          "description": "Conveyor roller drive motor mounting plate bolted under rear side rail"
+        },
+        {
+          "name": "conveyor_drive_nema23_motor",
+          "subsystem": "conveyor_frame",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.6555,
+          "description": "Conveyor roller-bed NEMA-23 transfer drive motor"
+        },
+        {
+          "name": "conveyor_drive_timing_pulley",
+          "subsystem": "conveyor_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0287,
+          "description": "Flanged HTD conveyor roller drive timing pulley"
+        },
+        {
+          "name": "conveyor_roller_bearing_strip_front",
+          "subsystem": "conveyor_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.6848,
+          "description": "Conveyor roller-axle outer bearing retainer strip (front)"
+        },
+        {
+          "name": "conveyor_roller_bearing_strip_rear",
+          "subsystem": "conveyor_frame",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.6848,
+          "description": "Conveyor roller-axle outer bearing retainer strip (rear)"
+        },
+        {
+          "name": "pallet_lateral_guide_front_1",
+          "subsystem": "conveyor_frame",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1036,
+          "description": "POM lateral pallet tracking guide rail mounted on conveyor side beam (front_1)"
+        },
+        {
+          "name": "pallet_lateral_guide_front_2",
+          "subsystem": "conveyor_frame",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1036,
+          "description": "POM lateral pallet tracking guide rail mounted on conveyor side beam (front_2)"
+        },
+        {
+          "name": "pallet_lateral_guide_rear_1",
+          "subsystem": "conveyor_frame",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1036,
+          "description": "POM lateral pallet tracking guide rail mounted on conveyor side beam (rear_1)"
+        },
+        {
+          "name": "pallet_lateral_guide_rear_2",
+          "subsystem": "conveyor_frame",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1036,
+          "description": "POM lateral pallet tracking guide rail mounted on conveyor side beam (rear_2)"
+        },
+        {
+          "name": "conveyor_bed_roller_1",
+          "subsystem": "conveyor_rollers",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.1033,
+          "description": "Conveyor pallet-transfer roller #1 (D=34 mm)"
+        },
+        {
+          "name": "conveyor_bed_roller_10",
+          "subsystem": "conveyor_rollers",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.1033,
+          "description": "Conveyor pallet-transfer roller #10 (D=34 mm)"
+        },
+        {
+          "name": "conveyor_bed_roller_11",
+          "subsystem": "conveyor_rollers",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.1033,
+          "description": "Conveyor pallet-transfer roller #11 (D=34 mm)"
+        },
+        {
+          "name": "conveyor_bed_roller_12",
+          "subsystem": "conveyor_rollers",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.1033,
+          "description": "Conveyor pallet-transfer roller #12 (D=34 mm)"
+        },
+        {
+          "name": "conveyor_bed_roller_13",
+          "subsystem": "conveyor_rollers",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.1033,
+          "description": "Conveyor pallet-transfer roller #13 (D=34 mm)"
+        },
+        {
+          "name": "conveyor_bed_roller_14",
+          "subsystem": "conveyor_rollers",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.1033,
+          "description": "Conveyor pallet-transfer roller #14 (D=34 mm)"
+        },
+        {
+          "name": "conveyor_bed_roller_15",
+          "subsystem": "conveyor_rollers",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.1033,
+          "description": "Conveyor pallet-transfer roller #15 (D=34 mm)"
+        },
+        {
+          "name": "conveyor_bed_roller_16",
+          "subsystem": "conveyor_rollers",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.1033,
+          "description": "Conveyor pallet-transfer roller #16 (D=34 mm)"
+        },
+        {
+          "name": "conveyor_bed_roller_17",
+          "subsystem": "conveyor_rollers",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.1033,
+          "description": "Conveyor pallet-transfer roller #17 (D=34 mm)"
+        },
+        {
+          "name": "conveyor_bed_roller_2",
+          "subsystem": "conveyor_rollers",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.1033,
+          "description": "Conveyor pallet-transfer roller #2 (D=34 mm)"
+        },
+        {
+          "name": "conveyor_bed_roller_3",
+          "subsystem": "conveyor_rollers",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.1033,
+          "description": "Conveyor pallet-transfer roller #3 (D=34 mm)"
+        },
+        {
+          "name": "conveyor_bed_roller_4",
+          "subsystem": "conveyor_rollers",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.1033,
+          "description": "Conveyor pallet-transfer roller #4 (D=34 mm)"
+        },
+        {
+          "name": "conveyor_bed_roller_5",
+          "subsystem": "conveyor_rollers",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.1033,
+          "description": "Conveyor pallet-transfer roller #5 (D=34 mm)"
+        },
+        {
+          "name": "conveyor_bed_roller_6",
+          "subsystem": "conveyor_rollers",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.1033,
+          "description": "Conveyor pallet-transfer roller #6 (D=34 mm)"
+        },
+        {
+          "name": "conveyor_bed_roller_7",
+          "subsystem": "conveyor_rollers",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.1033,
+          "description": "Conveyor pallet-transfer roller #7 (D=34 mm)"
+        },
+        {
+          "name": "conveyor_bed_roller_8",
+          "subsystem": "conveyor_rollers",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.1033,
+          "description": "Conveyor pallet-transfer roller #8 (D=34 mm)"
+        },
+        {
+          "name": "conveyor_bed_roller_9",
+          "subsystem": "conveyor_rollers",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.1033,
+          "description": "Conveyor pallet-transfer roller #9 (D=34 mm)"
+        },
+        {
+          "name": "tunnel_mag_follower_spring",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.075,
+          "description": "Magazine follower compression spring envelope"
+        },
+        {
+          "name": "operator_estop_pedestal",
+          "subsystem": "operator_console",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 10.7801,
+          "description": "Hollow sheet-aluminum tunnel exit operator control pedestal cabinet"
+        },
+        {
+          "name": "physical_estop_mushroom_button",
+          "subsystem": "operator_console",
+          "material": "petg",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0322,
+          "description": "Physical E-Stop mushroom actuator (engaged=False; latency unmeasured)"
+        },
+        {
+          "name": "physical_estop_plunger_stem",
+          "subsystem": "operator_console",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0568,
+          "description": "E-Stop actuator sliding plunger stem inside bezel bore"
+        },
+        {
+          "name": "arch2_peel_breakaway_magnetic_detent_ring",
+          "subsystem": "passive_safety",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1421,
+          "description": "Calibrated magnetic breakaway coupling ring (nominal 10-12 N simulation assumption; unmeasured hardware)"
+        },
+        {
+          "name": "arch2_peel_breakaway_upper_flange",
+          "subsystem": "passive_safety",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0696,
+          "description": "Magnetic breakaway upper drive flange"
+        },
+        {
+          "name": "arch3_clean_breakaway_magnetic_detent_ring",
+          "subsystem": "passive_safety",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1421,
+          "description": "Calibrated magnetic breakaway coupling ring (nominal 10-12 N simulation assumption; unmeasured hardware)"
+        },
+        {
+          "name": "arch3_clean_breakaway_upper_flange",
+          "subsystem": "passive_safety",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0696,
+          "description": "Magnetic breakaway upper drive flange"
+        },
+        {
+          "name": "arch4_apply_breakaway_magnetic_detent_ring",
+          "subsystem": "passive_safety",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1421,
+          "description": "Calibrated magnetic breakaway coupling ring (nominal 10-12 N simulation assumption; unmeasured hardware)"
+        },
+        {
+          "name": "arch4_apply_breakaway_upper_flange",
+          "subsystem": "passive_safety",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0696,
+          "description": "Magnetic breakaway upper drive flange"
+        },
+        {
+          "name": "tunnel_waste_odor_flap_hinge_pin",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.015,
+          "description": "Stainless hinge axle pinning odor-seal flap cleanly across chute walls"
+        },
+        {
+          "name": "tunnel_waste_odor_interlock_flap",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0722,
+          "description": "Mechanical odor-seal interlock flap (open=0.0 deg)"
+        },
+        {
+          "name": "tunnel_waste_rocker_pin_front",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0093,
+          "description": "6 mm tab-peeler rocker pivot pin (front)"
+        },
+        {
+          "name": "tunnel_waste_rocker_pin_rear",
+          "subsystem": "peel_and_waste_bagger",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0093,
+          "description": "6 mm tab-peeler rocker pivot pin (rear)"
+        },
+        {
+          "name": "mechanical_pallet_stop_blocker",
+          "subsystem": "safety_interlock",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.8591,
+          "description": "Mechanical pallet-transfer stop blocker (retracted=True)"
+        },
+        {
+          "name": "pallet_stop_interlock_beam_in",
+          "subsystem": "safety_interlock",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.9219,
+          "description": "Cross guide beam framing mechanical pallet-transfer stop-pin (in)"
+        },
+        {
+          "name": "pallet_stop_interlock_beam_out",
+          "subsystem": "safety_interlock",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.9219,
+          "description": "Cross guide beam framing mechanical pallet-transfer stop-pin (out)"
+        },
+        {
+          "name": "tunnel_entry_gate_hinge_front",
+          "subsystem": "safety_interlock",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0881,
+          "description": "Entry safety gate hinge stanchion bolted to conveyor side rail (front)"
+        },
+        {
+          "name": "tunnel_entry_gate_hinge_rear",
+          "subsystem": "safety_interlock",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0881,
+          "description": "Entry safety gate hinge stanchion bolted to conveyor side rail (rear)"
+        },
+        {
+          "name": "arch3_wipe_supply_spindle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0294,
+          "description": "Supply roll spindle shaft running in bored housing journals"
+        },
+        {
+          "name": "arch3_wipe_takeup_spindle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0354,
+          "description": "Take-up drive shaft extending to external one-way ratchet"
+        }
+      ]
+    },
+    "soft_contact_and_consumables": {
+      "part_count": 11,
+      "est_mass_kg": 1.528,
+      "parts": [
+        {
+          "name": "tunnel_foot_1_front",
+          "subsystem": "conveyor_frame",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0441,
+          "description": "Tunnel leg leveling foot #1 (front)"
+        },
+        {
+          "name": "tunnel_foot_1_rear",
+          "subsystem": "conveyor_frame",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0441,
+          "description": "Tunnel leg leveling foot #1 (rear)"
+        },
+        {
+          "name": "tunnel_foot_2_front",
+          "subsystem": "conveyor_frame",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0441,
+          "description": "Tunnel leg leveling foot #2 (front)"
+        },
+        {
+          "name": "tunnel_foot_2_rear",
+          "subsystem": "conveyor_frame",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0441,
+          "description": "Tunnel leg leveling foot #2 (rear)"
+        },
+        {
+          "name": "tunnel_foot_3_front",
+          "subsystem": "conveyor_frame",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0441,
+          "description": "Tunnel leg leveling foot #3 (front)"
+        },
+        {
+          "name": "tunnel_foot_3_rear",
+          "subsystem": "conveyor_frame",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0441,
+          "description": "Tunnel leg leveling foot #3 (rear)"
+        },
+        {
+          "name": "tunnel_foot_4_front",
+          "subsystem": "conveyor_frame",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0441,
+          "description": "Tunnel leg leveling foot #4 (front)"
+        },
+        {
+          "name": "tunnel_foot_4_rear",
+          "subsystem": "conveyor_frame",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0441,
+          "description": "Tunnel leg leveling foot #4 (rear)"
+        },
+        {
+          "name": "indexed_pallet_changing_pad",
+          "subsystem": "cradle_pallet",
+          "material": "pu_foam",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 1.1325,
+          "description": "Washdown contoured closed-cell PU changing pad on indexed transfer pallet"
+        },
+        {
+          "name": "arch3_wipe_compliant_silicone_roller",
+          "subsystem": "wipe_web_cassette",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0104,
+          "description": "Soft Shore-30A compliant wiping roller carrying fresh continuous web"
+        },
+        {
+          "name": "arch3_wipe_roller_axle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0324,
+          "description": "Compliant wiping roller core axle"
+        }
+      ]
+    }
+  },
+  "cots_fastener_schedule": [
+    {
+      "item": "M8x25 SHCS + T-nuts (4-arch commercial conveyor frame)",
+      "qty_est": 88,
+      "cad_modeled": false
+    },
+    {
+      "item": "6001-2RS shielded ball bearings (17 conveyor transfer rollers)",
+      "qty_est": 34,
+      "cad_modeled": false
+    },
+    {
+      "item": "Conveyor drive timing belt + NEMA-23 geared roller drive",
+      "qty_est": 1,
+      "cad_modeled": false
+    },
+    {
+      "item": "POM lateral V-guide rollers (indexed cradle pallet tracking)",
+      "qty_est": 4,
+      "cad_modeled": false
+    },
+    {
+      "item": "Hardwired E-stop mushroom switch + mechanical stop-pin spring",
+      "qty_est": 1,
+      "cad_modeled": false
+    }
+  ],
+  "assembly_sequence": [
+    "1. Erect 4-arch modular aluminum frame, hollow operator E-stop pedestal, and side bearing strips housing 17 conveyor rollers.",
+    "2. Install conveyor drive motor + belt guard, lateral pallet V-guides, and fail-closed mechanical entry-gate/E-stop pallet stop pin.",
+    "3. Fit Arch 2 peel/seal head, Arch 3 wash/wipe/dry head with 12 N magnetic breakaway collar, and Arch 4 diaper apply head.",
+    "4. Seat lightweight pocketed washdown cradle pallet, wipe-web cassette, and under-arch sealed twist-bagger waste pail."
+  ],
+  "serviceability_notes": "Removable cradle pallet lifts off rollers for sanitization; mechanical steel stop-pin blocks pallet indexing when gate or E-stop is active."
+}

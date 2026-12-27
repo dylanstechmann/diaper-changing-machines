@@ -1,0 +1,731 @@
+{
+  "schema": "diaper-changing-machines/bench-prototype-pack/1",
+  "schema_version": 1,
+  "machine_id": "m01",
+  "code": "M01",
+  "display_name": "M01 Full Normalized 3-DOF Gantry Changer",
+  "home_fit_tier": "Tier B",
+  "home_track": "automated_home",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "provenance": {
+    "project_framing": "personal_hobby_and_learning_ai_assisted_concept_study",
+    "analysis_origin": "agent_run_analytical_and_cad_study_pending_owner_review",
+    "source_config": "configs/m01.json",
+    "source_profile": "machines/m01/profile.json",
+    "source_sub_bom": "machines/m01/sub-bom.json",
+    "source_evidence": "machines/m01/subsystem-evidence.json"
+  },
+  "reconciled_bom_snapshot": {
+    "total_parts": 130,
+    "fabricated_parts": 48,
+    "printable_parts": 33,
+    "printable_stl_export_count": 31,
+    "cots_modeled_parts": 35,
+    "soft_consumable_parts": 14,
+    "total_estimated_mass_kg": 68.806,
+    "overhead_moving_mass_kg": 7.643,
+    "stowed_footprint_mm": [
+      1468.5,
+      642.7,
+      1686.5
+    ],
+    "deployed_footprint_mm": [
+      1468.5,
+      642.7,
+      1686.5
+    ],
+    "doorway_pass": true,
+    "mujoco_tip_threshold_n": 281.25,
+    "mujoco_slide_threshold_n": 291.8
+  },
+  "subassembly_groups": [
+    {
+      "group_id": "G1",
+      "title": "Cabinet Frame, Subdecks, Base CoreXY Drives, Anti-Tip & Tilt Wheels",
+      "explode_offset_mm": [
+        0.0,
+        0.0,
+        -140.0
+      ],
+      "subsystems": [
+        "cabinet_base"
+      ],
+      "notes": "35x35x3 mm 6061-T6 cabinet frame, pocketed structural top subdeck & lower motor shelf, base-mounted NEMA-23 CoreXY drives + GT2 pulleys, front doors, Shore-30A feet, rear ASTM-F2057 wall anti-tip brackets, and left-end doorway tilt wheels."
+    },
+    {
+      "group_id": "G2",
+      "title": "Seamless Contoured Changing Bed & Containment Bolsters",
+      "explode_offset_mm": [
+        0.0,
+        -140.0,
+        120.0
+      ],
+      "subsystems": [
+        "bed_and_bolsters"
+      ],
+      "notes": "Pocketed 6061-T6 bed structural deck pan, sealed perimeter drain curbs, contoured closed-cell PU washdown mattress (900 mm top), and 92 mm tapered side containment bolsters."
+    },
+    {
+      "group_id": "G3",
+      "title": "Left Diaper Magazine & Right Sealed Twist-Bagger Waste Chute",
+      "explode_offset_mm": [
+        0.0,
+        0.0,
+        -180.0
+      ],
+      "per_token_offset_mm": {
+        "side_mag_": [
+          -180.0,
+          0.0,
+          0.0
+        ],
+        "side_waste_": [
+          180.0,
+          0.0,
+          0.0
+        ]
+      },
+      "subsystems": [
+        "diaper_magazine_and_cradle",
+        "peel_and_waste_bagger"
+      ],
+      "notes": "Left cantilevered dual-mode supply magazine on cabinet wall rail (-180 mm X fan) and right floor-grounded sealed waste pail plinth, frame tie bar, peel rockers, odor-seal flap, and drop chute (+180 mm X fan)."
+    },
+    {
+      "group_id": "G4",
+      "title": "Overhead Gantry Uprights, Y-Rails, Corner Idlers & Console",
+      "explode_offset_mm": [
+        0.0,
+        140.0,
+        160.0
+      ],
+      "subsystems": [
+        "gantry_frame"
+      ],
+      "notes": "Four 35x35x3 mm 6061-T6 gantry columns, Y-side tie beams, twin 16 mm hardened steel Y-guide shafts with printable PETG end supports, 4 flanged GT2 CoreXY corner idlers, status beacon mast, and caregiver console."
+    },
+    {
+      "group_id": "G5",
+      "title": "Moving X-Y Bridge, Carriage, Spring-Retract Z-Mast & Bellows",
+      "explode_offset_mm": [
+        0.0,
+        0.0,
+        260.0
+      ],
+      "subsystems": [
+        "gantry_bridge",
+        "gantry_carriage",
+        "gantry_z_mast",
+        "passive_safety"
+      ],
+      "notes": "Moving POM Y-trucks, CNC bridge end riser plates, twin 16 mm hardened steel X-bridge shafts, CNC X-carriage plate + bearings, passive upward return spring stop, Z-plunge mast, and 4-pleat pinch-guard accordion bellows."
+    },
+    {
+      "group_id": "G6",
+      "title": "12 N Breakaway Collar, Wipe-Web Cassette, Mist/Air Manifold & Gripper",
+      "explode_offset_mm": [
+        140.0,
+        -140.0,
+        220.0
+      ],
+      "subsystems": [
+        "toolhead",
+        "wipe_web_cassette",
+        "wash_dry_manifold"
+      ],
+      "notes": "Calibrated 12 N N52 magnetic breakaway tool collar, CNC 6061-T6 toolhead carrier plate, quick-release compact wipe-web cassette (one-way ratchet), warm-mist/laminar air-knife manifold, and dual-mode tab effector."
+    }
+  ],
+  "dxf_plate_catalog": [
+    {
+      "dxf_name": "m01_cabinet_top_subdeck",
+      "material": "aluminum_6061",
+      "thickness_mm": 12.0,
+      "process": "3-axis CNC mill (6 weight-relief pockets on INNER_CUTOUTS + 6 M6 bolt holes)"
+    },
+    {
+      "dxf_name": "m01_cabinet_lower_motor_shelf",
+      "material": "aluminum_6061",
+      "thickness_mm": 6.0,
+      "process": "3-axis CNC mill (6 pockets + dual NEMA-23 CoreXY base motor bolt patterns)"
+    },
+    {
+      "dxf_name": "m01_cabinet_front_door_left",
+      "material": "aluminum_6061",
+      "thickness_mm": 5.0,
+      "process": "Laser / router front access door panel (left, 4x M5 hinge/latch holes)"
+    },
+    {
+      "dxf_name": "m01_cabinet_front_door_right",
+      "material": "aluminum_6061",
+      "thickness_mm": 5.0,
+      "process": "Laser / router front access door panel (right, 4x M5 hinge/latch holes)"
+    },
+    {
+      "dxf_name": "m01_bed_structural_deck",
+      "material": "aluminum_6061",
+      "thickness_mm": 16.0,
+      "process": "3-axis CNC mill changing bed pan (844x484x16 mm, 6 weight-relief pockets + 6 M6 mount holes)"
+    },
+    {
+      "dxf_name": "m01_side_mag_mount_bracket_front",
+      "material": "aluminum_6061",
+      "thickness_mm": 14.0,
+      "process": "CNC / waterjet left diaper magazine cantilevered bracket (front, 3x M6 holes)"
+    },
+    {
+      "dxf_name": "m01_side_mag_mount_bracket_rear",
+      "material": "aluminum_6061",
+      "thickness_mm": 14.0,
+      "process": "CNC / waterjet left diaper magazine cantilevered bracket (rear, 3x M6 holes)"
+    },
+    {
+      "dxf_name": "m01_side_waste_floor_plinth",
+      "material": "aluminum_6061",
+      "thickness_mm": 16.0,
+      "process": "Waterjet / CNC right-side waste pail floor plinth (4x M6 anchor holes)"
+    },
+    {
+      "dxf_name": "m01_side_waste_frame_tie",
+      "material": "aluminum_6061",
+      "thickness_mm": 14.0,
+      "process": "CNC / laser structural tie bar joining waste plinth to cabinet (2x M6 holes)"
+    },
+    {
+      "dxf_name": "m01_operator_console_mount_arm",
+      "material": "aluminum_6061",
+      "thickness_mm": 7.1,
+      "process": "Laser / CNC operator display console mounting bracket (2x M5 holes)"
+    },
+    {
+      "dxf_name": "m01_bridge_end_plate_left",
+      "material": "aluminum_6061",
+      "thickness_mm": 24.0,
+      "process": "3-axis CNC mill X-bridge end riser plate (left, twin 16.2 mm shaft bores + 2x M6)"
+    },
+    {
+      "dxf_name": "m01_bridge_end_plate_right",
+      "material": "aluminum_6061",
+      "thickness_mm": 24.0,
+      "process": "3-axis CNC mill X-bridge end riser plate (right, twin 16.2 mm shaft bores + 2x M6)"
+    },
+    {
+      "dxf_name": "m01_x_carriage_plate",
+      "material": "aluminum_6061",
+      "thickness_mm": 10.0,
+      "process": "3-axis CNC mill X-carriage top plate carrying spring-return Z-mast (4x M5 holes)"
+    },
+    {
+      "dxf_name": "m01_toolhead_carrier_plate",
+      "material": "aluminum_6061",
+      "thickness_mm": 12.0,
+      "process": "3-axis CNC mill breakaway multi-function toolhead carrier plate (8x M5 holes)"
+    },
+    {
+      "dxf_name": "m01_wall_antitip_bracket_left",
+      "material": "steel",
+      "thickness_mm": 12.0,
+      "process": "Laser-cut steel ASTM-F2057 rear wall anti-tip tether bracket (left, 2x M6 holes)"
+    },
+    {
+      "dxf_name": "m01_wall_antitip_bracket_right",
+      "material": "steel",
+      "thickness_mm": 12.0,
+      "process": "Laser-cut steel ASTM-F2057 rear wall anti-tip tether bracket (right, 2x M6 holes)"
+    },
+    {
+      "dxf_name": "m01_transport_wheel_bracket_front",
+      "material": "steel",
+      "thickness_mm": 12.0,
+      "process": "Laser-cut left-end doorway tilt-wheel bracket (front, M6 + 8.2 mm axle hole)"
+    },
+    {
+      "dxf_name": "m01_transport_wheel_bracket_rear",
+      "material": "steel",
+      "thickness_mm": 12.0,
+      "process": "Laser-cut left-end doorway tilt-wheel bracket (rear, M6 + 8.2 mm axle hole)"
+    },
+    {
+      "dxf_name": "side_waste_peel_rocker_front",
+      "material": "silicone_shore30a",
+      "thickness_mm": 24.0,
+      "process": "Molded / FDM compliant waste chute peel rocker (front, 6.6 mm pivot bore)"
+    },
+    {
+      "dxf_name": "side_waste_peel_rocker_rear",
+      "material": "silicone_shore30a",
+      "thickness_mm": 24.0,
+      "process": "Molded / FDM compliant waste chute peel rocker (rear, 6.6 mm pivot bore)"
+    },
+    {
+      "dxf_name": "th_wipe_ratchet_wheel",
+      "material": "pom_acetal",
+      "thickness_mm": 5.6,
+      "process": "CNC / laser 14-tooth one-way anti-backfeed wipe-web ratchet wheel"
+    },
+    {
+      "dxf_name": "th_wipe_ratchet_pawl",
+      "material": "pom_acetal",
+      "thickness_mm": 5.2,
+      "process": "CNC / laser anti-reverse wipe-web ratchet pawl"
+    }
+  ],
+  "tolerance_stackups": [
+    {
+      "stack_id": "TS-01",
+      "title": "Residential Doorway Y-Depth Margin (vs. 760.0 mm Standard 30-in Interior Doorway)",
+      "nominal_mm": 117.3,
+      "wc_plus_minus_mm": 4.75,
+      "rss_plus_minus_mm": 3.2454,
+      "wc_range_mm": [
+        112.55,
+        122.05
+      ],
+      "rss_range_mm": [
+        114.0546,
+        120.5454
+      ],
+      "min_acceptable_mm": 20.0,
+      "max_acceptable_mm": null,
+      "analytical_status": "pass",
+      "design_mitigation": "117.30 mm nominal doorway clearance (112.55 mm WC min; exact 642.7 mm full B-Rep Y envelope) enables rolling M01 lengthwise on left-end tilt wheels through 760 mm interior doorways.",
+      "contributors": [
+        {
+          "feature": "Standard 30-in residential interior doorway clear opening",
+          "sign": 1,
+          "nominal_mm": 760.0,
+          "tol_plus_minus_mm": 3.0,
+          "process": "Residential jamb"
+        },
+        {
+          "feature": "Front leveling foot outer Y projection (-Y from center)",
+          "sign": -1,
+          "nominal_mm": 320.5,
+          "tol_plus_minus_mm": 0.85,
+          "process": "Frame + leveling foot"
+        },
+        {
+          "feature": "Rear ASTM-F2057 wall anti-tip bracket outer Y projection (+Y)",
+          "sign": -1,
+          "nominal_mm": 322.2,
+          "tol_plus_minus_mm": 0.9,
+          "process": "Extrusion + steel bracket"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-02",
+      "title": "Twin 16.0 mm Hardened Steel X-Bridge Shaft to POM Bearing Bore Radial Clearance",
+      "nominal_mm": 0.253,
+      "wc_plus_minus_mm": 0.0655,
+      "rss_plus_minus_mm": 0.0513,
+      "wc_range_mm": [
+        0.1875,
+        0.3185
+      ],
+      "rss_range_mm": [
+        0.2017,
+        0.3043
+      ],
+      "min_acceptable_mm": 0.08,
+      "max_acceptable_mm": 0.45,
+      "analytical_status": "pass",
+      "design_mitigation": "0.253 mm nominal radial clearance (0.188..0.319 mm WC), or press-fit COTS LM16UU linear ball bearings into the POM housing for low-friction CoreXY motion.",
+      "contributors": [
+        {
+          "feature": "POM X-carriage bearing bore radius (8.250 mm)",
+          "sign": 1,
+          "nominal_mm": 8.25,
+          "tol_plus_minus_mm": 0.05,
+          "process": "FDM+ream / CNC POM"
+        },
+        {
+          "feature": "Hardened 16.0 mm h6 bridge shaft radius",
+          "sign": -1,
+          "nominal_mm": 7.997,
+          "tol_plus_minus_mm": 0.0055,
+          "process": "Precision ground h6"
+        },
+        {
+          "feature": "POM radial thermal swing over +-10 C nursery range",
+          "sign": -1,
+          "nominal_mm": 0.0,
+          "tol_plus_minus_mm": 0.01,
+          "process": "Thermal"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-03",
+      "title": "Overhead Y-Rail Span Parallelism Across 960.0 mm Gantry Uprights (Fixed-Left / Floating-Right)",
+      "nominal_mm": 0.95,
+      "wc_plus_minus_mm": 0.7,
+      "rss_plus_minus_mm": 0.4301,
+      "wc_range_mm": [
+        0.25,
+        1.65
+      ],
+      "rss_range_mm": [
+        0.5199,
+        1.3801
+      ],
+      "min_acceptable_mm": 0.2,
+      "max_acceptable_mm": 2.4,
+      "analytical_status": "pass",
+      "design_mitigation": "0.95 mm nominal float reserve (0.25..1.65 mm WC); tighten right Y-truck bolts only after sweeping Y-bridge end-to-end so the bridge cannot bind.",
+      "contributors": [
+        {
+          "feature": "Right Y-truck slotted mounting hole float allowance",
+          "sign": 1,
+          "nominal_mm": 1.6,
+          "tol_plus_minus_mm": 0.15,
+          "process": "CNC end riser plate"
+        },
+        {
+          "feature": "Gantry upright X-spacing build tolerance across 960 mm subdeck",
+          "sign": -1,
+          "nominal_mm": 0.4,
+          "tol_plus_minus_mm": 0.35,
+          "process": "Subdeck CNC + 35x35x3 mm frame"
+        },
+        {
+          "feature": "Twin X-bridge shaft cut-length variation",
+          "sign": -1,
+          "nominal_mm": 0.25,
+          "tol_plus_minus_mm": 0.2,
+          "process": "Cold-saw + face mill"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-04",
+      "title": "X-Carriage Right-End Travel Envelope Reserve Inside Gantry Uprights",
+      "nominal_mm": 73.0,
+      "wc_plus_minus_mm": 1.65,
+      "rss_plus_minus_mm": 1.0062,
+      "wc_range_mm": [
+        71.35,
+        74.65
+      ],
+      "rss_range_mm": [
+        71.9938,
+        74.0062
+      ],
+      "min_acceptable_mm": 20.0,
+      "max_acceptable_mm": null,
+      "analytical_status": "pass",
+      "design_mitigation": "73.00 mm nominal reserve (71.35 mm WC min) accommodates physical elastomer end bumpers ahead of the gantry uprights.",
+      "contributors": [
+        {
+          "feature": "Clear inner X half-span between gantry bridge end plates",
+          "sign": 1,
+          "nominal_mm": 435.0,
+          "tol_plus_minus_mm": 0.8,
+          "process": "Gantry frame"
+        },
+        {
+          "feature": "Maximum commanded X carriage center (x_work_max_mm)",
+          "sign": -1,
+          "nominal_mm": 270.0,
+          "tol_plus_minus_mm": 0.5,
+          "process": "Hard stop + home switch"
+        },
+        {
+          "feature": "X-carriage + side toolhead half-width",
+          "sign": -1,
+          "nominal_mm": 92.0,
+          "tol_plus_minus_mm": 0.35,
+          "process": "CNC carriage plate"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-05",
+      "title": "12 N Z-Mast Magnetic Breakaway Collar Upper-to-Lower Seat Concentricity Clearance",
+      "nominal_mm": 0.25,
+      "wc_plus_minus_mm": 0.13,
+      "rss_plus_minus_mm": 0.0943,
+      "wc_range_mm": [
+        0.12,
+        0.38
+      ],
+      "rss_range_mm": [
+        0.1557,
+        0.3443
+      ],
+      "min_acceptable_mm": 0.08,
+      "max_acceptable_mm": 0.45,
+      "analytical_status": "pass",
+      "design_mitigation": "0.250 mm nominal radial clearance (0.12..0.38 mm WC) ensures snag-free magnetic shear/tilt decoupling at <= 12 N across oblique X-Y-Z contacts.",
+      "contributors": [
+        {
+          "feature": "Lower POM breakaway seat pilot inner radius (30.25 mm)",
+          "sign": 1,
+          "nominal_mm": 30.25,
+          "tol_plus_minus_mm": 0.08,
+          "process": "CNC/FDM+ream POM"
+        },
+        {
+          "feature": "Upper aluminum flange detent spigot radius (30.00 mm)",
+          "sign": -1,
+          "nominal_mm": 30.0,
+          "tol_plus_minus_mm": 0.05,
+          "process": "CNC 6061-T6"
+        }
+      ]
+    },
+    {
+      "stack_id": "TS-06",
+      "title": "Full-Plunge Toolhead Wipe-Roller Clearance Above toddler_p95 Torso Envelope (110 mm Mechanical Hard Stop)",
+      "nominal_mm": 80.28,
+      "wc_plus_minus_mm": 3.6,
+      "rss_plus_minus_mm": 2.5612,
+      "wc_range_mm": [
+        76.68,
+        83.88
+      ],
+      "rss_range_mm": [
+        77.7188,
+        82.8412
+      ],
+      "min_acceptable_mm": 40.0,
+      "max_acceptable_mm": null,
+      "analytical_status": "pass",
+      "design_mitigation": "80.28 mm nominal vertical clearance above toddler_p95 torso datum at mechanical Z hard stop (76.68 mm WC min) while X workzone remains confined to perineal zone [110, 270] mm.",
+      "contributors": [
+        {
+          "feature": "Wipe-roller lowest tip height at 110 mm mechanical Z hard stop",
+          "sign": 1,
+          "nominal_mm": 1170.28,
+          "tol_plus_minus_mm": 1.6,
+          "process": "Gantry stack + hard stop"
+        },
+        {
+          "feature": "Changing pad top (900 mm) + toddler_p95 torso keep-out envelope (+190 mm -> Z=1090 mm)",
+          "sign": -1,
+          "nominal_mm": 1090.0,
+          "tol_plus_minus_mm": 2.0,
+          "process": "Pad + phantom datum"
+        }
+      ]
+    }
+  ],
+  "structural_and_drive_calculations": {
+    "bridge_rails_and_corexy_drive": {
+      "twin_x_rail_diameter_mm": 16.0,
+      "bridge_span_mm": 920.0,
+      "moving_toolhead_mass_kg": 3.2,
+      "euler_bernoulli_deflection_mm": 0.3958,
+      "deflection_limit_mm": 0.5,
+      "rail_bending_stress_mpa": 8.98,
+      "hardened_shaft_yield_sf": 55.7,
+      "corexy_base_motor_peak_force_n": 22.8,
+      "corexy_required_torque_nm": 0.376,
+      "nema23_holding_torque_nm": 1.26,
+      "corexy_torque_safety_factor": 3.36,
+      "passive_z_return_spring_force_n": 72.0,
+      "net_passive_upward_retract_force_n": 40.61,
+      "hardware_status": "unmeasured",
+      "z_mast_retraction_options": {
+        "self_locking_tr8x2_z_screw_rejected": {
+          "passive_upward_retract_safe": false,
+          "verdict": "REJECTED \u2014 self-locking TR8x2 screw jams Z-mast downward over bed on AC mains loss"
+        },
+        "overhead_carriage_mounted_motors_rejected": {
+          "passive_upward_retract_safe": false,
+          "verdict": "REJECTED \u2014 mounting NEMA-23 motors on the moving X-bridge adds >2.2 kg unnecessary overhead inertia"
+        },
+        "base_corexy_plus_spring_return_z_mast_recommended": {
+          "passive_upward_retract_safe": true,
+          "verdict": "RECOMMENDED \u2014 lower-cabinet CoreXY NEMA-23 drives (SF=3.36) + backdrivable belt/spring Z-mast delivers +40.6 N net upward passive retract on STO cut (unmeasured)"
+        }
+      }
+    },
+    "gantry_frame_and_honest_tier_audit": {
+      "cabinet_tube_section_mm": "35x35x3",
+      "proof_load_2_5x_n": 556.6,
+      "frame_bending_stress_at_proof_mpa": 17.86,
+      "frame_6061_t6_yield_sf": 15.5,
+      "honest_overhead_moving_mass_kg": 7.643,
+      "tier_a_overhead_mass_cap_kg": 0.75,
+      "honest_home_fit_tier": "Tier B",
+      "tier_classification_note": "Honest Tier B classification: M01 passes the <= 760 mm residential doorway gate (642.7 mm) and >= 100 N stability gate, while its overhead moving X-Y gantry bridge + Z-mast (7.643 kg) exceeds the strict 0.75 kg Tier A overhead moving mass ceiling.",
+      "hardware_status": "unmeasured"
+    },
+    "nursery_stability_reference": {
+      "tip_threshold_n": 281.25,
+      "slide_threshold_n": 291.8,
+      "weakest_tip_direction": "+X_front",
+      "edge_lean_max_tilt_deg": 0.0,
+      "hardware_status": "unmeasured"
+    },
+    "fastener_joints": [
+      {
+        "joint_id": "FJ-01",
+        "location": "35x35x3 mm 6061-T6 cabinet base, top subdeck & 4 overhead gantry uprights",
+        "fastener": "M6x20 ISO 4762 A2-70 SHCS + corner gussets",
+        "qty": 48,
+        "governing_load_n": 556.6,
+        "per_bolt_working_shear_n": 69.6,
+        "analytical_safety_factor": 130.0,
+        "recommended_torque_nm": 6.5,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-02",
+        "location": "Lower-cabinet CoreXY NEMA-23 drive motor flanges (2x) & corner GT2 idlers (4x)",
+        "fastener": "M5x16 ISO 4762 A2-70 SHCS + M8 idler shoulder studs",
+        "qty": 12,
+        "governing_load_n": 180.0,
+        "per_bolt_working_shear_n": 22.5,
+        "analytical_safety_factor": 284.4,
+        "recommended_torque_nm": 5.0,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-03",
+        "location": "X-bridge end riser plates (2x), 16 mm shaft clamps & X-carriage bearing blocks",
+        "fastener": "M6x25 ISO 4762 A2-70 SHCS + nyloc nuts",
+        "qty": 16,
+        "governing_load_n": 140.0,
+        "per_bolt_working_shear_n": 17.5,
+        "analytical_safety_factor": 516.9,
+        "recommended_torque_nm": 6.5,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-04",
+        "location": "Z-mast magnetic breakaway upper flange & toolhead carrier plate",
+        "fastener": "M5x14 ISO 4762 A2-70 SHCS + medium threadlocker",
+        "qty": 12,
+        "governing_load_n": 60.0,
+        "per_bolt_working_shear_n": 15.0,
+        "analytical_safety_factor": 426.7,
+        "recommended_torque_nm": 4.2,
+        "hardware_status": "unmeasured"
+      },
+      {
+        "joint_id": "FJ-05",
+        "location": "Rear ASTM-F2057 wall anti-tip brackets (2x) & left-end doorway tilt-wheel brackets (2x)",
+        "fastener": "8x M6x20 SHCS + 2x 5/16 in x 3 in wood-stud lag screws + 2x M8 wheel axles",
+        "qty": 12,
+        "governing_load_n": 675.0,
+        "per_bolt_working_shear_n": 337.5,
+        "analytical_safety_factor": 26.8,
+        "recommended_torque_nm": 6.5,
+        "hardware_status": "unmeasured"
+      }
+    ]
+  },
+  "bench_test_protocol": [
+    {
+      "test_id": "BTP-01",
+      "title": "12 N Magnetic Breakaway Toolhead Collar & Pinch-Guard Accordion Bellows Characterization",
+      "maps_to_protective_function": "pinch_force_limit",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Calibrated 0-50 N S-beam load cell + Shore-30A compliance anvil + 10 mm articulated finger probe + 1 kHz DAQ.",
+      "procedure": [
+        "Drive Z-plunge mast into stationary load-cell anvil across X=[110, 270] mm and Y=[-45, +45] mm (30 trials including oblique lateral hits).",
+        "Verify N52 magnetic breakaway collar decouples cleanly and check 4-pleat bellows shroud with 10 mm finger probe."
+      ],
+      "acceptance_criteria": "Peak breakaway force <= 12.0 N nominal (<= 15.0 N worst-case eccentric); post-decouple residual <= 2.0 N; zero 10 mm finger pinch gap."
+    },
+    {
+      "test_id": "BTP-02",
+      "title": "Power-Loss Upward Spring-Return Z-Mast Retraction Timing Verification",
+      "maps_to_protective_function": "power_loss_retraction",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "24 V mains contactor kill-switch, R3 dual optical timing gate (200 mm vertical span), and inert 12.5 kg mannequin.",
+      "procedure": [
+        "Lower Z-mast to full 110 mm working plunge above inert mannequin and abruptly open the 24 V motor bus contactor (including shorted motor phase fault).",
+        "Record elapsed time until Z-mast passively returns upward to >= 90% home stop travel."
+      ],
+      "acceptance_criteria": "Z-mast retracts passively upward away from occupant in <= 0.60 s with zero downward creep or post-cut contact."
+    },
+    {
+      "test_id": "BTP-03",
+      "title": "Hardware E-Stop Dual-Channel 24 V STO Safety Relay & CoreXY/Z Bus Cutoff Latency",
+      "maps_to_protective_function": "e_stop_latency",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "4-channel oscilloscope probing mushroom E-stop NC1/NC2 contacts, KSAFE1 force-guided relay coil, and switched 24 V CoreXY/Z bus.",
+      "procedure": [
+        "Actuate mushroom E-stop mid-sweep while MCU is frozen emitting continuous step pulses.",
+        "Measure contact-open to < 5% motor current latency and verify automatic upward Z-mast spring retraction."
+      ],
+      "acceptance_criteria": "Electrical STO <= 25 ms completely independent of MCU firmware; single welded relay contact locks out restart."
+    },
+    {
+      "test_id": "BTP-04",
+      "title": "Warm-Mist Gravity Tank, 40 C Bimetallic Thermal Fuse & 38 C Mechanical Mixing Valve Audit",
+      "maps_to_protective_function": "scald_pressure_cutoff",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "R4 inline 0-15 kPa digital manometer, calibrated Type-K nozzle thermocouple, and simulated shorted-ON heater FET fault.",
+      "procedure": [
+        "Force heater MOSFET shorted-ON with gravity tank full; confirm series 40 C bimetallic thermal cutoff opens upstream of water heater.",
+        "Verify mechanical wax thermostatic mixing valve caps warm-mist nozzle temperature <= 38 C and gravity head <= 15 kPa."
+      ],
+      "acceptance_criteria": "Outlet mist <= 38.0 C and <= 15.0 kPa under normal and shorted-FET fault; warm air-knife <= 40.0 C."
+    },
+    {
+      "test_id": "BTP-05",
+      "title": "UV-C Emitter Non-Applicability Confirmation",
+      "maps_to_protective_function": "uv_shutter_interlock",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Physical BOM & wiring inspection checklist.",
+      "procedure": [
+        "Confirm zero UV-C LEDs, lamps, or germicidal emitters exist on the M01 prototype."
+      ],
+      "acceptance_criteria": "Confirmed zero UV-C emitters installed."
+    },
+    {
+      "test_id": "BTP-06",
+      "title": "Washdown Bed, Quick-Release Wipe Cassette, Sealed Waste Chute & Lower-Cabinet Splash Isolation",
+      "maps_to_protective_function": "sanitization_barrier",
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "Food-safe viscous UV fluorescent tracer simulant, blacklight lamp, and IPX4 splash spray nozzle.",
+      "procedure": [
+        "Run 10 inert-mannequin wipe/mist cycles with tracer simulant and inspect lower-cabinet NEMA-23 CoreXY motors, bed perimeter curbs, and one-way wipe ratchet.",
+        "Verify tool-free removal of wipe-web cassette and right-side sealed waste pail."
+      ],
+      "acceptance_criteria": "Zero tracer ingress into lower-cabinet CoreXY motor bay; zero soiled wipe back-feed across ratchet pawl."
+    },
+    {
+      "test_id": "BTP-07",
+      "title": "Twin 16 mm X-Bridge Static Deflection & CoreXY Belt Tension / Idler Endurance Test",
+      "maps_to_protective_function": null,
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "0.01 mm dial indicator at X-bridge mid-span, sonic belt tension meter, and 1,000-cycle unloaded gantry sweep.",
+      "procedure": [
+        "Measure mid-span deflection of twin 16 mm X-bridge shafts under 3.2 kg toolhead + 12 N vertical probe load.",
+        "Verify CoreXY belt tracking and POM bearing temperature/play across 1,000 continuous X-Y sweeps."
+      ],
+      "acceptance_criteria": "Measured mid-span deflection <= 0.50 mm; zero belt derailment, bearing binding, or shaft scoring."
+    },
+    {
+      "test_id": "BTP-08",
+      "title": "2.5x Static Bed Proof Load (557 N), 760 mm Doorway Roll-Through & 250 N Rear Wall Anti-Tip Pull Test",
+      "maps_to_protective_function": null,
+      "hardware_status": "unmeasured",
+      "bench_measurements": [],
+      "apparatus": "557 N calibrated deadweights, 760 mm interior doorway frame, 0-500 N pull gauge, digital inclinometer, and 16-in OC stud rig.",
+      "procedure": [
+        "Tilt M01 onto left-end recessed transport wheels and roll lengthwise straight through a 760 mm interior doorway frame.",
+        "Apply 557 N distributed across changing bed for 10 min; verify unanchored 100 N bump tilt < 3.0 deg and 250 N static pull on stud-anchored rear ASTM-F2057 brackets."
+      ],
+      "acceptance_criteria": "Clean 760 mm doorway passage (642.7 mm Y depth); deck permanent set <= 0.10 mm; bump tilt < 3.0 deg; rear wall brackets hold 250 N for 60 s."
+    }
+  ]
+}

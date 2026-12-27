@@ -1,0 +1,701 @@
+{
+  "schema": "diaper-changing-machines/machine-sub-bom/1",
+  "schema_version": 1,
+  "machine_id": "m05",
+  "code": "M05",
+  "display_name": "M05 Counterbalanced WallMount FoldAway + Stowable Assist Arm",
+  "short_name": "WallMount Foldaway",
+  "archetype_label": "Wall-Mount Foldaway",
+  "diaper_mode_reference": "standard_tabbed",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "cad_bom_totals": {
+    "part_count": 69,
+    "printable_part_count": 16,
+    "cots_modeled_part_count": 29,
+    "fabricated_part_count": 19,
+    "soft_consumable_part_count": 5,
+    "total_estimated_mass_kg": 44.432
+  },
+  "groups": {
+    "fabricated_structural": {
+      "part_count": 19,
+      "est_mass_kg": 38.484,
+      "parts": [
+        {
+          "name": "assist_arm_link1",
+          "subsystem": "assist_arm",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.195,
+          "description": "Stowable SCARA assist arm Link 1 (L=215 mm)"
+        },
+        {
+          "name": "assist_arm_link2",
+          "subsystem": "assist_arm",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.1449,
+          "description": "Stowable SCARA assist arm Link 2 (L=205 mm)"
+        },
+        {
+          "name": "assist_arm_wrist_post",
+          "subsystem": "assist_arm",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0037,
+          "description": "Assist arm wrist coupling post"
+        },
+        {
+          "name": "wall_disp_follower_plate",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1771,
+          "description": "Spring-biased diaper stack follower plate"
+        },
+        {
+          "name": "wall_disp_magazine_housing",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "petg",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.6586,
+          "description": "Pre-spread diaper magazine housing (standard_tabbed)"
+        },
+        {
+          "name": "murphy_outer_lid_panel",
+          "subsystem": "murphy_table",
+          "material": "birch_ply",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 2.4355,
+          "description": "Flush lightweight composite outer cabinet lid panel of fold-down table"
+        },
+        {
+          "name": "murphy_structural_deck",
+          "subsystem": "murphy_table",
+          "material": "birch_ply",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 4.2037,
+          "description": "Lightweight birch-ply structural fold-down table deck"
+        },
+        {
+          "name": "wall_cabinet_backplate",
+          "subsystem": "wall_cabinet",
+          "material": "birch_ply",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 14.247,
+          "description": "Wall-mounted birch-core structural backplate (1080x1080 mm)"
+        },
+        {
+          "name": "wall_cabinet_bottom_cap",
+          "subsystem": "wall_cabinet",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.8828,
+          "description": "Slim hollow aluminum cabinet bottom cap"
+        },
+        {
+          "name": "wall_cabinet_side_left",
+          "subsystem": "wall_cabinet",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.715,
+          "description": "Slim hollow aluminum cabinet side channel (left)"
+        },
+        {
+          "name": "wall_cabinet_side_right",
+          "subsystem": "wall_cabinet",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.715,
+          "description": "Slim hollow aluminum cabinet side channel (right)"
+        },
+        {
+          "name": "wall_cabinet_top_cap",
+          "subsystem": "wall_cabinet",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 2.8828,
+          "description": "Slim hollow aluminum cabinet top cap"
+        },
+        {
+          "name": "wall_french_cleat_lower",
+          "subsystem": "wall_cabinet",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.0485,
+          "description": "Wall-stud French-cleat structural anchor bar (lower)"
+        },
+        {
+          "name": "wall_french_cleat_upper",
+          "subsystem": "wall_cabinet",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.0485,
+          "description": "Wall-stud French-cleat structural anchor bar (upper)"
+        },
+        {
+          "name": "wall_vertical_rail_left",
+          "subsystem": "wall_cabinet",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.5422,
+          "description": "Vertical structural wall rail (left)"
+        },
+        {
+          "name": "wall_vertical_rail_right",
+          "subsystem": "wall_cabinet",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.5422,
+          "description": "Vertical structural wall rail (right)"
+        },
+        {
+          "name": "arm_wipe_clean_supply_spool",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0217,
+          "description": "Continuous clean non-woven wipe-web supply roll envelope"
+        },
+        {
+          "name": "arm_wipe_soiled_takeup_spool",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0188,
+          "description": "Sealed soiled wipe-web take-up spool (one-way ratcheted)"
+        },
+        {
+          "name": "arm_wipe_tension_drag_brake",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0011,
+          "description": "Friction drag-brake disc maintaining uniform web tension"
+        }
+      ]
+    },
+    "printable_petg_pom": {
+      "part_count": 16,
+      "est_mass_kg": 0.324,
+      "parts": [
+        {
+          "name": "arm_standard_tab_finger_a",
+          "subsystem": "assist_arm",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0044,
+          "description": "Standard-tabbed compliant tab presser finger (a)"
+        },
+        {
+          "name": "arm_standard_tab_finger_b",
+          "subsystem": "assist_arm",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0044,
+          "description": "Standard-tabbed compliant tab presser finger (b)"
+        },
+        {
+          "name": "assist_arm_rail_carriage",
+          "subsystem": "assist_arm",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0606,
+          "description": "Sliding dual-bore vertical rail turret carriage for stowable assist arm"
+        },
+        {
+          "name": "assist_arm_shaft_mount_bot",
+          "subsystem": "assist_arm",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0256,
+          "description": "Assist arm vertical shaft support (bot)"
+        },
+        {
+          "name": "assist_arm_shaft_mount_top",
+          "subsystem": "assist_arm",
+          "material": "petg",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0256,
+          "description": "Assist arm vertical shaft support (top)"
+        },
+        {
+          "name": "wall_disp_escapement_shuttle",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0629,
+          "description": "Single-unit diaper escapement feed bar"
+        },
+        {
+          "name": "wall_disp_tab_retainer_finger_left",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0044,
+          "description": "Compliant friction retention lip for loose standard tabbed diapers (left)"
+        },
+        {
+          "name": "wall_disp_tab_retainer_finger_right",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "silicone_shore30a",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0044,
+          "description": "Compliant friction retention lip for loose standard tabbed diapers (right)"
+        },
+        {
+          "name": "top_stow_latch_keeper_block",
+          "subsystem": "passive_safety",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": true,
+          "est_mass_kg": 0.0202,
+          "description": "Bored mechanical interlock keeper housing"
+        },
+        {
+          "name": "arm_wipe_cassette_housing",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.1055,
+          "description": "Quick-release dishwasher-safe wipe-web cassette shell (101x82 mm)"
+        },
+        {
+          "name": "arm_wipe_flexure_arm_front",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0007,
+          "description": "Bored spring-flexure compliance yoke (front)"
+        },
+        {
+          "name": "arm_wipe_flexure_arm_rear",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0007,
+          "description": "Bored spring-flexure compliance yoke (rear)"
+        },
+        {
+          "name": "arm_wipe_latch_front",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0013,
+          "description": "Quick-release cassette grip latch (front)"
+        },
+        {
+          "name": "arm_wipe_latch_rear",
+          "subsystem": "wipe_web_cassette",
+          "material": "petg",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0013,
+          "description": "Quick-release cassette grip latch (rear)"
+        },
+        {
+          "name": "arm_wipe_oneway_ratchet_wheel",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0016,
+          "description": "14-tooth one-way ratchet wheel preventing soiled web back-feed"
+        },
+        {
+          "name": "arm_wipe_ratchet_pawl",
+          "subsystem": "wipe_web_cassette",
+          "material": "pom_acetal",
+          "moving": true,
+          "printable": true,
+          "est_mass_kg": 0.0004,
+          "description": "Spring-biased anti-reverse ratchet pawl engaging take-up wheel"
+        }
+      ]
+    },
+    "cots_hardware_and_drive": {
+      "part_count": 29,
+      "est_mass_kg": 4.351,
+      "parts": [
+        {
+          "name": "assist_arm_elbow_pin",
+          "subsystem": "assist_arm",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0222,
+          "description": "SCARA elbow pivot pin"
+        },
+        {
+          "name": "assist_arm_lift_nema17_motor",
+          "subsystem": "assist_arm",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.3733,
+          "description": "Wall-cabinet NEMA-17 vertical lift drive motor below assist-arm shaft"
+        },
+        {
+          "name": "assist_arm_shaft_stop_collar",
+          "subsystem": "assist_arm",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0256,
+          "description": "Clamped lower vertical travel hard-stop collar on assist-arm shaft"
+        },
+        {
+          "name": "assist_arm_shoulder_pin",
+          "subsystem": "assist_arm",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0296,
+          "description": "SCARA shoulder pivot pin spanning carriage and Link 1"
+        },
+        {
+          "name": "assist_arm_vertical_shaft",
+          "subsystem": "assist_arm",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.6767,
+          "description": "14 mm hardened vertical guide shaft for stowable assist arm"
+        },
+        {
+          "name": "wall_disp_follower_spring",
+          "subsystem": "diaper_magazine_and_cradle",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.075,
+          "description": "Magazine follower compression spring envelope"
+        },
+        {
+          "name": "gas_strut_left_strut_barrel",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.3123,
+          "description": "Gas spring cylinder barrel (OD=18 mm)"
+        },
+        {
+          "name": "gas_strut_left_strut_rod",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0943,
+          "description": "Gas spring chrome piston rod (OD=8 mm, L=440.0 mm)"
+        },
+        {
+          "name": "gas_strut_left_table_stud",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0167,
+          "description": "Gas strut clevis mount stud (table_stud)"
+        },
+        {
+          "name": "gas_strut_left_wall_clevis_collar",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0196,
+          "description": "Gas strut wall-side flanged clevis anchor collar (left)"
+        },
+        {
+          "name": "gas_strut_left_wall_standoff",
+          "subsystem": "mechanisms",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.012,
+          "description": "Gas strut cabinet-wall anchor standoff bolted to side flange (left)"
+        },
+        {
+          "name": "gas_strut_left_wall_stud",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0167,
+          "description": "Gas strut clevis mount stud (wall_stud)"
+        },
+        {
+          "name": "gas_strut_right_strut_barrel",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.3123,
+          "description": "Gas spring cylinder barrel (OD=18 mm)"
+        },
+        {
+          "name": "gas_strut_right_strut_rod",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0943,
+          "description": "Gas spring chrome piston rod (OD=8 mm, L=440.0 mm)"
+        },
+        {
+          "name": "gas_strut_right_table_stud",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0167,
+          "description": "Gas strut clevis mount stud (table_stud)"
+        },
+        {
+          "name": "gas_strut_right_wall_clevis_collar",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0196,
+          "description": "Gas strut wall-side flanged clevis anchor collar (right)"
+        },
+        {
+          "name": "gas_strut_right_wall_standoff",
+          "subsystem": "mechanisms",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.012,
+          "description": "Gas strut cabinet-wall anchor standoff bolted to side flange (right)"
+        },
+        {
+          "name": "gas_strut_right_wall_stud",
+          "subsystem": "mechanisms",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.0167,
+          "description": "Gas strut clevis mount stud (wall_stud)"
+        },
+        {
+          "name": "murphy_antipinch_hinge_shroud",
+          "subsystem": "murphy_hinge",
+          "material": "pom_acetal",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.7096,
+          "description": "Full-width anti-pinch cylindrical hinge guard shroud"
+        },
+        {
+          "name": "murphy_hinge_knuckle_left",
+          "subsystem": "murphy_hinge",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0436,
+          "description": "Bored table hinge knuckle (left)"
+        },
+        {
+          "name": "murphy_hinge_knuckle_right",
+          "subsystem": "murphy_hinge",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0436,
+          "description": "Bored table hinge knuckle (right)"
+        },
+        {
+          "name": "murphy_hinge_pin",
+          "subsystem": "murphy_hinge",
+          "material": "steel",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 1.09,
+          "description": "Full-width 14 mm concealed stainless hinge shaft"
+        },
+        {
+          "name": "murphy_wall_hinge_pillow_left",
+          "subsystem": "murphy_hinge",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1085,
+          "description": "Wall-rail-anchored hinge pillow bracket (left)"
+        },
+        {
+          "name": "murphy_wall_hinge_pillow_right",
+          "subsystem": "murphy_hinge",
+          "material": "aluminum_6061",
+          "moving": false,
+          "printable": false,
+          "est_mass_kg": 0.1085,
+          "description": "Wall-rail-anchored hinge pillow bracket (right)"
+        },
+        {
+          "name": "gas_strut_left_table_standoff",
+          "subsystem": "murphy_table",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0055,
+          "description": "Gas strut table-edge clevis standoff bolted to structural deck (left)"
+        },
+        {
+          "name": "gas_strut_right_table_standoff",
+          "subsystem": "murphy_table",
+          "material": "aluminum_6061",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0055,
+          "description": "Gas strut table-edge clevis standoff bolted to structural deck (right)"
+        },
+        {
+          "name": "top_stow_latch_cam_latch_bolt",
+          "subsystem": "passive_safety",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.032,
+          "description": "Mechanical interlock cam bolt (engaged=True)"
+        },
+        {
+          "name": "arm_wipe_supply_spindle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0262,
+          "description": "Supply roll spindle shaft running in bored housing journals"
+        },
+        {
+          "name": "arm_wipe_takeup_spindle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0321,
+          "description": "Take-up drive shaft extending to external one-way ratchet"
+        }
+      ]
+    },
+    "soft_contact_and_consumables": {
+      "part_count": 5,
+      "est_mass_kg": 1.273,
+      "parts": [
+        {
+          "name": "murphy_bolster_front_lip",
+          "subsystem": "murphy_table",
+          "material": "pu_foam",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.2153,
+          "description": "Fold-down closed-cell PU containment bolster (front_lip)"
+        },
+        {
+          "name": "murphy_bolster_rear_wall",
+          "subsystem": "murphy_table",
+          "material": "pu_foam",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.2153,
+          "description": "Fold-down closed-cell PU containment bolster (rear_wall)"
+        },
+        {
+          "name": "murphy_elastomer_pad",
+          "subsystem": "murphy_table",
+          "material": "pu_foam",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.8053,
+          "description": "Washdown contoured closed-cell PU foam changing pad"
+        },
+        {
+          "name": "arm_wipe_compliant_silicone_roller",
+          "subsystem": "wipe_web_cassette",
+          "material": "silicone_shore30a",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0087,
+          "description": "Soft Shore-30A compliant wiping roller carrying fresh continuous web"
+        },
+        {
+          "name": "arm_wipe_roller_axle",
+          "subsystem": "wipe_web_cassette",
+          "material": "steel",
+          "moving": true,
+          "printable": false,
+          "est_mass_kg": 0.0284,
+          "description": "Compliant wiping roller core axle"
+        }
+      ]
+    }
+  },
+  "cots_fastener_schedule": [
+    {
+      "item": "M8x70 structural wall-stud lag bolts + washers (French cleat)",
+      "qty_est": 8,
+      "cad_modeled": false
+    },
+    {
+      "item": "10 mm gas-strut ball-stud pins + retaining clips (dual struts)",
+      "qty_est": 4,
+      "cad_modeled": false
+    },
+    {
+      "item": "12 mm hardened hinge shaft + bronze sleeve bushings",
+      "qty_est": 2,
+      "cad_modeled": false
+    },
+    {
+      "item": "608-2RS SCARA elbow bearings + over-center stow detent spring",
+      "qty_est": 4,
+      "cad_modeled": false
+    }
+  ],
+  "assembly_sequence": [
+    "1. Anchor wall cabinet frame and top/bottom French-cleat stud flanges to verified wall framing.",
+    "2. Assemble fold-down pocketed deck onto concealed POM anti-pinch barrel hinge shroud and bronze sleeve bushings.",
+    "3. Pin SciPy-balanced dual gas struts into machined wall and deck clevis brackets, verifying over-center stow detent.",
+    "4. Install right-rail vertical shaft, SK shaft supports, 2-link stowable SCARA arm, wipe-web cassette, and diaper rack."
+  ],
+  "serviceability_notes": "151 mm stowed wall profile; concealed POM hinge shroud eliminates pinch gaps and unbolts for bushing inspection."
+}
