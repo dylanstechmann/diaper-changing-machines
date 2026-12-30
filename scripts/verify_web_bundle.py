@@ -40,6 +40,11 @@ from diaper_machines.ledger import (  # noqa: E402
     validate_no_host_paths,
 )
 from diaper_machines.schemas import BENCH_PACK_MACHINES, validate_status_boundary  # noqa: E402
+from diaper_machines.stress_resilience_ledger import (  # noqa: E402
+    validate_stress_resilience_summary,
+    validate_tolerance_audit_summary,
+)
+from diaper_machines.workshop_bom import validate_workshop_rollup  # noqa: E402
 
 EXPECTED_SCHEMATIC_IDS: tuple[str, ...] = tuple(sorted(BENCH_PACK_MACHINES))
 EXTERNAL_URL_ATTR_RE = re.compile(r"""(?:src|href)\s*=\s*["'](https?://|//)([^"']+)["']""", re.IGNORECASE)
@@ -256,10 +261,34 @@ def verify_web_bundle(
         raise ValueError("gallery-manifest.json missing closed_loop_sim summary")
     validate_closed_loop_sim_summary(manifest["closed_loop_sim"])
 
+    if "stress_resilience" not in manifest:
+        raise ValueError("gallery-manifest.json missing stress_resilience summary")
+    validate_stress_resilience_summary(manifest["stress_resilience"])
+
+    if "tolerance_audit" not in manifest:
+        raise ValueError("gallery-manifest.json missing tolerance_audit summary")
+    validate_tolerance_audit_summary(manifest["tolerance_audit"])
+
+    if "workshop_rollup" not in manifest:
+        raise ValueError("gallery-manifest.json missing workshop_rollup summary")
+    validate_workshop_rollup(manifest["workshop_rollup"])
+
+    btp_q = manifest.get("btp_qualification") or {}
+    if (
+        int(btp_q.get("machine_count", 0)) != len(EXPECTED_SCHEMATIC_IDS)
+        or btp_q.get("hardware_status") != "unmeasured"
+        or btp_q.get("bench_measurements") != []
+    ):
+        raise ValueError("gallery-manifest.json missing valid unmeasured 10/10 btp_qualification registry")
+
     sr = manifest.get("sim_rollouts") or {}
     rollouts = sr.get("rollouts") or []
-    if len(rollouts) != 12:
-        raise ValueError(f"gallery-manifest.json expected 12 OSMesa sim_rollouts entries, got {len(rollouts)}")
+    expected_rollouts = 3 * len(EXPECTED_SCHEMATIC_IDS)
+    if len(rollouts) != expected_rollouts:
+        raise ValueError(
+            f"gallery-manifest.json expected {expected_rollouts} OSMesa sim_rollouts entries "
+            f"(10 residential machines x 3 scenarios), got {len(rollouts)}"
+        )
 
     # 4. Collect and optionally strictly verify every generated asset path
     all_assets = _collect_manifest_asset_paths(manifest)

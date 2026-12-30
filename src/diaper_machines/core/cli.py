@@ -15,12 +15,15 @@ from diaper_machines.benchmark.compare import (
     validate_benchmark_summary,
     write_benchmark_artifacts,
 )
+from diaper_machines.btp_qualification import check_repo_btp_readiness, generate_blank_btp_template
 from diaper_machines.ledger import loads_strict_json, validate_no_host_paths
 from diaper_machines.schemas import SchemaValidationError
+from diaper_machines.stress_resilience_ledger import validate_tolerance_audit_summary
 
 from .params import project_root
 from .pipeline import build_machine, get_build, inspect_machine
 from .registry import get_builder, list_machine_ids
+from .tolerance_audit import build_and_write_tolerance_audit_summary, run_machine_tolerance_audit
 
 
 def _parse_patch(raw: str | None) -> dict[str, Any]:
@@ -74,6 +77,21 @@ def main(argv: list[str] | None = None) -> int:
     p_bench.add_argument("--write", action="store_true", help="Write machines/benchmark-summary.json and docs/NON_HUMANOID_BENCHMARK.md")
     p_bench.add_argument("--check", action="store_true", help="Validate all 14 machine ledgers and checked-in benchmark artifacts")
     p_bench.add_argument("--format", choices=("json", "markdown"), default="json", help="Output format when printing to stdout")
+
+    p_tol = sub.add_parser(
+        "tolerance-audit",
+        help="Run 3D CadQuery B-Rep parametric tolerance-corner audit on residential bench-pack machines",
+    )
+    p_tol.add_argument("--machine", default="all", help="Residential machine ID (e.g. m11) or 'all'")
+    p_tol.add_argument("--write", action="store_true", help="Write machines/tolerance-audit-summary.json (requires --machine all)")
+    p_tol.add_argument("--check", action="store_true", help="Validate committed machines/tolerance-audit-summary.json")
+
+    p_btp = sub.add_parser(
+        "btp",
+        help="Verify 10/10 BTP-01..08 unmeasured readiness or emit blank DAQ qualification template",
+    )
+    p_btp.add_argument("--check", action="store_true", help="Verify 10/10 BTP gate parity & unmeasured firewall")
+    p_btp.add_argument("--template", default=None, help="Emit blank unmeasured BTP-01..08 template for <machine_id>")
 
     args = parser.parse_args(argv)
     root = project_root()
@@ -172,6 +190,38 @@ def main(argv: list[str] | None = None) -> int:
                 print(render_benchmark_markdown(summary))
                 return 0
             return _emit(summary)
+
+        if args.command == "tolerance-audit":
+            if args.check:
+                tol_path = root / "machines" / "tolerance-audit-summary.json"
+                if not tol_path.is_file():
+                    raise FileNotFoundError("Missing machines/tolerance-audit-summary.json")
+                data = loads_strict_json(
+                    tol_path.read_text(encoding="utf-8"), source="machines/tolerance-audit-summary.json"
+                )
+                validate_tolerance_audit_summary(data)
+                return _emit({"status": "verified", "machine_count": len(data["machines"])})
+            if args.machine.strip().lower() == "all":
+                summary = build_and_write_tolerance_audit_summary(root=root, write=bool(args.write))
+                return _emit(
+                    {
+                        "status": summary["overall_status"],
+                        "written": bool(args.write),
+                        "machine_count": len(summary["machines"]),
+                    },
+                    code=0 if summary["overall_status"] == "pass" else 1,
+                )
+            if args.write:
+                raise ValueError("--write requires --machine all")
+            res = run_machine_tolerance_audit(args.machine, root=root)
+            return _emit(res, code=0 if res["status"] == "pass" else 1)
+
+        if args.command == "btp":
+            if args.check:
+                return _emit(check_repo_btp_readiness(root=root))
+            if args.template:
+                return _emit(generate_blank_btp_template(args.template, root=root))
+            raise ValueError("Pass --check or --template <machine_id>")
 
     except (ValidationError, SchemaValidationError, KeyError, ValueError, FileNotFoundError) as exc:
         print(json.dumps({"error": str(exc)}, indent=2), file=sys.stderr)

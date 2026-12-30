@@ -507,8 +507,8 @@ class M08SemiAutoMechanicalBuilder:
             contacts.append(ContactRule(rn, belt_n, "mating"))
 
             if end_n == "right_drive":
-                # Extends cleanly past front tabletop edge (-290 mm) to y = -334 mm for external ratchet + hand crank
-                sh_y0, sh_y1 = -336.0, rail_y + 16.0
+                # Extends cleanly past front tabletop edge (-W/2) to y = -(W/2 + 46) for external ratchet + hand crank
+                sh_y0, sh_y1 = -(W / 2.0 + 46.0), rail_y + 16.0
             else:
                 sh_y0, sh_y1 = -(rail_y + 16.0), rail_y + 16.0
             sh_n = f"conveyor_shaft_{end_n}"
@@ -753,7 +753,7 @@ class M08SemiAutoMechanicalBuilder:
         # Hinged floor-anchored foot pedal + angled pull-rod driving moving 4-bar crank pin A!
         pedal_frac = (theta2 - p.pedal_theta2_start_deg) / max(1.0, (p.pedal_theta2_end_deg - p.pedal_theta2_start_deg))
         pedal_hinge_x = fb_ox - 20.0
-        pedal_hinge_y = -320.0
+        pedal_hinge_y = fb_oy - 16.0
         pedal_hinge_z = 32.0
         pedal_base_n = "foot_pedal_floor_pivot_base"
         parts.append(
@@ -869,7 +869,7 @@ class M08SemiAutoMechanicalBuilder:
         # Mechanical pull-rod with machined clevis yoke rod-ends coupling hinged foot pedal toe to crank pin A!
         # Placed cleanly at Y = -333.5 (depth 12.6 -> [-339.8, -327.2], >= 2.7 mm clear of pushrod plane!)
         prad = math.radians(pedal_tilt_deg)
-        y_pull = -333.5
+        y_pull = fb_oy - 29.5
         pedal_loc = make_location(
             (pedal_hinge_x, pedal_hinge_y, pedal_hinge_z),
             rot_axis=(0.0, 1.0, 0.0),
@@ -916,7 +916,7 @@ class M08SemiAutoMechanicalBuilder:
             PartNode(
                 name=pin_a_ext_n,
                 shape=cylinder_along(16.8, 4.0, axis="y"),
-                location=make_location((ax_w, -331.1, az_w)),
+                location=make_location((ax_w, fb_oy - 27.1, az_w)),
                 category="stock",
                 material="steel",
                 description="Crank pin A front clevis extension engaging foot-pedal pull-rod clevis",
@@ -1014,7 +1014,7 @@ class M08SemiAutoMechanicalBuilder:
         contacts.append(ContactRule(tb_n, belt_n, "mating"))
 
         # Steel bolster pivot shaft spanning rear containment rail -> bolster -> front rail -> external bell-crank lever!
-        lever_y = -318.5  # Strictly >= 2.3 mm clear of pin_b (-310.2), coupler (-308.0), and pull-rod clevis (-327.2)!
+        lever_y = fb_oy - 14.5  # Strictly >= 2.3 mm clear of pin_b, coupler, and pull-rod clevis (-318.5 at nominal)
         bsh_y0 = lever_y - 6.0
         bsh_y1 = rail_y + rail_t / 2.0 + 4.0
         bsh_n = "bolster_pivot_shaft"
@@ -1067,7 +1067,7 @@ class M08SemiAutoMechanicalBuilder:
             PartNode(
                 name=pin_b_ext_n,
                 shape=cylinder_along(14.1, 4.0, axis="y"),
-                location=make_location((bx_w, -317.45, bz_w)),
+                location=make_location((bx_w, fb_oy - 13.45, bz_w)),
                 category="stock",
                 material="steel",
                 description="Rocker joint B front clevis extension carrying vertical bolster pushrod",

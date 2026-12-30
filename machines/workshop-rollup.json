@@ -1,0 +1,766 @@
+{
+  "schema": "diaper-changing-machines/workshop-fabrication-rollup/1",
+  "schema_version": 1,
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "hardware_status": "unmeasured",
+  "bench_measurements": [],
+  "totals": {
+    "residential_pack_count": 10,
+    "machine_dxf_plate_count": 184,
+    "rig_dxf_plate_count": 9,
+    "total_dxf_plate_count": 193,
+    "machine_printable_stl_count": 229,
+    "rig_printable_stl_count": 22,
+    "total_printable_stl_count": 251,
+    "total_modeled_solids_with_rig": 1030,
+    "unique_material_thickness_gauges": 47,
+    "shared_multi_machine_gauges": 19
+  },
+  "machines": [
+    {
+      "id": "m11",
+      "code": "M11",
+      "kind": "residential_machine",
+      "tier": "Tier A",
+      "track": "automated_home",
+      "total_parts": 151,
+      "dxf_plate_count": 18,
+      "printable_stl_count": 41,
+      "cots_modeled_parts": 38,
+      "fastener_schedule_qty": 100,
+      "total_mass_kg": 65.934,
+      "overhead_moving_mass_kg": 0.0,
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "m12",
+      "code": "M12",
+      "kind": "residential_machine",
+      "tier": "Tier A",
+      "track": "automated_home",
+      "total_parts": 92,
+      "dxf_plate_count": 18,
+      "printable_stl_count": 17,
+      "cots_modeled_parts": 30,
+      "fastener_schedule_qty": 88,
+      "total_mass_kg": 49.648,
+      "overhead_moving_mass_kg": 0.57,
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "m14",
+      "code": "M14",
+      "kind": "residential_machine",
+      "tier": "Tier A",
+      "track": "zero_electronics_home",
+      "total_parts": 85,
+      "dxf_plate_count": 19,
+      "printable_stl_count": 26,
+      "cots_modeled_parts": 26,
+      "fastener_schedule_qty": 56,
+      "total_mass_kg": 19.721,
+      "overhead_moving_mass_kg": 0.0,
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "m05",
+      "code": "M05",
+      "kind": "residential_machine",
+      "tier": "Tier A",
+      "track": "automated_home",
+      "total_parts": 69,
+      "dxf_plate_count": 19,
+      "printable_stl_count": 14,
+      "cots_modeled_parts": 29,
+      "fastener_schedule_qty": 68,
+      "total_mass_kg": 44.431,
+      "overhead_moving_mass_kg": 0.713,
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "m02",
+      "code": "M02",
+      "kind": "residential_machine",
+      "tier": "Tier A",
+      "track": "automated_home",
+      "total_parts": 45,
+      "dxf_plate_count": 14,
+      "printable_stl_count": 15,
+      "cots_modeled_parts": 16,
+      "fastener_schedule_qty": 44,
+      "total_mass_kg": 21.655,
+      "overhead_moving_mass_kg": 0.463,
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "m08",
+      "code": "M08",
+      "kind": "residential_machine",
+      "tier": "Tier A",
+      "track": "zero_electronics_home",
+      "total_parts": 104,
+      "dxf_plate_count": 19,
+      "printable_stl_count": 26,
+      "cots_modeled_parts": 40,
+      "fastener_schedule_qty": 62,
+      "total_mass_kg": 41.171,
+      "overhead_moving_mass_kg": 0.0,
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "m06",
+      "code": "M06",
+      "kind": "residential_machine",
+      "tier": "Tier A",
+      "track": "automated_home",
+      "total_parts": 75,
+      "dxf_plate_count": 16,
+      "printable_stl_count": 11,
+      "cots_modeled_parts": 35,
+      "fastener_schedule_qty": 70,
+      "total_mass_kg": 12.436,
+      "overhead_moving_mass_kg": 0.433,
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "m13",
+      "code": "M13",
+      "kind": "residential_machine",
+      "tier": "Tier B",
+      "track": "automated_home",
+      "total_parts": 102,
+      "dxf_plate_count": 20,
+      "printable_stl_count": 24,
+      "cots_modeled_parts": 36,
+      "fastener_schedule_qty": 88,
+      "total_mass_kg": 59.917,
+      "overhead_moving_mass_kg": 3.916,
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "m01",
+      "code": "M01",
+      "kind": "residential_machine",
+      "tier": "Tier B",
+      "track": "automated_home",
+      "total_parts": 130,
+      "dxf_plate_count": 22,
+      "printable_stl_count": 31,
+      "cots_modeled_parts": 35,
+      "fastener_schedule_qty": 100,
+      "total_mass_kg": 68.806,
+      "overhead_moving_mass_kg": 7.643,
+      "hardware_status": "unmeasured"
+    },
+    {
+      "id": "m03",
+      "code": "M03",
+      "kind": "residential_machine",
+      "tier": "Tier B",
+      "track": "automated_home",
+      "total_parts": 101,
+      "dxf_plate_count": 19,
+      "printable_stl_count": 24,
+      "cots_modeled_parts": 29,
+      "fastener_schedule_qty": 96,
+      "total_mass_kg": 57.322,
+      "overhead_moving_mass_kg": 1.338,
+      "hardware_status": "unmeasured"
+    }
+  ],
+  "btp_test_rig": {
+    "id": "btp_test_rig",
+    "code": "BTP-RIG",
+    "kind": "universal_test_rig",
+    "tier": "Universal (10/10 Fit)",
+    "track": "bench_qualification_fixture",
+    "total_parts": 76,
+    "dxf_plate_count": 9,
+    "printable_stl_count": 22,
+    "cots_modeled_parts": 0,
+    "fastener_schedule_qty": 0,
+    "total_mass_kg": 13.045,
+    "overhead_moving_mass_kg": 0.0,
+    "hardware_status": "unmeasured"
+  },
+  "dxf_material_totals": {
+    "aluminum_6061": 107,
+    "birch_ply": 18,
+    "petg": 8,
+    "pom_acetal": 16,
+    "silicone_shore30a": 12,
+    "steel": 32
+  },
+  "printable_material_totals": {
+    "aluminum_6061": 4,
+    "petg": 92,
+    "pom_acetal": 101,
+    "silicone_shore30a": 46
+  },
+  "dxf_stock_gauges": [
+    {
+      "material": "aluminum_6061",
+      "thickness_mm": 3.0,
+      "plate_count": 2,
+      "used_by": [
+        "M02",
+        "M06"
+      ]
+    },
+    {
+      "material": "aluminum_6061",
+      "thickness_mm": 3.5,
+      "plate_count": 5,
+      "used_by": [
+        "M05",
+        "M02"
+      ]
+    },
+    {
+      "material": "aluminum_6061",
+      "thickness_mm": 4.0,
+      "plate_count": 2,
+      "used_by": [
+        "M08",
+        "BTP-RIG"
+      ]
+    },
+    {
+      "material": "aluminum_6061",
+      "thickness_mm": 5.0,
+      "plate_count": 2,
+      "used_by": [
+        "M01"
+      ]
+    },
+    {
+      "material": "aluminum_6061",
+      "thickness_mm": 5.6,
+      "plate_count": 4,
+      "used_by": [
+        "M06"
+      ]
+    },
+    {
+      "material": "aluminum_6061",
+      "thickness_mm": 6.0,
+      "plate_count": 14,
+      "used_by": [
+        "M12",
+        "M08",
+        "M06",
+        "M13",
+        "M01",
+        "M03",
+        "BTP-RIG"
+      ]
+    },
+    {
+      "material": "aluminum_6061",
+      "thickness_mm": 7.1,
+      "plate_count": 1,
+      "used_by": [
+        "M01"
+      ]
+    },
+    {
+      "material": "aluminum_6061",
+      "thickness_mm": 8.0,
+      "plate_count": 11,
+      "used_by": [
+        "M11",
+        "M12",
+        "M02",
+        "M08",
+        "M06"
+      ]
+    },
+    {
+      "material": "aluminum_6061",
+      "thickness_mm": 9.0,
+      "plate_count": 1,
+      "used_by": [
+        "M06"
+      ]
+    },
+    {
+      "material": "aluminum_6061",
+      "thickness_mm": 9.6,
+      "plate_count": 3,
+      "used_by": [
+        "M02"
+      ]
+    },
+    {
+      "material": "aluminum_6061",
+      "thickness_mm": 10.0,
+      "plate_count": 16,
+      "used_by": [
+        "M11",
+        "M12",
+        "M14",
+        "M02",
+        "M08",
+        "M13",
+        "M01",
+        "M03"
+      ]
+    },
+    {
+      "material": "aluminum_6061",
+      "thickness_mm": 12.0,
+      "plate_count": 14,
+      "used_by": [
+        "M12",
+        "M14",
+        "M05",
+        "M13",
+        "M01",
+        "M03",
+        "BTP-RIG"
+      ]
+    },
+    {
+      "material": "aluminum_6061",
+      "thickness_mm": 14.0,
+      "plate_count": 8,
+      "used_by": [
+        "M11",
+        "M14",
+        "M05",
+        "M08",
+        "M01"
+      ]
+    },
+    {
+      "material": "aluminum_6061",
+      "thickness_mm": 16.0,
+      "plate_count": 7,
+      "used_by": [
+        "M12",
+        "M05",
+        "M13",
+        "M01",
+        "M03"
+      ]
+    },
+    {
+      "material": "aluminum_6061",
+      "thickness_mm": 18.0,
+      "plate_count": 4,
+      "used_by": [
+        "M11",
+        "M02",
+        "M06"
+      ]
+    },
+    {
+      "material": "aluminum_6061",
+      "thickness_mm": 20.0,
+      "plate_count": 4,
+      "used_by": [
+        "M05"
+      ]
+    },
+    {
+      "material": "aluminum_6061",
+      "thickness_mm": 24.0,
+      "plate_count": 4,
+      "used_by": [
+        "M11",
+        "M01"
+      ]
+    },
+    {
+      "material": "aluminum_6061",
+      "thickness_mm": 26.0,
+      "plate_count": 1,
+      "used_by": [
+        "M08"
+      ]
+    },
+    {
+      "material": "aluminum_6061",
+      "thickness_mm": 28.0,
+      "plate_count": 1,
+      "used_by": [
+        "M13"
+      ]
+    },
+    {
+      "material": "aluminum_6061",
+      "thickness_mm": 48.0,
+      "plate_count": 1,
+      "used_by": [
+        "BTP-RIG"
+      ]
+    },
+    {
+      "material": "aluminum_6061",
+      "thickness_mm": 50.0,
+      "plate_count": 1,
+      "used_by": [
+        "M14"
+      ]
+    },
+    {
+      "material": "aluminum_6061",
+      "thickness_mm": 78.0,
+      "plate_count": 1,
+      "used_by": [
+        "M12"
+      ]
+    },
+    {
+      "material": "birch_ply",
+      "thickness_mm": 6.0,
+      "plate_count": 3,
+      "used_by": [
+        "M03"
+      ]
+    },
+    {
+      "material": "birch_ply",
+      "thickness_mm": 8.0,
+      "plate_count": 1,
+      "used_by": [
+        "M05"
+      ]
+    },
+    {
+      "material": "birch_ply",
+      "thickness_mm": 12.0,
+      "plate_count": 1,
+      "used_by": [
+        "M14"
+      ]
+    },
+    {
+      "material": "birch_ply",
+      "thickness_mm": 14.0,
+      "plate_count": 1,
+      "used_by": [
+        "M05"
+      ]
+    },
+    {
+      "material": "birch_ply",
+      "thickness_mm": 16.0,
+      "plate_count": 7,
+      "used_by": [
+        "M14",
+        "M03"
+      ]
+    },
+    {
+      "material": "birch_ply",
+      "thickness_mm": 18.0,
+      "plate_count": 1,
+      "used_by": [
+        "M05"
+      ]
+    },
+    {
+      "material": "birch_ply",
+      "thickness_mm": 24.0,
+      "plate_count": 4,
+      "used_by": [
+        "M08"
+      ]
+    },
+    {
+      "material": "petg",
+      "thickness_mm": 2.0,
+      "plate_count": 4,
+      "used_by": [
+        "M11"
+      ]
+    },
+    {
+      "material": "petg",
+      "thickness_mm": 8.0,
+      "plate_count": 2,
+      "used_by": [
+        "M02",
+        "M06"
+      ]
+    },
+    {
+      "material": "petg",
+      "thickness_mm": 20.0,
+      "plate_count": 2,
+      "used_by": [
+        "M02"
+      ]
+    },
+    {
+      "material": "pom_acetal",
+      "thickness_mm": 5.2,
+      "plate_count": 1,
+      "used_by": [
+        "M01"
+      ]
+    },
+    {
+      "material": "pom_acetal",
+      "thickness_mm": 5.6,
+      "plate_count": 1,
+      "used_by": [
+        "M01"
+      ]
+    },
+    {
+      "material": "pom_acetal",
+      "thickness_mm": 6.0,
+      "plate_count": 8,
+      "used_by": [
+        "M14",
+        "M05",
+        "M08",
+        "M13"
+      ]
+    },
+    {
+      "material": "pom_acetal",
+      "thickness_mm": 8.0,
+      "plate_count": 4,
+      "used_by": [
+        "M11"
+      ]
+    },
+    {
+      "material": "pom_acetal",
+      "thickness_mm": 9.0,
+      "plate_count": 1,
+      "used_by": [
+        "M08"
+      ]
+    },
+    {
+      "material": "pom_acetal",
+      "thickness_mm": 10.0,
+      "plate_count": 1,
+      "used_by": [
+        "M08"
+      ]
+    },
+    {
+      "material": "silicone_shore30a",
+      "thickness_mm": 10.0,
+      "plate_count": 2,
+      "used_by": [
+        "M08"
+      ]
+    },
+    {
+      "material": "silicone_shore30a",
+      "thickness_mm": 24.0,
+      "plate_count": 10,
+      "used_by": [
+        "M12",
+        "M14",
+        "M13",
+        "M01",
+        "M03"
+      ]
+    },
+    {
+      "material": "steel",
+      "thickness_mm": 4.0,
+      "plate_count": 4,
+      "used_by": [
+        "M02",
+        "M06"
+      ]
+    },
+    {
+      "material": "steel",
+      "thickness_mm": 10.0,
+      "plate_count": 5,
+      "used_by": [
+        "M12",
+        "M14",
+        "M13"
+      ]
+    },
+    {
+      "material": "steel",
+      "thickness_mm": 12.0,
+      "plate_count": 17,
+      "used_by": [
+        "M12",
+        "M14",
+        "M13",
+        "M01",
+        "M03"
+      ]
+    },
+    {
+      "material": "steel",
+      "thickness_mm": 14.0,
+      "plate_count": 3,
+      "used_by": [
+        "M08",
+        "M13"
+      ]
+    },
+    {
+      "material": "steel",
+      "thickness_mm": 16.0,
+      "plate_count": 1,
+      "used_by": [
+        "M13"
+      ]
+    },
+    {
+      "material": "steel",
+      "thickness_mm": 30.0,
+      "plate_count": 1,
+      "used_by": [
+        "BTP-RIG"
+      ]
+    },
+    {
+      "material": "steel",
+      "thickness_mm": 68.0,
+      "plate_count": 1,
+      "used_by": [
+        "M13"
+      ]
+    }
+  ],
+  "shared_safety_cots_commonality": [
+    {
+      "family_id": "dual_channel_sto_relay",
+      "label": "Dual-Channel Force-Guided Safety Relay (PNOZ-class STO)",
+      "machine_count": 8,
+      "machines": [
+        "M11",
+        "M12",
+        "M05",
+        "M02",
+        "M06",
+        "M13",
+        "M01",
+        "M03"
+      ],
+      "hardware_status": "unmeasured"
+    },
+    {
+      "family_id": "dual_nc_mushroom_estop",
+      "label": "Dual-NC Positive-Opening Mushroom E-Stop",
+      "machine_count": 8,
+      "machines": [
+        "M11",
+        "M12",
+        "M05",
+        "M02",
+        "M06",
+        "M13",
+        "M01",
+        "M03"
+      ],
+      "hardware_status": "unmeasured"
+    },
+    {
+      "family_id": "magnetic_breakaway_n52",
+      "label": "Calibrated N52 Non-Shunted Magnetic Breakaway Collar/Wrist",
+      "machine_count": 5,
+      "machines": [
+        "M11",
+        "M12",
+        "M13",
+        "M01",
+        "M03"
+      ],
+      "hardware_status": "unmeasured"
+    },
+    {
+      "family_id": "thermal_fuse_40c",
+      "label": "Series 40 C Bimetallic Thermal Cutoff + 38 C Wax TMV",
+      "machine_count": 2,
+      "machines": [
+        "M11",
+        "M01"
+      ],
+      "hardware_status": "unmeasured"
+    },
+    {
+      "family_id": "mechanical_relief_4_5kpa",
+      "label": "4.5 kPa Mechanical Brass Poppet Relief Valve (< 5 kPa)",
+      "machine_count": 1,
+      "machines": [
+        "M12"
+      ],
+      "hardware_status": "unmeasured"
+    },
+    {
+      "family_id": "lifepo4_bms_pack",
+      "label": "Steel-Can LiFePO4 Pack + Independent 45 C NTC Hardware BMS",
+      "machine_count": 3,
+      "machines": [
+        "M12",
+        "M02",
+        "M06"
+      ],
+      "hardware_status": "unmeasured"
+    },
+    {
+      "family_id": "zero_electronics_0w",
+      "label": "0 W Zero-Electronics Purely Mechanical Guarantee",
+      "machine_count": 2,
+      "machines": [
+        "M14",
+        "M08"
+      ],
+      "hardware_status": "unmeasured"
+    },
+    {
+      "family_id": "wall_antitip_or_cleat",
+      "label": "ASTM-F2057 Wall Anti-Tip Brackets or Stud French Cleat",
+      "machine_count": 6,
+      "machines": [
+        "M11",
+        "M12",
+        "M05",
+        "M13",
+        "M01",
+        "M03"
+      ],
+      "hardware_status": "unmeasured"
+    },
+    {
+      "family_id": "one_way_pom_ratchet",
+      "label": "CNC/FDM POM One-Way Anti-Reverse Wipe/Belt Ratchet",
+      "machine_count": 6,
+      "machines": [
+        "M11",
+        "M14",
+        "M05",
+        "M08",
+        "M13",
+        "M01"
+      ],
+      "hardware_status": "unmeasured"
+    },
+    {
+      "family_id": "backdrivable_passive_retract_drive",
+      "label": "Backdrivable Passive-Retract Linear/Belt Drive (SFU1204 / TR8x8 / HTD)",
+      "machine_count": 5,
+      "machines": [
+        "M11",
+        "M05",
+        "M13",
+        "M01",
+        "M03"
+      ],
+      "hardware_status": "unmeasured"
+    }
+  ]
+}

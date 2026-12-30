@@ -60,6 +60,7 @@ class MachinePresetSnapshot(messages.Snapshot):
     cycle_running: bool = True
     impedance_mode: bool = False
     flexcomp_cloth: bool = False
+    degraded_hardware: bool = False
 
 
 @dataclasses.dataclass(frozen=True)
@@ -75,6 +76,7 @@ class InjectFaultEvent(messages.Event):
     - ``"toggle_flexcomp"``: enable/disable MuJoCo 4.1.0 ``<flexcomp>`` cloth pad & reload.
     - ``"stuck_blower"``: toggle M12 100% stuck-ON blower fault against 4.5 kPa relief valve.
     - ``"motor_stall"``: toggle frozen-firmware mechanical stall jam (hardware fail-safes armed).
+    - ``"toggle_degraded_hardware"``: toggle -20% spring stiffness, 2x damping/friction, +25% moving mass wear model.
     - ``"clear_faults_reset"``: restore actuator power, remove obstacles/faults, and reset pose.
     """
 
@@ -101,6 +103,7 @@ class SafetyTelemetrySnapshot(messages.Snapshot):
     flexcomp_cloth_active: bool = False
     stuck_blower_active: bool = False
     motor_stall_active: bool = False
+    degraded_hardware_active: bool = False
     nan_free: bool = True
     breakaway_tripped: bool = False
     breakaway_trip_force_n: float = 0.0

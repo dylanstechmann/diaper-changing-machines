@@ -416,7 +416,8 @@ class M02ChangePodBuilder:
 
         # Twin internal aluminum drawer slide rails & floor risers guiding the telescoping head extension leaf
         slide_riser_h = (pad_z - 29.2) - (foot_h + wall + 0.2)
-        for s_side, s_y in (("front", -193.0), ("rear", 121.0)):
+        slide_y_half = leaf_w_y / 2.0 + 6.0
+        for s_side, s_y in (("front", pad_cy - slide_y_half), ("rear", pad_cy + slide_y_half)):
             sl_n = f"pod_head_leaf_slide_{s_side}"
             parts.append(
                 PartNode(

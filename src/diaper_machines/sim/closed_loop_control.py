@@ -772,6 +772,7 @@ def run_flexcomp_cloth_suite(
         peak_disp_m = 0.0
         peak_active_disp_m = 0.0
         peak_cloth_to_phantom_n = 0.0
+        peak_cloth_to_diaper_n = 0.0
         peak_cloth_to_machine_n = 0.0
         cloth_contact_steps = 0
 
@@ -815,6 +816,7 @@ def run_flexcomp_cloth_suite(
                     peak_active_disp_m = max(peak_active_disp_m, act_disp)
 
             cloth_p_now = 0.0
+            cloth_d_now = 0.0
             cloth_m_now = 0.0
             for cid in range(int(data.ncon)):
                 con = data.contact[cid]
@@ -829,11 +831,14 @@ def run_flexcomp_cloth_suite(
                 fn = abs(float(fbuf[0]))
                 if other_b in monitor.phantom_bids:
                     cloth_p_now += fn
+                elif other_b in monitor.diaper_bids:
+                    cloth_d_now += fn
                 elif other_b in monitor.bed_support_bids or other_b in monitor.moving_machine_bids:
                     cloth_m_now += fn
-            if cloth_p_now > 0.05 or cloth_m_now > 0.05:
+            if cloth_p_now > 0.05 or cloth_d_now > 0.05 or cloth_m_now > 0.05:
                 cloth_contact_steps += 1
             peak_cloth_to_phantom_n = max(peak_cloth_to_phantom_n, cloth_p_now)
+            peak_cloth_to_diaper_n = max(peak_cloth_to_diaper_n, cloth_d_now)
             peak_cloth_to_machine_n = max(peak_cloth_to_machine_n, cloth_m_now)
 
         summary = monitor.summary()
@@ -866,6 +871,7 @@ def run_flexcomp_cloth_suite(
                 "peak_cloth_vertex_disp_mm": round(peak_disp_m * 1000.0, 2),
                 "active_cycle_cloth_disp_mm": round(peak_active_disp_m * 1000.0, 2),
                 "peak_cloth_to_phantom_normal_n": round(peak_cloth_to_phantom_n, 2),
+                "peak_cloth_to_diaper_normal_n": round(peak_cloth_to_diaper_n, 2),
                 "peak_cloth_to_machine_normal_n": round(peak_cloth_to_machine_n, 2),
                 "peak_effector_to_phantom_normal_n": summary["peak_moving_to_phantom_normal_n"],
                 "min_head_clearance_mm": summary["min_head_clearance_mm"],

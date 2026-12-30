@@ -48,6 +48,7 @@ from diaper_machines.sim.safety_monitor_rig import (
     SafetyMonitorRig,
     attach_safety_monitor_rig,
 )
+from diaper_machines.sim.stress_resilience import apply_hardware_degradation
 
 
 class DiaperMachineSimPlugin(plugin.SimPlugin):
@@ -65,6 +66,7 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
     flexcomp_cloth: bool = False
     stuck_blower_active: bool = False
     motor_stall_active: bool = False
+    degraded_hardware_active: bool = False
     cycle_period_s: float = 2.4
     telemetry_stride: int = 5
 
@@ -134,6 +136,8 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
     def _install_runtime_monitor(self, model: mujoco.MjModel, data: mujoco.MjData) -> None:
         if self._current_asset is None or self._current_scene_meta is None:
             return
+        if self.degraded_hardware_active:
+            apply_hardware_degradation(model, data, self._current_asset, self._current_scene_meta)
         self._saved_gainprm = model.actuator_gainprm.copy() if model.nu > 0 else None
         self._saved_biasprm = model.actuator_biasprm.copy() if model.nu > 0 else None
         self._monitor = SafetyMonitorRig(
@@ -220,6 +224,7 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
                 flexcomp_cloth_active=self.flexcomp_cloth,
                 stuck_blower_active=self.stuck_blower_active,
                 motor_stall_active=self.motor_stall_active,
+                degraded_hardware_active=self.degraded_hardware_active,
             )
         last = mon.last_step
         man = self._manifold
@@ -244,6 +249,7 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
             flexcomp_cloth_active=self.flexcomp_cloth,
             stuck_blower_active=self.stuck_blower_active,
             motor_stall_active=self.motor_stall_active,
+            degraded_hardware_active=self.degraded_hardware_active,
             nan_free=bool(mon.nan_free),
             breakaway_tripped=bool(mon.breakaway_tripped),
             breakaway_trip_force_n=float(mon.breakaway_trip_force_n),
@@ -310,6 +316,7 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
             or snapshot.phantom_size != self.phantom_size
             or snapshot.intrusion_obstacle != self.intrusion_obstacle
             or snapshot.flexcomp_cloth != self.flexcomp_cloth
+            or snapshot.degraded_hardware != self.degraded_hardware_active
         )
         self.machine_id = snapshot.machine_id
         self.diaper_mode = snapshot.diaper_mode
@@ -319,6 +326,7 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
         self.cycle_running = snapshot.cycle_running
         self.impedance_mode = snapshot.impedance_mode
         self.flexcomp_cloth = snapshot.flexcomp_cloth
+        self.degraded_hardware_active = snapshot.degraded_hardware
         if self._impedance is not None:
             self._impedance.config = ImpedanceConfig(enabled=self.impedance_mode)
         if needs_rebuild:
@@ -385,6 +393,10 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
                 self._intrusion_spawned_for_stall = False
             self._reset_requested = True
             self.handle.reload()
+        elif action == "toggle_degraded_hardware":
+            self.degraded_hardware_active = not self.degraded_hardware_active
+            self._reset_requested = True
+            self.handle.reload()
         elif action == "clear_faults_reset":
             self.power_loss_active = False
             self.intrusion_obstacle = False
@@ -392,6 +404,7 @@ class DiaperMachineSimPlugin(plugin.SimPlugin):
             self.leg_wiggle = False
             self.stuck_blower_active = False
             self.motor_stall_active = False
+            self.degraded_hardware_active = False
             self.cycle_running = True
             self._reset_requested = True
             self.handle.reload()
