@@ -14,7 +14,6 @@ import argparse
 from pathlib import Path
 from typing import Any
 
-from diaper_machines import STATUS_BOUNDARY
 from diaper_machines.ledger import (
     loads_strict_json,
     validate_no_currency,

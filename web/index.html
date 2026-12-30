@@ -162,6 +162,7 @@
       background: var(--surface-2);
       color: var(--text);
       white-space: nowrap;
+      max-inline-size: 100%;
     }
 
     .pill.warn {
@@ -643,7 +644,7 @@
 
     .two-col {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
       gap: 16px;
     }
 
@@ -791,7 +792,7 @@
     /* Drawing Thumbnails Grid */
     .views-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
       gap: 12px;
     }
 
@@ -851,7 +852,7 @@
     /* Safety Screening Cards */
     .screen-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
       gap: 10px;
     }
 
@@ -1017,6 +1018,10 @@
       white-space: nowrap;
     }
 
+    .cell-stack {
+      min-width: 0;
+    }
+
     @container (width < 580px) {
       .data-table, .data-table caption, .data-table thead, .data-table tbody, .data-table tr, .data-table th, .data-table td {
         display: block;
@@ -1040,8 +1045,16 @@
       }
       .data-table tbody td {
         display: flex;
+        align-items: flex-start;
         justify-content: space-between;
         gap: 10px;
+        text-align: end;
+      }
+      .data-table tbody td .pill {
+        align-self: flex-start;
+        flex: none;
+      }
+      .data-table tbody td .cell-stack {
         text-align: end;
       }
       .data-table tbody td::before {
@@ -1172,7 +1185,7 @@
     /* Wave 16 Closed-Loop Sim & OSMesa Rollout Cards */
     .rollout-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
       gap: 14px;
     }
     .rollout-card {
@@ -1295,6 +1308,14 @@
       }
       .panel-inner {
         padding: 16px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .pill {
+        white-space: normal;
+        text-align: start;
+        line-height: 1.3;
       }
     }
   </style>
@@ -2879,7 +2900,7 @@
             <details>
               <summary>${esc(nl.code)} Machine-Readable Safety Netlist (${Number((nl.nets || []).length)} Nets) &amp; TP1–TP6 Probe Schedule</summary>
               <div class="mwg-acc-body">
-                <div class="two-col">
+                <div style="display:flex;flex-direction:column;gap:12px;">
                   <div tabindex="0" role="region" aria-labelledby="net-cap" class="table-wrapper">
                     <table class="data-table">
                       <caption id="net-cap">${esc(nl.code)} physical conductor, pneumatic, and mechanical safety nets.</caption>
@@ -2904,7 +2925,7 @@
                         ${(nl.test_points || []).map((tp) => `
                           <tr>
                             <th scope="row">${esc(tp.tp_id)}</th>
-                            <td data-label="Signal"><strong>${esc(tp.signal)}</strong><div style="font-size:11px;color:var(--muted);">${esc(tp.instrument)}</div></td>
+                            <td data-label="Signal"><div class="cell-stack"><strong>${esc(tp.signal)}</strong><div style="font-size:11px;color:var(--muted);">${esc(tp.instrument)}</div></div></td>
                             <td data-label="Target" class="mono" style="font-size:11.5px;">${esc(tp.expected_range)}</td>
                             <td data-label="BTP" class="mono">${esc(tp.maps_to_btp)}</td>
                           </tr>
@@ -2926,7 +2947,10 @@
               <h3 class="card-title">${esc(nl.code)} BTP-01..08 Rig Traceability &amp; MuJoCo Virtual Rehearsals</h3>
               <p class="card-sub">Simulated digital rehearsals verify rig geometry and procedures only; physical hardware remains strictly <code>unmeasured</code>.</p>
             </div>
-            <span class="pill warn">simulation_rehearsal_only: true · bench_measurements: []</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="pill warn">simulation_rehearsal_only: true</span>
+              <span class="pill warn">bench_measurements: []</span>
+            </div>
           </div>
           <div tabindex="0" role="region" aria-labelledby="trace-cap" class="table-wrapper">
             <table class="data-table">
@@ -2962,9 +2986,9 @@
                   return `
                     <tr>
                       <th scope="row">${esc(row.test_id)}</th>
-                      <td data-label="Rig Module"><strong>${esc(row.rig_module)}</strong><div class="mono" style="font-size:11px;color:var(--accent);">${row.test_points.length ? esc(row.test_points.join(", ")) : "Checklist / mechanical"}</div></td>
+                      <td data-label="Rig Module"><div class="cell-stack"><strong>${esc(row.rig_module)}</strong><div class="mono" style="font-size:11px;color:var(--accent);">${row.test_points.length ? esc(row.test_points.join(", ")) : "Checklist / mechanical"}</div></div></td>
                       <td data-label="Safety Nets" class="mono" style="font-size:11px;">${row.verified_nets.length ? row.verified_nets.map((n) => esc(n)).join(", ") : "Physical audit (non-net)"}</td>
-                      <td data-label="MuJoCo Rehearsal">${rehHtml}</td>
+                      <td data-label="MuJoCo Rehearsal"><div class="cell-stack">${rehHtml}</div></td>
                       <td data-label="Hardware"><span class="pill warn">${esc(row.hardware_status)}</span></td>
                     </tr>
                   `;
@@ -3297,12 +3321,12 @@
               <thead>
                 <tr>
                   <th>Machine</th>
-                  <th>Primary Actuator</th>
-                  <th>Open-Loop Peak</th>
-                  <th>Impedance Peak</th>
-                  <th>Force Reduction</th>
-                  <th>Max Yield</th>
-                  <th>Hardware Breakaway</th>
+                  <th>Actuator</th>
+                  <th>Open-Loop</th>
+                  <th>Impedance</th>
+                  <th>Reduction</th>
+                  <th>Yield</th>
+                  <th>Breakaway</th>
                   <th>Status</th>
                 </tr>
               </thead>
@@ -3326,7 +3350,7 @@
                       <td data-label="Reduction"><span class="pill ${redPct > 0 ? "ok" : "warn"}">-${redPct.toFixed(1)}%</span></td>
                       <td data-label="Yield" class="mono">${Number(r.max_yield_mm).toFixed(1)} mm</td>
                       <td data-label="Breakaway">${esc(bkLabel)}</td>
-                      <td data-label="Status"><span class="pill ${r.status === "pass" ? "ok" : "bad"}">${r.status === "pass" ? "PASS (Sim)" : "FAIL"}</span></td>
+                      <td data-label="Status"><span class="pill ${r.status === "pass" ? "ok" : "bad"}">${r.status === "pass" ? "PASS" : "FAIL"}</span></td>
                     </tr>
                   `;
                 }).join("")}
@@ -3335,66 +3359,66 @@
           </div>
         </article>
 
-        <div class="two-col">
-          <article class="card">
-            <div class="card-head">
-              <div>
-                <h3 class="card-title">Active Fault Injection (No Software Safety Reliance)</h3>
-                <p class="card-sub">M12 100% stuck-ON blower + frozen-firmware saturated drive stall across all ${stallRows.length} automated residential machines.</p>
-              </div>
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Active Fault Injection (No Software Safety Reliance)</h3>
+              <p class="card-sub">M12 100% stuck-ON blower + frozen-firmware saturated drive stall across all ${stallRows.length} automated residential machines.</p>
             </div>
-            <div tabindex="0" role="region" aria-labelledby="fault-cap" class="table-wrapper">
-              <table class="data-table">
-                <caption id="fault-cap">M12 stuck-blower pneumatic relief and ${Number(stallRows.length)}-machine frozen-firmware motor-stall results.</caption>
-                <thead><tr><th>Fault / Machine</th><th>Peak Load / Pressure</th><th>Hardware Protection</th><th>Status</th></tr></thead>
-                <tbody>
-                  ${sb ? `
-                    <tr>
-                      <th scope="row">M12 Stuck Blower</th>
-                      <td data-label="Pressure" class="mono">${Number(sb.peak_manifold_pressure_kpa).toFixed(2)} kPa (&lt; 5.0)<div style="font-size:11px;color:var(--muted);">Unregulated stall: ${Number(sb.unregulated_blower_stall_kpa).toFixed(1)} kPa</div></td>
-                      <td data-label="Protection">${sb.relief_valve_vented ? `4.5 kPa Poppet Vented (${Number(sb.peak_bladder_to_phantom_normal_n).toFixed(1)} N)` : "Relief Not Triggered"}</td>
-                      <td data-label="Status"><span class="pill ${sb.status === "pass" && sb.relief_valve_vented ? "ok" : "bad"}">${sb.status === "pass" && sb.relief_valve_vented ? "PASS" : "FAIL"}</span></td>
-                    </tr>
-                  ` : ""}
-                  ${stallRows.map((r) => `
-                    <tr>
-                      <th scope="row">${esc(r.code)} Motor Stall</th>
-                      <td data-label="Peak" class="mono">${r.has_magnetic_breakaway ? `${Number(r.peak_obstacle_normal_n).toFixed(1)} N → ${Number(r.post_trip_peak_obstacle_normal_n).toFixed(1)} N` : `${Number(r.peak_obstacle_normal_n).toFixed(1)} N (held &lt;= 65 N)`}<div style="font-size:11px;color:var(--muted);">Actuator: ${Number(r.peak_primary_actuator_force_n).toFixed(1)} / ${r.compiled_force_limit_n != null ? Number(r.compiled_force_limit_n).toFixed(1) : "—"} N</div></td>
-                      <td data-label="Protection">${r.breakaway_tripped ? "12 N Breakaway Tripped" : "Hardware Force Ceiling"}</td>
-                      <td data-label="Status"><span class="pill ${r.status === "pass" ? "ok" : "bad"}">${r.status === "pass" ? "PASS" : "FAIL"}</span></td>
-                    </tr>
-                  `).join("")}
-                </tbody>
-              </table>
-            </div>
-          </article>
+            <span class="pill ${stallRows.length && stallRows.every((r) => r.status === "pass") && (!sb || (sb.status === "pass" && sb.relief_valve_vented)) ? "ok" : "bad"}">${stallRows.filter((r) => r.status === "pass").length}/${stallRows.length} + M12 ${stallRows.length && stallRows.every((r) => r.status === "pass") && (!sb || (sb.status === "pass" && sb.relief_valve_vented)) ? "PASS" : "CHECK"}</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="fault-cap" class="table-wrapper">
+            <table class="data-table">
+              <caption id="fault-cap">M12 stuck-blower pneumatic relief and ${Number(stallRows.length)}-machine frozen-firmware motor-stall results.</caption>
+              <thead><tr><th>Fault / Machine</th><th>Peak Load / Pressure</th><th>Hardware Protection</th><th>Status</th></tr></thead>
+              <tbody>
+                ${sb ? `
+                  <tr>
+                    <th scope="row">M12 Stuck Blower</th>
+                    <td data-label="Pressure" class="mono"><div class="cell-stack">${Number(sb.peak_manifold_pressure_kpa).toFixed(2)} kPa (&lt; 5.0)<div style="font-size:11px;color:var(--muted);">Unregulated stall: ${Number(sb.unregulated_blower_stall_kpa).toFixed(1)} kPa</div></div></td>
+                    <td data-label="Protection">${sb.relief_valve_vented ? `4.5 kPa Poppet Vented (${Number(sb.peak_bladder_to_phantom_normal_n).toFixed(1)} N)` : "Relief Not Triggered"}</td>
+                    <td data-label="Status"><span class="pill ${sb.status === "pass" && sb.relief_valve_vented ? "ok" : "bad"}">${sb.status === "pass" && sb.relief_valve_vented ? "PASS" : "FAIL"}</span></td>
+                  </tr>
+                ` : ""}
+                ${stallRows.map((r) => `
+                  <tr>
+                    <th scope="row">${esc(r.code)} Motor Stall</th>
+                    <td data-label="Peak" class="mono"><div class="cell-stack">${r.has_magnetic_breakaway ? `${Number(r.peak_obstacle_normal_n).toFixed(1)} N → ${Number(r.post_trip_peak_obstacle_normal_n).toFixed(1)} N` : `${Number(r.peak_obstacle_normal_n).toFixed(1)} N (held &lt;= 65 N)`}<div style="font-size:11px;color:var(--muted);">Actuator: ${Number(r.peak_primary_actuator_force_n).toFixed(1)} / ${r.compiled_force_limit_n != null ? Number(r.compiled_force_limit_n).toFixed(1) : "—"} N</div></div></td>
+                    <td data-label="Protection">${r.breakaway_tripped ? "12 N Breakaway Tripped" : "Hardware Force Ceiling"}</td>
+                    <td data-label="Status"><span class="pill ${r.status === "pass" ? "ok" : "bad"}">${r.status === "pass" ? "PASS" : "FAIL"}</span></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </article>
 
-          <article class="card">
-            <div class="card-head">
-              <div>
-                <h3 class="card-title">MuJoCo 4.1.0 &lt;flexcomp&gt; Deformable Cloth Suite</h3>
-                <p class="card-sub">30-vertex 2D deformable cloth diaper pad (<code>integrator="discrete"</code>, <code>dt = 1 ms</code>) draped under active cycle.</p>
-              </div>
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">MuJoCo 4.1.0 &lt;flexcomp&gt; Deformable Cloth Suite</h3>
+              <p class="card-sub">30-vertex 2D deformable cloth diaper pad (<code>integrator="discrete"</code>, <code>dt = 1 ms</code>) draped under active cycle.</p>
             </div>
-            <div tabindex="0" role="region" aria-labelledby="flex-cap" class="table-wrapper">
-              <table class="data-table">
-                <caption id="flex-cap">Deformable flexcomp cloth diaper compliance metrics across all ${flexRows.length} residential architectures.</caption>
-                <thead><tr><th>Machine</th><th>Drape / Cycle Disp.</th><th>Cloth→Phantom / Diaper</th><th>Min Head Clr</th><th>Status</th></tr></thead>
-                <tbody>
-                  ${flexRows.map((r) => `
-                    <tr>
-                      <th scope="row">${esc(r.code)}</th>
-                      <td data-label="Disp" class="mono">${Number(r.peak_cloth_vertex_disp_mm).toFixed(1)} / ${Number(r.active_cycle_cloth_disp_mm).toFixed(1)} mm</td>
-                      <td data-label="Force" class="mono">${Number(r.peak_cloth_to_phantom_normal_n).toFixed(1)} / ${r.peak_cloth_to_diaper_normal_n != null ? Number(r.peak_cloth_to_diaper_normal_n).toFixed(1) : "—"} N</td>
-                      <td data-label="Head Clr" class="mono">${r.min_head_clearance_mm != null ? `${Number(r.min_head_clearance_mm).toFixed(0)} mm` : "—"}</td>
-                      <td data-label="Status"><span class="pill ${r.status === "pass" ? "ok" : "bad"}">${r.status === "pass" ? "PASS" : "FAIL"}</span></td>
-                    </tr>
-                  `).join("")}
-                </tbody>
-              </table>
-            </div>
-          </article>
-        </div>
+            <span class="pill ${flexRows.length && flexRows.every((r) => r.status === "pass") ? "ok" : "bad"}">${flexRows.filter((r) => r.status === "pass").length}/${flexRows.length} PASS</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="flex-cap" class="table-wrapper">
+            <table class="data-table">
+              <caption id="flex-cap">Deformable flexcomp cloth diaper compliance metrics across all ${flexRows.length} residential architectures.</caption>
+              <thead><tr><th>Machine</th><th>Drape / Cycle Disp.</th><th>Cloth→Phantom / Diaper</th><th>Min Head Clr</th><th>Status</th></tr></thead>
+              <tbody>
+                ${flexRows.map((r) => `
+                  <tr>
+                    <th scope="row">${esc(r.code)}</th>
+                    <td data-label="Disp" class="mono">${Number(r.peak_cloth_vertex_disp_mm).toFixed(1)} / ${Number(r.active_cycle_cloth_disp_mm).toFixed(1)} mm</td>
+                    <td data-label="Force" class="mono">${Number(r.peak_cloth_to_phantom_normal_n).toFixed(1)} / ${r.peak_cloth_to_diaper_normal_n != null ? Number(r.peak_cloth_to_diaper_normal_n).toFixed(1) : "—"} N</td>
+                    <td data-label="Head Clr" class="mono">${r.min_head_clearance_mm != null ? `${Number(r.min_head_clearance_mm).toFixed(0)} mm` : "—"}</td>
+                    <td data-label="Status"><span class="pill ${r.status === "pass" ? "ok" : "bad"}">${r.status === "pass" ? "PASS" : "FAIL"}</span></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </article>
 
         ${stress ? (() => {
           const compPassCount = compStallRows.filter((r) => r.status === "pass").length;

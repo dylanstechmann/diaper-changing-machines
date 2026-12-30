@@ -10,7 +10,7 @@ Checks:
 3. `web/gallery-manifest.json` passes strict JSON, honest `status_boundary`,
    zero host-path leaks, zero forbidden currency strings, and matches 14 machines,
    10 bench packs (7 Tier A + 3 Tier B), 10 safety schematics, 30/30 virtual rehearsals,
-   closed-loop sim summary, and 12 OSMesa rollouts.
+   closed-loop sim summary, and 30 OSMesa rollouts.
 4. When `--strict-assets` is passed (used locally after `build_gallery.py` +
    `render_sim_rollouts.py` and in `.github/workflows/pages-web-explorer.yml` prior
    to Pages upload), every relative asset path referenced in `web/gallery-manifest.json`
