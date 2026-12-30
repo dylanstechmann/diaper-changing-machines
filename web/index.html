@@ -2998,22 +2998,22 @@
                       <div tabindex="0" role="region" aria-labelledby="btpq-cap" class="table-wrapper">
                         <table class="data-table">
                           <caption id="btpq-cap">Exact numerical hardware pass/fail ceilings enforced by btp_qualification.py across all 10 residential packs.</caption>
-                          <thead><tr><th>Machine</th><th class="num">BTP-01 Peak / Res (N)</th><th class="num">BTP-02 Retract (s)</th><th class="num">BTP-03 STO (ms)</th><th class="num">BTP-04 Temp / Press</th><th class="num">BTP-07 Set (mm)</th><th class="num">BTP-08 Tilt / Pull</th><th>Status</th></tr></thead>
+                          <thead><tr><th>Machine</th><th class="num">BTP-01 Peak/Res</th><th class="num">BTP-02 t90</th><th class="num">BTP-03 STO</th><th class="num">BTP-04 Temp/Press</th><th class="num">BTP-07 Set</th><th class="num">BTP-08 Tilt/Pull</th><th>Status</th></tr></thead>
                           <tbody>
                             ${btpRows.map((row) => {
                               const g = row.gates || {};
                               const tp = g.btp04_max_temp_c != null || g.btp04_max_pressure_kpa != null
-                                ? `${g.btp04_max_temp_c != null ? `<= ${g.btp04_max_temp_c}°C` : "—"} / ${g.btp04_max_pressure_kpa != null ? `<= ${g.btp04_max_pressure_kpa} kPa` : "—"}`
-                                : "N/A (0 thermal)";
+                                ? `${g.btp04_max_temp_c != null ? `<=${g.btp04_max_temp_c}°C` : "—"} / ${g.btp04_max_pressure_kpa != null ? `<=${g.btp04_max_pressure_kpa}kPa` : "—"}`
+                                : "0 thermal";
                               return `
                                 <tr>
                                   <th scope="row">${esc(row.code)}</th>
-                                  <td data-label="BTP-01" class="num">&lt;= ${fmt(g.btp01_max_peak_n, 1)} / &lt;= ${fmt(g.btp01_max_residual_n, 1)}</td>
-                                  <td data-label="BTP-02" class="num">&lt;= ${fmt(g.btp02_max_retract_s, 2)}</td>
-                                  <td data-label="BTP-03" class="num">${g.zero_electronics ? "0 W (N/A)" : `&lt;= ${fmt(g.btp03_max_sto_ms, 0)}`}</td>
+                                  <td data-label="BTP-01" class="num">&lt;=${fmt(g.btp01_max_peak_n, 1)} / ${fmt(g.btp01_max_residual_n, 1)} N</td>
+                                  <td data-label="BTP-02" class="num">&lt;=${fmt(g.btp02_max_retract_s, 2)} s</td>
+                                  <td data-label="BTP-03" class="num">${g.zero_electronics ? "0 W" : `&lt;=${fmt(g.btp03_max_sto_ms, 0)} ms`}</td>
                                   <td data-label="BTP-04" class="num">${esc(tp)}</td>
-                                  <td data-label="BTP-07" class="num">&lt;= ${fmt(g.btp07_max_perm_set_mm, 2)}</td>
-                                  <td data-label="BTP-08" class="num">&lt; ${fmt(g.btp08_max_tilt_deg, 1)}° / &gt;= ${fmt(g.btp08_min_pull_hold_n, 0)} N</td>
+                                  <td data-label="BTP-07" class="num">&lt;=${fmt(g.btp07_max_perm_set_mm, 2)} mm</td>
+                                  <td data-label="BTP-08" class="num">&lt;${fmt(g.btp08_max_tilt_deg, 1)}° / &gt;=${fmt(g.btp08_min_pull_hold_n, 0)} N</td>
                                   <td data-label="Status"><span class="pill warn">${esc(row.hardware_status)}</span></td>
                                 </tr>
                               `;
@@ -3028,7 +3028,7 @@
                   <details>
                     <summary>Cross-Machine Workshop Stock (${Number(wr.totals?.total_dxf_plate_count ?? 193)} DXFs · ${Number(wr.totals?.total_printable_stl_count ?? 251)} STLs · ${Number(wr.totals?.total_modeled_solids_with_rig ?? 1030)} Solids) &amp; Shared Safety COTS</summary>
                     <div class="mwg-acc-body">
-                      <div class="two-col">
+                      <div style="display:flex;flex-direction:column;gap:12px;">
                         <div tabindex="0" role="region" aria-labelledby="gauge-cap" class="table-wrapper">
                           <table class="data-table">
                             <caption id="gauge-cap">Multi-machine shared DXF sheet/plate stock gauges (&gt;= 2 packs, including universal BTP-RIG).</caption>
@@ -3396,70 +3396,74 @@
           </article>
         </div>
 
-        ${stress ? `
-          <div class="two-col">
-            <article class="card">
-              <div class="card-head">
-                <div>
-                  <h3 class="card-title">Degraded-Hardware Power-Loss Retraction (${degRows.length}/10 Residential)</h3>
-                  <p class="card-sub">Springs relaxed to 80%, joint damping &amp; friction doubled (2x), moving stage mass +25% (software OFF).</p>
-                </div>
-                <span class="pill ${stress.degraded_hardware_power_loss?.status === "pass" ? "ok" : "bad"}">${degRows.filter((r) => r.status === "pass").length}/${degRows.length} PASS</span>
+        ${stress ? (() => {
+          const compPassCount = compStallRows.filter((r) => r.status === "pass").length;
+          const allCompPass = compStallRows.length > 0 && compPassCount === compStallRows.length && (!m12Comp || m12Comp.status === "pass");
+          return `
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Degraded-Hardware Power-Loss Retraction (${degRows.length}/10 Residential · 2.2 s Settled Window)</h3>
+                <p class="card-sub">Springs relaxed to 80%, joint damping &amp; friction doubled (2x), moving stage mass +25% (software OFF, full home-return verified).</p>
               </div>
-              <div tabindex="0" role="region" aria-labelledby="deg-cap" class="table-wrapper">
-                <table class="data-table">
-                  <caption id="deg-cap">Nominal vs degraded-hardware passive power-cut retraction settling times across 10 residential packs.</caption>
-                  <thead><tr><th>Machine</th><th class="num">Nom t90 (s)</th><th class="num">Deg t90 (s)</th><th class="num">Limit (s)</th><th class="num">Post-Cut (N)</th><th>Status</th></tr></thead>
-                  <tbody>
-                    ${degRows.map((r) => `
-                      <tr>
-                        <th scope="row">${esc(r.code)}</th>
-                        <td data-label="Nom t90" class="num">${fmt(r.nominal_t90_s, 3)}</td>
-                        <td data-label="Deg t90" class="num"><strong>${fmt(r.degraded_t90_s, 3)}</strong></td>
-                        <td data-label="Limit" class="num">&lt;= ${fmt(r.max_allowed_degraded_t90_s, 3)}</td>
-                        <td data-label="Post-Cut" class="num">${fmt(r.post_cut_peak_contact_n, 2)}</td>
-                        <td data-label="Status"><span class="pill ${r.status === "pass" ? "ok" : "bad"}">${r.status === "pass" ? "PASS" : "FAIL"}</span></td>
-                      </tr>
-                    `).join("")}
-                  </tbody>
-                </table>
-              </div>
-            </article>
+              <span class="pill ${stress.degraded_hardware_power_loss?.status === "pass" ? "ok" : "bad"}">${degRows.filter((r) => r.status === "pass").length}/${degRows.length} PASS</span>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="deg-cap" class="table-wrapper">
+              <table class="data-table">
+                <caption id="deg-cap">Nominal vs degraded-hardware passive power-cut retraction settling times and home-return completion across 10 residential packs.</caption>
+                <thead><tr><th>Machine</th><th class="num">Nom t90 (s)</th><th class="num">Deg t90 (s)</th><th class="num">Limit (s)</th><th class="num">Home Return</th><th class="num">Post-Cut (N)</th><th>Status</th></tr></thead>
+                <tbody>
+                  ${degRows.map((r) => `
+                    <tr>
+                      <th scope="row">${esc(r.code)}</th>
+                      <td data-label="Nom t90" class="num">${fmt(r.nominal_t90_s, 3)}</td>
+                      <td data-label="Deg t90" class="num"><strong>${fmt(r.degraded_t90_s, 3)}</strong></td>
+                      <td data-label="Limit" class="num">&lt;= ${fmt(r.max_allowed_degraded_t90_s, 3)}</td>
+                      <td data-label="Home Return" class="num">${r.min_home_return_frac != null ? `${fmt(Number(r.min_home_return_frac) * 100, 1)}%` : "—"}</td>
+                      <td data-label="Post-Cut" class="num">${fmt(r.post_cut_peak_contact_n, 2)}</td>
+                      <td data-label="Status"><span class="pill ${r.status === "pass" ? "ok" : "bad"}">${r.status === "pass" ? "PASS" : "FAIL"}</span></td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </article>
 
-            <article class="card">
-              <div class="card-head">
-                <div>
-                  <h3 class="card-title">Compound Dual-Faults (Stall → STO &amp; M12 Blower → STO)</h3>
-                  <p class="card-sub">Simultaneous jam/overpressure followed mid-fault by hard 100% power removal (zero firmware reliance).</p>
-                </div>
-                <span class="pill ok">${compStallRows.filter((r) => r.status === "pass").length}/${compStallRows.length} + M12 PASS</span>
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Compound Dual-Faults (Stall → STO &amp; M12 Blower → STO)</h3>
+                <p class="card-sub">Simultaneous jam/overpressure followed mid-fault by hard 100% power removal (zero firmware reliance).</p>
               </div>
-              <div tabindex="0" role="region" aria-labelledby="comp-cap" class="table-wrapper">
-                <table class="data-table">
-                  <caption id="comp-cap">Compound frozen-firmware stall to mid-jam power cut and M12 stuck-blower to rapid vent results.</caption>
-                  <thead><tr><th>Fault</th><th>Pre → Post-Cut Response</th><th>Passive Recovery</th><th>Status</th></tr></thead>
-                  <tbody>
-                    ${m12Comp ? `
-                      <tr>
-                        <th scope="row">M12 Blower→STO</th>
-                        <td data-label="Response" class="mono">${fmt(m12Comp.peak_manifold_pressure_kpa, 2)} kPa → ${fmt(m12Comp.final_manifold_pressure_kpa, 2)} kPa</td>
-                        <td data-label="Recovery">Vent &lt;0.5 kPa in ${fmt(m12Comp.vent_to_0_5kpa_time_s, 3)} s · Head retracted</td>
-                        <td data-label="Status"><span class="pill ${m12Comp.status === "pass" ? "ok" : "bad"}">${m12Comp.status === "pass" ? "PASS" : "FAIL"}</span></td>
-                      </tr>
-                    ` : ""}
-                    ${compStallRows.map((r) => `
-                      <tr>
-                        <th scope="row">${esc(r.code)} Stall→STO</th>
-                        <td data-label="Response" class="mono">${fmt(r.pre_cut_peak_obstacle_n, 1)} N → ${fmt(r.post_cut_peak_obstacle_n, 1)} N</td>
-                        <td data-label="Recovery">${r.breakaway_tripped ? "Breakaway + " : ""}Unloaded · Retracted</td>
-                        <td data-label="Status"><span class="pill ${r.status === "pass" ? "ok" : "bad"}">${r.status === "pass" ? "PASS" : "FAIL"}</span></td>
-                      </tr>
-                    `).join("")}
-                  </tbody>
-                </table>
-              </div>
-            </article>
-          </div>
+              <span class="pill ${allCompPass ? "ok" : "bad"}">${compPassCount}/${compStallRows.length} + M12 ${allCompPass ? "PASS" : "CHECK"}</span>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="comp-cap" class="table-wrapper">
+              <table class="data-table">
+                <caption id="comp-cap">Compound frozen-firmware stall to mid-jam power cut and M12 stuck-blower to rapid vent results.</caption>
+                <thead><tr><th>Fault</th><th>Pre → Post-Cut Response</th><th class="num">Post-Cut Phantom</th><th>Passive Recovery</th><th>Status</th></tr></thead>
+                <tbody>
+                  ${m12Comp ? `
+                    <tr>
+                      <th scope="row">M12 Blower→STO</th>
+                      <td data-label="Response" class="mono">${fmt(m12Comp.peak_manifold_pressure_kpa, 2)} kPa → ${fmt(m12Comp.final_manifold_pressure_kpa, 2)} kPa</td>
+                      <td data-label="Phantom" class="num">${fmt(m12Comp.peak_bladder_to_phantom_normal_n, 2)} N (bladder)</td>
+                      <td data-label="Recovery">Vent &lt;0.5 kPa in ${fmt(m12Comp.vent_to_0_5kpa_time_s, 3)} s · Head retracted</td>
+                      <td data-label="Status"><span class="pill ${m12Comp.status === "pass" ? "ok" : "bad"}">${m12Comp.status === "pass" ? "PASS" : "FAIL"}</span></td>
+                    </tr>
+                  ` : ""}
+                  ${compStallRows.map((r) => `
+                    <tr>
+                      <th scope="row">${esc(r.code)} Stall→STO</th>
+                      <td data-label="Response" class="mono">${fmt(r.pre_cut_peak_obstacle_n, 1)} N → ${fmt(r.post_cut_peak_obstacle_n, 1)} N</td>
+                      <td data-label="Phantom" class="num">${fmt(r.post_cut_peak_phantom_contact_n, 2)} N</td>
+                      <td data-label="Recovery">${r.breakaway_tripped ? "Breakaway + " : ""}Unloaded · Retracted</td>
+                      <td data-label="Status"><span class="pill ${r.status === "pass" ? "ok" : "bad"}">${r.status === "pass" ? "PASS" : "FAIL"}</span></td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </article>
 
           <article class="card">
             <div class="card-head">
@@ -3476,6 +3480,9 @@
                 <tbody>
                   ${pertRows.map((r) => {
                     const ws = r.worst_seed || {};
+                    const dx = Number(ws.dx_mm ?? 0);
+                    const dy = Number(ws.dy_mm ?? 0);
+                    const yaw = Number(ws.yaw_deg ?? 0);
                     return `
                       <tr>
                         <th scope="row">${esc(r.code)}</th>
@@ -3483,7 +3490,7 @@
                         <td data-label="Effector" class="num">${fmt(r.p50_effector_normal_n, 2)} / ${fmt(r.p95_effector_normal_n, 2)} / ${fmt(r.max_effector_normal_n, 2)}</td>
                         <td data-label="Bolster" class="num">${fmt(r.p95_bolster_normal_n, 1)} / ${fmt(r.max_bolster_normal_n, 1)}</td>
                         <td data-label="Keep-Out" class="num">${fmt(r.min_head_clearance_mm, 1)} / ${fmt(r.min_torso_clearance_mm, 1)}</td>
-                        <td data-label="Worst Seed" class="mono" style="font-size:11px;">#${esc(ws.seed)} (${esc(ws.phantom_size)}, dx=${ws.dx_mm >= 0 ? "+" : ""}${ws.dx_mm}, dy=${ws.dy_mm >= 0 ? "+" : ""}${ws.dy_mm}, yaw=${ws.yaw_deg >= 0 ? "+" : ""}${ws.yaw_deg}°)</td>
+                        <td data-label="Worst Seed" class="mono" style="font-size:11px;">#${esc(ws.seed)} (${esc(ws.phantom_size)}, dx=${dx >= 0 ? "+" : ""}${fmt(dx, 0)}, dy=${dy >= 0 ? "+" : ""}${fmt(dy, 0)}, yaw=${yaw >= 0 ? "+" : ""}${fmt(yaw, 0)}°)</td>
                         <td data-label="Status"><span class="pill ${r.status === "pass" ? "ok" : "bad"}">${r.status === "pass" ? "PASS" : "FAIL"}</span></td>
                       </tr>
                     `;
@@ -3492,7 +3499,8 @@
               </table>
             </div>
           </article>
-        ` : ""}
+        `;
+        })() : ""}
       `;
 
       host.querySelectorAll(".rollout-media img").forEach((img) => {

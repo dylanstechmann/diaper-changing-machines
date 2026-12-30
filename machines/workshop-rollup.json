@@ -16,6 +16,7 @@
     "rig_dxf_plate_count": 9,
     "total_dxf_plate_count": 193,
     "machine_printable_stl_count": 229,
+    "machine_printable_cad_part_count": 243,
     "rig_printable_stl_count": 22,
     "total_printable_stl_count": 251,
     "total_modeled_solids_with_rig": 1030,

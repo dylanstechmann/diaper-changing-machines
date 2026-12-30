@@ -59,6 +59,7 @@ def _build_passing_synthetic_hardware_fixture(machine_id: str = "m11") -> dict:
 
     for t in tpl["tests"]:
         tid = t["test_id"]
+        t["hardware_status"] = "bench_measured"
         t["raw_daq_sha256"] = _dummy_sha(f"daq-{machine_id}-{tid}")
         if tid == "BTP-01":
             t["force_waveform"] = [
@@ -177,14 +178,14 @@ class Wave20StdlibModulesTests(unittest.TestCase):
         bad_f["tests"][0]["force_waveform"][2] = (0.10, 14.5)
         res_f = evaluate_btp_measurement_bundle(bad_f, root=ROOT)
         self.assertFalse(res_f["qualified_for_hardware_review"])
-        self.assertTrue(any("BTP-01:peak_force_exceeded" in f for f in res_f["failures"]))
+        self.assertTrue(any("BTP-01:peak_force_" in f for f in res_f["failures"]))
 
         # Slow STO latency (> 25 ms) MUST FAIL CLOSED
         bad_sto = copy.deepcopy(good)
         bad_sto["tests"][2]["sto_waveform"] = [(0.0, 24.0), (0.020, 12.0), (0.040, 0.5)]
         res_sto = evaluate_btp_measurement_bundle(bad_sto, root=ROOT)
         self.assertFalse(res_sto["qualified_for_hardware_review"])
-        self.assertTrue(any("BTP-03:sto_latency_exceeded" in f for f in res_sto["failures"]))
+        self.assertTrue(any("BTP-03:sto_latency_" in f for f in res_sto["failures"]))
 
         # M12 >= 5.0 kPa manifold pressure MUST FAIL CLOSED
         m12_bad = _build_passing_synthetic_hardware_fixture("m12")
@@ -192,7 +193,86 @@ class Wave20StdlibModulesTests(unittest.TestCase):
         m12_bad["tests"][3]["measured_metrics"] = {"peak_temp_c": 32.0, "peak_pressure_kpa": 5.05}
         res_m12 = evaluate_btp_measurement_bundle(m12_bad, root=ROOT)
         self.assertFalse(res_m12["qualified_for_hardware_review"])
-        self.assertTrue(any("BTP-04:pressure_exceeded" in f for f in res_m12["failures"]))
+        self.assertTrue(any("BTP-04:pressure_" in f for f in res_m12["failures"]))
+
+    def test_btp_firewall_blocks_nan_negative_bool_duplicate_glitch_and_delayed_attacks(self) -> None:
+        good = _build_passing_synthetic_hardware_fixture("m11")
+
+        # 1. NaN scalar metrics must fail closed (IEEE-754 NaN > limit is False!)
+        nan_b = copy.deepcopy(good)
+        del nan_b["tests"][0]["force_waveform"]
+        nan_b["tests"][0]["measured_metrics"] = {"peak_force_n": float("nan"), "residual_force_n": float("nan")}
+        nan_b["tests"][7]["measured_metrics"] = {"bump_lean_tilt_deg": float("nan"), "retention_pull_hold_n": float("nan")}
+        self.assertFalse(evaluate_btp_measurement_bundle(nan_b, root=ROOT)["qualified_for_hardware_review"])
+
+        # 2. Negative values and +Inf must fail closed
+        neg_b = copy.deepcopy(good)
+        del neg_b["tests"][0]["force_waveform"]
+        neg_b["tests"][0]["measured_metrics"] = {"peak_force_n": -5.0, "residual_force_n": 0.5}
+        neg_b["tests"][7]["measured_metrics"] = {"bump_lean_tilt_deg": -1.0, "retention_pull_hold_n": float("inf")}
+        self.assertFalse(evaluate_btp_measurement_bundle(neg_b, root=ROOT)["qualified_for_hardware_review"])
+
+        # 3. Booleans-as-numbers, truthy string "false", and omitted STO deenergized flag must fail closed
+        bool_b = copy.deepcopy(good)
+        del bool_b["tests"][0]["force_waveform"]
+        bool_b["tests"][0]["measured_metrics"] = {"peak_force_n": False, "residual_force_n": False}
+        del bool_b["tests"][1]["retraction_waveform"]
+        bool_b["tests"][1]["measured_metrics"] = {"t90_s": 0.2, "retracted_cleanly": "false"}
+        del bool_b["tests"][2]["sto_waveform"]
+        bool_b["tests"][2]["measured_metrics"] = {"sto_latency_ms": 10.0}  # omitted deenergized_below_5pct
+        self.assertFalse(evaluate_btp_measurement_bundle(bool_b, root=ROOT)["qualified_for_hardware_review"])
+
+        # 4. Duplicate test_id hiding an earlier failure must fail closed
+        dup_b = copy.deepcopy(good)
+        bad_t1 = copy.deepcopy(dup_b["tests"][0])
+        bad_t1["force_waveform"] = [(0.0, 0.0), (0.05, 90.0), (0.10, 50.0)]
+        dup_b["tests"].insert(0, bad_t1)
+        res_dup = evaluate_btp_measurement_bundle(dup_b, root=ROOT)
+        self.assertFalse(res_dup["qualified_for_hardware_review"])
+        self.assertTrue(any("duplicate_test_id:BTP-01" in f for f in res_dup["failures"]))
+
+        # 5. Unmeasured hardware_status or tampered status_boundary must fail closed
+        tamper_b = copy.deepcopy(good)
+        tamper_b["hardware_status"] = "unmeasured"
+        tamper_b["status_boundary"]["physical_operation_authorized"] = True
+        tamper_b["status_boundary"]["ordinary_task_benchmarks_accepted_as_proof"] = True
+        self.assertFalse(evaluate_btp_measurement_bundle(tamper_b, root=ROOT)["qualified_for_hardware_review"])
+
+        # 6. STO single-sample 0V glitch while bus remains at 24V must fail closed
+        glitch_b = copy.deepcopy(good)
+        glitch_b["tests"][2]["sto_waveform"] = [(0.0, 24.0), (0.005, 0.0), (0.010, 24.0), (0.030, 24.0)]
+        self.assertFalse(evaluate_btp_measurement_bundle(glitch_b, root=ROOT)["qualified_for_hardware_review"])
+
+        # 7. STO bus never energized (0V throughout) must fail closed
+        dead_b = copy.deepcopy(good)
+        dead_b["tests"][2]["sto_waveform"] = [(0.0, 0.0), (0.005, 0.0), (0.010, 0.0)]
+        self.assertFalse(evaluate_btp_measurement_bundle(dead_b, root=ROOT)["qualified_for_hardware_review"])
+
+        # 8. Retraction waveform starting 5 s late or moving only nanometer noise must fail closed
+        late_b = copy.deepcopy(good)
+        late_b["tests"][1]["retraction_waveform"] = [(5.0, 0.088), (5.01, 0.044), (5.02, 0.0)]
+        self.assertFalse(evaluate_btp_measurement_bundle(late_b, root=ROOT)["qualified_for_hardware_review"])
+
+        noise_b = copy.deepcopy(good)
+        noise_b["tests"][1]["retraction_waveform"] = [(0.0, 0.088), (0.01, 0.0879999), (0.02, 0.0879998)]
+        self.assertFalse(evaluate_btp_measurement_bundle(noise_b, root=ROOT)["qualified_for_hardware_review"])
+
+        # 9. Malformed waveform must fail closed cleanly (not crash)
+        mal_b = copy.deepcopy(good)
+        mal_b["tests"][0]["force_waveform"] = "not-a-waveform"
+        res_mal = evaluate_btp_measurement_bundle(mal_b, root=ROOT)
+        self.assertFalse(res_mal["qualified_for_hardware_review"])
+        self.assertTrue(any("invalid_force_waveform" in f for f in res_mal["failures"]))
+
+        # 10. Exact boundary: tilt == 3.0 deg fails (< 3.0 required); peak == 12.0 N passes (<= 12.0)
+        bnd_fail = copy.deepcopy(good)
+        bnd_fail["tests"][7]["measured_metrics"]["bump_lean_tilt_deg"] = 3.0
+        self.assertFalse(evaluate_btp_measurement_bundle(bnd_fail, root=ROOT)["qualified_for_hardware_review"])
+
+        bnd_ok = copy.deepcopy(good)
+        del bnd_ok["tests"][0]["force_waveform"]
+        bnd_ok["tests"][0]["measured_metrics"] = {"peak_force_n": 12.0, "residual_force_n": 2.0}
+        self.assertTrue(evaluate_btp_measurement_bundle(bnd_ok, root=ROOT)["qualified_for_hardware_review"])
 
     def test_workshop_rollup_reconciles_and_rejects_currency_tampering(self) -> None:
         rollup = check_workshop_rollup(ROOT)
@@ -233,6 +313,21 @@ class Wave20StdlibModulesTests(unittest.TestCase):
         bad_deg["degraded_hardware_power_loss"]["machines"][0]["degraded_t90_s"] = 9.99
         with self.assertRaises(SchemaValidationError):
             validate_stress_resilience_summary(bad_deg)
+
+        bad_ret = copy.deepcopy(stress)
+        bad_ret["degraded_hardware_power_loss"]["machines"][0]["min_home_return_frac"] = 0.45
+        with self.assertRaises(SchemaValidationError):
+            validate_stress_resilience_summary(bad_ret)
+
+        bad_win = copy.deepcopy(stress)
+        bad_win["degraded_hardware_power_loss"]["machines"][0]["post_cut_window_s"] = 0.90
+        with self.assertRaises(SchemaValidationError):
+            validate_stress_resilience_summary(bad_win)
+
+        bad_clr = copy.deepcopy(stress)
+        bad_clr["compound_dual_faults"]["stall_then_power_cut"][0]["min_head_clearance_mm"] = 5.0
+        with self.assertRaises(SchemaValidationError):
+            validate_stress_resilience_summary(bad_clr)
 
         bad_m12 = copy.deepcopy(stress)
         bad_m12["compound_dual_faults"]["m12_stuck_blower_then_power_cut"]["vent_to_0_5kpa_time_s"] = 0.75

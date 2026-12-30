@@ -14,20 +14,20 @@
 - **Extended 8-Seed Corner-Case Perturbation Matrix (`10/10` Residential):** `±20 mm` pose offsets, `±12 deg` yaw, `±30%` diaper mass/friction/tab-peel variance, multi-phase leg-wiggle impulses spanning `newborn_p05`, `nominal_12m`, and `toddler_p95` -> **`80/80` float64 trials PASS** (`0` NaNs, `0` keep-out violations).
 - **3D CadQuery B-Rep Parametric Tolerance-Corner Audit (`10/10` Residential):** **`30/30`** B-Rep corners (`nominal`, `tight_clearance_corner`, `loose_envelope_corner`) verified with `0` solid interferences, `1` connected component, valid kinematics, and `<= 760 mm` doorway clearance preserved even at the worst-case `+` envelope corner.
 
-## 2. Degraded-Hardware Power-Loss Retraction (`10/10` Residential)
+## 2. Degraded-Hardware Power-Loss Retraction (`10/10` Residential · `2.20 s` Settled Post-Cut Window)
 
-| Machine | Nominal `t90` (s) | Degraded `t90` (s) | Allowed Limit (s) | Delta (ms) | Post-Cut Peak (N) | All Retracted | Status |
+| Machine | Nominal `t90` (s) | Degraded `t90` (s) | Allowed Limit (s) | Home Return (%) | Post-Cut Peak (N) | All Retracted | Status |
 |---|---:|---:|---:|---:|---:|---|---|
-| **M11** | `0.044` | `0.036` | `<= 0.875` | `-8.0` | `0.00` | `True` | `PASS` |
-| **M12** | `0.028` | `0.062` | `<= 0.700` | `+34.0` | `0.00` | `True` | `PASS` |
-| **M14** | `0.262` | `0.656` | `<= 0.700` | `+394.0` | `0.00` | `True` | `PASS` |
-| **M05** | `0.086` | `0.188` | `<= 1.000` | `+102.0` | `0.00` | `True` | `PASS` |
-| **M02** | `0.586` | `0.774` | `<= 1.000` | `+188.0` | `0.00` | `True` | `PASS` |
-| **M08** | `0.752` | `0.790` | `<= 1.000` | `+38.0` | `0.00` | `True` | `PASS` |
-| **M06** | `0.588` | `0.774` | `<= 1.000` | `+186.0` | `0.00` | `True` | `PASS` |
-| **M13** | `0.662` | `0.804` | `<= 1.000` | `+142.0` | `0.00` | `True` | `PASS` |
-| **M01** | `0.032` | `0.074` | `<= 1.000` | `+42.0` | `0.00` | `True` | `PASS` |
-| **M03** | `0.112` | `0.326` | `<= 1.000` | `+214.0` | `0.00` | `True` | `PASS` |
+| **M11** | `0.044` | `0.036` | `<= 0.875` | `100.0%` | `0.00` | `True` | `PASS` |
+| **M12** | `0.028` | `0.062` | `<= 0.700` | `100.0%` | `0.00` | `True` | `PASS` |
+| **M14** | `0.106` | `0.200` | `<= 0.700` | `100.0%` | `0.00` | `True` | `PASS` |
+| **M05** | `0.086` | `0.188` | `<= 1.000` | `100.0%` | `0.00` | `True` | `PASS` |
+| **M02** | `0.228` | `0.594` | `<= 1.000` | `100.0%` | `0.00` | `True` | `PASS` |
+| **M08** | `0.208` | `0.824` | `<= 1.000` | `100.0%` | `0.00` | `True` | `PASS` |
+| **M06** | `0.222` | `0.584` | `<= 1.000` | `100.0%` | `0.00` | `True` | `PASS` |
+| **M13** | `0.662` | `0.884` | `<= 1.000` | `100.0%` | `0.00` | `True` | `PASS` |
+| **M01** | `0.032` | `0.074` | `<= 1.000` | `100.0%` | `0.00` | `True` | `PASS` |
+| **M03** | `0.112` | `0.326` | `<= 1.000` | `100.0%` | `0.00` | `True` | `PASS` |
 
 ## 3. Compound Dual-Fault Injection: Frozen-Firmware Stall -> Mid-Jam Power Cut (`8/8` Automated)
 
@@ -35,10 +35,10 @@
 |---|---|---:|---:|---:|---|---|---|
 | **M11** | `elevator_drive` | `105.54` | `0.00` | `0.00` | Breakaway tripped | `True` | `PASS` |
 | **M12** | `head_plunge_drive` | `4.68` | `0.30` | `0.00` | Breakaway tripped | `True` | `PASS` |
-| **M13** | `radial_spring_drive` | `29.25` | `7.18` | `0.00` | Breakaway tripped | `True` | `PASS` |
+| **M13** | `radial_spring_drive` | `23.81` | `7.24` | `0.00` | Breakaway tripped | `True` | `PASS` |
 | **M05** | `arm_rail_drive` | `8.14` | `0.00` | `0.00` | Hardware force cap | `True` | `PASS` |
-| **M02** | `arm_mast_drive` | `24.07` | `6.69` | `0.00` | Hardware force cap | `True` | `PASS` |
-| **M06** | `arm_mast_drive` | `22.97` | `7.26` | `0.00` | Hardware force cap | `True` | `PASS` |
+| **M02** | `arm_mast_drive` | `17.12` | `6.18` | `0.00` | Hardware force cap | `True` | `PASS` |
+| **M06** | `arm_mast_drive` | `16.26` | `7.43` | `0.00` | Hardware force cap | `True` | `PASS` |
 | **M01** | `z_plunge_drive` | `32.75` | `0.00` | `0.00` | Breakaway tripped | `True` | `PASS` |
 | **M03** | `front_arm_z_drive` | `15.42` | `2.41` | `0.00` | Breakaway tripped | `True` | `PASS` |
 
@@ -53,14 +53,14 @@
 | Machine | Pass | Effector p50 / p95 / Max (N) | Bolster p95 / Max (N) | Min Head / Torso Clr (mm) | Worst-Case Replay Seed | Status |
 |---|---|---|---|---|---|---|
 | **M11** | `8/8` | `0.00` / `0.00` / `0.00` | `55.77` / `64.78` | `150.7` / `144.9` | `seed=4 (toddler_p95, dx=-18mm, dy=+16mm, yaw=-11deg)` | `PASS` |
-| **M12** | `8/8` | `0.00` / `0.00` / `0.00` | `9.08` / `11.96` | `197.5` / `96.1` | `seed=7 (toddler_p95, dx=+15mm, dy=+20mm, yaw=-10deg)` | `PASS` |
-| **M14** | `8/8` | `0.00` / `0.00` / `0.00` | `13.70` / `13.95` | `271.5` / `217.3` | `seed=3 (toddler_p95, dx=+18mm, dy=-16mm, yaw=+11deg)` | `PASS` |
+| **M12** | `8/8` | `0.00` / `0.00` / `0.00` | `9.08` / `11.96` | `197.5` / `96.1` | `seed=3 (toddler_p95, dx=+18mm, dy=-16mm, yaw=+11deg)` | `PASS` |
+| **M14** | `8/8` | `0.00` / `0.00` / `0.00` | `13.88` / `14.22` | `271.5` / `217.3` | `seed=3 (toddler_p95, dx=+18mm, dy=-16mm, yaw=+11deg)` | `PASS` |
 | **M05** | `8/8` | `0.00` / `0.00` / `0.00` | `0.00` / `0.00` | `273.6` / `192.3` | `seed=4 (toddler_p95, dx=-18mm, dy=+16mm, yaw=-11deg)` | `PASS` |
-| **M02** | `8/8` | `0.00` / `0.00` / `0.00` | `0.00` / `0.00` | `18.6` / `31.9` | `seed=2 (nominal_12m, dx=-20mm, dy=-18mm, yaw=-12deg)` | `PASS` |
-| **M08** | `8/8` | `0.00` / `0.00` / `0.00` | `45.38` / `49.25` | `396.8` / `266.8` | `seed=7 (toddler_p95, dx=+15mm, dy=+20mm, yaw=-10deg)` | `PASS` |
+| **M02** | `8/8` | `0.00` / `0.00` / `0.00` | `0.00` / `0.00` | `18.6` / `45.3` | `seed=2 (nominal_12m, dx=-20mm, dy=-18mm, yaw=-12deg)` | `PASS` |
+| **M08** | `8/8` | `0.00` / `0.00` / `0.00` | `45.37` / `49.25` | `396.7` / `266.8` | `seed=7 (toddler_p95, dx=+15mm, dy=+20mm, yaw=-10deg)` | `PASS` |
 | **M06** | `8/8` | `0.00` / `4.28` / `6.59` | `0.00` / `0.00` | `36.0` / `31.6` | `seed=8 (nominal_12m, dx=-15mm, dy=-20mm, yaw=+12deg)` | `PASS` |
-| **M13** | `8/8` | `0.00` / `0.00` / `0.00` | `0.00` / `0.00` | `259.5` / `101.7` | `seed=4 (toddler_p95, dx=-18mm, dy=+16mm, yaw=-11deg)` | `PASS` |
-| **M01** | `8/8` | `0.00` / `0.00` / `0.00` | `0.00` / `0.00` | `366.9` / `260.4` | `seed=1 (nominal_12m, dx=+20mm, dy=+18mm, yaw=+12deg)` | `PASS` |
+| **M13** | `8/8` | `0.00` / `0.00` / `0.00` | `0.00` / `0.00` | `264.3` / `107.9` | `seed=4 (toddler_p95, dx=-18mm, dy=+16mm, yaw=-11deg)` | `PASS` |
+| **M01** | `8/8` | `0.00` / `0.00` / `0.00` | `0.00` / `0.00` | `366.9` / `260.4` | `seed=7 (toddler_p95, dx=+15mm, dy=+20mm, yaw=-10deg)` | `PASS` |
 | **M03** | `8/8` | `0.00` / `0.00` / `0.00` | `0.00` / `0.00` | `436.6` / `274.6` | `seed=1 (nominal_12m, dx=+20mm, dy=+18mm, yaw=+12deg)` | `PASS` |
 
 ## 5. 3D CadQuery B-Rep Parametric Tolerance-Corner Audit (`10/10` Residential, `30/30` Corners)

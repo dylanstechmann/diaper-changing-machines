@@ -185,13 +185,53 @@ def _repo_root() -> Path:
     return Path(__file__).resolve().parents[2]
 
 
+def _parse_finite_float(val: Any) -> float | None:
+    """Strictly parse a finite numeric value, rejecting bools, NaN, ±Inf, and strings."""
+    if isinstance(val, bool) or not isinstance(val, (int, float)):
+        return None
+    f = float(val)
+    return f if math.isfinite(f) else None
+
+
+def _parse_nonneg_float(val: Any) -> float | None:
+    """Strictly parse a finite non-negative numeric value (>= 0.0)."""
+    f = _parse_finite_float(val)
+    if f is None or f < 0.0:
+        return None
+    return f
+
+
+def _validate_waveform_samples(samples: Any, *, label: str) -> list[tuple[float, float]]:
+    """Validate [(t_s, value), ...] DAQ waveform: >= 3 finite non-bool samples, strictly increasing t_s."""
+    if not isinstance(samples, (list, tuple)) or len(samples) < 3:
+        raise ValueError(f"{label} requires >= 3 samples")
+    parsed: list[tuple[float, float]] = []
+    prev_t: float | None = None
+    for idx, item in enumerate(samples):
+        if not isinstance(item, (list, tuple)) or len(item) != 2:
+            raise ValueError(f"{label} sample {idx} must be a (t_s, value) pair")
+        t_val = _parse_finite_float(item[0])
+        y_val = _parse_finite_float(item[1])
+        if t_val is None or y_val is None:
+            raise ValueError(f"{label} contains non-finite or non-numeric value at index {idx}")
+        if prev_t is not None and t_val <= prev_t:
+            raise ValueError(f"{label} timestamps must be strictly increasing")
+        prev_t = t_val
+        parsed.append((t_val, y_val))
+    return parsed
+
+
 def parse_two_column_csv(csv_text: str) -> list[tuple[float, float]]:
     """Parse ``t_s,value`` DAQ CSV trace (skipping header row if non-numeric)."""
+    if not isinstance(csv_text, str):
+        raise ValueError("DAQ CSV input must be a string")
     rows: list[tuple[float, float]] = []
     reader = csv.reader(io.StringIO(csv_text))
     for idx, row in enumerate(reader):
-        if len(row) < 2:
+        if not row or all(not cell.strip() for cell in row):
             continue
+        if len(row) < 2:
+            raise ValueError(f"Malformed DAQ CSV row {idx + 1}: expected >= 2 columns, got {row!r}")
         try:
             t_val = float(row[0].strip())
             y_val = float(row[1].strip())
@@ -201,6 +241,8 @@ def parse_two_column_csv(csv_text: str) -> list[tuple[float, float]]:
             raise ValueError(f"Non-numeric DAQ CSV row {idx + 1}: {row!r}") from None
         if not (math.isfinite(t_val) and math.isfinite(y_val)):
             raise ValueError(f"Non-finite DAQ sample at row {idx + 1}")
+        if rows and t_val <= rows[-1][0]:
+            raise ValueError(f"DAQ CSV timestamps must be strictly increasing at row {idx + 1}")
         rows.append((t_val, y_val))
     if len(rows) < 3:
         raise ValueError("DAQ trace must contain at least 3 finite samples")
@@ -209,14 +251,9 @@ def parse_two_column_csv(csv_text: str) -> list[tuple[float, float]]:
 
 def analyze_force_waveform(samples: list[tuple[float, float]]) -> dict[str, float]:
     """Analyze a ``BTP-01`` S-beam load-cell force-time waveform ``[(t_s, force_n), ...]``."""
-    if len(samples) < 3:
-        raise ValueError("Force waveform requires >= 3 samples")
-    ts = [float(t) for t, _ in samples]
-    fs = [float(f) for _, f in samples]
-    if any(not (math.isfinite(t) and math.isfinite(f)) for t, f in zip(ts, fs)):
-        raise ValueError("Force waveform contains non-finite values")
-    if any(ts[i] <= ts[i - 1] for i in range(1, len(ts))):
-        raise ValueError("Force waveform timestamps must be strictly increasing")
+    parsed = _validate_waveform_samples(samples, label="Force waveform")
+    ts = [t for t, _ in parsed]
+    fs = [f for _, f in parsed]
     peak_idx = max(range(len(fs)), key=lambda i: abs(fs[i]))
     peak_n = abs(fs[peak_idx])
     # Post-trip residual measured over the final 25% of samples after peak
@@ -238,27 +275,43 @@ def analyze_retraction_waveform(
     *,
     cut_time_s: float = 0.0,
     expected_sign: float = 1.0,
+    min_travel: float = 1e-3,
+    max_start_delay_s: float = 0.05,
 ) -> dict[str, float]:
     """Analyze a ``BTP-02`` retraction position-time trace ``[(t_s, pos), ...]`` for ``t90``."""
-    if len(samples) < 3:
-        raise ValueError("Retraction waveform requires >= 3 samples")
-    post = [(float(t), float(p)) for t, p in samples if float(t) >= float(cut_time_s) - 1e-9]
+    cut_t = _parse_finite_float(cut_time_s)
+    exp_s = _parse_finite_float(expected_sign)
+    min_tr = _parse_nonneg_float(min_travel)
+    if cut_t is None:
+        raise ValueError("cut_time_s must be finite")
+    if exp_s is None or exp_s == 0.0:
+        raise ValueError("expected_sign must be finite and non-zero")
+    if min_tr is None or min_tr <= 0.0:
+        raise ValueError("min_travel must be positive and finite")
+    sign = 1.0 if exp_s > 0.0 else -1.0
+
+    parsed = _validate_waveform_samples(samples, label="Retraction waveform")
+    post = [(t, p) for t, p in parsed if t >= cut_t - 1e-9]
     if len(post) < 2:
         raise ValueError("Retraction waveform has fewer than 2 samples at/after cut_time_s")
     t0, p0 = post[0]
+    if (t0 - cut_t) > float(max_start_delay_s) + 1e-9:
+        raise ValueError(
+            f"Retraction waveform starts {t0 - cut_t:.4f}s after cut_time_s (max allowed {max_start_delay_s}s)"
+        )
     p_final = post[-1][1]
-    signed_travel = (p_final - p0) * float(expected_sign)
-    if signed_travel <= 0.0:
+    signed_travel = (p_final - p0) * sign
+    if signed_travel < min_tr:
         return {
             "signed_travel": round(signed_travel, 5),
-            "t90_s": round(post[-1][0] - t0, 5),
+            "t90_s": round(post[-1][0] - cut_t, 5),
             "retracted_cleanly": 0.0,
         }
     target_90 = 0.90 * signed_travel
-    t90 = post[-1][0] - t0
+    t90 = post[-1][0] - cut_t
     for ti, pi in post:
-        if (pi - p0) * float(expected_sign) >= target_90:
-            t90 = ti - t0
+        if (pi - p0) * sign >= target_90:
+            t90 = max(0.0, ti - cut_t)
             break
     return {
         "signed_travel": round(signed_travel, 5),
@@ -272,21 +325,43 @@ def analyze_sto_waveform(
     *,
     trigger_time_s: float,
     nominal_bus_v: float,
+    max_start_delay_s: float = 0.01,
 ) -> dict[str, float]:
-    """Analyze a ``BTP-03`` oscilloscope trace ``[(t_s, bus_v), ...]`` for `< 5%` STO latency."""
-    if nominal_bus_v <= 0.0:
-        raise ValueError("nominal_bus_v must be positive")
-    post = [(float(t), float(v)) for t, v in samples if float(t) >= float(trigger_time_s) - 1e-9]
+    """Analyze a ``BTP-03`` oscilloscope trace ``[(t_s, bus_v), ...]`` for sustained `< 5%` STO latency."""
+    trig_t = _parse_finite_float(trigger_time_s)
+    nom_v = _parse_finite_float(nominal_bus_v)
+    if trig_t is None:
+        raise ValueError("trigger_time_s must be finite")
+    if nom_v is None or nom_v <= 0.0:
+        raise ValueError("nominal_bus_v must be finite and positive")
+
+    parsed = _validate_waveform_samples(samples, label="STO waveform")
+    post = [(t, v) for t, v in parsed if t >= trig_t - 1e-9]
     if len(post) < 2:
         raise ValueError("STO waveform has fewer than 2 samples at/after trigger_time_s")
-    thresh = 0.05 * float(nominal_bus_v)
+    if (post[0][0] - trig_t) > float(max_start_delay_s) + 1e-9:
+        raise ValueError(
+            f"STO waveform starts {post[0][0] - trig_t:.4f}s after trigger_time_s (max allowed {max_start_delay_s}s)"
+        )
+    thresh = 0.05 * nom_v
+    # Require the bus to actually have been energized (> 50% nominal) at/before trigger
+    pre_or_start = [v for t, v in parsed if t <= post[0][0] + 1e-9]
+    was_energized = any(abs(v) >= 0.50 * nom_v for v in pre_or_start)
+    if not was_energized:
+        return {
+            "sto_latency_ms": round((post[-1][0] - trig_t) * 1000.0, 3),
+            "deenergized_below_5pct": 0.0,
+            "final_bus_v": round(abs(post[-1][1]), 4),
+        }
+
+    # Require SUSTAINED de-energization: once below 5% threshold, every subsequent sample stays <= 5%
     sto_s: float | None = None
-    for ti, vi in post:
-        if abs(vi) <= thresh:
-            sto_s = ti - float(trigger_time_s)
+    for idx, (ti, vi) in enumerate(post):
+        if abs(vi) <= thresh and all(abs(vj) <= thresh for _, vj in post[idx:]):
+            sto_s = max(0.0, ti - trig_t)
             break
     return {
-        "sto_latency_ms": round((sto_s if sto_s is not None else (post[-1][0] - float(trigger_time_s))) * 1000.0, 3),
+        "sto_latency_ms": round((sto_s if sto_s is not None else (post[-1][0] - trig_t)) * 1000.0, 3),
         "deenergized_below_5pct": 1.0 if sto_s is not None else 0.0,
         "final_bus_v": round(abs(post[-1][1]), 4),
     }
@@ -363,9 +438,22 @@ def evaluate_btp_measurement_bundle(
 
     failures: list[str] = []
     # Hard Honesty Firewall: simulation artifacts can NEVER pass as physical hardware measurements
-    sb = bundle.get("status_boundary") or {}
-    if sb.get("simulation_only") is True:
-        failures.append("honesty_firewall:simulation_only_cannot_qualify_as_hardware")
+    sb = bundle.get("status_boundary")
+    if not isinstance(sb, dict):
+        failures.append("honesty_firewall:missing_status_boundary")
+    else:
+        if sb.get("simulation_only") is not False:
+            failures.append("honesty_firewall:simulation_only_cannot_qualify_as_hardware")
+        if sb.get("physical_operation_authorized") is not False:
+            failures.append("honesty_firewall:physical_operation_authorized_must_stay_false")
+        if sb.get("manufacturing_release") is not False:
+            failures.append("honesty_firewall:manufacturing_release_must_stay_false")
+        if sb.get("human_review_required") is not True:
+            failures.append("honesty_firewall:human_review_required_must_stay_true")
+        if sb.get("ordinary_task_benchmarks_accepted_as_proof") is not False:
+            failures.append("honesty_firewall:ordinary_benchmarks_not_proof")
+    if bundle.get("hardware_status") != "bench_measured":
+        failures.append(f"honesty_firewall:invalid_hardware_status:{bundle.get('hardware_status')!r}")
     src_type = str(bundle.get("source_type", "none")).strip().lower()
     if src_type in FORBIDDEN_HARDWARE_SOURCE_TYPES or src_type not in (
         "dedicated_safety_bench_test",
@@ -376,13 +464,30 @@ def evaluate_btp_measurement_bundle(
     if not SHA256_HEX_RE.fullmatch(cal_sha):
         failures.append("missing_or_invalid_calibration_certificate_sha256")
     signoff = bundle.get("operator_signoff")
-    if not isinstance(signoff, dict) or not str(signoff.get("reviewer_name", "")).strip() or not str(signoff.get("date_utc", "")).strip():
+    if (
+        not isinstance(signoff, dict)
+        or not str(signoff.get("reviewer_name", "")).strip()
+        or not str(signoff.get("date_utc", "")).strip()
+    ):
         failures.append("missing_operator_signoff")
 
     raw_tests = bundle.get("tests")
     if not isinstance(raw_tests, list):
         raise SchemaValidationError("BTP bundle missing 'tests' list")
-    by_id = {str(t.get("test_id")): t for t in raw_tests if isinstance(t, dict)}
+    by_id: dict[str, dict[str, Any]] = {}
+    duplicate_ids: set[str] = set()
+    for t in raw_tests:
+        if not isinstance(t, dict):
+            failures.append("malformed_test_entry_not_object")
+            continue
+        tid_raw = str(t.get("test_id", ""))
+        if tid_raw in by_id:
+            duplicate_ids.add(tid_raw)
+        else:
+            by_id[tid_raw] = t
+    for dup in sorted(duplicate_ids):
+        failures.append(f"duplicate_test_id:{dup}")
+
     expected_ids = tuple(f"BTP-0{i}" for i in range(1, 9))
     per_test_results: dict[str, dict[str, Any]] = {}
 
@@ -395,77 +500,109 @@ def evaluate_btp_measurement_bundle(
             per_test_results[tid] = {"status": "fail", "failures": t_fails, "derived": derived}
             failures.append(f"{tid}:missing")
             continue
+        if tid in duplicate_ids:
+            t_fails.append("duplicate_test_record")
+        if trec.get("hardware_status") != "bench_measured":
+            t_fails.append(f"invalid_test_hardware_status:{trec.get('hardware_status')!r}")
 
         daq_sha = str(trec.get("raw_daq_sha256") or "")
         if not SHA256_HEX_RE.fullmatch(daq_sha):
             t_fails.append("missing_or_invalid_raw_daq_sha256")
-        metrics = dict(trec.get("measured_metrics") or {})
+        raw_metrics = trec.get("measured_metrics")
+        if raw_metrics is not None and not isinstance(raw_metrics, dict):
+            t_fails.append("measured_metrics_must_be_object")
+            metrics: dict[str, Any] = {}
+        else:
+            metrics = dict(raw_metrics or {})
 
         if tid == "BTP-01":
-            if "force_waveform" in trec and trec["force_waveform"]:
-                derived.update(analyze_force_waveform(trec["force_waveform"]))
-                peak_n = derived["peak_force_n"]
-                res_n = derived["residual_force_n"]
+            peak_n: float | None = None
+            res_n: float | None = None
+            if "force_waveform" in trec and trec["force_waveform"] is not None:
+                try:
+                    derived.update(analyze_force_waveform(trec["force_waveform"]))
+                    peak_n = _parse_nonneg_float(derived["peak_force_n"])
+                    res_n = _parse_nonneg_float(derived["residual_force_n"])
+                except (ValueError, TypeError) as exc:
+                    t_fails.append(f"invalid_force_waveform:{exc}")
             else:
-                peak_n = metrics.get("peak_force_n")
-                res_n = metrics.get("residual_force_n")
-            if peak_n is None or float(peak_n) > float(gates["btp01_max_peak_n"]):
-                t_fails.append(f"peak_force_exceeded:{peak_n}>{gates['btp01_max_peak_n']}")
-            if res_n is None or float(res_n) > float(gates["btp01_max_residual_n"]):
-                t_fails.append(f"residual_force_exceeded:{res_n}>{gates['btp01_max_residual_n']}")
+                peak_n = _parse_nonneg_float(metrics.get("peak_force_n"))
+                res_n = _parse_nonneg_float(metrics.get("residual_force_n"))
+            if peak_n is None or peak_n > float(gates["btp01_max_peak_n"]):
+                t_fails.append(f"peak_force_invalid_or_exceeded:{peak_n}>{gates['btp01_max_peak_n']}")
+            if res_n is None or res_n > float(gates["btp01_max_residual_n"]):
+                t_fails.append(f"residual_force_invalid_or_exceeded:{res_n}>{gates['btp01_max_residual_n']}")
         elif tid == "BTP-02":
-            if "retraction_waveform" in trec and trec["retraction_waveform"]:
-                derived.update(
-                    analyze_retraction_waveform(
-                        trec["retraction_waveform"],
-                        cut_time_s=float(metrics.get("cut_time_s", 0.0)),
-                        expected_sign=float(metrics.get("expected_sign", 1.0)),
+            t90: float | None = None
+            retracted = False
+            if "retraction_waveform" in trec and trec["retraction_waveform"] is not None:
+                try:
+                    cut_t = _parse_finite_float(metrics.get("cut_time_s", 0.0))
+                    exp_s = _parse_finite_float(metrics.get("expected_sign", 1.0))
+                    if cut_t is None or exp_s is None:
+                        raise ValueError("cut_time_s and expected_sign must be finite numbers")
+                    derived.update(
+                        analyze_retraction_waveform(
+                            trec["retraction_waveform"],
+                            cut_time_s=cut_t,
+                            expected_sign=exp_s,
+                        )
                     )
-                )
-                t90 = derived["t90_s"]
-                retracted = derived["retracted_cleanly"] > 0.5
+                    t90 = _parse_nonneg_float(derived["t90_s"])
+                    retracted = derived["retracted_cleanly"] > 0.5
+                except (ValueError, TypeError) as exc:
+                    t_fails.append(f"invalid_retraction_waveform:{exc}")
             else:
-                t90 = metrics.get("t90_s")
-                retracted = bool(metrics.get("retracted_cleanly", False))
+                t90 = _parse_nonneg_float(metrics.get("t90_s"))
+                retracted = metrics.get("retracted_cleanly") is True
             if not retracted:
                 t_fails.append("did_not_retract_cleanly")
-            if t90 is None or float(t90) > float(gates["btp02_max_retract_s"]):
-                t_fails.append(f"retract_t90_exceeded:{t90}>{gates['btp02_max_retract_s']}")
+            if t90 is None or t90 > float(gates["btp02_max_retract_s"]):
+                t_fails.append(f"retract_t90_invalid_or_exceeded:{t90}>{gates['btp02_max_retract_s']}")
             if gates.get("btp02_max_vent_s") is not None:
-                vs = metrics.get("vent_to_0_5kpa_s")
-                if vs is None or float(vs) > float(gates["btp02_max_vent_s"]):
-                    t_fails.append(f"bladder_vent_slow:{vs}>{gates['btp02_max_vent_s']}")
+                vs = _parse_nonneg_float(metrics.get("vent_to_0_5kpa_s"))
+                if vs is None or vs > float(gates["btp02_max_vent_s"]):
+                    t_fails.append(f"bladder_vent_invalid_or_slow:{vs}>{gates['btp02_max_vent_s']}")
         elif tid == "BTP-03":
             if gates["zero_electronics"]:
                 if metrics.get("zero_electronics_confirmed") is not True:
                     t_fails.append("zero_electronics_confirmation_missing")
             else:
-                if "sto_waveform" in trec and trec["sto_waveform"]:
-                    derived.update(
-                        analyze_sto_waveform(
-                            trec["sto_waveform"],
-                            trigger_time_s=float(metrics.get("trigger_time_s", 0.0)),
-                            nominal_bus_v=float(metrics.get("nominal_bus_v", 24.0)),
+                sto_ms: float | None = None
+                deenergized = False
+                if "sto_waveform" in trec and trec["sto_waveform"] is not None:
+                    try:
+                        trig_t = _parse_finite_float(metrics.get("trigger_time_s", 0.0))
+                        nom_v = _parse_finite_float(metrics.get("nominal_bus_v", 24.0))
+                        if trig_t is None or nom_v is None:
+                            raise ValueError("trigger_time_s and nominal_bus_v must be finite numbers")
+                        derived.update(
+                            analyze_sto_waveform(
+                                trec["sto_waveform"],
+                                trigger_time_s=trig_t,
+                                nominal_bus_v=nom_v,
+                            )
                         )
-                    )
-                    sto_ms = derived["sto_latency_ms"]
-                    deenergized = derived["deenergized_below_5pct"] > 0.5
+                        sto_ms = _parse_nonneg_float(derived["sto_latency_ms"])
+                        deenergized = derived["deenergized_below_5pct"] > 0.5
+                    except (ValueError, TypeError) as exc:
+                        t_fails.append(f"invalid_sto_waveform:{exc}")
                 else:
-                    sto_ms = metrics.get("sto_latency_ms")
-                    deenergized = bool(metrics.get("deenergized_below_5pct", True))
+                    sto_ms = _parse_nonneg_float(metrics.get("sto_latency_ms"))
+                    deenergized = metrics.get("deenergized_below_5pct") is True
                 if not deenergized:
                     t_fails.append("bus_did_not_deenergize_below_5pct")
-                if sto_ms is None or float(sto_ms) > float(gates["btp03_max_sto_ms"]):
-                    t_fails.append(f"sto_latency_exceeded:{sto_ms}>{gates['btp03_max_sto_ms']}")
+                if sto_ms is None or sto_ms > float(gates["btp03_max_sto_ms"]):
+                    t_fails.append(f"sto_latency_invalid_or_exceeded:{sto_ms}>{gates['btp03_max_sto_ms']}")
         elif tid == "BTP-04":
             if gates["btp04_max_temp_c"] is not None:
-                temp_c = metrics.get("peak_temp_c")
-                if temp_c is None or float(temp_c) > float(gates["btp04_max_temp_c"]):
-                    t_fails.append(f"temp_exceeded:{temp_c}>{gates['btp04_max_temp_c']}")
+                temp_c = _parse_finite_float(metrics.get("peak_temp_c"))
+                if temp_c is None or temp_c < -20.0 or temp_c > float(gates["btp04_max_temp_c"]):
+                    t_fails.append(f"temp_invalid_or_exceeded:{temp_c}>{gates['btp04_max_temp_c']}")
             if gates["btp04_max_pressure_kpa"] is not None:
-                pkpa = metrics.get("peak_pressure_kpa")
-                if pkpa is None or float(pkpa) > float(gates["btp04_max_pressure_kpa"]):
-                    t_fails.append(f"pressure_exceeded:{pkpa}>{gates['btp04_max_pressure_kpa']}")
+                pkpa = _parse_nonneg_float(metrics.get("peak_pressure_kpa"))
+                if pkpa is None or pkpa > float(gates["btp04_max_pressure_kpa"]):
+                    t_fails.append(f"pressure_invalid_or_exceeded:{pkpa}>{gates['btp04_max_pressure_kpa']}")
             if gates["btp04_max_temp_c"] is None and gates["btp04_max_pressure_kpa"] is None:
                 if metrics.get("thermal_pressure_na_confirmed") is not True:
                     t_fails.append("thermal_pressure_na_confirmation_missing")
@@ -478,16 +615,16 @@ def evaluate_btp_measurement_bundle(
             if metrics.get("zero_ratchet_backfeed") is not True:
                 t_fails.append("ratchet_backfeed_detected_or_missing")
         elif tid == "BTP-07":
-            pset = metrics.get("permanent_set_mm")
-            if pset is None or float(pset) > float(gates["btp07_max_perm_set_mm"]):
-                t_fails.append(f"permanent_set_exceeded:{pset}>{gates['btp07_max_perm_set_mm']}")
+            pset = _parse_nonneg_float(metrics.get("permanent_set_mm"))
+            if pset is None or pset > float(gates["btp07_max_perm_set_mm"]):
+                t_fails.append(f"permanent_set_invalid_or_exceeded:{pset}>{gates['btp07_max_perm_set_mm']}")
         elif tid == "BTP-08":
-            tilt = metrics.get("bump_lean_tilt_deg")
-            pull = metrics.get("retention_pull_hold_n")
-            if tilt is None or float(tilt) >= float(gates["btp08_max_tilt_deg"]):
-                t_fails.append(f"tilt_exceeded:{tilt}>={gates['btp08_max_tilt_deg']}")
-            if pull is None or float(pull) < float(gates["btp08_min_pull_hold_n"]):
-                t_fails.append(f"pull_hold_below_target:{pull}<{gates['btp08_min_pull_hold_n']}")
+            tilt = _parse_nonneg_float(metrics.get("bump_lean_tilt_deg"))
+            pull = _parse_nonneg_float(metrics.get("retention_pull_hold_n"))
+            if tilt is None or tilt >= float(gates["btp08_max_tilt_deg"]):
+                t_fails.append(f"tilt_invalid_or_exceeded:{tilt}>={gates['btp08_max_tilt_deg']}")
+            if pull is None or pull < float(gates["btp08_min_pull_hold_n"]):
+                t_fails.append(f"pull_hold_invalid_or_below_target:{pull}<{gates['btp08_min_pull_hold_n']}")
 
         if t_fails:
             failures.extend(f"{tid}:{f}" for f in t_fails)

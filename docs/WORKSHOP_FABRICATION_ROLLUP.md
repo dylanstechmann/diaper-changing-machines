@@ -9,7 +9,7 @@
 
 - **Residential Bench Packs Included:** `10/10` (`7` Tier A + `3` Tier B) + `1` Universal `BTP-01`–`BTP-08` Qualification Rig
 - **Multi-Layer R2010 CNC/Laser DXF Plates:** **`193`** (`184` machine plates + `9` test-rig plates across `47` material/thickness gauges; `19` shared by `>= 2` packs)
-- **PrusaSlicer-Verified Printable STLs (`<= 250 mm` bed):** **`251`** (`229` machine parts + `22` rig fixtures)
+- **PrusaSlicer-Verified Printable STLs (`<= 250 mm` bed):** **`251`** (`229` machine STLs out of `243` printable-flagged CAD parts + `22` rig fixtures; oversized `> 250 mm` pads/liners stay excluded from desktop FDM bed export)
 - **Total Modeled B-Rep Solids (10 Machines + Rig):** **`1030`**
 
 ## 2. Per-Machine Fabrication Profile (`10/10` Residential + Universal Test Rig)

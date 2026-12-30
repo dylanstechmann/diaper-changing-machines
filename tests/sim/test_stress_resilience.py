@@ -7,6 +7,7 @@ import hashlib
 
 import mujoco
 from mujoco.studio import messages as studio_core_messages
+import numpy as np
 import pytest
 
 from diaper_machines.core.params import project_root
@@ -48,7 +49,10 @@ def test_degraded_hardware_power_loss_retraction_non_mutating(machine_id: str, s
     row = res["machines"][0]
     assert row["nan_free"] is True
     assert row["all_joints_retracted"] is True
+    assert row["nominal_t90_s"] <= row["nominal_btp02_limit_s"]
     assert row["degraded_t90_s"] <= row["max_allowed_degraded_t90_s"]
+    assert row["min_home_return_frac"] >= 0.85
+    assert row["post_cut_window_s"] >= 2.0
     assert row["degraded_joint_count"] > 0
     assert row["weighted_body_count"] > 0
 
@@ -81,7 +85,7 @@ def test_m12_compound_stuck_blower_then_power_cut_rapid_vent(sim_mjcf_cache) -> 
     assert res["head_retracted_away"] is True
 
 
-@pytest.mark.parametrize("machine_id", ("m11", "m12", "m13", "m14", "m05", "m06", "m01", "m03"))
+@pytest.mark.parametrize("machine_id", RESIDENTIAL_STRESS_MACHINES)
 def test_extended_corner_perturbation_subset_passes(machine_id: str, sim_mjcf_cache) -> None:
     """Spot-verify extreme corner seeds (+-20 mm, +-12 deg, +-30% diaper across newborn/toddler)."""
     asset = sim_mjcf_cache(machine_id)
@@ -100,14 +104,17 @@ def test_extended_corner_perturbation_subset_passes(machine_id: str, sim_mjcf_ca
 
 
 def test_negative_extreme_seized_friction_modifies_model_physics(sim_mjcf_cache) -> None:
-    """Negative check proving apply_hardware_degradation genuinely alters compiled MuJoCo dynamics."""
+    """Negative check proving apply_hardware_degradation alters MuJoCo dynamics WITHOUT corrupting qpos/qvel."""
     asset = sim_mjcf_cache("m11")
     spec, meta = build_phantom_scene(asset, root=project_root())
     attach_safety_monitor_rig(spec, asset, meta, SafetyMonitorConfig())
     model = spec.compile()
     data = mujoco.MjData(model)
+    mujoco.mj_resetData(model, data)
     mujoco.mj_forward(model, data)
 
+    qpos_before = data.qpos.copy()
+    qvel_before = data.qvel.copy()
     elev_jid = int(model.joint("elevator_z").id)
     elev_dof = int(model.jnt_dofadr[elev_jid])
     stiff_before = float(model.jnt_stiffness[elev_jid])
@@ -119,6 +126,8 @@ def test_negative_extreme_seized_friction_modifies_model_physics(sim_mjcf_cache)
     assert float(model.jnt_stiffness[elev_jid]) < stiff_before
     assert float(model.dof_damping[elev_dof]) > damp_before
     assert float(model.dof_frictionloss[elev_dof]) > fric_before
+    assert np.allclose(data.qpos, qpos_before), "apply_hardware_degradation must not teleport data.qpos to qpos_spring!"
+    assert np.allclose(data.qvel, qvel_before), "apply_hardware_degradation must preserve data.qvel!"
 
 
 def test_studio_degraded_hardware_toggle_and_headless_gui(sim_mjcf_cache) -> None:

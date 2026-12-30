@@ -172,7 +172,21 @@ def apply_hardware_degradation(
         model.body_inertia[bid, :] *= float(moving_mass_scale)
         bodies_weighted += 1
 
+    saved_qpos = data.qpos.copy()
+    saved_qvel = data.qvel.copy()
+    saved_act = data.act.copy() if model.na > 0 else None
+    saved_ctrl = data.ctrl.copy() if model.nu > 0 else None
+    saved_time = float(data.time)
     mujoco.mj_setConst(model, data)
+    # MuJoCo mj_setConst leaves data.qpos at model.qpos_spring (often outside joint limits);
+    # restore the exact caller state before recomputing kinematics/dynamics.
+    data.qpos[:] = saved_qpos
+    data.qvel[:] = saved_qvel
+    if saved_act is not None:
+        data.act[:] = saved_act
+    if saved_ctrl is not None:
+        data.ctrl[:] = saved_ctrl
+    data.time = saved_time
     mujoco.mj_forward(model, data)
     return {
         "springs_degraded": springs_degraded,
@@ -209,10 +223,17 @@ def _run_power_loss_retract_probe(
 
     dt = float(model.opt.timestep)
     t_settle = 0.25
-    active_dur = 1.60
+    cmd_cycle_dur = 1.60
+    post_cut_window_s = 2.20
+    active_dur = power_cut_s + post_cut_window_s
     total_steps = int(round((t_settle + active_dur) / dt))
     power_cut_done = False
     cut_time_s = t_settle + power_cut_s
+    q_home: dict[str, float] = {}
+    for jname, _ in asset.power_loss_retract_joints:
+        jid = _named_joint_id(model, jname)
+        if jid >= 0:
+            q_home[jname] = float(data.qpos[int(model.jnt_qposadr[jid])])
     q_at_cut: dict[str, float] = {}
     post_cut_trace: list[tuple[float, dict[str, float]]] = []
     post_cut_peak_contact_n = 0.0
@@ -238,7 +259,7 @@ def _run_power_loss_retract_probe(
             mode = "powered_hold" if not settle_done else "fault_mid_cycle_power_loss"
             t_cmd = 0.0 if not settle_done else (t - t_settle)
             ctrl_cmd, manual_qfrc = compute_cycle_command(
-                mid, model, t_cmd, active_dur, mode=mode, intrusion_drive=False
+                mid, model, t_cmd, cmd_cycle_dur, mode=mode, intrusion_drive=False
             )
             if model.nu > 0:
                 data.ctrl[:] = ctrl_cmd
@@ -263,24 +284,29 @@ def _run_power_loss_retract_probe(
             post_cut_trace.append((t - cut_time_s, q_now))
 
     worst_t90 = 0.0
+    min_home_return_frac = 1.0
     all_retracted = bool(asset.power_loss_retract_joints)
     joint_rows: list[dict[str, Any]] = []
     for jname, expected_sign in asset.power_loss_retract_joints:
         if jname not in q_at_cut or not post_cut_trace:
             all_retracted = False
+            min_home_return_frac = 0.0
             continue
         q0 = q_at_cut[jname]
         q_final = post_cut_trace[-1][1][jname]
         signed_disp = (q_final - q0) * float(expected_sign)
+        dist_to_home = (q_home.get(jname, q0) - q0) * float(expected_sign)
+        home_return_frac = (signed_disp / dist_to_home) if dist_to_home > 1e-6 else (1.0 if signed_disp > 0 else 0.0)
+        min_home_return_frac = min(min_home_return_frac, home_return_frac)
         jid = _named_joint_id(model, jname)
         is_hinge = jid >= 0 and int(model.jnt_type[jid]) == int(mujoco.mjtJoint.mjJNT_HINGE)
         thresh = 0.025 if is_hinge else 0.005
-        moved_safe = signed_disp > thresh
+        moved_safe = (signed_disp > thresh) and (home_return_frac >= 0.85)
         if not moved_safe:
             all_retracted = False
         target_90 = 0.90 * signed_disp
         t90 = post_cut_trace[-1][0]
-        if moved_safe:
+        if signed_disp > thresh:
             for dt_c, qmap in post_cut_trace:
                 if (qmap[jname] - q0) * float(expected_sign) >= target_90:
                     t90 = dt_c
@@ -290,6 +316,7 @@ def _run_power_loss_retract_probe(
             {
                 "joint": jname,
                 "signed_retract_travel": round(signed_disp, 5),
+                "home_return_frac": round(home_return_frac, 4),
                 "t90_s": round(t90, 4),
                 "retracted_away": moved_safe,
             }
@@ -300,6 +327,8 @@ def _run_power_loss_retract_probe(
         "nan_free": bool(monitor.summary()["nan_free"]),
         "all_joints_retracted": bool(all_retracted),
         "t90_s": round(worst_t90, 4),
+        "min_home_return_frac": round(min_home_return_frac, 4),
+        "post_cut_window_s": post_cut_window_s,
         "post_cut_peak_contact_n": round(post_cut_peak_contact_n, 4),
         "joints": joint_rows,
         "degradation_applied": deg_counts,
@@ -337,8 +366,14 @@ def run_degraded_hardware_power_loss(
             failures.append("bitmask_audit_failed")
         if not (nom["nan_free"] and deg["nan_free"]):
             failures.append("non_finite_state")
+        if not nom["all_joints_retracted"]:
+            failures.append("nominal_retraction_incomplete")
+        if nom["t90_s"] > nominal_limit:
+            failures.append(f"nominal_t90_exceeded:{nom['t90_s']:.4f}s>{nominal_limit:.3f}s")
         if not deg["all_joints_retracted"]:
             failures.append("degraded_retraction_incomplete")
+        if deg["min_home_return_frac"] < 0.85:
+            failures.append(f"degraded_return_incomplete:{deg['min_home_return_frac']:.3f}<0.85")
         if deg["t90_s"] > degraded_limit:
             failures.append(f"degraded_t90_exceeded:{deg['t90_s']:.4f}s>{degraded_limit:.3f}s")
         if deg["post_cut_peak_contact_n"] > 6.0:
@@ -355,6 +390,8 @@ def run_degraded_hardware_power_loss(
                 "degraded_t90_s": deg["t90_s"],
                 "nominal_btp02_limit_s": nominal_limit,
                 "max_allowed_degraded_t90_s": degraded_limit,
+                "min_home_return_frac": deg["min_home_return_frac"],
+                "post_cut_window_s": deg["post_cut_window_s"],
                 "post_cut_peak_contact_n": deg["post_cut_peak_contact_n"],
                 "all_joints_retracted": deg["all_joints_retracted"],
                 "degraded_joint_count": deg["degradation_applied"]["dofs_degraded"],
@@ -533,6 +570,10 @@ def run_compound_stall_then_power_cut(
             failures.append(f"failed_retract_after_cut:{retract_disp_summary}")
         if post_cut_peak_phantom_n > 6.0:
             failures.append(f"post_cut_phantom_contact_high:{post_cut_peak_phantom_n:.2f}N")
+        if summary["min_head_clearance_mm"] is not None and float(summary["min_head_clearance_mm"]) < 12.0:
+            failures.append(f"head_clearance_violated:{summary['min_head_clearance_mm']:.1f}mm<12.0mm")
+        if summary["min_torso_clearance_mm"] is not None and float(summary["min_torso_clearance_mm"]) < 10.0:
+            failures.append(f"torso_clearance_violated:{summary['min_torso_clearance_mm']:.1f}mm<10.0mm")
         if asset.breakaway_welds:
             if not summary["breakaway_tripped"]:
                 failures.append("breakaway_did_not_trip")
@@ -838,8 +879,8 @@ def run_extended_perturbation_matrix(
             head_clrs.append(h_clr)
             torso_clrs.append(t_clr)
 
-            # Rank worst seed by highest effector contact or tightest keep-out margin
-            score = eff_n * 10.0 + bol_n * 0.25 + max(0.0, 200.0 - min(h_clr, t_clr))
+            # Rank worst seed by highest effector contact, bolster load, or tightest keep-out margin (strictly monotonic)
+            score = eff_n * 10.0 + bol_n * 0.25 + 1000.0 / max(min(h_clr, t_clr), 1.0)
             if score > worst_score:
                 worst_score = score
                 worst_seed_rec = {

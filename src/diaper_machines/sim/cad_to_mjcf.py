@@ -1122,10 +1122,10 @@ def _build_kinematic_plan(machine_id: str, params: BaseMachineParams, builder: A
                         "type": "hinge",
                         "axis_cad": (0.0, 1.0, 0.0),
                         "range": [0.0, math.radians(22.0)],
-                        # Return spring preload (6 * 0.18 = 1.08 Nm > 0.83 Nm pedal gravity) keeps pedal at 0 at rest!
-                        "stiffness": 6.0,
-                        "springref": -0.18,
-                        "damping": 3.2,
+                        # Return spring preload (6.5 * 0.28 = 1.82 Nm; degraded 0.8x = 1.46 Nm > 1.04 Nm weighted pedal gravity + wear friction)
+                        "stiffness": 6.5,
+                        "springref": -0.28,
+                        "damping": 1.25,
                         "armature": 0.02,
                     }
                 ],
@@ -1142,9 +1142,9 @@ def _build_kinematic_plan(machine_id: str, params: BaseMachineParams, builder: A
                         "type": "hinge",
                         "axis_cad": (0.0, -1.0, 0.0),
                         "range": [0.0, math.radians(float(p.thigh_tilt_max_deg))],
-                        "stiffness": 4.0,
-                        "springref": -0.02,
-                        "damping": 3.2,
+                        "stiffness": 4.5,
+                        "springref": -0.10,
+                        "damping": 1.25,
                         "armature": 0.02,
                     }
                 ],
@@ -1673,10 +1673,10 @@ def _build_kinematic_plan(machine_id: str, params: BaseMachineParams, builder: A
                         "type": "slide",
                         "axis_cad": rad_axis_cad,
                         "range": [0.0, r_max_m],
-                        # Outward return spring retracts radial plunge back to 0 on power loss!
-                        "stiffness": 180.0,
-                        "springref": -0.06,
-                        "damping": 12.0,
+                        # Outward return spring (220 * 0.08 = 17.6 N; degraded 0.8x = 14.1 N > 9.3 N weighted radial gravity)
+                        "stiffness": 220.0,
+                        "springref": -0.08,
+                        "damping": 8.0,
                         "armature": 0.03,
                     }
                 ],
@@ -2175,10 +2175,11 @@ def _build_kinematic_plan(machine_id: str, params: BaseMachineParams, builder: A
                         "type": "hinge",
                         "axis_cad": (-1.0, 0.0, 0.0),
                         "range": [0.0, max_fold_rad],
-                        # Soft spring-capped wrap wing (<= 8.5 N at ~40 mm wing lever arm -> ~0.34 N*m)
-                        "stiffness": 1.8,
-                        "springref": -0.04,
-                        "damping": 0.28,
+                        # Soft spring-capped wrap wing (<= 8.5 N) on low-friction POM bushing clearing 0 even at 2x wear
+                        "stiffness": 2.0,
+                        "springref": -0.08,
+                        "damping": 0.14,
+                        "frictionloss": 0.015,
                         "armature": 0.01,
                         "solref_limit": [0.025, 1.0],
                     }
@@ -2198,9 +2199,10 @@ def _build_kinematic_plan(machine_id: str, params: BaseMachineParams, builder: A
                         "type": "hinge",
                         "axis_cad": (1.0, 0.0, 0.0),
                         "range": [0.0, max_fold_rad],
-                        "stiffness": 1.8,
-                        "springref": -0.04,
-                        "damping": 0.28,
+                        "stiffness": 2.0,
+                        "springref": -0.08,
+                        "damping": 0.14,
+                        "frictionloss": 0.015,
                         "armature": 0.01,
                         "solref_limit": [0.025, 1.0],
                     }
@@ -2316,10 +2318,10 @@ def _build_kinematic_plan(machine_id: str, params: BaseMachineParams, builder: A
                         "type": "slide",
                         "axis_cad": (0.0, 0.0, 1.0),
                         "range": [-0.085, 0.02],
-                        # Upward return spring (>2x arm gravity) retracts arm cleanly away from occupant on power loss
-                        "stiffness": 110.0,
-                        "springref": 0.09,
-                        "damping": 12.0,
+                        # Upward return spring (160 * 0.10 = 16.0 N > 2x arm gravity; degraded 12.8 N > 9.8 N weighted gravity)
+                        "stiffness": 160.0,
+                        "springref": 0.10,
+                        "damping": 8.0,
                         "armature": 0.03,
                     }
                 ],
@@ -2346,8 +2348,8 @@ def _build_kinematic_plan(machine_id: str, params: BaseMachineParams, builder: A
                         "range": [0.0, 1.25],
                         # Torsion return spring swings arm passively back toward rear stow track on power loss
                         "stiffness": 6.0,
-                        "springref": -0.14,
-                        "damping": 2.8,
+                        "springref": -0.16,
+                        "damping": 1.1,
                         "armature": 0.02,
                     }
                 ],
@@ -2568,9 +2570,9 @@ def _build_kinematic_plan(machine_id: str, params: BaseMachineParams, builder: A
                         "type": "slide",
                         "axis_cad": (0.0, 0.0, 1.0),
                         "range": [-0.08, 0.02],
-                        "stiffness": 100.0,
-                        "springref": 0.09,
-                        "damping": 12.0,
+                        "stiffness": 150.0,
+                        "springref": 0.10,
+                        "damping": 8.0,
                         "armature": 0.02,
                     }
                 ],
@@ -2596,8 +2598,8 @@ def _build_kinematic_plan(machine_id: str, params: BaseMachineParams, builder: A
                         "axis_cad": (0.0, 0.0, 1.0),
                         "range": [0.0, 1.15],
                         "stiffness": 5.5,
-                        "springref": -0.14,
-                        "damping": 2.6,
+                        "springref": -0.16,
+                        "damping": 1.0,
                         "armature": 0.015,
                     }
                 ],

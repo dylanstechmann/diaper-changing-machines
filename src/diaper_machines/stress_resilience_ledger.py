@@ -106,9 +106,21 @@ def validate_stress_resilience_summary(data: dict[str, Any]) -> dict[str, Any]:
         mid = r["machine_id"]
         if r.get("status") != "pass" or not r.get("nan_free") or not r.get("all_joints_retracted"):
             raise SchemaValidationError(f"{source}: degraded_hardware_power_loss[{mid}] failed")
+        if float(r["nominal_t90_s"]) > float(r["nominal_btp02_limit_s"]) + 1e-6:
+            raise SchemaValidationError(
+                f"{source}: degraded_hardware_power_loss[{mid}] exceeded nominal BTP-02 t90 limit"
+            )
         if float(r["degraded_t90_s"]) > float(r["max_allowed_degraded_t90_s"]) + 1e-6:
             raise SchemaValidationError(
                 f"{source}: degraded_hardware_power_loss[{mid}] exceeded degraded t90 limit"
+            )
+        if float(r.get("min_home_return_frac", 0.0)) < 0.85:
+            raise SchemaValidationError(
+                f"{source}: degraded_hardware_power_loss[{mid}] incomplete return-to-home fraction (< 0.85)"
+            )
+        if float(r.get("post_cut_window_s", 0.0)) < 2.0:
+            raise SchemaValidationError(
+                f"{source}: degraded_hardware_power_loss[{mid}] post_cut_window_s < 2.0 s (truncated settling window)"
             )
         if float(r["post_cut_peak_contact_n"]) > 6.0:
             raise SchemaValidationError(
@@ -137,6 +149,14 @@ def validate_stress_resilience_summary(data: dict[str, Any]) -> dict[str, Any]:
         if float(r["post_cut_peak_phantom_contact_n"]) > 6.0:
             raise SchemaValidationError(
                 f"{source}: stall_then_power_cut[{mid}] post-cut phantom contact > 6.0 N"
+            )
+        if r.get("min_head_clearance_mm") is not None and float(r["min_head_clearance_mm"]) < 12.0:
+            raise SchemaValidationError(
+                f"{source}: stall_then_power_cut[{mid}] head clearance < 12.0 mm"
+            )
+        if r.get("min_torso_clearance_mm") is not None and float(r["min_torso_clearance_mm"]) < 10.0:
+            raise SchemaValidationError(
+                f"{source}: stall_then_power_cut[{mid}] torso clearance < 10.0 mm"
             )
         if r.get("has_magnetic_breakaway") and not r.get("breakaway_tripped"):
             raise SchemaValidationError(
@@ -287,16 +307,16 @@ def render_stress_resilience_markdown(
         f"- **Extended 8-Seed Corner-Case Perturbation Matrix (`10/10` Residential):** `±20 mm` pose offsets, `±12 deg` yaw, `±30%` diaper mass/friction/tab-peel variance, multi-phase leg-wiggle impulses spanning `newborn_p05`, `nominal_12m`, and `toddler_p95` -> **`{passed_trials}/{total_trials}` float64 trials PASS** (`0` NaNs, `0` keep-out violations).",
         f"- **3D CadQuery B-Rep Parametric Tolerance-Corner Audit (`10/10` Residential):** **`{total_corners}/{total_corners}`** B-Rep corners (`nominal`, `tight_clearance_corner`, `loose_envelope_corner`) verified with `0` solid interferences, `1` connected component, valid kinematics, and `<= 760 mm` doorway clearance preserved even at the worst-case `+` envelope corner.",
         "",
-        "## 2. Degraded-Hardware Power-Loss Retraction (`10/10` Residential)",
+        "## 2. Degraded-Hardware Power-Loss Retraction (`10/10` Residential · `2.20 s` Settled Post-Cut Window)",
         "",
-        "| Machine | Nominal `t90` (s) | Degraded `t90` (s) | Allowed Limit (s) | Delta (ms) | Post-Cut Peak (N) | All Retracted | Status |",
+        "| Machine | Nominal `t90` (s) | Degraded `t90` (s) | Allowed Limit (s) | Home Return (%) | Post-Cut Peak (N) | All Retracted | Status |",
         "|---|---:|---:|---:|---:|---:|---|---|",
     ]
     for r in deg["machines"]:
-        delta_ms = (float(r["degraded_t90_s"]) - float(r["nominal_t90_s"])) * 1000.0
+        home_pct = float(r.get("min_home_return_frac", 0.0)) * 100.0
         lines.append(
             f"| **{r['code']}** | `{r['nominal_t90_s']:.3f}` | `{r['degraded_t90_s']:.3f}` | "
-            f"`<= {r['max_allowed_degraded_t90_s']:.3f}` | `{delta_ms:+.1f}` | "
+            f"`<= {r['max_allowed_degraded_t90_s']:.3f}` | `{home_pct:.1f}%` | "
             f"`{r['post_cut_peak_contact_n']:.2f}` | `{r['all_joints_retracted']}` | `{r['status'].upper()}` |"
         )
 

@@ -362,7 +362,7 @@
       "m11": {
         "machine_id": "m11",
         "code": "M11",
-        "model_xml_sha256": "26531df2bf9f531dea5afa35ed2d409d262f18e864bed2f5d5f4b76b8fbeea7a",
+        "model_xml_sha256": "0a00f530848e59c327136a22c8e31ac524842b64ea244fa3b82f918d425b3b8b",
         "model_xml_unmutated": true,
         "simulation_rehearsal_only": true,
         "hardware_status": "unmeasured",
@@ -426,7 +426,7 @@
       "m12": {
         "machine_id": "m12",
         "code": "M12",
-        "model_xml_sha256": "5171ff4142a42c71f675dd8003fee1ffcf47fb5af279877ab5b9b5c2af3977cf",
+        "model_xml_sha256": "9c6a113e12d08d93317bc908468166ca78b922076fe3054f32d6fbc8e1184876",
         "model_xml_unmutated": true,
         "simulation_rehearsal_only": true,
         "hardware_status": "unmeasured",
@@ -496,7 +496,7 @@
       "m14": {
         "machine_id": "m14",
         "code": "M14",
-        "model_xml_sha256": "85b64e0ad1bf0a04868e5222f5ad87af24929bf6168c0cee6fc42c27233ee30a",
+        "model_xml_sha256": "28646f1bcd59f4f35bca01527602d9d3e82a76dde81a68044f08647a648ce41d",
         "model_xml_unmutated": true,
         "simulation_rehearsal_only": true,
         "hardware_status": "unmeasured",
@@ -524,14 +524,14 @@
             "rig_module": "R3 (Module B Optical Retraction Gate)",
             "expected_direction": "passive_spring_return_to_neutral_rest",
             "target_max_retract_time_s": 0.4,
-            "sim_90pct_retract_time_s": 0.262,
+            "sim_90pct_retract_time_s": 0.112,
             "sim_post_cut_peak_contact_n": 0.0,
             "bladder_pressure_cap_kpa": null,
             "joint_retract_telemetry": [
               {
                 "joint": "wrap_wing_front_hinge",
-                "signed_retract_travel": 0.13796,
-                "sim_90pct_settle_time_s": 0.262,
+                "signed_retract_travel": 0.14594,
+                "sim_90pct_settle_time_s": 0.112,
                 "retracted_away": true
               }
             ],
@@ -560,7 +560,7 @@
       "m05": {
         "machine_id": "m05",
         "code": "M05",
-        "model_xml_sha256": "925bae32bbf32051ba51c65e03629265eaa9b91797c1216e7a14c6e2c43d706d",
+        "model_xml_sha256": "2e58f8a3951ac3f12fb1340c086382182de632fa5288c3f44c18f15688ce7e41",
         "model_xml_unmutated": true,
         "simulation_rehearsal_only": true,
         "hardware_status": "unmeasured",
@@ -629,7 +629,7 @@
       "m02": {
         "machine_id": "m02",
         "code": "M02",
-        "model_xml_sha256": "87123d968f417c7f5ee81dfa8b57829778d4b7945948fab70ad9d276c5699e23",
+        "model_xml_sha256": "0993b4772b3de6b520150a48baf9f1e52c4e16a644eecab30bd3e5755c75d960",
         "model_xml_unmutated": true,
         "simulation_rehearsal_only": true,
         "hardware_status": "unmeasured",
@@ -642,7 +642,7 @@
             "sim_breakaway_tripped": false,
             "breakaway_trip_weld": null,
             "breakaway_trip_time_s": null,
-            "sim_peak_anvil_contact_n": 24.041,
+            "sim_peak_anvil_contact_n": 17.107,
             "sim_post_trip_residual_n": 0.0,
             "sim_peak_breakaway_load_n": 0.0,
             "nan_free": true,
@@ -657,20 +657,20 @@
             "rig_module": "R3 (Module B Optical Retraction Gate)",
             "expected_direction": "passive_upward_track_arm_spring_retract",
             "target_max_retract_time_s": 0.6,
-            "sim_90pct_retract_time_s": 0.494,
+            "sim_90pct_retract_time_s": 0.222,
             "sim_post_cut_peak_contact_n": 0.0,
             "bladder_pressure_cap_kpa": null,
             "joint_retract_telemetry": [
               {
                 "joint": "arm_mast_z",
-                "signed_retract_travel": 0.06935,
-                "sim_90pct_settle_time_s": 0.216,
+                "signed_retract_travel": 0.05714,
+                "sim_90pct_settle_time_s": 0.096,
                 "retracted_away": true
               },
               {
                 "joint": "arm_yaw_hinge",
-                "signed_retract_travel": 0.38758,
-                "sim_90pct_settle_time_s": 0.494,
+                "signed_retract_travel": 0.51932,
+                "sim_90pct_settle_time_s": 0.222,
                 "retracted_away": true
               }
             ],
@@ -699,7 +699,7 @@
       "m08": {
         "machine_id": "m08",
         "code": "M08",
-        "model_xml_sha256": "f4e81ea7a3b7a5258d2a49b27625f4fb713e8709c3a9d20869206a91d395abb4",
+        "model_xml_sha256": "93dda0b24baea1cf2a3ee9eac3e443de410d7574f852f65e6044e4d005886da6",
         "model_xml_unmutated": true,
         "simulation_rehearsal_only": true,
         "hardware_status": "unmeasured",
@@ -712,7 +712,7 @@
             "sim_breakaway_tripped": false,
             "breakaway_trip_weld": null,
             "breakaway_trip_time_s": null,
-            "sim_peak_anvil_contact_n": 43.76,
+            "sim_peak_anvil_contact_n": 34.147,
             "sim_post_trip_residual_n": 0.0,
             "sim_peak_breakaway_load_n": 0.0,
             "nan_free": true,
@@ -727,14 +727,14 @@
             "rig_module": "R3 (Module B Optical Retraction Gate)",
             "expected_direction": "passive_gravity_spring_return_bolster_to_0deg",
             "target_max_retract_time_s": 0.65,
-            "sim_90pct_retract_time_s": 0.526,
+            "sim_90pct_retract_time_s": 0.198,
             "sim_post_cut_peak_contact_n": 0.0,
             "bladder_pressure_cap_kpa": null,
             "joint_retract_telemetry": [
               {
                 "joint": "thigh_tilt_bolster",
-                "signed_retract_travel": 0.03524,
-                "sim_90pct_settle_time_s": 0.526,
+                "signed_retract_travel": 0.05377,
+                "sim_90pct_settle_time_s": 0.198,
                 "retracted_away": true
               }
             ],
@@ -763,7 +763,7 @@
       "m06": {
         "machine_id": "m06",
         "code": "M06",
-        "model_xml_sha256": "36e46e75d563848b7714beac8400edac5fa1ab13e55fd911ea4928a15186073c",
+        "model_xml_sha256": "4dadc537fce55e26089a38526db132eb4d822bdfe613e940dc7671df0de71a6b",
         "model_xml_unmutated": true,
         "simulation_rehearsal_only": true,
         "hardware_status": "unmeasured",
@@ -776,7 +776,7 @@
             "sim_breakaway_tripped": false,
             "breakaway_trip_weld": null,
             "breakaway_trip_time_s": null,
-            "sim_peak_anvil_contact_n": 22.963,
+            "sim_peak_anvil_contact_n": 16.271,
             "sim_post_trip_residual_n": 0.0,
             "sim_peak_breakaway_load_n": 0.0,
             "nan_free": true,
@@ -791,20 +791,20 @@
             "rig_module": "R3 (Module B Optical Retraction Gate)",
             "expected_direction": "passive_upward_suitcase_arm_spring_retract",
             "target_max_retract_time_s": 0.6,
-            "sim_90pct_retract_time_s": 0.494,
+            "sim_90pct_retract_time_s": 0.214,
             "sim_post_cut_peak_contact_n": 0.0,
             "bladder_pressure_cap_kpa": null,
             "joint_retract_telemetry": [
               {
                 "joint": "arm_mast_z",
-                "signed_retract_travel": 0.06417,
-                "sim_90pct_settle_time_s": 0.236,
+                "signed_retract_travel": 0.05554,
+                "sim_90pct_settle_time_s": 0.098,
                 "retracted_away": true
               },
               {
                 "joint": "arm_yaw_hinge",
-                "signed_retract_travel": 0.37804,
-                "sim_90pct_settle_time_s": 0.494,
+                "signed_retract_travel": 0.49876,
+                "sim_90pct_settle_time_s": 0.214,
                 "retracted_away": true
               }
             ],
@@ -833,7 +833,7 @@
       "m13": {
         "machine_id": "m13",
         "code": "M13",
-        "model_xml_sha256": "4bff04c9cd535e52cedaefcc53bd076843e95679440cb4d437bc2ebd7d1e67db",
+        "model_xml_sha256": "bb9320b7ab14c9c74b3b0e16f6ee889b8b9ed9183b8c0b12c0436bec95363685",
         "model_xml_unmutated": true,
         "simulation_rehearsal_only": true,
         "hardware_status": "unmeasured",
@@ -845,10 +845,10 @@
             "has_magnetic_breakaway": true,
             "sim_breakaway_tripped": true,
             "breakaway_trip_weld": "m13_magnetic_breakaway_weld",
-            "breakaway_trip_time_s": 0.962,
-            "sim_peak_anvil_contact_n": 24.451,
-            "sim_post_trip_residual_n": 11.921,
-            "sim_peak_breakaway_load_n": 32.083,
+            "breakaway_trip_time_s": 1.01,
+            "sim_peak_anvil_contact_n": 23.454,
+            "sim_post_trip_residual_n": 12.063,
+            "sim_peak_breakaway_load_n": 30.624,
             "nan_free": true,
             "failures": [],
             "rehearsal_status": "pass",
@@ -867,14 +867,14 @@
             "joint_retract_telemetry": [
               {
                 "joint": "carm_orbital_theta",
-                "signed_retract_travel": 0.54027,
+                "signed_retract_travel": 0.53934,
                 "sim_90pct_settle_time_s": 0.552,
                 "retracted_away": true
               },
               {
                 "joint": "carm_radial_r",
-                "signed_retract_travel": 0.04342,
-                "sim_90pct_settle_time_s": 0.204,
+                "signed_retract_travel": 0.03407,
+                "sim_90pct_settle_time_s": 0.09,
                 "retracted_away": true
               }
             ],
@@ -903,7 +903,7 @@
       "m01": {
         "machine_id": "m01",
         "code": "M01",
-        "model_xml_sha256": "3e537c15792b2f0f1debb3dc26fd405e99e977b51c7461c38860cb87c8ba9fb6",
+        "model_xml_sha256": "624d312c55953e88b9e0a1c177f43b81c642bca084f8d63cfe251f24661cd5ba",
         "model_xml_unmutated": true,
         "simulation_rehearsal_only": true,
         "hardware_status": "unmeasured",
@@ -967,7 +967,7 @@
       "m03": {
         "machine_id": "m03",
         "code": "M03",
-        "model_xml_sha256": "2a7e0eefbb7ba6f77cd5c09d5fd1bc43e4a20005cc6b3da8b66f09197e2265be",
+        "model_xml_sha256": "db42b3c365340396124e634c05878f00c227d4b1be14a3c98e25791afd11c9cd",
         "model_xml_unmutated": true,
         "simulation_rehearsal_only": true,
         "hardware_status": "unmeasured",
