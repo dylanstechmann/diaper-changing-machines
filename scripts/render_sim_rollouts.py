@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Render headless ``MUJOCO_GL=osmesa`` physics rollout animations (animated WebP),
 static reduced-motion poster frames (PNG), and 6-frame keyframe contact strips (PNG)
-for the flagship machines (M11, M12, M13, M14) into ``web/assets/rollouts/``.
+for all 10 residential bench-pack machines (M11, M12, M13, M14, M05, M02, M08, M06,
+M01, M03) into ``web/assets/rollouts/``.
 
 Follows ``mujoco-rendering`` best practices:
 - Forces ``MUJOCO_GL=osmesa`` when unset for headless Linux environments.

@@ -13,6 +13,7 @@
     } catch (_) {}
   </script>
   <title>Diaper-Changing Machines · 3D CAD, Bench Packs &amp; Home-Fit Explorer</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script type="module" src="vendor/model-viewer.min.js"></script>
   <style>
     :root {
@@ -35,8 +36,8 @@
       --warn-soft: light-dark(rgba(138, 68, 4, 0.12), rgba(251, 191, 36, 0.14));
       --bad: light-dark(#b42318, #f87171);
       --bad-soft: light-dark(rgba(180, 35, 24, 0.11), rgba(248, 113, 113, 0.15));
-      --violet: light-dark(#5b35a8, #c084fc);
-      --violet-soft: light-dark(rgba(91, 53, 168, 0.11), rgba(192, 132, 252, 0.15));
+      --violet: light-dark(#5b35a8, #d8b4fe);
+      --violet-soft: light-dark(rgba(91, 53, 168, 0.11), rgba(216, 180, 254, 0.14));
       --shadow: light-dark(0 1px 2px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(0, 0, 0, 0.35));
       --font-sans: "IBM Plex Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -53,6 +54,10 @@
 
     *, *::before, *::after {
       box-sizing: border-box;
+    }
+
+    html {
+      scroll-padding-top: 84px;
     }
 
     html, body {
@@ -567,6 +572,14 @@
       grid-area: 1 / 1;
       min-width: 0;
     }
+    .panels-stack > [role="tabpanel"][hidden] {
+      pointer-events: none;
+      align-self: start;
+    }
+    .panels-stack > [role="tabpanel"]:not([hidden]) {
+      position: relative;
+      z-index: 1;
+    }
     .panel-inner {
       padding: 20px 24px 36px;
       display: flex;
@@ -952,7 +965,21 @@
       letter-spacing: 0.04em;
       font-weight: 700;
       border-block-end: 1px solid var(--border);
-      white-space: nowrap;
+      white-space: normal;
+      line-height: 1.25;
+      vertical-align: bottom;
+    }
+
+    .data-table.wrap-row-head tbody th {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .data-table.compact thead th,
+    .data-table.compact tbody th,
+    .data-table.compact tbody td {
+      padding: 6px 6px;
+      font-size: 12px;
     }
 
     .data-table tbody th,
@@ -1009,6 +1036,9 @@
     .data-table tbody tr.ref-row td,
     .data-table tbody tr.ref-row th {
       background: var(--violet-soft);
+    }
+    .data-table tbody tr.ref-row .pill {
+      background: var(--surface);
     }
 
     .num {
@@ -1231,6 +1261,12 @@
       font-size: 13.5px;
       font-weight: 700;
       color: var(--text);
+      min-width: 0;
+    }
+    .rollout-body .pill {
+      flex: none;
+      white-space: nowrap;
+      align-self: flex-start;
     }
     .rollout-desc {
       margin: 0;
@@ -1291,6 +1327,12 @@
     }
 
     @media (max-width: 960px) {
+      html {
+        scroll-padding-top: 12px;
+      }
+      .topbar {
+        position: static;
+      }
       .shell {
         grid-template-columns: minmax(0, 1fr);
       }
@@ -1458,7 +1500,7 @@
                 </div>
               </div>
               <div tabindex="0" role="region" aria-labelledby="bom-caption" class="table-wrapper">
-                <table class="data-table">
+                <table class="data-table wrap-row-head compact">
                   <caption id="bom-caption">Part-level B-Rep volumes and density-derived mass estimates (simulation study only).</caption>
                   <thead>
                     <tr>
@@ -2184,9 +2226,9 @@
       document.getElementById("bom-tbody").innerHTML = rows.map((r) => `
         <tr>
           <th scope="row">${esc(r.name)}</th>
-          <td data-label="Subsystem" class="mono">${esc(r.subsystem)}</td>
+          <td data-label="Subsystem" class="mono" style="overflow-wrap:anywhere;">${esc(r.subsystem)}</td>
           <td data-label="Category">${esc(r.category)}</td>
-          <td data-label="Material" class="mono">${esc(r.material)}</td>
+          <td data-label="Material" class="mono" style="overflow-wrap:anywhere;">${esc(r.material)}</td>
           <td data-label="Printable">${r.printable ? '<span class="pill ok">STL</span>' : "—"}</td>
           <td data-label="Est. Mass (kg)" class="num">${fmt(r.est_mass_kg, 4)}</td>
           <td data-label="Description">${esc(r.description)}</td>
@@ -2374,15 +2416,15 @@
               <span class="pill ${tolCorners.status === "pass" ? "ok" : "bad"}">${tolCorners.status === "pass" ? "3/3 B-Rep Corners PASS" : "CHECK"} · Worst Doorway ${fmt(tolCorners.worst_doorway_min_dim_mm, 1)} mm</span>
             </div>
             <div tabindex="0" role="region" aria-labelledby="tol3d-caption" class="table-wrapper">
-              <table class="data-table">
+              <table class="data-table wrap-row-head">
                 <caption id="tol3d-caption">${esc(bp.code)} full 3D CadQuery B-Rep tolerance-corner verification (simulation only).</caption>
                 <thead>
                   <tr>
                     <th>Corner</th>
                     <th>Applied CNC/FDM Deltas</th>
-                    <th class="num">Interferences</th>
-                    <th class="num">Min Moving Clr (mm)</th>
-                    <th class="num">Doorway Min (mm)</th>
+                    <th class="num">Interf.</th>
+                    <th class="num">Min Clr (mm)</th>
+                    <th class="num">Doorway (mm)</th>
                     <th class="num">Head / Torso (mm)</th>
                     <th>Status</th>
                   </tr>
@@ -2396,7 +2438,7 @@
                     return `
                       <tr>
                         <th scope="row">${esc(c.corner_id)}</th>
-                        <td data-label="Deltas" class="mono" style="font-size:11.5px;">${esc(deltaStr)}</td>
+                        <td data-label="Deltas" class="mono" style="font-size:11.5px;overflow-wrap:anywhere;">${esc(deltaStr)}</td>
                         <td data-label="Interferences" class="num">${Number(c.interference_count ?? 0)}</td>
                         <td data-label="Min Moving Clr" class="num">${fmt(c.min_moving_clearance_mm, 2)}</td>
                         <td data-label="Doorway" class="num">${fmt(c.doorway_min_dim_mm, 1)}</td>
@@ -2411,59 +2453,59 @@
           </article>
         ` : ""}
 
-        <div class="two-col">
-          <article class="card">
-            <div class="card-head">
-              <div>
-                <h3 class="card-title">Six-Subassembly Exploded Plan (G1–G6)</h3>
-                <p class="card-sub">100% B-Rep solid coverage with zero duplicates.</p>
-              </div>
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Six-Subassembly Exploded Plan (G1–G6)</h3>
+              <p class="card-sub">100% B-Rep solid coverage with zero duplicates.</p>
             </div>
-            <div tabindex="0" role="region" aria-labelledby="g-caption" class="table-wrapper">
-              <table class="data-table">
-                <caption id="g-caption">${esc(bp.code)} subassembly grouping and explode offsets.</caption>
-                <thead><tr><th>Group</th><th>Subassembly</th><th class="num">Offset (mm)</th><th>Scope</th></tr></thead>
-                <tbody>
-                  ${groups.map((g) => `
-                    <tr>
-                      <th scope="row">${esc(g.group_id)}</th>
-                      <td data-label="Subassembly"><strong>${esc(g.title)}</strong></td>
-                      <td data-label="Offset" class="num">(${g.explode_offset_mm.map((v) => fmt(v, 0)).join(", ")})</td>
-                      <td data-label="Scope">${esc(g.notes)}</td>
-                    </tr>
-                  `).join("")}
-                </tbody>
-              </table>
-            </div>
-          </article>
+            <span class="pill accent">${groups.length} Subassemblies</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="g-caption" class="table-wrapper">
+            <table class="data-table">
+              <caption id="g-caption">${esc(bp.code)} subassembly grouping and explode offsets.</caption>
+              <thead><tr><th>Group</th><th>Subassembly</th><th class="num">Offset (mm)</th><th>Scope</th></tr></thead>
+              <tbody>
+                ${groups.map((g) => `
+                  <tr>
+                    <th scope="row">${esc(g.group_id)}</th>
+                    <td data-label="Subassembly"><strong>${esc(g.title)}</strong></td>
+                    <td data-label="Offset" class="num">(${g.explode_offset_mm.map((v) => fmt(v, 0)).join(", ")})</td>
+                    <td data-label="Scope">${esc(g.notes)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </article>
 
-          <article class="card">
-            <div class="card-head">
-              <div>
-                <h3 class="card-title">ISO Fastener Joint Schedule (FJ-01–FJ-0${joints.length})</h3>
-                <p class="card-sub">Analytical proof load safety factors — strictly unmeasured on hardware.</p>
-              </div>
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">ISO Fastener Joint Schedule (FJ-01–FJ-${String(joints.length).padStart(2, "0")})</h3>
+              <p class="card-sub">Analytical proof load safety factors — strictly unmeasured on hardware.</p>
             </div>
-            <div tabindex="0" role="region" aria-labelledby="fj-caption" class="table-wrapper">
-              <table class="data-table">
-                <caption id="fj-caption">${esc(bp.code)} fastener joint sizing schedule (unmeasured).</caption>
-                <thead><tr><th>Joint</th><th>Location &amp; Fastener</th><th class="num">Qty</th><th class="num">Gov. (N)</th><th class="num">SF</th><th>Status</th></tr></thead>
-                <tbody>
-                  ${joints.map((fj) => `
-                    <tr>
-                      <th scope="row">${esc(fj.joint_id)}</th>
-                      <td data-label="Joint"><div>${esc(fj.location)}</div><div class="mono" style="font-size:11px;color:var(--muted);">${esc(fj.fastener)}</div></td>
-                      <td data-label="Qty" class="num">${esc(fj.qty)}</td>
-                      <td data-label="Gov. Load" class="num">${fmt(fj.governing_load_n, 1)}</td>
-                      <td data-label="SF" class="num">${fmt(fj.analytical_safety_factor, 1)}</td>
-                      <td data-label="Status"><span class="pill warn">${esc(fj.hardware_status)}</span></td>
-                    </tr>
-                  `).join("")}
-                </tbody>
-              </table>
-            </div>
-          </article>
-        </div>
+            <span class="pill warn">hardware_status: unmeasured</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="fj-caption" class="table-wrapper">
+            <table class="data-table">
+              <caption id="fj-caption">${esc(bp.code)} fastener joint sizing schedule (unmeasured).</caption>
+              <thead><tr><th>Joint</th><th>Location &amp; Fastener</th><th class="num">Qty</th><th class="num">Gov. (N)</th><th class="num">SF</th><th>Status</th></tr></thead>
+              <tbody>
+                ${joints.map((fj) => `
+                  <tr>
+                    <th scope="row">${esc(fj.joint_id)}</th>
+                    <td data-label="Joint"><div class="cell-stack"><div>${esc(fj.location)}</div><div class="mono" style="font-size:11px;color:var(--muted);">${esc(fj.fastener)}</div></div></td>
+                    <td data-label="Qty" class="num">${esc(fj.qty)}</td>
+                    <td data-label="Gov. Load" class="num">${fmt(fj.governing_load_n, 1)}</td>
+                    <td data-label="SF" class="num">${fmt(fj.analytical_safety_factor, 1)}</td>
+                    <td data-label="Status"><span class="pill warn">${esc(fj.hardware_status)}</span></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </article>
 
         <article class="card">
           <div class="card-head">
@@ -2562,7 +2604,7 @@
             <span class="pill accent">${(state.manifest.bench_pack_machine_ids || []).length} Bench Packs (7/7 Tier A + 3/3 Tier B)</span>
           </div>
           <div tabindex="0" role="region" aria-labelledby="scorecard-caption" class="table-wrapper">
-            <table class="data-table">
+            <table class="data-table compact">
               <caption id="scorecard-caption">All 14 parametric machines reconciled with Home-Fit gates, MuJoCo stability, and strictly analytical REF-H1/REF-H2 baselines.</caption>
               <thead>
                 <tr>
@@ -2585,14 +2627,14 @@
                   return `
                     <tr class="clickable" data-row-mid="${esc(m.machine_id)}">
                       <th scope="row"><button type="button" class="link-btn" data-open-mid="${esc(m.machine_id)}" aria-label="Open ${esc(m.code)} ${esc(m.short_name)} in 3D CAD view">${esc(m.code)}</button></th>
-                      <td data-label="Machine"><strong>${esc(m.short_name)}</strong> <span style="color:var(--muted);">(${esc(m.archetype_label)})</span></td>
+                      <td data-label="Machine"><div class="cell-stack"><strong>${esc(m.short_name)}</strong> <span style="color:var(--muted);">(${esc(m.archetype_label)})</span></div></td>
                       <td data-label="Tier"><span class="tier-tag ${tierClass(hf.home_tier)}">${esc(hf.home_tier || "—")}</span></td>
                       <td data-label="Track">${esc(trackLabel(hf.home_track))}</td>
                       <td data-label="Mass" class="num">${fmt(g.total_mass_kg, 1)}</td>
                       <td data-label="OH Mass" class="num">${fmt(g.overhead_moving_mass_kg, 2)}</td>
                       <td data-label="Active DOF" class="num">${Number(m.dof?.active_dof ?? 0)}</td>
                       <td data-label="Doorway">${g.doorway_pass ? `<span class="pill ok">PASS ${fmt(g.stowed_min_dim_mm, 0)}</span>` : `<span class="pill bad">FAIL ${fmt(g.stowed_min_dim_mm, 0)}</span>`}</td>
-                      <td data-label="Stability" class="mono" style="font-size:11.5px;">${esc(g.stability_summary || "—")}</td>
+                      <td data-label="Stability" class="mono" style="font-size:11px;overflow-wrap:anywhere;">${esc(g.stability_summary || "—")}</td>
                       <td data-label="Bench Pack">${m.bench_pack ? `<span class="pill accent">${Number(m.bench_pack.dxf_plate_count)} DXFs</span>` : "—"}</td>
                     </tr>
                   `;
@@ -2602,15 +2644,15 @@
                   return `
                     <tr class="ref-row">
                       <th scope="row">${esc(r.code)}</th>
-                      <td data-label="Reference"><strong>${esc(r.short_name)}</strong> <span class="pill violet" style="margin-inline-start:4px;">REFERENCE ONLY</span></td>
+                      <td data-label="Reference"><div class="cell-stack"><strong>${esc(r.short_name)}</strong> <span class="pill violet" style="margin-inline-start:4px;">REF ONLY</span></div></td>
                       <td data-label="Tier"><span class="tier-tag tier-c">${esc(r.home_tier)}</span></td>
-                      <td data-label="Track">Humanoid Analytical Ref.</td>
+                      <td data-label="Track">Humanoid Ref.</td>
                       <td data-label="Mass" class="num">${fmt(sm.total_mass_kg, 1)}</td>
                       <td data-label="OH Mass" class="num">${fmt(sm.overhead_arm_pair_mass_kg, 2)}</td>
                       <td data-label="Active DOF" class="num">${esc(sm.active_dof ?? 128)}</td>
-                      <td data-label="Doorway"><span class="pill violet">Walks (dock req.)</span></td>
-                      <td data-label="Stability" style="font-size:11.5px;">${esc(sm.stability_note || "Not simulated in this repo")}</td>
-                      <td data-label="Bench Pack"><span class="pill warn">Unmeasured · BG-001..015</span></td>
+                      <td data-label="Doorway"><span class="pill violet">Walks</span></td>
+                      <td data-label="Stability" style="font-size:11px;">${esc(sm.stability_note || "Not simulated in this repo")}</td>
+                      <td data-label="Bench Pack"><div class="cell-stack"><span class="pill warn">Unmeasured</span><div class="mono" style="font-size:10.5px;color:var(--muted);">BG-001..015</div></div></td>
                     </tr>
                   `;
                 }).join("")}

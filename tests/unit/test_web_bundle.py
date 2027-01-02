@@ -45,6 +45,7 @@ class WebBundleAndWorkflowTests(unittest.TestCase):
             wdir = Path(td) / "web"
             wdir.mkdir()
             shutil.copy2(ROOT / "web" / "gallery-manifest.json", wdir / "gallery-manifest.json")
+            shutil.copy2(ROOT / "web" / "favicon.svg", wdir / "favicon.svg")
             shutil.copytree(ROOT / "web" / "vendor", wdir / "vendor")
             shutil.copytree(ROOT / "web" / "schematics", wdir / "schematics")
 

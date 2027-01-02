@@ -797,7 +797,7 @@ def build_gallery(
 
         selected = _select_phase_poses(builder, params, max_phases=max_phases)
         # Nominal pose (phase 0 start) — cache graphs by canonical rounded DOF signature
-        nom_slug, nom_label, nom_pose = selected[0]
+        _, nom_label, nom_pose = selected[0]
         phase_graphs_by_dof: dict[tuple[tuple[str, float], ...], Any] = {}
 
         def _get_phase_graph(idx: int) -> Any:
