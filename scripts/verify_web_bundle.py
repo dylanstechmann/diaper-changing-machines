@@ -32,8 +32,13 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
+from diaper_machines.assembly_guide import validate_assembly_guides_summary  # noqa: E402
 from diaper_machines.bench_pack_common import _verify_nested_unmeasured  # noqa: E402
 from diaper_machines.closed_loop_ledger import validate_closed_loop_sim_summary  # noqa: E402
+from diaper_machines.dfm_ledger import (  # noqa: E402
+    validate_sheet_nesting_summary,
+    validate_structural_fea_summary,
+)
 from diaper_machines.ledger import (  # noqa: E402
     loads_strict_json,
     validate_no_currency,
@@ -84,6 +89,8 @@ def _collect_manifest_asset_paths(manifest: dict[str, Any]) -> list[str]:
                 _add(v)
             for v in (bp.get("subassembly_views") or {}).values():
                 _add(v)
+            _add(bp.get("sheet_nesting_svg"))
+            _add(bp.get("frame_fea_svg"))
 
     sw_rig = manifest.get("safety_wiring_and_test_rig") or {}
     for nl in (sw_rig.get("schematics") or {}).values():
@@ -91,6 +98,7 @@ def _collect_manifest_asset_paths(manifest: dict[str, Any]) -> list[str]:
     rig_assets = (sw_rig.get("test_rig") or {}).get("assets") or {}
     _add(rig_assets.get("assembled_glb"))
     _add(rig_assets.get("exploded_glb"))
+    _add(rig_assets.get("sheet_nesting_svg"))
     for v in (rig_assets.get("views") or {}).values():
         _add(v)
 
@@ -272,6 +280,18 @@ def verify_web_bundle(
     if "workshop_rollup" not in manifest:
         raise ValueError("gallery-manifest.json missing workshop_rollup summary")
     validate_workshop_rollup(manifest["workshop_rollup"])
+
+    if "sheet_nesting" not in manifest:
+        raise ValueError("gallery-manifest.json missing sheet_nesting summary")
+    validate_sheet_nesting_summary(manifest["sheet_nesting"], root=base_root)
+
+    if "structural_fea" not in manifest:
+        raise ValueError("gallery-manifest.json missing structural_fea summary")
+    validate_structural_fea_summary(manifest["structural_fea"], root=base_root)
+
+    if "assembly_guides" not in manifest:
+        raise ValueError("gallery-manifest.json missing assembly_guides summary")
+    validate_assembly_guides_summary(manifest["assembly_guides"], root=base_root)
 
     btp_q = manifest.get("btp_qualification") or {}
     if (

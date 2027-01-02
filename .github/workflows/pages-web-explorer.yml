@@ -56,7 +56,7 @@ jobs:
       - name: Sync Python 3.12 CAD, geometry, and MuJoCo environment
         run: uv sync --frozen --python 3.12 --extra cad --extra geom --extra sim
 
-      - name: Build 3D CAD GLBs, exploded subassemblies, and BTP-01..08 test-rig assets
+      - name: Build 3D CAD GLBs, exploded subassemblies, nesting/FEA SVGs, and BTP-01..08 test-rig assets
         run: uv run --no-sync python scripts/build_gallery.py
 
       - name: Render headless OSMesa WebP physics rollouts, reduced-motion posters, and 6-frame strips

@@ -13,6 +13,9 @@ on:
       - 'docs/SAFETY_WIRING_AND_TEST_RIG.md'
       - 'docs/STRESS_RESILIENCE_AND_TOLERANCE.md'
       - 'docs/WORKSHOP_FABRICATION_ROLLUP.md'
+      - 'docs/SHEET_NESTING_AND_DFM.md'
+      - 'docs/STRUCTURAL_FEA_AND_DFM.md'
+      - 'docs/ASSEMBLY_AND_COMMISSIONING_GUIDES.md'
       - 'src/**'
       - 'scripts/**'
       - 'tests/**'
@@ -36,6 +39,9 @@ on:
       - 'docs/SAFETY_WIRING_AND_TEST_RIG.md'
       - 'docs/STRESS_RESILIENCE_AND_TOLERANCE.md'
       - 'docs/WORKSHOP_FABRICATION_ROLLUP.md'
+      - 'docs/SHEET_NESTING_AND_DFM.md'
+      - 'docs/STRUCTURAL_FEA_AND_DFM.md'
+      - 'docs/ASSEMBLY_AND_COMMISSIONING_GUIDES.md'
       - 'src/**'
       - 'scripts/**'
       - 'tests/**'
@@ -73,6 +79,8 @@ jobs:
           PYTHONPATH=src python3 -m diaper_machines.stress_resilience_ledger --check
           PYTHONPATH=src python3 -m diaper_machines.btp_qualification --check
           PYTHONPATH=src python3 -m diaper_machines.workshop_bom --check
+          PYTHONPATH=src python3 -m diaper_machines.dfm_ledger --check
+          PYTHONPATH=src python3 -m diaper_machines.assembly_guide --check
           PYTHONPATH=src python3 -m diaper_machines.benchmark.compare --check
           python3 scripts/verify_web_bundle.py
       - name: Run secrets-guard scan across tracked files
