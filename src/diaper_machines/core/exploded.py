@@ -527,6 +527,7 @@ def _export_bench_fabrication_pack(
     diaper_mode: str = "standard_tabbed",
     run_slicer_audit: bool = True,
     render_subassembly_views: bool = True,
+    include_nested_sheets: bool = True,
     pose_selector: Callable[[list[Any]], MachinePose] | None = None,
 ) -> dict[str, Any]:
     """Fail-closed fabrication & exploded drawing pack exporter shared across bench-prototype machines."""
@@ -738,6 +739,24 @@ def _export_bench_fabrication_pack(
                     fj["hardware_status"],
                 ])
 
+        nested_sheet_records: list[dict[str, Any]] = []
+        if include_nested_sheets:
+            from diaper_machines.core.sheet_nesting import export_nested_cut_sheets
+
+            nested_dir = stage_dir / "nested_sheets"
+            nest_res = export_nested_cut_sheets(machine_id, out_dir=nested_dir, root=base, graph=nom_graph)
+            for item in nest_res.get("exported_nested_dxfs", []):
+                p_abs = Path(item["path"])
+                nested_sheet_records.append(
+                    {
+                        "path": p_abs.relative_to(stage_dir).as_posix(),
+                        "sheet_w_mm": item["sheet_w_mm"],
+                        "sheet_h_mm": item["sheet_h_mm"],
+                        "part_count": item["part_count"],
+                        "sha256": item["sha256"],
+                    }
+                )
+
         manifest = {
             "schema": f"diaper-changing-machines/{machine_id}-fab-pack-manifest/1",
             "schema_version": 1,
@@ -753,6 +772,7 @@ def _export_bench_fabrication_pack(
                 "exploded_and_subassembly_drawings": len(drawing_files),
                 "step_files": len(step_files),
                 "dxf_files": len(dxf_records),
+                "nested_sheet_dxfs": len(nested_sheet_records),
                 "stl_files": len(stl_records),
                 "slicer_verified_stls": sum(1 for r in stl_records if r["slicer_status"] == "pass"),
             },
@@ -760,6 +780,7 @@ def _export_bench_fabrication_pack(
             "drawings": drawing_files,
             "step_files": step_files,
             "dxf_files": dxf_records,
+            "nested_sheet_files": nested_sheet_records,
             "stl_files": stl_records,
             "bom_csv_files": {
                 "cut_list": {"path": cut_csv.relative_to(stage_dir).as_posix(), "sha256": _sha256_file(cut_csv)},
@@ -920,6 +941,7 @@ def export_fabrication_pack(
     diaper_mode: str = "standard_tabbed",
     run_slicer_audit: bool = True,
     render_subassembly_views: bool = True,
+    include_nested_sheets: bool = True,
 ) -> dict[str, Any]:
     """Generate the complete fail-closed bench-prototype fabrication & drawing pack for any registered machine."""
     spec = EXPLODED_PACK_SPECS.get(machine_id)
@@ -939,6 +961,7 @@ def export_fabrication_pack(
         diaper_mode=diaper_mode,
         run_slicer_audit=run_slicer_audit,
         render_subassembly_views=render_subassembly_views,
+        include_nested_sheets=include_nested_sheets,
         pose_selector=lambda phases, idx=phase_idx: MachinePose(
             phase=phases[idx].name,
             t=0.0,

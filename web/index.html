@@ -862,6 +862,86 @@
       gap: 8px;
     }
 
+    /* Wave 21 Interactive 6-Step Assembly Stepper & Wide Vector Previews */
+    .asm-step-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-block-end: 12px;
+    }
+    .asm-step-btn {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .asm-step-btn:hover {
+      border-color: var(--accent);
+    }
+    .asm-step-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .asm-step-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .asm-step-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    .asm-spec-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .svg-preview-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      padding: 0;
+      display: block;
+      inline-size: 100%;
+      cursor: pointer;
+      text-align: start;
+      color: var(--text);
+    }
+    .svg-preview-box .view-cap {
+      background: var(--surface-2);
+      color: var(--text);
+      border-top: 1px solid var(--border);
+    }
+    .svg-preview-box:hover {
+      border-color: var(--accent);
+    }
+    .svg-preview-box:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .svg-preview-box img {
+      inline-size: 100%;
+      block-size: auto;
+      max-block-size: 520px;
+      object-fit: contain;
+      display: block;
+    }
+    #pack-nest-preview .svg-preview-box img {
+      max-block-size: 640px;
+    }
+    @media (max-width: 720px) {
+      .asm-step-grid,
+      .asm-spec-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
     /* Safety Screening Cards */
     .screen-grid {
       display: grid;
@@ -2286,6 +2366,11 @@
       const joints = bp.fastener_joints || [];
       const btps = bp.bench_test_protocol || [];
       const tolCorners = bp.tolerance_corners || null;
+      const sheetNest = bp.sheet_nesting || (state.manifest?.sheet_nesting?.machines || []).find((r) => r.machine_id === m.machine_id) || null;
+      const nestSvg = safeAssetUrl(bp.sheet_nesting_svg);
+      const frameFea = bp.structural_fea || (state.manifest?.structural_fea?.machines || []).find((r) => r.machine_id === m.machine_id) || null;
+      const feaSvg = safeAssetUrl(bp.frame_fea_svg);
+      const asmGuide = bp.assembly_guide || (state.manifest?.assembly_guides?.machines || []).find((r) => r.machine_id === m.machine_id) || null;
 
       const expCards = [
         { key: "isometric", label: "Exploded Isometric (G1–G6)", src: safeAssetUrl(bp.exploded_views?.isometric) },
@@ -2453,6 +2538,124 @@
           </article>
         ` : ""}
 
+        ${asmGuide ? `
+          <article class="card" id="asm-stepper-card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Step-by-Step Prototype Assembly &amp; Dry-Commissioning Guide (${(asmGuide.build_order || []).join(" → ")})</h3>
+                <p class="card-sub">Ordered 6-step workshop build sequence reconciled 1:1 against all ${Number(asmGuide.total_parts ?? 0)} B-Rep solids, fastener torques, stack-up shims, and unmeasured BTP gates.</p>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                <button type="button" class="btn" id="btn-asm-prev" aria-label="Previous assembly step">← Prev</button>
+                <button type="button" class="btn" id="btn-asm-next" aria-label="Next assembly step">Next →</button>
+                <span class="pill warn">Unmeasured Guide</span>
+              </div>
+            </div>
+            <div class="asm-step-bar" id="asm-step-bar" role="group" aria-label="Select assembly step">
+              ${(asmGuide.steps || []).map((st, idx) => `
+                <button type="button" class="asm-step-btn ${idx === 0 ? "active" : ""}" data-step-idx="${idx}" aria-pressed="${idx === 0 ? "true" : "false"}">Step ${Number(st.step_number)} · ${esc(st.group_id)}</button>
+              `).join("")}
+            </div>
+            <div id="asm-step-body"></div>
+          </article>
+        ` : ""}
+
+        ${frameFea ? `
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Open-Source 3D Direct-Stiffness Frame FEA (SciPy Sparse · 3 Coupled Load Cases)</h3>
+                <p class="card-sub">${Number(frameFea.node_count ?? 0)} nodes · ${Number(frameFea.member_count ?? 0)} 6-DOF beam elements · ${esc(frameFea.support_description || "")} · Simulation pre-check pending physical BTP-07/BTP-08.</p>
+              </div>
+              <span class="pill ${frameFea.status === "pass" ? "ok" : "bad"}">LC2 Proof SF ${fmt(frameFea.load_cases?.LC2_proof_2_5x?.min_yield_sf, 1)}x (&gt;= 3.0x)</span>
+            </div>
+            ${feaSvg ? `
+              <div id="pack-fea-preview" style="margin-block-end:12px;">
+                <button type="button" class="svg-preview-box view-card" data-src="${esc(feaSvg)}" data-title="${esc(bp.code)} — 3D Frame FEA Deflected Shape & Stress Utilization">
+                  <img src="${esc(feaSvg)}" alt="${esc(bp.code)} 3D frame FEA deflected shape and stress diagram" loading="lazy">
+                  <div class="view-cap"><span>${esc(bp.code)} 3D Frame FEA Deflected Shape (LC2 557 N)</span><span class="mono" style="font-size:10.5px;color:var(--muted);">Zoom SVG</span></div>
+                </button>
+              </div>
+            ` : ""}
+            <div tabindex="0" role="region" aria-labelledby="fea-caption" class="table-wrapper">
+              <table class="data-table wrap-row-head">
+                <caption id="fea-caption">${esc(bp.code)} coupled 3D direct-stiffness frame FEA load cases (simulation only, unmeasured on hardware).</caption>
+                <thead>
+                  <tr>
+                    <th>Load Case</th>
+                    <th class="num">Peak Defl (mm)</th>
+                    <th class="num">Stiffness (L/δ)</th>
+                    <th class="num">Peak σ_vM (MPa)</th>
+                    <th class="num">Min Yield SF</th>
+                    <th class="num">Max Support Rxn (N)</th>
+                    <th>Governing Member</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${[
+                    ["LC1 · Working (12.5 kg + 100 N Lean)", frameFea.load_cases?.LC1_working],
+                    ["LC2 · 2.5x Proof (557 N · BTP-07)", frameFea.load_cases?.LC2_proof_2_5x],
+                    ["LC3 · 150 N Lateral Bump (BTP-08)", frameFea.load_cases?.LC3_lateral_bump],
+                  ].filter(([, lc]) => lc).map(([label, lc]) => `
+                    <tr>
+                      <th scope="row">${esc(label)}</th>
+                      <td data-label="Peak Defl" class="num">${fmt(lc.max_nodal_deflection_mm, 3)}</td>
+                      <td data-label="Stiffness" class="num">L/${fmt(lc.span_over_deflection, 0)}</td>
+                      <td data-label="Peak Stress" class="num">${fmt(lc.max_von_mises_mpa, 2)}</td>
+                      <td data-label="Yield SF" class="num"><span class="pill ${Number(lc.min_yield_sf) >= 3.0 ? "ok" : "bad"}">${fmt(lc.min_yield_sf, 1)}x</span></td>
+                      <td data-label="Max Reaction" class="num">${fmt(lc.max_support_reaction_n, 1)}</td>
+                      <td data-label="Member" class="mono">${esc(lc.governing_member)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </article>
+        ` : ""}
+
+        ${sheetNest ? `
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">2D True-Polygon CNC/Laser Sheet Nesting &amp; 250×210 mm FDM Build Plates</h3>
+                <p class="card-sub">Kerf-verified Shapely polygon packing across ${Number(sheetNest.material_gauge_count ?? 0)} gauges (${Number(sheetNest.dxf_plate_count ?? 0)} DXFs → ${Number(sheetNest.cnc_sheet_count ?? 0)} stock blanks) + ${Number(sheetNest.fdm_printable_placed_count ?? 0)} printable STLs → ${Number(sheetNest.fdm_plate_count ?? 0)} Prusa-class FDM plates (0 overlaps).</p>
+              </div>
+              <span class="pill ok">${Number(sheetNest.cnc_sheet_count ?? 0)} CNC Sheets · ${fmt(sheetNest.overall_sheet_utilization_pct, 1)}% Util · ${Number(sheetNest.fdm_plate_count ?? 0)} FDM Plates</span>
+            </div>
+            ${nestSvg ? `
+              <div id="pack-nest-preview" style="margin-block-end:12px;">
+                <button type="button" class="svg-preview-box view-card" data-src="${esc(nestSvg)}" data-title="${esc(bp.code)} — 2D True-Polygon Sheet Nesting & FDM Build Plates">
+                  <img src="${esc(nestSvg)}" alt="${esc(bp.code)} 2D sheet nesting and FDM build plate layout" loading="lazy">
+                  <div class="view-cap"><span>${esc(bp.code)} Cut-Sheet &amp; FDM Build-Plate Nesting Map</span><span class="mono" style="font-size:10.5px;color:var(--muted);">Zoom SVG</span></div>
+                </button>
+              </div>
+            ` : ""}
+            <details>
+              <summary style="cursor:pointer;font-weight:600;color:var(--accent);padding:4px 0;">Show Nested CNC/Laser Raw Stock Blank Schedule (${(sheetNest.cnc_sheets || []).length} Sheets)</summary>
+              <div tabindex="0" role="region" aria-labelledby="nest-caption" class="table-wrapper" style="margin-block-start:10px;">
+                <table class="data-table">
+                  <caption id="nest-caption">${esc(bp.code)} kerf-verified raw stock cut-sheet schedule (zero overlaps).</caption>
+                  <thead><tr><th>Sheet</th><th>Material</th><th class="num">Gauge (mm)</th><th>Stock Blank (mm)</th><th class="num">Parts</th><th class="num">Kerf (mm)</th><th class="num">Util (%)</th><th>Nested DXF Profiles</th></tr></thead>
+                  <tbody>
+                    ${(sheetNest.cnc_sheets || []).map((sh) => `
+                      <tr>
+                        <th scope="row">${esc(sh.sheet_id)}</th>
+                        <td data-label="Material" class="mono">${esc(sh.material)}</td>
+                        <td data-label="Gauge" class="num">${fmt(sh.thickness_mm, 1)}</td>
+                        <td data-label="Stock Blank" class="mono">${fmt(sh.blank_w_mm, 0)}×${fmt(sh.blank_h_mm, 0)}</td>
+                        <td data-label="Parts" class="num">${Number(sh.part_count ?? 0)}</td>
+                        <td data-label="Kerf" class="num">${fmt(sh.kerf_spacing_mm, 1)}</td>
+                        <td data-label="Util" class="num">${fmt(sh.utilization_pct, 1)}%</td>
+                        <td data-label="DXFs" class="mono" style="font-size:11px;overflow-wrap:anywhere;">${(sh.placements || []).map((p) => esc(p.dxf_name)).join(", ")}</td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </article>
+        ` : ""}
+
         <article class="card">
           <div class="card-head">
             <div>
@@ -2562,6 +2765,63 @@
 
       wireViewCards(document.getElementById("pack-exploded-grid"));
       wireViewCards(document.getElementById("pack-sub-grid"));
+      wireViewCards(document.getElementById("pack-fea-preview"));
+      wireViewCards(document.getElementById("pack-nest-preview"));
+
+      if (asmGuide && Array.isArray(asmGuide.steps) && asmGuide.steps.length) {
+        let curStep = 0;
+        const stepBar = document.getElementById("asm-step-bar");
+        const stepBody = document.getElementById("asm-step-body");
+        const prevBtn = document.getElementById("btn-asm-prev");
+        const nextBtn = document.getElementById("btn-asm-next");
+        const renderAsmStep = (idx) => {
+          curStep = Math.max(0, Math.min(asmGuide.steps.length - 1, idx));
+          const st = asmGuide.steps[curStep];
+          const subSrc = safeAssetUrl(bp.subassembly_views?.[st.group_id]);
+          stepBar?.querySelectorAll(".asm-step-btn").forEach((b) => {
+            const active = Number(b.dataset.stepIdx) === curStep;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+          if (prevBtn) prevBtn.disabled = curStep === 0;
+          if (nextBtn) nextBtn.disabled = curStep === asmGuide.steps.length - 1;
+          if (!stepBody) return;
+          stepBody.innerHTML = `
+            <div class="asm-step-grid">
+              <div>
+                ${subSrc ? `
+                  <button type="button" class="view-card" style="inline-size:100%;" data-src="${esc(subSrc)}" data-title="${esc(bp.code)} Step ${Number(st.step_number)} — ${esc(st.group_id)}: ${esc(st.title)}">
+                    <div class="view-img-box"><img src="${esc(subSrc)}" alt="${esc(bp.code)} ${esc(st.group_id)} isometric subassembly" loading="lazy"></div>
+                    <div class="view-cap"><span>${esc(st.group_id)} Isometric</span><span class="mono" style="font-size:10.5px;color:var(--muted);">Zoom</span></div>
+                  </button>
+                ` : ""}
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;min-width:0;">
+                <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                  <span class="pill accent">Step ${Number(st.step_number)} of ${Number(asmGuide.total_steps)} · ${esc(st.group_id)}</span>
+                  <span class="pill">+${Number(st.step_part_count)} solids (${Number(st.cumulative_part_count)}/${Number(asmGuide.total_parts)} cum.)</span>
+                  <span class="pill">+${fmt(st.step_mass_kg, 2)} kg (${fmt(st.cumulative_mass_kg, 2)} kg cum.)</span>
+                </div>
+                <h4 style="margin:0;font-size:14.5px;">${esc(st.title)}</h4>
+                <p style="margin:0;font-size:13px;line-height:1.5;color:var(--text);">${esc(st.procedure_summary)}</p>
+                <div class="spec-grid asm-spec-grid">
+                  <div class="spec-item"><dt>Fasteners &amp; Torque (Unmeasured)</dt><dd style="font-size:11.5px;font-weight:500;">${(st.fastener_joints || []).map((f) => `${esc(f.joint_id)}: ${Number(f.qty)}x @ ${fmt(f.recommended_torque_nm, 1)} N·m`).join(" · ") || "—"}</dd></div>
+                  <div class="spec-item"><dt>Tolerance / Shim Checkpoints</dt><dd style="font-size:11.5px;font-weight:500;">${(st.tolerance_checkpoints || []).map((t) => `${esc(t.stack_id)} [${fmt(t.wc_range_mm[0], 2)}, ${fmt(t.wc_range_mm[1], 2)} mm]`).join(" · ") || "—"}</dd></div>
+                  <div class="spec-item"><dt>Dry-Commissioning Gates</dt><dd style="font-size:11.5px;font-weight:500;">${(st.commissioning_gates || []).map((g) => `${esc(g.test_id)} (unmeasured)`).join(" · ") || "—"}</dd></div>
+                  <div class="spec-item"><dt>Workshop Tools</dt><dd style="font-size:11.5px;font-weight:500;">${(st.tools_required || []).map((t) => esc(t)).join(", ") || "—"}</dd></div>
+                </div>
+              </div>
+            </div>
+          `;
+          wireViewCards(stepBody);
+        };
+        stepBar?.querySelectorAll(".asm-step-btn").forEach((b) => {
+          b.addEventListener("click", () => renderAsmStep(Number(b.dataset.stepIdx)));
+        });
+        prevBtn?.addEventListener("click", () => renderAsmStep(curStep - 1));
+        nextBtn?.addEventListener("click", () => renderAsmStep(curStep + 1));
+        renderAsmStep(0);
+      }
       const launchExpBtn = document.getElementById("btn-launch-exploded-3d");
       if (launchExpBtn) {
         launchExpBtn.addEventListener("click", () => {

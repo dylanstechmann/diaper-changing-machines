@@ -346,6 +346,12 @@ def _export_exploded_glb(
                 if svg_p.is_file():
                     svg_p.unlink()
 
+    from diaper_machines.core.frame_fea import run_machine_frame_fea
+    from diaper_machines.core.sheet_nesting import run_machine_sheet_nesting
+
+    run_machine_sheet_nesting(mid, root=root, export_svg_path=m_dir / "sheet_nesting.svg", graph=base_graph)
+    run_machine_frame_fea(mid, root=root, export_svg_path=m_dir / "frame_fea.svg")
+
     return out_path
 
 
@@ -392,9 +398,15 @@ def _export_test_rig_assets(root: Path, out_dir: Path, *, tolerance: float = 0.2
                 svg_p.unlink()
         views_rel[key] = dst.relative_to(out_dir).as_posix()
 
+    from diaper_machines.core.sheet_nesting import run_machine_sheet_nesting
+
+    nest_svg = rig_dir / "sheet_nesting.svg"
+    run_machine_sheet_nesting("btp_test_rig", root=root, export_svg_path=nest_svg, graph=nom_graph)
+
     return {
         "assembled_glb": asm_glb.relative_to(out_dir).as_posix(),
         "exploded_glb": exp_glb.relative_to(out_dir).as_posix(),
+        "sheet_nesting_svg": nest_svg.relative_to(out_dir).as_posix(),
         "views": views_rel,
     }
 
@@ -614,6 +626,7 @@ def _load_safety_wiring_and_test_rig_summary(root: Path, out_dir: Path) -> dict[
             "assets": {
                 "assembled_glb": "assets/test_rig/rig_assembled.glb",
                 "exploded_glb": "assets/test_rig/rig_exploded.glb",
+                "sheet_nesting_svg": "assets/test_rig/sheet_nesting.svg",
                 "views": views_rel,
             },
         },
@@ -740,6 +753,42 @@ def enrich_gallery_manifest(root: Path, out_dir: Path, manifest: dict[str, Any])
         manifest["workshop_rollup"] = loads_strict_json(
             wr_path.read_text(encoding="utf-8"), source="machines/workshop-rollup.json"
         )
+    nest_path = root / "machines" / "sheet-nesting-summary.json"
+    if nest_path.is_file():
+        nest_data = loads_strict_json(
+            nest_path.read_text(encoding="utf-8"), source="machines/sheet-nesting-summary.json"
+        )
+        manifest["sheet_nesting"] = nest_data
+        nest_ids = {r["machine_id"] for r in nest_data.get("machines", [])}
+        for entry in manifest.get("machines", []):
+            bp = entry.get("bench_pack")
+            if isinstance(bp, dict):
+                bp.pop("sheet_nesting", None)
+                if entry["machine_id"] in nest_ids:
+                    bp["sheet_nesting_svg"] = f"assets/{entry['machine_id']}/sheet_nesting.svg"
+    fea_path = root / "machines" / "structural-fea-summary.json"
+    if fea_path.is_file():
+        fea_data = loads_strict_json(
+            fea_path.read_text(encoding="utf-8"), source="machines/structural-fea-summary.json"
+        )
+        manifest["structural_fea"] = fea_data
+        fea_ids = {r["machine_id"] for r in fea_data.get("machines", [])}
+        for entry in manifest.get("machines", []):
+            bp = entry.get("bench_pack")
+            if isinstance(bp, dict):
+                bp.pop("structural_fea", None)
+                if entry["machine_id"] in fea_ids:
+                    bp["frame_fea_svg"] = f"assets/{entry['machine_id']}/frame_fea.svg"
+    asm_path = root / "machines" / "assembly-guides-summary.json"
+    if asm_path.is_file():
+        asm_data = loads_strict_json(
+            asm_path.read_text(encoding="utf-8"), source="machines/assembly-guides-summary.json"
+        )
+        manifest["assembly_guides"] = asm_data
+        for entry in manifest.get("machines", []):
+            bp = entry.get("bench_pack")
+            if isinstance(bp, dict):
+                bp.pop("assembly_guide", None)
     from diaper_machines.btp_qualification import check_repo_btp_readiness
 
     manifest["btp_qualification"] = check_repo_btp_readiness(root)

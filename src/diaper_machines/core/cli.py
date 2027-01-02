@@ -9,6 +9,11 @@ from typing import Any
 
 from pydantic import ValidationError
 
+from diaper_machines.assembly_guide import (
+    build_assembly_guides_summary,
+    check_assembly_guides,
+    write_assembly_guides,
+)
 from diaper_machines.benchmark.compare import (
     build_benchmark_summary,
     render_benchmark_markdown,
@@ -16,13 +21,16 @@ from diaper_machines.benchmark.compare import (
     write_benchmark_artifacts,
 )
 from diaper_machines.btp_qualification import check_repo_btp_readiness, generate_blank_btp_template
+from diaper_machines.dfm_ledger import validate_sheet_nesting_summary, validate_structural_fea_summary
 from diaper_machines.ledger import loads_strict_json, validate_no_host_paths
 from diaper_machines.schemas import SchemaValidationError
 from diaper_machines.stress_resilience_ledger import validate_tolerance_audit_summary
 
+from .frame_fea import build_and_write_structural_fea_summary, run_machine_frame_fea
 from .params import project_root
 from .pipeline import build_machine, get_build, inspect_machine
 from .registry import get_builder, list_machine_ids
+from .sheet_nesting import build_and_write_sheet_nesting_summary, run_machine_sheet_nesting
 from .tolerance_audit import build_and_write_tolerance_audit_summary, run_machine_tolerance_audit
 
 
@@ -92,6 +100,30 @@ def main(argv: list[str] | None = None) -> int:
     )
     p_btp.add_argument("--check", action="store_true", help="Verify 10/10 BTP gate parity & unmeasured firewall")
     p_btp.add_argument("--template", default=None, help="Emit blank unmeasured BTP-01..08 template for <machine_id>")
+
+    p_nest = sub.add_parser(
+        "nest",
+        help="Run 2D true-polygon CNC/laser sheet nesting & 250x210 mm FDM plate packing",
+    )
+    p_nest.add_argument("--machine", default="all", help="Residential machine ID (e.g. m11), 'btp_test_rig', or 'all'")
+    p_nest.add_argument("--write", action="store_true", help="Write machines/sheet-nesting-summary.json & docs (requires --machine all)")
+    p_nest.add_argument("--check", action="store_true", help="Validate committed sheet-nesting summary")
+
+    p_fea = sub.add_parser(
+        "fea",
+        help="Run open-source 3D SciPy sparse direct-stiffness frame FEA (LC1/LC2/LC3)",
+    )
+    p_fea.add_argument("--machine", default="all", help="Residential machine ID (e.g. m11) or 'all'")
+    p_fea.add_argument("--write", action="store_true", help="Write machines/structural-fea-summary.json & docs (requires --machine all)")
+    p_fea.add_argument("--check", action="store_true", help="Validate committed structural FEA summary")
+
+    p_asm = sub.add_parser(
+        "assembly-guide",
+        help="Generate or validate 6-step prototype assembly & dry-commissioning guides",
+    )
+    p_asm.add_argument("--machine", default=None, help="Optional single residential machine ID to inspect")
+    p_asm.add_argument("--write", action="store_true", help="Write machines/assembly-guides-summary.json & Markdown doc")
+    p_asm.add_argument("--check", action="store_true", help="Validate committed assembly guides & Markdown parity")
 
     args = parser.parse_args(argv)
     root = project_root()
@@ -222,6 +254,63 @@ def main(argv: list[str] | None = None) -> int:
             if args.template:
                 return _emit(generate_blank_btp_template(args.template, root=root))
             raise ValueError("Pass --check or --template <machine_id>")
+
+        if args.command == "nest":
+            if args.check:
+                nest_p = root / "machines" / "sheet-nesting-summary.json"
+                data = loads_strict_json(nest_p.read_text(encoding="utf-8"), source="machines/sheet-nesting-summary.json")
+                validate_sheet_nesting_summary(data, root=root)
+                return _emit({"status": "verified", "totals": data["totals"]})
+            if args.machine.strip().lower() == "all":
+                summary = build_and_write_sheet_nesting_summary(root=root, write=bool(args.write))
+                return _emit({"status": summary["overall_status"], "written": bool(args.write), "totals": summary["totals"]})
+            if args.write:
+                raise ValueError("--write requires --machine all")
+            return _emit(run_machine_sheet_nesting(args.machine, root=root))
+
+        if args.command == "fea":
+            if args.check:
+                fea_p = root / "machines" / "structural-fea-summary.json"
+                data = loads_strict_json(fea_p.read_text(encoding="utf-8"), source="machines/structural-fea-summary.json")
+                validate_structural_fea_summary(data, root=root)
+                return _emit(
+                    {
+                        "status": "verified",
+                        "machine_count": len(data["machines"]),
+                        "solver_max_rel_err": data["analytical_solver_verification"]["max_relative_error"],
+                    }
+                )
+            if args.machine.strip().lower() == "all":
+                summary = build_and_write_structural_fea_summary(root=root, write=bool(args.write))
+                return _emit(
+                    {
+                        "status": summary["overall_status"],
+                        "written": bool(args.write),
+                        "machine_count": len(summary["machines"]),
+                        "solver_max_rel_err": summary["analytical_solver_verification"]["max_relative_error"],
+                    }
+                )
+            if args.write:
+                raise ValueError("--write requires --machine all")
+            res = run_machine_frame_fea(args.machine, root=root)
+            return _emit(res, code=0 if res["status"] == "pass" else 1)
+
+        if args.command == "assembly-guide":
+            if args.check:
+                return _emit(check_assembly_guides(root=root))
+            if args.write:
+                data = write_assembly_guides(root=root)
+                return _emit({"status": "written", "totals": data["totals"]})
+            data = build_assembly_guides_summary(root=root)
+            if args.machine:
+                mid = args.machine.strip().lower()
+                if mid == "btp_test_rig":
+                    return _emit(data["btp_test_rig"])
+                match = next((m for m in data["machines"] if m["machine_id"] == mid), None)
+                if match is None:
+                    raise KeyError(f"Unknown residential assembly guide machine {args.machine!r}")
+                return _emit(match)
+            return _emit(data)
 
     except (ValidationError, SchemaValidationError, KeyError, ValueError, FileNotFoundError) as exc:
         print(json.dumps({"error": str(exc)}, indent=2), file=sys.stderr)
