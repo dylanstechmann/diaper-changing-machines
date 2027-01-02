@@ -208,12 +208,12 @@ Executed via [`src/diaper_machines/sim/bench_rig_sim.py`](../src/diaper_machines
 | --- | --- | --- | --- | --- |
 | **`M11`** | Breakaway tripped=True (peak `77.17 N`, post-trip `0.00 N`) | `t90 = 0.044 s` (`<= 0.50 s`), post-cut `0.00 N` | Tilt `0.000 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
 | **`M12`** | Breakaway tripped=True (peak `4.69 N`, post-trip `1.23 N`) | `t90 = 0.028 s` (`<= 0.40 s`), post-cut `0.00 N` | Tilt `0.000 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
-| **`M14`** | Passive spring-limited transient peak `23.58 N` (`<= 65 N` sim ceiling) | `t90 = 0.262 s` (`<= 0.40 s`), post-cut `0.00 N` | Tilt `0.000 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
+| **`M14`** | Passive spring-limited transient peak `23.58 N` (`<= 65 N` sim ceiling) | `t90 = 0.112 s` (`<= 0.40 s`), post-cut `0.00 N` | Tilt `0.000 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
 | **`M05`** | Motorized force-capped transient peak `9.74 N` (`<= 65 N` sim ceiling) | `t90 = 0.088 s` (`<= 0.60 s`), post-cut `0.00 N` | Wall-stud shear `991.6 N` (err `0.00%`), `320.2 N`/bolt pull-out, tilt `0.005 deg` | `unmeasured` |
-| **`M02`** | Motorized force-capped transient peak `24.04 N` (`<= 65 N` sim ceiling) | `t90 = 0.494 s` (`<= 0.60 s`), post-cut `0.00 N` | Tilt `0.001 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
-| **`M08`** | Passive spring-limited transient peak `43.76 N` (`<= 65 N` sim ceiling) | `t90 = 0.526 s` (`<= 0.65 s`), post-cut `0.00 N` | Tilt `0.000 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
-| **`M06`** | Motorized force-capped transient peak `22.96 N` (`<= 65 N` sim ceiling) | `t90 = 0.494 s` (`<= 0.60 s`), post-cut `0.00 N` | Tilt `0.006 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
-| **`M13`** | Breakaway tripped=True (peak `24.45 N`, post-trip `11.92 N`) | `t90 = 0.552 s` (`<= 0.75 s`), post-cut `0.00 N` | Tilt `0.000 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
+| **`M02`** | Motorized force-capped transient peak `17.11 N` (`<= 65 N` sim ceiling) | `t90 = 0.222 s` (`<= 0.60 s`), post-cut `0.00 N` | Tilt `0.001 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
+| **`M08`** | Passive spring-limited transient peak `34.15 N` (`<= 65 N` sim ceiling) | `t90 = 0.198 s` (`<= 0.65 s`), post-cut `0.00 N` | Tilt `0.000 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
+| **`M06`** | Motorized force-capped transient peak `16.27 N` (`<= 65 N` sim ceiling) | `t90 = 0.214 s` (`<= 0.60 s`), post-cut `0.00 N` | Tilt `0.006 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
+| **`M13`** | Breakaway tripped=True (peak `23.45 N`, post-trip `12.06 N`) | `t90 = 0.552 s` (`<= 0.75 s`), post-cut `0.00 N` | Tilt `0.000 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
 | **`M01`** | Breakaway tripped=True (peak `17.79 N`, post-trip `5.80 N`) | `t90 = 0.036 s` (`<= 0.60 s`), post-cut `0.00 N` | Tilt `0.000 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
 | **`M03`** | Breakaway tripped=True (peak `14.35 N`, post-trip `5.47 N`) | `t90 = 0.112 s` (`<= 0.65 s`), post-cut `0.00 N` | Tilt `0.000 deg` (`< 3 deg`), slip `0.00 mm` (`< 5 mm`) | `unmeasured` |
 

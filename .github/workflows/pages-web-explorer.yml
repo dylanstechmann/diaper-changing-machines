@@ -14,6 +14,7 @@ on:
       - 'scripts/render_sim_rollouts.py'
       - 'scripts/verify_web_bundle.py'
       - 'web/index.html'
+      - 'web/favicon.svg'
       - 'web/gallery-manifest.json'
       - 'web/schematics/**'
       - 'web/vendor/**'

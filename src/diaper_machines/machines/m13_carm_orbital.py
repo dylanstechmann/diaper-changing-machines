@@ -836,7 +836,7 @@ class M13CArmOrbitalBuilder:
         # (top stays at arc_radius_mm + 26.0, 2.2 mm below hard-stop collar and 54 mm inside guide!)
         r_top_z = p.arc_radius_mm + 26.0
         r_tip_z = p.arc_radius_mm - 86.0 - r_stroke
-        r_shaft_len = round((r_top_z - r_tip_z) * 2.0) / 2.0
+        r_shaft_len = math.floor((r_top_z - r_tip_z) * 2.0 + 1e-9) / 2.0
         rshaft_n = "carm_radial_plunge_shaft"
         parts.append(
             PartNode(

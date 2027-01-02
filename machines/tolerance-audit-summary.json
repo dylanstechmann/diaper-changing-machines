@@ -1,0 +1,963 @@
+{
+  "schema": "diaper-changing-machines/tolerance-audit-summary/1",
+  "generated_at_utc": "2026-12-30T02:15:23.291534+00:00",
+  "status_boundary": {
+    "simulation_only": true,
+    "physical_operation_authorized": false,
+    "manufacturing_release": false,
+    "human_review_required": true,
+    "ordinary_task_benchmarks_accepted_as_proof": false
+  },
+  "hardware_status": "unmeasured",
+  "bench_measurements": [],
+  "overall_status": "pass",
+  "doorway_limit_mm": 760.0,
+  "notes": [
+    "Every residential bench-pack machine is rebuilt as full 3D CadQuery B-Rep solids at nominal, tight_clearance_corner, and loose_envelope_corner parameter drift corners.",
+    "Verifies zero solid interferences, single connected component, valid analytical kinematics, positive head/torso keep-out margins, and <= 760 mm interior doorway clearance across realistic CNC/FDM tolerance envelopes."
+  ],
+  "machines": [
+    {
+      "machine_id": "m11",
+      "code": "M11",
+      "nominal_min_moving_clearance_mm": 2.4,
+      "worst_min_moving_clearance_mm": 2.4,
+      "clearance_delta_mm": 0.0,
+      "worst_doorway_min_dim_mm": 681.5,
+      "all_corners_doorway_pass": true,
+      "corners": [
+        {
+          "corner_id": "nominal",
+          "deltas": {},
+          "patch": {},
+          "part_count": 151,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            1301.0,
+            679.5,
+            968.0
+          ],
+          "doorway_min_dim_mm": 679.5,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 2.4,
+          "min_head_keepout_mm": 20.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        },
+        {
+          "corner_id": "tight_clearance_corner",
+          "deltas": {
+            "rail_radial_clearance_mm": -0.08,
+            "aperture_length_mm": -1.0,
+            "aperture_width_mm": -1.0,
+            "lift_stroke_mm": 1.5
+          },
+          "patch": {
+            "rail_radial_clearance_mm": 0.17,
+            "aperture_length_mm": 164.0,
+            "aperture_width_mm": 174.0,
+            "lift_stroke_mm": 91.5
+          },
+          "part_count": 151,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            1301.0,
+            679.5,
+            968.0
+          ],
+          "doorway_min_dim_mm": 679.5,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 2.4,
+          "min_head_keepout_mm": 20.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        },
+        {
+          "corner_id": "loose_envelope_corner",
+          "deltas": {
+            "rail_radial_clearance_mm": 0.08,
+            "cabinet_width_mm": 2.0,
+            "cabinet_depth_mm": 2.0,
+            "cassette_pitch_mm": 0.5
+          },
+          "patch": {
+            "rail_radial_clearance_mm": 0.33,
+            "cabinet_width_mm": 1282.0,
+            "cabinet_depth_mm": 622.0,
+            "cassette_pitch_mm": 198.5
+          },
+          "part_count": 151,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            1303.0,
+            681.5,
+            968.0
+          ],
+          "doorway_min_dim_mm": 681.5,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 2.4,
+          "min_head_keepout_mm": 20.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "machine_id": "m12",
+      "code": "M12",
+      "nominal_min_moving_clearance_mm": 2.2,
+      "worst_min_moving_clearance_mm": 2.2,
+      "clearance_delta_mm": 0.0,
+      "worst_doorway_min_dim_mm": 721.5,
+      "all_corners_doorway_pass": true,
+      "corners": [
+        {
+          "corner_id": "nominal",
+          "deltas": {},
+          "patch": {},
+          "part_count": 92,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            1081.0,
+            719.5,
+            1256.4
+          ],
+          "doorway_min_dim_mm": 719.5,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 2.2,
+          "min_head_keepout_mm": 20.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        },
+        {
+          "corner_id": "tight_clearance_corner",
+          "deltas": {
+            "parallel_l1_mm": -0.5,
+            "parallel_l2_mm": -0.5,
+            "head_plunge_max_mm": 1.5,
+            "bladder_max_inflation_mm": 1.0
+          },
+          "patch": {
+            "parallel_l1_mm": 214.5,
+            "parallel_l2_mm": 264.5,
+            "head_plunge_max_mm": 69.5,
+            "bladder_max_inflation_mm": 25.0
+          },
+          "part_count": 92,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            1081.0,
+            719.5,
+            1256.4
+          ],
+          "doorway_min_dim_mm": 719.5,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 2.2,
+          "min_head_keepout_mm": 20.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        },
+        {
+          "corner_id": "loose_envelope_corner",
+          "deltas": {
+            "parallel_l1_mm": 0.5,
+            "parallel_l2_mm": 0.5,
+            "cabinet_width_mm": 2.0,
+            "cabinet_depth_mm": 2.0
+          },
+          "patch": {
+            "parallel_l1_mm": 215.5,
+            "parallel_l2_mm": 265.5,
+            "cabinet_width_mm": 1062.0,
+            "cabinet_depth_mm": 662.0
+          },
+          "part_count": 92,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            1083.0,
+            721.5,
+            1256.4
+          ],
+          "doorway_min_dim_mm": 721.5,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 2.2,
+          "min_head_keepout_mm": 20.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "machine_id": "m14",
+      "code": "M14",
+      "nominal_min_moving_clearance_mm": 4.894,
+      "worst_min_moving_clearance_mm": 4.894,
+      "clearance_delta_mm": 0.0,
+      "worst_doorway_min_dim_mm": 337.5,
+      "all_corners_doorway_pass": true,
+      "corners": [
+        {
+          "corner_id": "nominal",
+          "deltas": {},
+          "patch": {},
+          "part_count": 85,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            1029.0,
+            527.56,
+            336.0
+          ],
+          "doorway_min_dim_mm": 336.0,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 4.894,
+          "min_head_keepout_mm": 20.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        },
+        {
+          "corner_id": "tight_clearance_corner",
+          "deltas": {
+            "cradle_width_mm": -1.5,
+            "deck_height_mm": -1.0,
+            "wrap_wing_max_fold_deg": 1.5
+          },
+          "patch": {
+            "cradle_width_mm": 498.5,
+            "deck_height_mm": 227.0,
+            "wrap_wing_max_fold_deg": 27.5
+          },
+          "part_count": 85,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            1029.0,
+            526.81,
+            335.0
+          ],
+          "doorway_min_dim_mm": 335.0,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 4.894,
+          "min_head_keepout_mm": 20.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        },
+        {
+          "corner_id": "loose_envelope_corner",
+          "deltas": {
+            "cradle_length_mm": 2.0,
+            "cradle_width_mm": 2.0,
+            "deck_height_mm": 1.5
+          },
+          "patch": {
+            "cradle_length_mm": 882.0,
+            "cradle_width_mm": 502.0,
+            "deck_height_mm": 229.5
+          },
+          "part_count": 85,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            1031.0,
+            528.56,
+            337.5
+          ],
+          "doorway_min_dim_mm": 337.5,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 4.894,
+          "min_head_keepout_mm": 20.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "machine_id": "m05",
+      "code": "M05",
+      "nominal_min_moving_clearance_mm": 3.813,
+      "worst_min_moving_clearance_mm": 3.813,
+      "clearance_delta_mm": 0.0,
+      "worst_doorway_min_dim_mm": 151.0,
+      "all_corners_doorway_pass": true,
+      "corners": [
+        {
+          "corner_id": "nominal",
+          "deltas": {},
+          "patch": {},
+          "part_count": 69,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            1080.0,
+            151.0,
+            1080.0
+          ],
+          "doorway_min_dim_mm": 151.0,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 3.813,
+          "min_head_keepout_mm": 19.6,
+          "min_torso_keepout_mm": 19.6,
+          "status": "pass",
+          "failures": []
+        },
+        {
+          "corner_id": "tight_clearance_corner",
+          "deltas": {
+            "arm_link1_mm": -0.5,
+            "arm_link2_mm": -0.5,
+            "arm_work_z_mm": -1.5,
+            "strut_table_r_mm": -1.0
+          },
+          "patch": {
+            "arm_link1_mm": 214.5,
+            "arm_link2_mm": 204.5,
+            "arm_work_z_mm": 1138.5,
+            "strut_table_r_mm": 259.0
+          },
+          "part_count": 69,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            1080.0,
+            151.0,
+            1080.0
+          ],
+          "doorway_min_dim_mm": 151.0,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 3.813,
+          "min_head_keepout_mm": 19.6,
+          "min_torso_keepout_mm": 19.6,
+          "status": "pass",
+          "failures": []
+        },
+        {
+          "corner_id": "loose_envelope_corner",
+          "deltas": {
+            "cabinet_width_mm": 2.0,
+            "table_depth_mm": 2.0,
+            "arm_link1_mm": 0.5,
+            "arm_link2_mm": 0.5
+          },
+          "patch": {
+            "cabinet_width_mm": 1082.0,
+            "table_depth_mm": 522.0,
+            "arm_link1_mm": 215.5,
+            "arm_link2_mm": 205.5
+          },
+          "part_count": 69,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            1082.0,
+            151.0,
+            1080.0
+          ],
+          "doorway_min_dim_mm": 151.0,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 3.813,
+          "min_head_keepout_mm": 19.6,
+          "min_torso_keepout_mm": 19.6,
+          "status": "pass",
+          "failures": []
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "machine_id": "m02",
+      "code": "M02",
+      "nominal_min_moving_clearance_mm": 2.0,
+      "worst_min_moving_clearance_mm": 2.0,
+      "clearance_delta_mm": 0.0,
+      "worst_doorway_min_dim_mm": 234.8,
+      "all_corners_doorway_pass": true,
+      "corners": [
+        {
+          "corner_id": "nominal",
+          "deltas": {},
+          "patch": {},
+          "part_count": 45,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            680.0,
+            462.2,
+            232.8
+          ],
+          "doorway_min_dim_mm": 232.8,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 2.0,
+          "min_head_keepout_mm": 19.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        },
+        {
+          "corner_id": "tight_clearance_corner",
+          "deltas": {
+            "arm_link1_mm": -0.5,
+            "arm_link2_mm": -0.5,
+            "arm_deploy_rise_mm": -1.5,
+            "head_leaf_ext_mm": -1.0
+          },
+          "patch": {
+            "arm_link1_mm": 154.5,
+            "arm_link2_mm": 144.5,
+            "arm_deploy_rise_mm": 258.5,
+            "head_leaf_ext_mm": 164.0
+          },
+          "part_count": 45,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            680.0,
+            462.2,
+            232.8
+          ],
+          "doorway_min_dim_mm": 232.8,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 2.0,
+          "min_head_keepout_mm": 19.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        },
+        {
+          "corner_id": "loose_envelope_corner",
+          "deltas": {
+            "pod_length_mm": 2.0,
+            "pod_width_mm": 2.0,
+            "lower_height_mm": 1.0,
+            "lid_height_mm": 1.0
+          },
+          "patch": {
+            "pod_length_mm": 682.0,
+            "pod_width_mm": 442.0,
+            "lower_height_mm": 125.0,
+            "lid_height_mm": 89.0
+          },
+          "part_count": 45,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            682.0,
+            464.2,
+            234.8
+          ],
+          "doorway_min_dim_mm": 234.8,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 2.0,
+          "min_head_keepout_mm": 19.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "machine_id": "m08",
+      "code": "M08",
+      "nominal_min_moving_clearance_mm": 2.3,
+      "worst_min_moving_clearance_mm": 2.3,
+      "clearance_delta_mm": 0.0,
+      "worst_doorway_min_dim_mm": 746.2,
+      "all_corners_doorway_pass": true,
+      "corners": [
+        {
+          "corner_id": "nominal",
+          "deltas": {},
+          "patch": {},
+          "part_count": 104,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            1020.0,
+            744.2,
+            1090.2
+          ],
+          "doorway_min_dim_mm": 744.2,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 2.3,
+          "min_head_keepout_mm": 20.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        },
+        {
+          "corner_id": "tight_clearance_corner",
+          "deltas": {
+            "l1_ground_mm": -0.5,
+            "l2_crank_mm": 0.5,
+            "l3_coupler_mm": -0.5,
+            "l4_rocker_mm": -0.5
+          },
+          "patch": {
+            "l1_ground_mm": 239.5,
+            "l2_crank_mm": 72.5,
+            "l3_coupler_mm": 204.5,
+            "l4_rocker_mm": 154.5
+          },
+          "part_count": 104,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            1020.0,
+            744.2,
+            1090.2
+          ],
+          "doorway_min_dim_mm": 744.2,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 2.3,
+          "min_head_keepout_mm": 20.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        },
+        {
+          "corner_id": "loose_envelope_corner",
+          "deltas": {
+            "table_length_mm": 2.0,
+            "table_width_mm": 2.0,
+            "l1_ground_mm": 0.5,
+            "l3_coupler_mm": 0.5
+          },
+          "patch": {
+            "table_length_mm": 1022.0,
+            "table_width_mm": 582.0,
+            "l1_ground_mm": 240.5,
+            "l3_coupler_mm": 205.5
+          },
+          "part_count": 104,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            1022.0,
+            746.2,
+            1090.2
+          ],
+          "doorway_min_dim_mm": 746.2,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 2.3,
+          "min_head_keepout_mm": 20.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "machine_id": "m06",
+      "code": "M06",
+      "nominal_min_moving_clearance_mm": 2.209,
+      "worst_min_moving_clearance_mm": 2.209,
+      "clearance_delta_mm": 0.0,
+      "worst_doorway_min_dim_mm": 219.4,
+      "all_corners_doorway_pass": true,
+      "corners": [
+        {
+          "corner_id": "nominal",
+          "deltas": {},
+          "patch": {},
+          "part_count": 75,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            555.4,
+            359.4,
+            217.4
+          ],
+          "doorway_min_dim_mm": 217.4,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 2.209,
+          "min_head_keepout_mm": 19.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        },
+        {
+          "corner_id": "tight_clearance_corner",
+          "deltas": {
+            "arm_link1_mm": -0.5,
+            "arm_link2_mm": -0.5,
+            "arm_deploy_rise_mm": -1.5,
+            "leg_splay_x_deg": -0.5
+          },
+          "patch": {
+            "arm_link1_mm": 154.5,
+            "arm_link2_mm": 144.5,
+            "arm_deploy_rise_mm": 263.5,
+            "leg_splay_x_deg": 13.5
+          },
+          "part_count": 75,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            555.4,
+            359.4,
+            217.4
+          ],
+          "doorway_min_dim_mm": 217.4,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 2.209,
+          "min_head_keepout_mm": 19.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        },
+        {
+          "corner_id": "loose_envelope_corner",
+          "deltas": {
+            "shell_length_mm": 1.5,
+            "shell_width_mm": 0.4,
+            "lower_shell_height_mm": 1.0,
+            "lid_shell_height_mm": 1.0
+          },
+          "patch": {
+            "shell_length_mm": 539.5,
+            "shell_width_mm": 342.4,
+            "lower_shell_height_mm": 113.0,
+            "lid_shell_height_mm": 75.0
+          },
+          "part_count": 75,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            556.9,
+            359.8,
+            219.4
+          ],
+          "doorway_min_dim_mm": 219.4,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 2.209,
+          "min_head_keepout_mm": 19.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "machine_id": "m13",
+      "code": "M13",
+      "nominal_min_moving_clearance_mm": 2.2,
+      "worst_min_moving_clearance_mm": 2.2,
+      "clearance_delta_mm": 0.0,
+      "worst_doorway_min_dim_mm": 743.11,
+      "all_corners_doorway_pass": true,
+      "corners": [
+        {
+          "corner_id": "nominal",
+          "deltas": {},
+          "patch": {},
+          "part_count": 102,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            1075.5,
+            741.11,
+            1250.93
+          ],
+          "doorway_min_dim_mm": 741.11,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 2.2,
+          "min_head_keepout_mm": 20.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        },
+        {
+          "corner_id": "tight_clearance_corner",
+          "deltas": {
+            "arc_radius_mm": -0.5,
+            "radial_stroke_max_mm": 0.5,
+            "counterweight_thickness_mm": -0.5
+          },
+          "patch": {
+            "arc_radius_mm": 364.5,
+            "radial_stroke_max_mm": 56.5,
+            "counterweight_thickness_mm": 67.5
+          },
+          "part_count": 102,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            1075.5,
+            740.61,
+            1250.62
+          ],
+          "doorway_min_dim_mm": 740.61,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 2.2,
+          "min_head_keepout_mm": 20.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        },
+        {
+          "corner_id": "loose_envelope_corner",
+          "deltas": {
+            "arc_radius_mm": 1.0,
+            "cabinet_width_mm": 2.0,
+            "cabinet_depth_mm": 2.0,
+            "counterweight_thickness_mm": 1.0
+          },
+          "patch": {
+            "arc_radius_mm": 366.0,
+            "cabinet_width_mm": 1022.0,
+            "cabinet_depth_mm": 532.0,
+            "counterweight_thickness_mm": 69.0
+          },
+          "part_count": 102,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            1077.5,
+            743.11,
+            1251.54
+          ],
+          "doorway_min_dim_mm": 743.11,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 2.2,
+          "min_head_keepout_mm": 20.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "machine_id": "m01",
+      "code": "M01",
+      "nominal_min_moving_clearance_mm": 2.0,
+      "worst_min_moving_clearance_mm": 2.0,
+      "clearance_delta_mm": 0.0,
+      "worst_doorway_min_dim_mm": 644.7,
+      "all_corners_doorway_pass": true,
+      "corners": [
+        {
+          "corner_id": "nominal",
+          "deltas": {},
+          "patch": {},
+          "part_count": 130,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            1468.5,
+            642.7,
+            1686.5
+          ],
+          "doorway_min_dim_mm": 642.7,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 2.0,
+          "min_head_keepout_mm": 20.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        },
+        {
+          "corner_id": "tight_clearance_corner",
+          "deltas": {
+            "rail_radial_clearance_mm": -0.08,
+            "z_plunge_max_mm": 1.5,
+            "bridge_rail_spacing_y_mm": -0.5
+          },
+          "patch": {
+            "rail_radial_clearance_mm": 0.17,
+            "z_plunge_max_mm": 111.5,
+            "bridge_rail_spacing_y_mm": 109.5
+          },
+          "part_count": 130,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            1468.5,
+            642.7,
+            1686.5
+          ],
+          "doorway_min_dim_mm": 642.7,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 2.0,
+          "min_head_keepout_mm": 20.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        },
+        {
+          "corner_id": "loose_envelope_corner",
+          "deltas": {
+            "rail_radial_clearance_mm": 0.08,
+            "cabinet_width_mm": 2.0,
+            "cabinet_depth_mm": 2.0,
+            "bridge_rail_spacing_y_mm": 0.5
+          },
+          "patch": {
+            "rail_radial_clearance_mm": 0.33,
+            "cabinet_width_mm": 1042.0,
+            "cabinet_depth_mm": 622.0,
+            "bridge_rail_spacing_y_mm": 110.5
+          },
+          "part_count": 130,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            1470.5,
+            644.7,
+            1686.5
+          ],
+          "doorway_min_dim_mm": 644.7,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 2.0,
+          "min_head_keepout_mm": 20.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "machine_id": "m03",
+      "code": "M03",
+      "nominal_min_moving_clearance_mm": 4.0,
+      "worst_min_moving_clearance_mm": 4.0,
+      "clearance_delta_mm": 0.0,
+      "worst_doorway_min_dim_mm": 684.7,
+      "all_corners_doorway_pass": true,
+      "corners": [
+        {
+          "corner_id": "nominal",
+          "deltas": {},
+          "patch": {},
+          "part_count": 101,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            1261.0,
+            682.7,
+            1540.2
+          ],
+          "doorway_min_dim_mm": 682.7,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 4.0,
+          "min_head_keepout_mm": 20.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        },
+        {
+          "corner_id": "tight_clearance_corner",
+          "deltas": {
+            "arm_link1_mm": -0.5,
+            "arm_link2_mm": -0.5,
+            "arm_work_z_mm": -1.5,
+            "arm_base_y_half_mm": -0.5
+          },
+          "patch": {
+            "arm_link1_mm": 224.5,
+            "arm_link2_mm": 204.5,
+            "arm_work_z_mm": 1173.5,
+            "arm_base_y_half_mm": 254.5
+          },
+          "part_count": 101,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            1261.0,
+            682.7,
+            1540.2
+          ],
+          "doorway_min_dim_mm": 682.7,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 4.0,
+          "min_head_keepout_mm": 20.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        },
+        {
+          "corner_id": "loose_envelope_corner",
+          "deltas": {
+            "cabinet_width_mm": 2.0,
+            "cabinet_depth_mm": 2.0,
+            "arm_link1_mm": 0.5,
+            "arm_link2_mm": 0.5
+          },
+          "patch": {
+            "cabinet_width_mm": 1202.0,
+            "cabinet_depth_mm": 662.0,
+            "arm_link1_mm": 225.5,
+            "arm_link2_mm": 205.5
+          },
+          "part_count": 101,
+          "samples_evaluated": 12,
+          "interference_count": 0,
+          "connectivity_components": 1,
+          "stowed_size_mm": [
+            1263.0,
+            684.7,
+            1540.2
+          ],
+          "doorway_min_dim_mm": 684.7,
+          "doorway_pass": true,
+          "min_moving_clearance_mm": 4.0,
+          "min_head_keepout_mm": 20.0,
+          "min_torso_keepout_mm": 20.0,
+          "status": "pass",
+          "failures": []
+        }
+      ],
+      "status": "pass"
+    }
+  ]
+}

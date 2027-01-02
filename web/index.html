@@ -13,6 +13,7 @@
     } catch (_) {}
   </script>
   <title>Diaper-Changing Machines · 3D CAD, Bench Packs &amp; Home-Fit Explorer</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script type="module" src="vendor/model-viewer.min.js"></script>
   <style>
     :root {
@@ -35,8 +36,8 @@
       --warn-soft: light-dark(rgba(138, 68, 4, 0.12), rgba(251, 191, 36, 0.14));
       --bad: light-dark(#b42318, #f87171);
       --bad-soft: light-dark(rgba(180, 35, 24, 0.11), rgba(248, 113, 113, 0.15));
-      --violet: light-dark(#5b35a8, #c084fc);
-      --violet-soft: light-dark(rgba(91, 53, 168, 0.11), rgba(192, 132, 252, 0.15));
+      --violet: light-dark(#5b35a8, #d8b4fe);
+      --violet-soft: light-dark(rgba(91, 53, 168, 0.11), rgba(216, 180, 254, 0.14));
       --shadow: light-dark(0 1px 2px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(0, 0, 0, 0.35));
       --font-sans: "IBM Plex Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -53,6 +54,10 @@
 
     *, *::before, *::after {
       box-sizing: border-box;
+    }
+
+    html {
+      scroll-padding-top: 84px;
     }
 
     html, body {
@@ -162,6 +167,7 @@
       background: var(--surface-2);
       color: var(--text);
       white-space: nowrap;
+      max-inline-size: 100%;
     }
 
     .pill.warn {
@@ -566,6 +572,14 @@
       grid-area: 1 / 1;
       min-width: 0;
     }
+    .panels-stack > [role="tabpanel"][hidden] {
+      pointer-events: none;
+      align-self: start;
+    }
+    .panels-stack > [role="tabpanel"]:not([hidden]) {
+      position: relative;
+      z-index: 1;
+    }
     .panel-inner {
       padding: 20px 24px 36px;
       display: flex;
@@ -643,7 +657,7 @@
 
     .two-col {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
       gap: 16px;
     }
 
@@ -791,7 +805,7 @@
     /* Drawing Thumbnails Grid */
     .views-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
       gap: 12px;
     }
 
@@ -851,7 +865,7 @@
     /* Safety Screening Cards */
     .screen-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
       gap: 10px;
     }
 
@@ -951,7 +965,21 @@
       letter-spacing: 0.04em;
       font-weight: 700;
       border-block-end: 1px solid var(--border);
-      white-space: nowrap;
+      white-space: normal;
+      line-height: 1.25;
+      vertical-align: bottom;
+    }
+
+    .data-table.wrap-row-head tbody th {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .data-table.compact thead th,
+    .data-table.compact tbody th,
+    .data-table.compact tbody td {
+      padding: 6px 6px;
+      font-size: 12px;
     }
 
     .data-table tbody th,
@@ -1009,12 +1037,19 @@
     .data-table tbody tr.ref-row th {
       background: var(--violet-soft);
     }
+    .data-table tbody tr.ref-row .pill {
+      background: var(--surface);
+    }
 
     .num {
       text-align: end;
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+    }
+
+    .cell-stack {
+      min-width: 0;
     }
 
     @container (width < 580px) {
@@ -1040,8 +1075,16 @@
       }
       .data-table tbody td {
         display: flex;
+        align-items: flex-start;
         justify-content: space-between;
         gap: 10px;
+        text-align: end;
+      }
+      .data-table tbody td .pill {
+        align-self: flex-start;
+        flex: none;
+      }
+      .data-table tbody td .cell-stack {
         text-align: end;
       }
       .data-table tbody td::before {
@@ -1172,7 +1215,7 @@
     /* Wave 16 Closed-Loop Sim & OSMesa Rollout Cards */
     .rollout-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
       gap: 14px;
     }
     .rollout-card {
@@ -1218,6 +1261,12 @@
       font-size: 13.5px;
       font-weight: 700;
       color: var(--text);
+      min-width: 0;
+    }
+    .rollout-body .pill {
+      flex: none;
+      white-space: nowrap;
+      align-self: flex-start;
     }
     .rollout-desc {
       margin: 0;
@@ -1278,6 +1327,12 @@
     }
 
     @media (max-width: 960px) {
+      html {
+        scroll-padding-top: 12px;
+      }
+      .topbar {
+        position: static;
+      }
       .shell {
         grid-template-columns: minmax(0, 1fr);
       }
@@ -1295,6 +1350,14 @@
       }
       .panel-inner {
         padding: 16px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .pill {
+        white-space: normal;
+        text-align: start;
+        line-height: 1.3;
       }
     }
   </style>
@@ -1359,7 +1422,7 @@
           </button>
           <button type="button" role="tab" id="tab-simlab" aria-selected="false">
             Sim Rollouts
-            <span class="tab-badge" id="tab-simlab-badge">12 WebPs</span>
+            <span class="tab-badge" id="tab-simlab-badge">30 WebPs</span>
           </button>
         </div>
       </div>
@@ -1437,7 +1500,7 @@
                 </div>
               </div>
               <div tabindex="0" role="region" aria-labelledby="bom-caption" class="table-wrapper">
-                <table class="data-table">
+                <table class="data-table wrap-row-head compact">
                   <caption id="bom-caption">Part-level B-Rep volumes and density-derived mass estimates (simulation study only).</caption>
                   <thead>
                     <tr>
@@ -2163,9 +2226,9 @@
       document.getElementById("bom-tbody").innerHTML = rows.map((r) => `
         <tr>
           <th scope="row">${esc(r.name)}</th>
-          <td data-label="Subsystem" class="mono">${esc(r.subsystem)}</td>
+          <td data-label="Subsystem" class="mono" style="overflow-wrap:anywhere;">${esc(r.subsystem)}</td>
           <td data-label="Category">${esc(r.category)}</td>
-          <td data-label="Material" class="mono">${esc(r.material)}</td>
+          <td data-label="Material" class="mono" style="overflow-wrap:anywhere;">${esc(r.material)}</td>
           <td data-label="Printable">${r.printable ? '<span class="pill ok">STL</span>' : "—"}</td>
           <td data-label="Est. Mass (kg)" class="num">${fmt(r.est_mass_kg, 4)}</td>
           <td data-label="Description">${esc(r.description)}</td>
@@ -2222,6 +2285,7 @@
       const dxfs = bp.dxf_plate_catalog || [];
       const joints = bp.fastener_joints || [];
       const btps = bp.bench_test_protocol || [];
+      const tolCorners = bp.tolerance_corners || null;
 
       const expCards = [
         { key: "isometric", label: "Exploded Isometric (G1–G6)", src: safeAssetUrl(bp.exploded_views?.isometric) },
@@ -2342,59 +2406,106 @@
           </div>
         </article>
 
-        <div class="two-col">
+        ${tolCorners ? `
           <article class="card">
             <div class="card-head">
               <div>
-                <h3 class="card-title">Six-Subassembly Exploded Plan (G1–G6)</h3>
-                <p class="card-sub">100% B-Rep solid coverage with zero duplicates.</p>
+                <h3 class="card-title">3D CadQuery B-Rep Parametric Tolerance-Corner Audit (3 Corners)</h3>
+                <p class="card-sub">Full 3D B-Rep rebuild across CNC/FDM drift corners verifying 0 solid interferences, 1 connected component, keep-out clearance, and &lt;= 760 mm interior doorway passage.</p>
               </div>
+              <span class="pill ${tolCorners.status === "pass" ? "ok" : "bad"}">${tolCorners.status === "pass" ? "3/3 B-Rep Corners PASS" : "CHECK"} · Worst Doorway ${fmt(tolCorners.worst_doorway_min_dim_mm, 1)} mm</span>
             </div>
-            <div tabindex="0" role="region" aria-labelledby="g-caption" class="table-wrapper">
-              <table class="data-table">
-                <caption id="g-caption">${esc(bp.code)} subassembly grouping and explode offsets.</caption>
-                <thead><tr><th>Group</th><th>Subassembly</th><th class="num">Offset (mm)</th><th>Scope</th></tr></thead>
+            <div tabindex="0" role="region" aria-labelledby="tol3d-caption" class="table-wrapper">
+              <table class="data-table wrap-row-head">
+                <caption id="tol3d-caption">${esc(bp.code)} full 3D CadQuery B-Rep tolerance-corner verification (simulation only).</caption>
+                <thead>
+                  <tr>
+                    <th>Corner</th>
+                    <th>Applied CNC/FDM Deltas</th>
+                    <th class="num">Interf.</th>
+                    <th class="num">Min Clr (mm)</th>
+                    <th class="num">Doorway (mm)</th>
+                    <th class="num">Head / Torso (mm)</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
                 <tbody>
-                  ${groups.map((g) => `
-                    <tr>
-                      <th scope="row">${esc(g.group_id)}</th>
-                      <td data-label="Subassembly"><strong>${esc(g.title)}</strong></td>
-                      <td data-label="Offset" class="num">(${g.explode_offset_mm.map((v) => fmt(v, 0)).join(", ")})</td>
-                      <td data-label="Scope">${esc(g.notes)}</td>
-                    </tr>
-                  `).join("")}
+                  ${(tolCorners.corners || []).map((c) => {
+                    const deltaEntries = Object.entries(c.deltas || {});
+                    const deltaStr = deltaEntries.length
+                      ? deltaEntries.map(([k, v]) => `${k}: ${Number(v) >= 0 ? "+" : ""}${v}`).join(", ")
+                      : "Nominal baseline config";
+                    return `
+                      <tr>
+                        <th scope="row">${esc(c.corner_id)}</th>
+                        <td data-label="Deltas" class="mono" style="font-size:11.5px;overflow-wrap:anywhere;">${esc(deltaStr)}</td>
+                        <td data-label="Interferences" class="num">${Number(c.interference_count ?? 0)}</td>
+                        <td data-label="Min Moving Clr" class="num">${fmt(c.min_moving_clearance_mm, 2)}</td>
+                        <td data-label="Doorway" class="num">${fmt(c.doorway_min_dim_mm, 1)}</td>
+                        <td data-label="Head / Torso" class="num">${fmt(c.min_head_keepout_mm, 1)} / ${fmt(c.min_torso_keepout_mm, 1)}</td>
+                        <td data-label="Status"><span class="pill ${c.status === "pass" ? "ok" : "bad"}">${c.status === "pass" ? "PASS" : "FAIL"}</span></td>
+                      </tr>
+                    `;
+                  }).join("")}
                 </tbody>
               </table>
             </div>
           </article>
+        ` : ""}
 
-          <article class="card">
-            <div class="card-head">
-              <div>
-                <h3 class="card-title">ISO Fastener Joint Schedule (FJ-01–FJ-0${joints.length})</h3>
-                <p class="card-sub">Analytical proof load safety factors — strictly unmeasured on hardware.</p>
-              </div>
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Six-Subassembly Exploded Plan (G1–G6)</h3>
+              <p class="card-sub">100% B-Rep solid coverage with zero duplicates.</p>
             </div>
-            <div tabindex="0" role="region" aria-labelledby="fj-caption" class="table-wrapper">
-              <table class="data-table">
-                <caption id="fj-caption">${esc(bp.code)} fastener joint sizing schedule (unmeasured).</caption>
-                <thead><tr><th>Joint</th><th>Location &amp; Fastener</th><th class="num">Qty</th><th class="num">Gov. (N)</th><th class="num">SF</th><th>Status</th></tr></thead>
-                <tbody>
-                  ${joints.map((fj) => `
-                    <tr>
-                      <th scope="row">${esc(fj.joint_id)}</th>
-                      <td data-label="Joint"><div>${esc(fj.location)}</div><div class="mono" style="font-size:11px;color:var(--muted);">${esc(fj.fastener)}</div></td>
-                      <td data-label="Qty" class="num">${esc(fj.qty)}</td>
-                      <td data-label="Gov. Load" class="num">${fmt(fj.governing_load_n, 1)}</td>
-                      <td data-label="SF" class="num">${fmt(fj.analytical_safety_factor, 1)}</td>
-                      <td data-label="Status"><span class="pill warn">${esc(fj.hardware_status)}</span></td>
-                    </tr>
-                  `).join("")}
-                </tbody>
-              </table>
+            <span class="pill accent">${groups.length} Subassemblies</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="g-caption" class="table-wrapper">
+            <table class="data-table">
+              <caption id="g-caption">${esc(bp.code)} subassembly grouping and explode offsets.</caption>
+              <thead><tr><th>Group</th><th>Subassembly</th><th class="num">Offset (mm)</th><th>Scope</th></tr></thead>
+              <tbody>
+                ${groups.map((g) => `
+                  <tr>
+                    <th scope="row">${esc(g.group_id)}</th>
+                    <td data-label="Subassembly"><strong>${esc(g.title)}</strong></td>
+                    <td data-label="Offset" class="num">(${g.explode_offset_mm.map((v) => fmt(v, 0)).join(", ")})</td>
+                    <td data-label="Scope">${esc(g.notes)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">ISO Fastener Joint Schedule (FJ-01–FJ-${String(joints.length).padStart(2, "0")})</h3>
+              <p class="card-sub">Analytical proof load safety factors — strictly unmeasured on hardware.</p>
             </div>
-          </article>
-        </div>
+            <span class="pill warn">hardware_status: unmeasured</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="fj-caption" class="table-wrapper">
+            <table class="data-table">
+              <caption id="fj-caption">${esc(bp.code)} fastener joint sizing schedule (unmeasured).</caption>
+              <thead><tr><th>Joint</th><th>Location &amp; Fastener</th><th class="num">Qty</th><th class="num">Gov. (N)</th><th class="num">SF</th><th>Status</th></tr></thead>
+              <tbody>
+                ${joints.map((fj) => `
+                  <tr>
+                    <th scope="row">${esc(fj.joint_id)}</th>
+                    <td data-label="Joint"><div class="cell-stack"><div>${esc(fj.location)}</div><div class="mono" style="font-size:11px;color:var(--muted);">${esc(fj.fastener)}</div></div></td>
+                    <td data-label="Qty" class="num">${esc(fj.qty)}</td>
+                    <td data-label="Gov. Load" class="num">${fmt(fj.governing_load_n, 1)}</td>
+                    <td data-label="SF" class="num">${fmt(fj.analytical_safety_factor, 1)}</td>
+                    <td data-label="Status"><span class="pill warn">${esc(fj.hardware_status)}</span></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </article>
 
         <article class="card">
           <div class="card-head">
@@ -2493,7 +2604,7 @@
             <span class="pill accent">${(state.manifest.bench_pack_machine_ids || []).length} Bench Packs (7/7 Tier A + 3/3 Tier B)</span>
           </div>
           <div tabindex="0" role="region" aria-labelledby="scorecard-caption" class="table-wrapper">
-            <table class="data-table">
+            <table class="data-table compact">
               <caption id="scorecard-caption">All 14 parametric machines reconciled with Home-Fit gates, MuJoCo stability, and strictly analytical REF-H1/REF-H2 baselines.</caption>
               <thead>
                 <tr>
@@ -2516,14 +2627,14 @@
                   return `
                     <tr class="clickable" data-row-mid="${esc(m.machine_id)}">
                       <th scope="row"><button type="button" class="link-btn" data-open-mid="${esc(m.machine_id)}" aria-label="Open ${esc(m.code)} ${esc(m.short_name)} in 3D CAD view">${esc(m.code)}</button></th>
-                      <td data-label="Machine"><strong>${esc(m.short_name)}</strong> <span style="color:var(--muted);">(${esc(m.archetype_label)})</span></td>
+                      <td data-label="Machine"><div class="cell-stack"><strong>${esc(m.short_name)}</strong> <span style="color:var(--muted);">(${esc(m.archetype_label)})</span></div></td>
                       <td data-label="Tier"><span class="tier-tag ${tierClass(hf.home_tier)}">${esc(hf.home_tier || "—")}</span></td>
                       <td data-label="Track">${esc(trackLabel(hf.home_track))}</td>
                       <td data-label="Mass" class="num">${fmt(g.total_mass_kg, 1)}</td>
                       <td data-label="OH Mass" class="num">${fmt(g.overhead_moving_mass_kg, 2)}</td>
                       <td data-label="Active DOF" class="num">${Number(m.dof?.active_dof ?? 0)}</td>
                       <td data-label="Doorway">${g.doorway_pass ? `<span class="pill ok">PASS ${fmt(g.stowed_min_dim_mm, 0)}</span>` : `<span class="pill bad">FAIL ${fmt(g.stowed_min_dim_mm, 0)}</span>`}</td>
-                      <td data-label="Stability" class="mono" style="font-size:11.5px;">${esc(g.stability_summary || "—")}</td>
+                      <td data-label="Stability" class="mono" style="font-size:11px;overflow-wrap:anywhere;">${esc(g.stability_summary || "—")}</td>
                       <td data-label="Bench Pack">${m.bench_pack ? `<span class="pill accent">${Number(m.bench_pack.dxf_plate_count)} DXFs</span>` : "—"}</td>
                     </tr>
                   `;
@@ -2533,15 +2644,15 @@
                   return `
                     <tr class="ref-row">
                       <th scope="row">${esc(r.code)}</th>
-                      <td data-label="Reference"><strong>${esc(r.short_name)}</strong> <span class="pill violet" style="margin-inline-start:4px;">REFERENCE ONLY</span></td>
+                      <td data-label="Reference"><div class="cell-stack"><strong>${esc(r.short_name)}</strong> <span class="pill violet" style="margin-inline-start:4px;">REF ONLY</span></div></td>
                       <td data-label="Tier"><span class="tier-tag tier-c">${esc(r.home_tier)}</span></td>
-                      <td data-label="Track">Humanoid Analytical Ref.</td>
+                      <td data-label="Track">Humanoid Ref.</td>
                       <td data-label="Mass" class="num">${fmt(sm.total_mass_kg, 1)}</td>
                       <td data-label="OH Mass" class="num">${fmt(sm.overhead_arm_pair_mass_kg, 2)}</td>
                       <td data-label="Active DOF" class="num">${esc(sm.active_dof ?? 128)}</td>
-                      <td data-label="Doorway"><span class="pill violet">Walks (dock req.)</span></td>
-                      <td data-label="Stability" style="font-size:11.5px;">${esc(sm.stability_note || "Not simulated in this repo")}</td>
-                      <td data-label="Bench Pack"><span class="pill warn">Unmeasured · BG-001..015</span></td>
+                      <td data-label="Doorway"><span class="pill violet">Walks</span></td>
+                      <td data-label="Stability" style="font-size:11px;">${esc(sm.stability_note || "Not simulated in this repo")}</td>
+                      <td data-label="Bench Pack"><div class="cell-stack"><span class="pill warn">Unmeasured</span><div class="mono" style="font-size:10.5px;color:var(--muted);">BG-001..015</div></div></td>
                     </tr>
                   `;
                 }).join("")}
@@ -2831,7 +2942,7 @@
             <details>
               <summary>${esc(nl.code)} Machine-Readable Safety Netlist (${Number((nl.nets || []).length)} Nets) &amp; TP1–TP6 Probe Schedule</summary>
               <div class="mwg-acc-body">
-                <div class="two-col">
+                <div style="display:flex;flex-direction:column;gap:12px;">
                   <div tabindex="0" role="region" aria-labelledby="net-cap" class="table-wrapper">
                     <table class="data-table">
                       <caption id="net-cap">${esc(nl.code)} physical conductor, pneumatic, and mechanical safety nets.</caption>
@@ -2856,7 +2967,7 @@
                         ${(nl.test_points || []).map((tp) => `
                           <tr>
                             <th scope="row">${esc(tp.tp_id)}</th>
-                            <td data-label="Signal"><strong>${esc(tp.signal)}</strong><div style="font-size:11px;color:var(--muted);">${esc(tp.instrument)}</div></td>
+                            <td data-label="Signal"><div class="cell-stack"><strong>${esc(tp.signal)}</strong><div style="font-size:11px;color:var(--muted);">${esc(tp.instrument)}</div></div></td>
                             <td data-label="Target" class="mono" style="font-size:11.5px;">${esc(tp.expected_range)}</td>
                             <td data-label="BTP" class="mono">${esc(tp.maps_to_btp)}</td>
                           </tr>
@@ -2878,7 +2989,10 @@
               <h3 class="card-title">${esc(nl.code)} BTP-01..08 Rig Traceability &amp; MuJoCo Virtual Rehearsals</h3>
               <p class="card-sub">Simulated digital rehearsals verify rig geometry and procedures only; physical hardware remains strictly <code>unmeasured</code>.</p>
             </div>
-            <span class="pill warn">simulation_rehearsal_only: true · bench_measurements: []</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="pill warn">simulation_rehearsal_only: true</span>
+              <span class="pill warn">bench_measurements: []</span>
+            </div>
           </div>
           <div tabindex="0" role="region" aria-labelledby="trace-cap" class="table-wrapper">
             <table class="data-table">
@@ -2914,9 +3028,9 @@
                   return `
                     <tr>
                       <th scope="row">${esc(row.test_id)}</th>
-                      <td data-label="Rig Module"><strong>${esc(row.rig_module)}</strong><div class="mono" style="font-size:11px;color:var(--accent);">${row.test_points.length ? esc(row.test_points.join(", ")) : "Checklist / mechanical"}</div></td>
+                      <td data-label="Rig Module"><div class="cell-stack"><strong>${esc(row.rig_module)}</strong><div class="mono" style="font-size:11px;color:var(--accent);">${row.test_points.length ? esc(row.test_points.join(", ")) : "Checklist / mechanical"}</div></div></td>
                       <td data-label="Safety Nets" class="mono" style="font-size:11px;">${row.verified_nets.length ? row.verified_nets.map((n) => esc(n)).join(", ") : "Physical audit (non-net)"}</td>
-                      <td data-label="MuJoCo Rehearsal">${rehHtml}</td>
+                      <td data-label="MuJoCo Rehearsal"><div class="cell-stack">${rehHtml}</div></td>
                       <td data-label="Hardware"><span class="pill warn">${esc(row.hardware_status)}</span></td>
                     </tr>
                   `;
@@ -2925,6 +3039,101 @@
             </table>
           </div>
         </article>
+
+        ${(() => {
+          const btpQ = state.manifest?.btp_qualification;
+          const wr = state.manifest?.workshop_rollup;
+          if (!btpQ && !wr) return "";
+          const btpRows = btpQ?.machines || [];
+          const sharedGauges = (wr?.dxf_stock_gauges || []).filter((g) => (g.used_by || []).length >= 2);
+          const safetyFams = wr?.shared_safety_cots_commonality || [];
+          return `
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">BTP-01..08 Quantitative DAQ Gates &amp; Cross-Machine Workshop Fabrication Rollup</h3>
+                  <p class="card-sub">Zero-dependency stdlib qualification evaluator (<code>python3 -m diaper_machines.btp_qualification</code>) and zero-currency shared stock/COTS rollup (<code>docs/WORKSHOP_FABRICATION_ROLLUP.md</code>).</p>
+                </div>
+                <span class="pill warn">hardware_status: unmeasured · 0 currency</span>
+              </div>
+              <div class="mwg-accordion" aria-label="BTP DAQ gates and cross-machine workshop rollup">
+                ${btpRows.length ? `
+                  <details>
+                    <summary>Quantitative BTP-01..08 DAQ Acceptance Gates (${btpRows.length}/10 Residential Machines · Fail-Closed Firewall)</summary>
+                    <div class="mwg-acc-body">
+                      <div tabindex="0" role="region" aria-labelledby="btpq-cap" class="table-wrapper">
+                        <table class="data-table">
+                          <caption id="btpq-cap">Exact numerical hardware pass/fail ceilings enforced by btp_qualification.py across all 10 residential packs.</caption>
+                          <thead><tr><th>Machine</th><th class="num">BTP-01 Peak/Res</th><th class="num">BTP-02 t90</th><th class="num">BTP-03 STO</th><th class="num">BTP-04 Temp/Press</th><th class="num">BTP-07 Set</th><th class="num">BTP-08 Tilt/Pull</th><th>Status</th></tr></thead>
+                          <tbody>
+                            ${btpRows.map((row) => {
+                              const g = row.gates || {};
+                              const tp = g.btp04_max_temp_c != null || g.btp04_max_pressure_kpa != null
+                                ? `${g.btp04_max_temp_c != null ? `<=${g.btp04_max_temp_c}°C` : "—"} / ${g.btp04_max_pressure_kpa != null ? `<=${g.btp04_max_pressure_kpa}kPa` : "—"}`
+                                : "0 thermal";
+                              return `
+                                <tr>
+                                  <th scope="row">${esc(row.code)}</th>
+                                  <td data-label="BTP-01" class="num">&lt;=${fmt(g.btp01_max_peak_n, 1)} / ${fmt(g.btp01_max_residual_n, 1)} N</td>
+                                  <td data-label="BTP-02" class="num">&lt;=${fmt(g.btp02_max_retract_s, 2)} s</td>
+                                  <td data-label="BTP-03" class="num">${g.zero_electronics ? "0 W" : `&lt;=${fmt(g.btp03_max_sto_ms, 0)} ms`}</td>
+                                  <td data-label="BTP-04" class="num">${esc(tp)}</td>
+                                  <td data-label="BTP-07" class="num">&lt;=${fmt(g.btp07_max_perm_set_mm, 2)} mm</td>
+                                  <td data-label="BTP-08" class="num">&lt;${fmt(g.btp08_max_tilt_deg, 1)}° / &gt;=${fmt(g.btp08_min_pull_hold_n, 0)} N</td>
+                                  <td data-label="Status"><span class="pill warn">${esc(row.hardware_status)}</span></td>
+                                </tr>
+                              `;
+                            }).join("")}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </details>
+                ` : ""}
+                ${wr ? `
+                  <details>
+                    <summary>Cross-Machine Workshop Stock (${Number(wr.totals?.total_dxf_plate_count ?? 193)} DXFs · ${Number(wr.totals?.total_printable_stl_count ?? 251)} STLs · ${Number(wr.totals?.total_modeled_solids_with_rig ?? 1030)} Solids) &amp; Shared Safety COTS</summary>
+                    <div class="mwg-acc-body">
+                      <div style="display:flex;flex-direction:column;gap:12px;">
+                        <div tabindex="0" role="region" aria-labelledby="gauge-cap" class="table-wrapper">
+                          <table class="data-table">
+                            <caption id="gauge-cap">Multi-machine shared DXF sheet/plate stock gauges (&gt;= 2 packs, including universal BTP-RIG).</caption>
+                            <thead><tr><th>Material</th><th class="num">Thick (mm)</th><th class="num">Plates</th><th>Shared Across Packs</th></tr></thead>
+                            <tbody>
+                              ${sharedGauges.map((g) => `
+                                <tr>
+                                  <th scope="row">${esc(g.material)}</th>
+                                  <td data-label="Thick" class="num">${fmt(g.thickness_mm, 1)}</td>
+                                  <td data-label="Plates" class="num">${Number(g.plate_count)}</td>
+                                  <td data-label="Packs" class="mono" style="font-size:11.5px;">${esc((g.used_by || []).join(", "))}</td>
+                                </tr>
+                              `).join("")}
+                            </tbody>
+                          </table>
+                        </div>
+                        <div tabindex="0" role="region" aria-labelledby="cots-cap" class="table-wrapper">
+                          <table class="data-table">
+                            <caption id="cots-cap">Shared zero-software safety &amp; mechanical COTS families across 10 residential bench packs.</caption>
+                            <thead><tr><th>Hardware Family</th><th class="num">Count</th><th>Machines</th></tr></thead>
+                            <tbody>
+                              ${safetyFams.map((f) => `
+                                <tr>
+                                  <th scope="row" style="white-space:normal;">${esc(f.label)}</th>
+                                  <td data-label="Count" class="num">${Number(f.machine_count)}/10</td>
+                                  <td data-label="Machines" class="mono" style="font-size:11.5px;">${esc((f.machines || []).join(", "))}</td>
+                                </tr>
+                              `).join("")}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                  </details>
+                ` : ""}
+              </div>
+            </article>
+          `;
+        })()}
       `;
 
       topHost.querySelectorAll("[data-sw-mid]").forEach((btn) => {
@@ -3047,8 +3256,13 @@
       const sb = cl?.active_faults?.fault_stuck_blower_on || null;
       const stallRows = cl?.active_faults?.fault_motor_stall || [];
       const flexRows = cl?.flexcomp_cloth_suite?.machines || [];
+      const stress = state.manifest?.stress_resilience || null;
+      const degRows = stress?.degraded_hardware_power_loss?.machines || [];
+      const compStallRows = stress?.compound_dual_faults?.stall_then_power_cut || [];
+      const m12Comp = stress?.compound_dual_faults?.m12_stuck_blower_then_power_cut || null;
+      const pertRows = stress?.extended_perturbation_matrix?.machines || [];
       const allRollouts = sr?.rollouts || [];
-      const rolloutMids = sr?.machine_ids || ["m11", "m12", "m13", "m14"];
+      const rolloutMids = sr?.machine_ids || ["m11", "m12", "m13", "m14", "m05", "m02", "m08", "m06", "m01", "m03"];
       if (!rolloutMids.includes(state.simLabMachineId)) state.simLabMachineId = rolloutMids[0] || "m11";
       const activeRollouts = allRollouts.filter((r) => r.machine_id === state.simLabMachineId);
       const allActivePaused = activeRollouts.length > 0 && activeRollouts.every((r) => isRolloutPaused(`${r.machine_id}_${r.scenario}`));
@@ -3058,20 +3272,30 @@
         m12: "M12 · <5 kPa Stuck Blower",
         m13: "M13 · 12 N C-Arm Breakaway",
         m14: "M14 · 0 W Cradle Cloth",
+        m05: "M05 · Wall SCARA Impedance",
+        m02: "M02 · ChangePod Track Arm",
+        m08: "M08 · 0 W 4-Bar Bolster",
+        m06: "M06 · Suitcase Outrigger",
+        m01: "M01 · Gantry Z-Plunge",
+        m03: "M03 · Dual 5-DOF Wrists",
       };
+
+      const totalPertTrials = pertRows.reduce((acc, r) => acc + Number(r.seeds_total || 0), 0);
+      const passedPertTrials = pertRows.reduce((acc, r) => acc + Number(r.seeds_passed || 0), 0);
 
       host.innerHTML = `
         <div class="callout warn">
-          <strong>Closed-Loop Contact-Force Impedance, Active Fault Injection &amp; MuJoCo 4.1.0 &lt;flexcomp&gt; Cloth Lab · Simulation Only</strong>
-          <span>Source: <code>machines/closed-loop-sim-summary.json</code> · <code>software_safety_reliance: false</code> · <code>hardware_status: "unmeasured"</code> · Software admittance compliance is layered strictly ABOVE zero-software hardware STO relays, passive spring/gravity retraction, 12 N magnetic breakaways, and the 4.5 kPa mechanical relief valve.</span>
+          <strong>Closed-Loop Impedance, Degraded-Hardware Resilience, Compound Dual-Faults &amp; MuJoCo 4.1.0 &lt;flexcomp&gt; Cloth Lab · Simulation Only</strong>
+          <span>Sources: <code>machines/closed-loop-sim-summary.json</code> · <code>machines/stress-resilience-summary.json</code> · <code>software_safety_reliance: false</code> · <code>hardware_status: "unmeasured"</code> · Software admittance compliance is layered strictly ABOVE zero-software hardware STO relays, passive spring/gravity retraction, 12 N magnetic breakaways, and the 4.5 kPa mechanical relief valve.</span>
         </div>
 
         <div class="kpi-grid">
           <div class="kpi"><span class="kpi-label">Closed-Loop Impedance</span><span class="kpi-val">${impRows.filter((r) => r.status === "pass").length}/${impRows.length || 8} PASS</span><span class="kpi-note">Attenuates obstacle peak vs open-loop</span></div>
-          <div class="kpi"><span class="kpi-label">M12 Stuck Blower Relief</span><span class="kpi-val">${sb ? `${Number(sb.peak_manifold_pressure_kpa).toFixed(2)} kPa` : "—"}</span><span class="kpi-note">Strictly &lt; 5.0 kPa · 4.5 kPa poppet vented</span></div>
-          <div class="kpi"><span class="kpi-label">Motor Stall (No Software)</span><span class="kpi-val">${stallRows.filter((r) => r.status === "pass").length}/${stallRows.length || 8} PASS</span><span class="kpi-note">Hardware breakaway / current limit armed</span></div>
-          <div class="kpi"><span class="kpi-label">MuJoCo &lt;flexcomp&gt; Cloth</span><span class="kpi-val">${flexRows.filter((r) => r.status === "pass").length}/${flexRows.length || 6} PASS</span><span class="kpi-note">30-vertex 2D cloth pad · discrete dt=1 ms</span></div>
-          <div class="kpi"><span class="kpi-label">OSMesa Physics Rollouts</span><span class="kpi-val">${allRollouts.length} WebPs + Strips</span><span class="kpi-note">Reduced-motion &amp; Pause/Play compliant</span></div>
+          <div class="kpi"><span class="kpi-label">Degraded-HW Power Cut</span><span class="kpi-val">${degRows.filter((r) => r.status === "pass").length}/${degRows.length || 10} PASS</span><span class="kpi-note">-20% springs · 2x friction · +25% mass</span></div>
+          <div class="kpi"><span class="kpi-label">Compound Dual-Faults</span><span class="kpi-val">${compStallRows.filter((r) => r.status === "pass").length}/${compStallRows.length || 8} + M12</span><span class="kpi-note">Stall→STO &amp; M12 vent ${m12Comp ? `${fmt(m12Comp.vent_to_0_5kpa_time_s, 2)} s` : "—"}</span></div>
+          <div class="kpi"><span class="kpi-label">8-Seed Stress Matrix</span><span class="kpi-val">${passedPertTrials}/${totalPertTrials || 80} PASS</span><span class="kpi-note">±20 mm · ±12° · ±30% diaper · 0 NaNs</span></div>
+          <div class="kpi"><span class="kpi-label">MuJoCo &lt;flexcomp&gt; Cloth</span><span class="kpi-val">${flexRows.filter((r) => r.status === "pass").length}/${flexRows.length || 10} PASS</span><span class="kpi-note">10/10 residential · 30v discrete dt=1 ms</span></div>
+          <div class="kpi"><span class="kpi-label">OSMesa Physics Rollouts</span><span class="kpi-val">${allRollouts.length} WebPs + Strips</span><span class="kpi-note">10/10 residential · WCAG 2.2.2 Pause/Play</span></div>
         </div>
 
         <article class="card">
@@ -3139,12 +3363,12 @@
               <thead>
                 <tr>
                   <th>Machine</th>
-                  <th>Primary Actuator</th>
-                  <th>Open-Loop Peak</th>
-                  <th>Impedance Peak</th>
-                  <th>Force Reduction</th>
-                  <th>Max Yield</th>
-                  <th>Hardware Breakaway</th>
+                  <th>Actuator</th>
+                  <th>Open-Loop</th>
+                  <th>Impedance</th>
+                  <th>Reduction</th>
+                  <th>Yield</th>
+                  <th>Breakaway</th>
                   <th>Status</th>
                 </tr>
               </thead>
@@ -3168,7 +3392,7 @@
                       <td data-label="Reduction"><span class="pill ${redPct > 0 ? "ok" : "warn"}">-${redPct.toFixed(1)}%</span></td>
                       <td data-label="Yield" class="mono">${Number(r.max_yield_mm).toFixed(1)} mm</td>
                       <td data-label="Breakaway">${esc(bkLabel)}</td>
-                      <td data-label="Status"><span class="pill ${r.status === "pass" ? "ok" : "bad"}">${r.status === "pass" ? "PASS (Sim)" : "FAIL"}</span></td>
+                      <td data-label="Status"><span class="pill ${r.status === "pass" ? "ok" : "bad"}">${r.status === "pass" ? "PASS" : "FAIL"}</span></td>
                     </tr>
                   `;
                 }).join("")}
@@ -3177,32 +3401,92 @@
           </div>
         </article>
 
-        <div class="two-col">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Active Fault Injection (No Software Safety Reliance)</h3>
+              <p class="card-sub">M12 100% stuck-ON blower + frozen-firmware saturated drive stall across all ${stallRows.length} automated residential machines.</p>
+            </div>
+            <span class="pill ${stallRows.length && stallRows.every((r) => r.status === "pass") && (!sb || (sb.status === "pass" && sb.relief_valve_vented)) ? "ok" : "bad"}">${stallRows.filter((r) => r.status === "pass").length}/${stallRows.length} + M12 ${stallRows.length && stallRows.every((r) => r.status === "pass") && (!sb || (sb.status === "pass" && sb.relief_valve_vented)) ? "PASS" : "CHECK"}</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="fault-cap" class="table-wrapper">
+            <table class="data-table">
+              <caption id="fault-cap">M12 stuck-blower pneumatic relief and ${Number(stallRows.length)}-machine frozen-firmware motor-stall results.</caption>
+              <thead><tr><th>Fault / Machine</th><th>Peak Load / Pressure</th><th>Hardware Protection</th><th>Status</th></tr></thead>
+              <tbody>
+                ${sb ? `
+                  <tr>
+                    <th scope="row">M12 Stuck Blower</th>
+                    <td data-label="Pressure" class="mono"><div class="cell-stack">${Number(sb.peak_manifold_pressure_kpa).toFixed(2)} kPa (&lt; 5.0)<div style="font-size:11px;color:var(--muted);">Unregulated stall: ${Number(sb.unregulated_blower_stall_kpa).toFixed(1)} kPa</div></div></td>
+                    <td data-label="Protection">${sb.relief_valve_vented ? `4.5 kPa Poppet Vented (${Number(sb.peak_bladder_to_phantom_normal_n).toFixed(1)} N)` : "Relief Not Triggered"}</td>
+                    <td data-label="Status"><span class="pill ${sb.status === "pass" && sb.relief_valve_vented ? "ok" : "bad"}">${sb.status === "pass" && sb.relief_valve_vented ? "PASS" : "FAIL"}</span></td>
+                  </tr>
+                ` : ""}
+                ${stallRows.map((r) => `
+                  <tr>
+                    <th scope="row">${esc(r.code)} Motor Stall</th>
+                    <td data-label="Peak" class="mono"><div class="cell-stack">${r.has_magnetic_breakaway ? `${Number(r.peak_obstacle_normal_n).toFixed(1)} N → ${Number(r.post_trip_peak_obstacle_normal_n).toFixed(1)} N` : `${Number(r.peak_obstacle_normal_n).toFixed(1)} N (held &lt;= 65 N)`}<div style="font-size:11px;color:var(--muted);">Actuator: ${Number(r.peak_primary_actuator_force_n).toFixed(1)} / ${r.compiled_force_limit_n != null ? Number(r.compiled_force_limit_n).toFixed(1) : "—"} N</div></div></td>
+                    <td data-label="Protection">${r.breakaway_tripped ? "12 N Breakaway Tripped" : "Hardware Force Ceiling"}</td>
+                    <td data-label="Status"><span class="pill ${r.status === "pass" ? "ok" : "bad"}">${r.status === "pass" ? "PASS" : "FAIL"}</span></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">MuJoCo 4.1.0 &lt;flexcomp&gt; Deformable Cloth Suite</h3>
+              <p class="card-sub">30-vertex 2D deformable cloth diaper pad (<code>integrator="discrete"</code>, <code>dt = 1 ms</code>) draped under active cycle.</p>
+            </div>
+            <span class="pill ${flexRows.length && flexRows.every((r) => r.status === "pass") ? "ok" : "bad"}">${flexRows.filter((r) => r.status === "pass").length}/${flexRows.length} PASS</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="flex-cap" class="table-wrapper">
+            <table class="data-table">
+              <caption id="flex-cap">Deformable flexcomp cloth diaper compliance metrics across all ${flexRows.length} residential architectures.</caption>
+              <thead><tr><th>Machine</th><th>Drape / Cycle Disp.</th><th>Cloth→Phantom / Diaper</th><th>Min Head Clr</th><th>Status</th></tr></thead>
+              <tbody>
+                ${flexRows.map((r) => `
+                  <tr>
+                    <th scope="row">${esc(r.code)}</th>
+                    <td data-label="Disp" class="mono">${Number(r.peak_cloth_vertex_disp_mm).toFixed(1)} / ${Number(r.active_cycle_cloth_disp_mm).toFixed(1)} mm</td>
+                    <td data-label="Force" class="mono">${Number(r.peak_cloth_to_phantom_normal_n).toFixed(1)} / ${r.peak_cloth_to_diaper_normal_n != null ? Number(r.peak_cloth_to_diaper_normal_n).toFixed(1) : "—"} N</td>
+                    <td data-label="Head Clr" class="mono">${r.min_head_clearance_mm != null ? `${Number(r.min_head_clearance_mm).toFixed(0)} mm` : "—"}</td>
+                    <td data-label="Status"><span class="pill ${r.status === "pass" ? "ok" : "bad"}">${r.status === "pass" ? "PASS" : "FAIL"}</span></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        ${stress ? (() => {
+          const compPassCount = compStallRows.filter((r) => r.status === "pass").length;
+          const allCompPass = compStallRows.length > 0 && compPassCount === compStallRows.length && (!m12Comp || m12Comp.status === "pass");
+          return `
           <article class="card">
             <div class="card-head">
               <div>
-                <h3 class="card-title">Active Fault Injection (No Software Safety Reliance)</h3>
-                <p class="card-sub">M12 100% stuck-ON blower + frozen-firmware saturated drive stall across all ${stallRows.length} automated residential machines.</p>
+                <h3 class="card-title">Degraded-Hardware Power-Loss Retraction (${degRows.length}/10 Residential · 2.2 s Settled Window)</h3>
+                <p class="card-sub">Springs relaxed to 80%, joint damping &amp; friction doubled (2x), moving stage mass +25% (software OFF, full home-return verified).</p>
               </div>
+              <span class="pill ${stress.degraded_hardware_power_loss?.status === "pass" ? "ok" : "bad"}">${degRows.filter((r) => r.status === "pass").length}/${degRows.length} PASS</span>
             </div>
-            <div tabindex="0" role="region" aria-labelledby="fault-cap" class="table-wrapper">
+            <div tabindex="0" role="region" aria-labelledby="deg-cap" class="table-wrapper">
               <table class="data-table">
-                <caption id="fault-cap">M12 stuck-blower pneumatic relief and ${Number(stallRows.length)}-machine frozen-firmware motor-stall results.</caption>
-                <thead><tr><th>Fault / Machine</th><th>Peak Load / Pressure</th><th>Hardware Protection</th><th>Status</th></tr></thead>
+                <caption id="deg-cap">Nominal vs degraded-hardware passive power-cut retraction settling times and home-return completion across 10 residential packs.</caption>
+                <thead><tr><th>Machine</th><th class="num">Nom t90 (s)</th><th class="num">Deg t90 (s)</th><th class="num">Limit (s)</th><th class="num">Home Return</th><th class="num">Post-Cut (N)</th><th>Status</th></tr></thead>
                 <tbody>
-                  ${sb ? `
+                  ${degRows.map((r) => `
                     <tr>
-                      <th scope="row">M12 Stuck Blower</th>
-                      <td data-label="Pressure" class="mono">${Number(sb.peak_manifold_pressure_kpa).toFixed(2)} kPa (&lt; 5.0)<div style="font-size:11px;color:var(--muted);">Unregulated stall: ${Number(sb.unregulated_blower_stall_kpa).toFixed(1)} kPa</div></td>
-                      <td data-label="Protection">${sb.relief_valve_vented ? `4.5 kPa Poppet Vented (${Number(sb.peak_bladder_to_phantom_normal_n).toFixed(1)} N)` : "Relief Not Triggered"}</td>
-                      <td data-label="Status"><span class="pill ${sb.status === "pass" && sb.relief_valve_vented ? "ok" : "bad"}">${sb.status === "pass" && sb.relief_valve_vented ? "PASS" : "FAIL"}</span></td>
-                    </tr>
-                  ` : ""}
-                  ${stallRows.map((r) => `
-                    <tr>
-                      <th scope="row">${esc(r.code)} Motor Stall</th>
-                      <td data-label="Peak" class="mono">${r.has_magnetic_breakaway ? `${Number(r.peak_obstacle_normal_n).toFixed(1)} N → ${Number(r.post_trip_peak_obstacle_normal_n).toFixed(1)} N` : `${Number(r.peak_obstacle_normal_n).toFixed(1)} N (held &lt;= 65 N)`}<div style="font-size:11px;color:var(--muted);">Actuator: ${Number(r.peak_primary_actuator_force_n).toFixed(1)} / ${r.compiled_force_limit_n != null ? Number(r.compiled_force_limit_n).toFixed(1) : "—"} N</div></td>
-                      <td data-label="Protection">${r.breakaway_tripped ? "12 N Breakaway Tripped" : "Hardware Force Ceiling"}</td>
+                      <th scope="row">${esc(r.code)}</th>
+                      <td data-label="Nom t90" class="num">${fmt(r.nominal_t90_s, 3)}</td>
+                      <td data-label="Deg t90" class="num"><strong>${fmt(r.degraded_t90_s, 3)}</strong></td>
+                      <td data-label="Limit" class="num">&lt;= ${fmt(r.max_allowed_degraded_t90_s, 3)}</td>
+                      <td data-label="Home Return" class="num">${r.min_home_return_frac != null ? `${fmt(Number(r.min_home_return_frac) * 100, 1)}%` : "—"}</td>
+                      <td data-label="Post-Cut" class="num">${fmt(r.post_cut_peak_contact_n, 2)}</td>
                       <td data-label="Status"><span class="pill ${r.status === "pass" ? "ok" : "bad"}">${r.status === "pass" ? "PASS" : "FAIL"}</span></td>
                     </tr>
                   `).join("")}
@@ -3214,21 +3498,31 @@
           <article class="card">
             <div class="card-head">
               <div>
-                <h3 class="card-title">MuJoCo 4.1.0 &lt;flexcomp&gt; Deformable Cloth Suite</h3>
-                <p class="card-sub">30-vertex 2D deformable cloth diaper pad (<code>integrator="discrete"</code>, <code>dt = 1 ms</code>) draped under active cycle.</p>
+                <h3 class="card-title">Compound Dual-Faults (Stall → STO &amp; M12 Blower → STO)</h3>
+                <p class="card-sub">Simultaneous jam/overpressure followed mid-fault by hard 100% power removal (zero firmware reliance).</p>
               </div>
+              <span class="pill ${allCompPass ? "ok" : "bad"}">${compPassCount}/${compStallRows.length} + M12 ${allCompPass ? "PASS" : "CHECK"}</span>
             </div>
-            <div tabindex="0" role="region" aria-labelledby="flex-cap" class="table-wrapper">
+            <div tabindex="0" role="region" aria-labelledby="comp-cap" class="table-wrapper">
               <table class="data-table">
-                <caption id="flex-cap">Deformable flexcomp cloth diaper compliance metrics across 6 flagship architectures.</caption>
-                <thead><tr><th>Machine</th><th>Drape / Cycle Disp.</th><th>Cloth→Phantom</th><th>Min Head Clr</th><th>Status</th></tr></thead>
+                <caption id="comp-cap">Compound frozen-firmware stall to mid-jam power cut and M12 stuck-blower to rapid vent results.</caption>
+                <thead><tr><th>Fault</th><th>Pre → Post-Cut Response</th><th class="num">Post-Cut Phantom</th><th>Passive Recovery</th><th>Status</th></tr></thead>
                 <tbody>
-                  ${flexRows.map((r) => `
+                  ${m12Comp ? `
                     <tr>
-                      <th scope="row">${esc(r.code)}</th>
-                      <td data-label="Disp" class="mono">${Number(r.peak_cloth_vertex_disp_mm).toFixed(1)} / ${Number(r.active_cycle_cloth_disp_mm).toFixed(1)} mm</td>
-                      <td data-label="Force" class="mono">${Number(r.peak_cloth_to_phantom_normal_n).toFixed(1)} N</td>
-                      <td data-label="Head Clr" class="mono">${r.min_head_clearance_mm != null ? `${Number(r.min_head_clearance_mm).toFixed(0)} mm` : "—"}</td>
+                      <th scope="row">M12 Blower→STO</th>
+                      <td data-label="Response" class="mono">${fmt(m12Comp.peak_manifold_pressure_kpa, 2)} kPa → ${fmt(m12Comp.final_manifold_pressure_kpa, 2)} kPa</td>
+                      <td data-label="Phantom" class="num">${fmt(m12Comp.peak_bladder_to_phantom_normal_n, 2)} N (bladder)</td>
+                      <td data-label="Recovery">Vent &lt;0.5 kPa in ${fmt(m12Comp.vent_to_0_5kpa_time_s, 3)} s · Head retracted</td>
+                      <td data-label="Status"><span class="pill ${m12Comp.status === "pass" ? "ok" : "bad"}">${m12Comp.status === "pass" ? "PASS" : "FAIL"}</span></td>
+                    </tr>
+                  ` : ""}
+                  ${compStallRows.map((r) => `
+                    <tr>
+                      <th scope="row">${esc(r.code)} Stall→STO</th>
+                      <td data-label="Response" class="mono">${fmt(r.pre_cut_peak_obstacle_n, 1)} N → ${fmt(r.post_cut_peak_obstacle_n, 1)} N</td>
+                      <td data-label="Phantom" class="num">${fmt(r.post_cut_peak_phantom_contact_n, 2)} N</td>
+                      <td data-label="Recovery">${r.breakaway_tripped ? "Breakaway + " : ""}Unloaded · Retracted</td>
                       <td data-label="Status"><span class="pill ${r.status === "pass" ? "ok" : "bad"}">${r.status === "pass" ? "PASS" : "FAIL"}</span></td>
                     </tr>
                   `).join("")}
@@ -3236,7 +3530,43 @@
               </table>
             </div>
           </article>
-        </div>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Extended 8-Seed Corner-Case Perturbation Tail Statistics (${passedPertTrials}/${totalPertTrials} Float64 Trials)</h3>
+                <p class="card-sub">Simultaneous ±20 mm pose shift, ±12° yaw, ±30% diaper mass/friction/peel variance, and leg-wiggle across newborn_p05, nominal_12m &amp; toddler_p95.</p>
+              </div>
+              <span class="pill ${stress.extended_perturbation_matrix?.status === "pass" ? "ok" : "bad"}">${passedPertTrials}/${totalPertTrials} PASS · 0 NaNs</span>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="pert-cap" class="table-wrapper">
+              <table class="data-table">
+                <caption id="pert-cap">80-trial extended corner perturbation tail statistics and worst-case deterministic replay seeds across 10 residential packs.</caption>
+                <thead><tr><th>Machine</th><th>Pass</th><th class="num">Eff p50/p95/Max (N)</th><th class="num">Bolster p95/Max (N)</th><th class="num">Min Head/Torso (mm)</th><th>Worst Replay Seed</th><th>Status</th></tr></thead>
+                <tbody>
+                  ${pertRows.map((r) => {
+                    const ws = r.worst_seed || {};
+                    const dx = Number(ws.dx_mm ?? 0);
+                    const dy = Number(ws.dy_mm ?? 0);
+                    const yaw = Number(ws.yaw_deg ?? 0);
+                    return `
+                      <tr>
+                        <th scope="row">${esc(r.code)}</th>
+                        <td data-label="Pass" class="mono">${Number(r.seeds_passed)}/${Number(r.seeds_total)}</td>
+                        <td data-label="Effector" class="num">${fmt(r.p50_effector_normal_n, 2)} / ${fmt(r.p95_effector_normal_n, 2)} / ${fmt(r.max_effector_normal_n, 2)}</td>
+                        <td data-label="Bolster" class="num">${fmt(r.p95_bolster_normal_n, 1)} / ${fmt(r.max_bolster_normal_n, 1)}</td>
+                        <td data-label="Keep-Out" class="num">${fmt(r.min_head_clearance_mm, 1)} / ${fmt(r.min_torso_clearance_mm, 1)}</td>
+                        <td data-label="Worst Seed" class="mono" style="font-size:11px;">#${esc(ws.seed)} (${esc(ws.phantom_size)}, dx=${dx >= 0 ? "+" : ""}${fmt(dx, 0)}, dy=${dy >= 0 ? "+" : ""}${fmt(dy, 0)}, yaw=${yaw >= 0 ? "+" : ""}${fmt(yaw, 0)}°)</td>
+                        <td data-label="Status"><span class="pill ${r.status === "pass" ? "ok" : "bad"}">${r.status === "pass" ? "PASS" : "FAIL"}</span></td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          </article>
+        `;
+        })() : ""}
       `;
 
       host.querySelectorAll(".rollout-media img").forEach((img) => {

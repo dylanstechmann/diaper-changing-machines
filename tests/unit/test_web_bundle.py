@@ -28,6 +28,7 @@ class WebBundleAndWorkflowTests(unittest.TestCase):
         self.assertEqual(res["machine_count"], 14)
         self.assertEqual(res["bench_pack_count"], 10)
         self.assertEqual(res["schematic_count"], 10)
+        self.assertEqual(res["rollout_count"], 30)
         self.assertGreaterEqual(res["pinned_workflow_actions"], 10)
 
     def test_verifier_rejects_unpinned_workflow_action(self) -> None:
@@ -44,6 +45,7 @@ class WebBundleAndWorkflowTests(unittest.TestCase):
             wdir = Path(td) / "web"
             wdir.mkdir()
             shutil.copy2(ROOT / "web" / "gallery-manifest.json", wdir / "gallery-manifest.json")
+            shutil.copy2(ROOT / "web" / "favicon.svg", wdir / "favicon.svg")
             shutil.copytree(ROOT / "web" / "vendor", wdir / "vendor")
             shutil.copytree(ROOT / "web" / "schematics", wdir / "schematics")
 
@@ -87,7 +89,7 @@ class WebBundleAndWorkflowTests(unittest.TestCase):
             m_data = json.loads(json.dumps(orig_manifest))
             m_data["sim_rollouts"] = {"rollouts": []}
             (wdir / "gallery-manifest.json").write_text(json.dumps(m_data), encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "12 OSMesa sim_rollouts"):
+            with self.assertRaisesRegex(ValueError, "30 OSMesa sim_rollouts"):
                 mod.verify_web_bundle(root=ROOT, web_dir=wdir, strict_assets=False, check_workflows=False)
 
             # External https://, data:, javascript:, leading-slash, and path-traversal asset URLs must fail closed

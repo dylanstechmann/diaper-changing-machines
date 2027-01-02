@@ -719,6 +719,31 @@ def enrich_gallery_manifest(root: Path, out_dir: Path, manifest: dict[str, Any])
         manifest["closed_loop_sim"] = loads_strict_json(
             cl_path.read_text(encoding="utf-8"), source="machines/closed-loop-sim-summary.json"
         )
+    sr_path = root / "machines" / "stress-resilience-summary.json"
+    if sr_path.is_file():
+        manifest["stress_resilience"] = loads_strict_json(
+            sr_path.read_text(encoding="utf-8"), source="machines/stress-resilience-summary.json"
+        )
+    tol_path = root / "machines" / "tolerance-audit-summary.json"
+    if tol_path.is_file():
+        tol_data = loads_strict_json(
+            tol_path.read_text(encoding="utf-8"), source="machines/tolerance-audit-summary.json"
+        )
+        manifest["tolerance_audit"] = tol_data
+        tol_by_id = {r["machine_id"]: r for r in tol_data.get("machines", [])}
+        for entry in manifest.get("machines", []):
+            bp = entry.get("bench_pack")
+            if isinstance(bp, dict) and entry["machine_id"] in tol_by_id:
+                bp["tolerance_corners"] = tol_by_id[entry["machine_id"]]
+    wr_path = root / "machines" / "workshop-rollup.json"
+    if wr_path.is_file():
+        manifest["workshop_rollup"] = loads_strict_json(
+            wr_path.read_text(encoding="utf-8"), source="machines/workshop-rollup.json"
+        )
+    from diaper_machines.btp_qualification import check_repo_btp_readiness
+
+    manifest["btp_qualification"] = check_repo_btp_readiness(root)
+
     rollout_idx_path = out_dir / "assets" / "rollouts" / "rollouts-index.json"
     if rollout_idx_path.is_file():
         manifest["sim_rollouts"] = loads_strict_json(
@@ -772,7 +797,7 @@ def build_gallery(
 
         selected = _select_phase_poses(builder, params, max_phases=max_phases)
         # Nominal pose (phase 0 start) — cache graphs by canonical rounded DOF signature
-        nom_slug, nom_label, nom_pose = selected[0]
+        _, nom_label, nom_pose = selected[0]
         phase_graphs_by_dof: dict[tuple[tuple[str, float], ...], Any] = {}
 
         def _get_phase_graph(idx: int) -> Any:

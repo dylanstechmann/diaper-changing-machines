@@ -14,7 +14,6 @@ import argparse
 from pathlib import Path
 from typing import Any
 
-from diaper_machines import STATUS_BOUNDARY
 from diaper_machines.ledger import (
     loads_strict_json,
     validate_no_currency,
@@ -28,7 +27,7 @@ def _repo_root() -> Path:
 
 CLOSED_LOOP_SUMMARY_SCHEMA = "diaper-changing-machines/closed-loop-sim-summary/1"
 IMPEDANCE_MACHINES: tuple[str, ...] = ("m11", "m12", "m13", "m02", "m05", "m06", "m01", "m03")
-FLEXCOMP_MACHINES: tuple[str, ...] = ("m11", "m12", "m13", "m14", "m02", "m05")
+FLEXCOMP_MACHINES: tuple[str, ...] = ("m11", "m12", "m13", "m14", "m02", "m05", "m06", "m08", "m01", "m03")
 
 
 def validate_closed_loop_sim_summary(data: dict[str, Any]) -> None:

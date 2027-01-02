@@ -48,6 +48,7 @@ class DiaperMachineViewerPlugin(plugin.ViewerPlugin):
     cycle_running: bool = True
     impedance_mode: bool = False
     flexcomp_cloth: bool = False
+    degraded_hardware: bool = False
     telemetry: studio_messages.SafetyTelemetrySnapshot = studio_messages.SafetyTelemetrySnapshot()
     history_state: sim_history.SimHistorySnapshot = sim_history.SimHistorySnapshot()
 
@@ -64,6 +65,7 @@ class DiaperMachineViewerPlugin(plugin.ViewerPlugin):
         self.cycle_running = snapshot.cycle_running
         self.impedance_mode = snapshot.impedance_mode_active
         self.flexcomp_cloth = snapshot.flexcomp_cloth_active
+        self.degraded_hardware = snapshot.degraded_hardware_active
 
     @messages.handler
     def on_sim_history(self, snapshot: sim_history.SimHistorySnapshot) -> None:
@@ -82,6 +84,7 @@ class DiaperMachineViewerPlugin(plugin.ViewerPlugin):
                 cycle_running=self.cycle_running,
                 impedance_mode=self.impedance_mode,
                 flexcomp_cloth=self.flexcomp_cloth,
+                degraded_hardware=self.degraded_hardware,
             )
         )
 
@@ -229,9 +232,16 @@ class DiaperMachineViewerPlugin(plugin.ViewerPlugin):
 
                 imgui.TableNextRow()
                 imgui.TableNextColumn()
+                deg_label = "Degraded HW: ON (-20%/2x)###DegradedHwBtn" if t.degraded_hardware_active else "Degraded HW: OFF###DegradedHwBtn"
+                if imgui.Button(deg_label, imgui.Vec2(-1.0, 0.0)):
+                    self._send_fault("toggle_degraded_hardware")
+                imgui.SetItemTooltip("Relaxes return springs -20%, doubles joint damping/friction,\nand adds +25% moving-stage mass in memory (non-mutating).")
+
+                imgui.TableNextColumn()
                 if imgui.Button("Clear Faults & Reset###ResetSceneBtn", imgui.Vec2(-1.0, 0.0)):
                     self._send_fault("clear_faults_reset")
 
+                imgui.TableNextRow()
                 imgui.TableNextColumn()
                 bw_text = (
                     f"Breakaway TRIPPED ({t.breakaway_trip_force_n:.1f} N)"
@@ -240,6 +250,9 @@ class DiaperMachineViewerPlugin(plugin.ViewerPlugin):
                 )
                 imgui.AlignTextToFramePadding()
                 imgui.TextUnformatted(bw_text)
+                imgui.TableNextColumn()
+                imgui.AlignTextToFramePadding()
+                imgui.TextUnformatted("Wear Mode ACTIVE" if t.degraded_hardware_active else "Nominal Hardware")
             finally:
                 imgui.EndTable()
 
